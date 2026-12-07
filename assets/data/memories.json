@@ -1,217 +1,1393 @@
 {
-  "arcs": [
+ "arcs": [
+  {
+   "id": "arc_radio_aurora",
+   "title": {
+    "en": "The Voice of Aurora",
+    "pt_BR": "A Voz da Aurora"
+   },
+   "reward": "mental",
+   "fragments": [
     {
-      "id": "arc_radio_aurora",
-      "title": {"en": "The Voice of Aurora", "pt_BR": "A Voz da Aurora"},
-      "reward": "mental",
-      "fragments": [
-        {
-          "id": "mem_ra_1",
-          "order": 1,
-          "type": "radio",
-          "title": {"en": "Fourteen Days to Go", "pt_BR": "Faltam Quatorze Dias"},
-          "text": {
-            "en": "[Rádio Aurora 1040 AM — 4 March 2004, 19:02]\nGood evening, Santa Aurora. Valdir Moura here, same chair, same coffee, worse news. Since this afternoon the Army has closed the roads. The Turvo bridge, the highway junction, even the dirt track past the quarry. The official note says fourteen days of quarantine. Fourteen. So that's what we'll do on this program: count them down together. The clock starts tonight. Fourteen days to go.\nThe Health Office asks anyone with a fever to stay home and call. Farmácia Vitória says it's out of fever medicine until further notice, so please stop banging on Dona Célia's shutter. She has heard you.\n[static]\nAnd to the gentleman who keeps calling to ask if this is the end of the world: no, sir. The end of the world wouldn't wait for an official note.",
-            "pt_BR": "[Rádio Aurora 1040 AM — 04/03/2004, 19h02]\nBoa noite, Santa Aurora. Aqui é o Valdir Moura, na mesma cadeira, com o mesmo café e notícia pior. Desde a tarde de hoje o Exército fechou as estradas. A ponte do Turvo, o trevo da rodovia, até a estradinha de terra depois da pedreira. A nota oficial fala em quatorze dias de quarentena. Quatorze. Então é isso que a gente vai fazer neste programa: contar juntos. O relógio começa hoje à noite. Faltam quatorze dias.\nA Secretaria de Saúde pede que quem estiver com febre fique em casa e telefone. A Farmácia Vitória avisa que acabou o remédio para febre até segunda ordem, então, por favor, parem de bater na porta de aço da Dona Célia. Ela já ouviu.\n[estática]\nE para o senhor que liga toda hora perguntando se é o fim do mundo: não, senhor. O fim do mundo não ia esperar nota oficial."
-          },
-          "where": ["office", "any"],
-          "date": "2004-03-04"
-        },
-        {
-          "id": "mem_ra_2",
-          "order": 2,
-          "type": "radio",
-          "title": {"en": "Twelve Days to Go", "pt_BR": "Faltam Doze Dias"},
-          "text": {
-            "en": "[Rádio Aurora 1040 AM — 6 March 2004, 07:15]\nGood morning, Aurora. Twelve days to go. Notices first, then music, because I'm still a radio host and not just a bulletin board.\nOne: Joaquim from the water plant called. Boil your tap water. A hard boil, he says, longer than you think. Don't argue with him; he sounded like a man who hasn't slept since Carnival.\nTwo: Supermercado Girassol opens from eight to noon only. Two bags per family. Edson, the night manager, asks you to remember that he is one man and has a bad knee.\nThree: the power company will cut electricity by neighborhood in the evenings. Rosa from the North Substation promises the hospital stays lit no matter what.\n[static]\nAnd a message for Sérgio, on guard at the bridge: your mother says eat something hot and keep your jacket closed. Seu Biu from the Recanto do Turvo says he'll take care of the hot part.",
-            "pt_BR": "[Rádio Aurora 1040 AM — 06/03/2004, 7h15]\nBom dia, Aurora. Faltam doze dias. Primeiro os avisos, depois música, porque eu ainda sou locutor e não mural de recados.\nUm: o Joaquim, da estação de tratamento, ligou. Fervam a água da torneira. Fervura forte, diz ele, mais tempo do que vocês acham. E não discutam, que ele estava com voz de quem não dorme desde o Carnaval.\nDois: o Supermercado Girassol abre só das oito ao meio-dia. Duas sacolas por família. O Edson, gerente da noite, pede que lembrem que ele é um homem só e tem o joelho ruim.\nTrês: a companhia de força vai cortar a luz por bairro, à noite. A Rosa, da Subestação Norte, garante que o hospital não apaga de jeito nenhum.\n[estática]\nE um recado para o Sérgio, que está de guarda na ponte: sua mãe mandou comer alguma coisa quente e fechar a jaqueta. O seu Biu, do Recanto do Turvo, disse que da parte quente ele cuida."
-          },
-          "where": ["office", "any"],
-          "date": "2004-03-06"
-        },
-        {
-          "id": "mem_ra_3",
-          "order": 3,
-          "type": "radio",
-          "title": {"en": "Nine Days to Go", "pt_BR": "Faltam Nove Dias"},
-          "text": {
-            "en": "[Rádio Aurora 1040 AM — 9 March 2004, 22:40]\nNine days to go. Zé Carlos didn't come in today, so if the sound jumps, that's me fighting the mixing desk with one hand.\nSomeone slipped a letter under the station door. No stamp. I'll read it as written: ‘Seu Valdir, my mom is a nurse and she's sleeping at the school gym now because the hospital is full. She says not to worry. I worry anyway. Can you play something for her? She likes the old waltzes. — L., 16.’\nL., the old waltzes are gone. The station sold the old records to pay the electric bill years ago. But I'll hum one. Nurses at the gym, turn up your radios.\n[humming, about forty seconds]\n[static]\nThat was terrible. She'll know it was meant well.",
-            "pt_BR": "[Rádio Aurora 1040 AM — 09/03/2004, 22h40]\nFaltam nove dias. O Zé Carlos não veio hoje, então se o som pular, sou eu brigando com a mesa de som com uma mão só.\nPassaram uma carta por baixo da porta da rádio. Sem selo. Vou ler do jeito que está: ‘Seu Valdir, minha mãe é enfermeira e agora dorme no ginásio da escola, porque o hospital lotou. Ela diz pra eu não me preocupar. Eu me preocupo do mesmo jeito. O senhor pode tocar alguma coisa pra ela? Ela gosta das valsas antigas. — L., 16 anos.’\nL., as valsas antigas não estão mais aqui; a rádio vendeu os discos velhos pra pagar a conta de luz, faz anos. Mas eu cantarolo uma. Enfermeiras do ginásio, aumentem o rádio.\n[cantarolando, uns quarenta segundos]\n[estática]\nFicou horrível. Ela vai saber que foi de coração."
-          },
-          "where": ["office", "any"],
-          "date": "2004-03-09"
-        },
-        {
-          "id": "mem_ra_4",
-          "order": 4,
-          "type": "radio",
-          "title": {"en": "Seven Days to Go", "pt_BR": "Faltam Sete Dias"},
-          "text": {
-            "en": "[Rádio Aurora 1040 AM — 11 March 2004, 03:12]\nSeven days to go. That's the official number and I'm going to keep saying it, because I promised.\nThe power went at midnight. We're on the station generator now. Tonho from the Ferraz garage brought me two drums of diesel in a wheelbarrow, in the middle of the curfew, and wouldn't take a cent. Tonho, you're a criminal and a saint.\nToday's note from the Health Office speaks of ‘isolated cases of aggressive behavior associated with high fever’. I'm going to stop reading their notes. Here's mine instead: from this window I can see Seu Aristeu from the bakery standing in the middle of Rua das Acácias. He's been standing there for two hours. His skin is the color of ash. He doesn't blink.\n[static]\nLock your doors. Don't open them for anyone who doesn't answer when you call their name. I'm staying on the air.",
-            "pt_BR": "[Rádio Aurora 1040 AM — 11/03/2004, 3h12]\nFaltam sete dias. Esse é o número oficial e eu vou continuar repetindo, porque prometi.\nA luz caiu à meia-noite. Estamos no gerador da rádio. O Tonho, da oficina Ferraz, me trouxe dois tambores de diesel num carrinho de mão, em pleno toque de recolher, e não quis receber um tostão. Tonho, você é um criminoso e um santo.\nA nota da Secretaria de Saúde hoje fala em ‘casos isolados de comportamento agressivo associados à febre alta’. Vou parar de ler as notas deles. Fica a minha no lugar: desta janela eu vejo o seu Aristeu, da padaria, parado no meio da Rua das Acácias. Faz duas horas que ele está ali. A pele dele está da cor de cinza. Ele não pisca.\n[estática]\nTranquem as portas. Não abram pra quem não responde quando vocês chamam pelo nome. Eu continuo no ar."
-          },
-          "where": ["office", "any"],
-          "date": "2004-03-11"
-        },
-        {
-          "id": "mem_ra_5",
-          "order": 5,
-          "type": "radio",
-          "title": {"en": "Five Days to Go", "pt_BR": "Faltam Cinco Dias"},
-          "text": {
-            "en": "[Rádio Aurora 1040 AM — 13 March 2004, 18:55]\nFive days to go. There's diesel for maybe one more hour, so let me be useful.\nSergeant Ivo says the police post is still holding and still has room. Knock three times and say your name. If you need water, Joaquim told me before the phones died: the old houses on Rua das Paineiras collect rainwater. Check the drums out back. The pharmacy is empty. Don't die for it.\nI don't know if anyone out there is listening. I've been talking into this microphone for thirty-one years, and most nights I didn't know then either. It never stopped me.\n[static]\nIf the Army opens the bridge in five days, somebody come back here and tell the town. If they don't, somebody come back here anyway. The switch is the red one. The microphone is on the left. Say good evening first. People like that.\n[static — carrier signal ends]",
-            "pt_BR": "[Rádio Aurora 1040 AM — 13/03/2004, 18h55]\nFaltam cinco dias. Tem diesel pra mais uma hora, talvez, então deixa eu ser útil.\nO sargento Ivo diz que o posto policial continua de pé e ainda tem lugar. Bata três vezes e diga o seu nome. Quem precisar de água: o Joaquim me disse, antes de o telefone morrer, que as casas antigas da Rua das Paineiras juntam água da chuva. Procurem os tambores nos fundos. A farmácia está vazia. Não morram por ela.\nNão sei se tem alguém ouvindo. Faz trinta e um anos que eu falo neste microfone, e na maioria das noites eu também não sabia. Isso nunca me impediu.\n[estática]\nSe o Exército abrir a ponte daqui a cinco dias, alguém volte aqui e avise a cidade. Se não abrir, alguém volte aqui mesmo assim. A chave é a vermelha. O microfone fica à esquerda. Diga boa noite primeiro. O povo gosta.\n[estática — fim do sinal]"
-          },
-          "where": ["office", "any"],
-          "date": "2004-03-13"
-        },
-        {
-          "id": "mem_ra_6",
-          "order": 6,
-          "type": "photo",
-          "title": {"en": "First Day on Air", "pt_BR": "Primeiro Dia no Ar"},
-          "text": {
-            "en": "A black-and-white photograph, its edges soft from handling. A very young man with enormous sideburns leans toward a microphone the size of a fist, eyes wide, caught mid-word. Behind him, a hand-painted sign on the wall reads RÁDIO AURORA — A VOZ DO PLANALTO. Someone has drawn a little heart in ballpoint on the studio window; you can see it in the reflection.\nOn the back, two different handwritings. The first, neat, in blue ink: ‘Valdir, first day on air. Try not to talk so fast. — Lurdes.’\nThe second, shaky and recent, in pencil: ‘Talked fast for 31 years anyway. Still miss you. The station is the only house where you're still in every room.’",
-            "pt_BR": "Uma fotografia em preto e branco, de bordas gastas de tanto manuseio. Um rapaz muito novo, de costeletas enormes, se inclina para um microfone do tamanho de um punho, olhos arregalados, no meio de uma palavra. Atrás dele, uma placa pintada à mão na parede: RÁDIO AURORA — A VOZ DO PLANALTO. Alguém desenhou um coraçãozinho de caneta no vidro da janela do estúdio; dá para ver no reflexo.\nNo verso, duas letras diferentes. A primeira, caprichada, em tinta azul: ‘Valdir, primeiro dia no ar. Tente não falar tão rápido. — Lurdes.’\nA segunda, tremida e recente, a lápis: ‘Falei rápido por 31 anos mesmo assim. Ainda sinto sua falta. A rádio é a única casa em que você ainda está em todos os cômodos.’"
-          },
-          "where": ["office"],
-          "date": ""
-        }
-      ]
+     "id": "mem_ra_1",
+     "order": 1,
+     "type": "radio",
+     "title": {
+      "en": "Fourteen Days to Go",
+      "pt_BR": "Faltam Quatorze Dias"
+     },
+     "text": {
+      "en": "[Rádio Aurora 1040 AM — 4 March 2004, 19:02]\nGood evening, Santa Aurora. Valdir Moura here, same chair, same coffee, worse news. Since this afternoon the Army has closed the roads. The Turvo bridge, the highway junction, even the dirt track past the quarry. The official note says fourteen days of quarantine. Fourteen. So that's what we'll do on this program: count them down together. The clock starts tonight. Fourteen days to go.\nThe Health Office asks anyone with a fever to stay home and call. Farmácia Vitória says it's out of fever medicine until further notice, so please stop banging on Dona Célia's shutter. She has heard you.\n[static]\nAnd to the gentleman who keeps calling to ask if this is the end of the world: no, sir. The end of the world wouldn't wait for an official note.",
+      "pt_BR": "[Rádio Aurora 1040 AM — 04/03/2004, 19h02]\nBoa noite, Santa Aurora. Aqui é o Valdir Moura, na mesma cadeira, com o mesmo café e notícia pior. Desde a tarde de hoje o Exército fechou as estradas. A ponte do Turvo, o trevo da rodovia, até a estradinha de terra depois da pedreira. A nota oficial fala em quatorze dias de quarentena. Quatorze. Então é isso que a gente vai fazer neste programa: contar juntos. O relógio começa hoje à noite. Faltam quatorze dias.\nA Secretaria de Saúde pede que quem estiver com febre fique em casa e telefone. A Farmácia Vitória avisa que acabou o remédio para febre até segunda ordem, então, por favor, parem de bater na porta de aço da Dona Célia. Ela já ouviu.\n[estática]\nE para o senhor que liga toda hora perguntando se é o fim do mundo: não, senhor. O fim do mundo não ia esperar nota oficial."
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-04"
     },
     {
-      "id": "arc_nurse_marta",
-      "title": {"en": "The Endless Shift", "pt_BR": "O Plantão Sem Fim"},
-      "reward": "mental",
-      "fragments": [
-        {
-          "id": "mem_nm_1",
-          "order": 1,
-          "type": "document",
-          "title": {"en": "Triage Sheet, Night Shift", "pt_BR": "Ficha de Triagem, Plantão Noturno"},
-          "text": {
-            "en": "SANTA AURORA MUNICIPAL HOSPITAL — EMERGENCY TRIAGE SHEET — 28 Feb 2004 — Night shift — Nurse in charge: M. P. Silveira\n1. Gilmar R., 41, Química Ribeirão Velho (safety) — 39.8 °C, greyish pallor on hands and neck — YELLOW\n2. Valter S., 29, Química R.V. (production) — 40.6 °C, confused, bit the orderly — RED, restrained\n3. Joana M., 33, Química R.V. (canteen) — 39.1 °C — YELLOW\n4. Aristeu P., 62, baker — 38.7 °C — GREEN, sent home with fluids\n5. Child, 7, name not given, brought in by a neighbor — 39.5 °C — YELLOW\nIn the margin, same pen, pressed hard: ‘Third night in a row the factory sends us people and the factory doctor doesn't answer his phone. Dr. Fausto says not to put it in writing. I'm putting it in writing.’",
-            "pt_BR": "HOSPITAL MUNICIPAL DE SANTA AURORA — FICHA DE TRIAGEM DO PRONTO-SOCORRO — 28/02/2004 — Plantão noturno — Enfermeira responsável: M. P. Silveira\n1. Gilmar R., 41, Química Ribeirão Velho (segurança) — 39,8 °C, palidez acinzentada nas mãos e no pescoço — AMARELO\n2. Valter S., 29, Química R.V. (produção) — 40,6 °C, confuso, mordeu o maqueiro — VERMELHO, contido\n3. Joana M., 33, Química R.V. (refeitório) — 39,1 °C — AMARELO\n4. Aristeu P., 62, padeiro — 38,7 °C — VERDE, liberado com hidratação\n5. Criança, 7 anos, sem nome informado, trazida por uma vizinha — 39,5 °C — AMARELO\nNa margem, mesma caneta, apertada com força: ‘Terceira noite seguida que a fábrica manda gente pra cá e o médico da fábrica não atende o telefone. O Dr. Fausto disse pra não pôr isso no papel. Estou pondo no papel.’"
-          },
-          "where": ["hospital"],
-          "date": "2004-02-28"
-        },
-        {
-          "id": "mem_nm_2",
-          "order": 2,
-          "type": "letter",
-          "title": {"en": "Letter to Mom", "pt_BR": "Carta para a Mãe"},
-          "text": {
-            "en": "Mom,\nI'm writing because the hospital phones are now ‘for official use only’, as if my mother weren't official.\nTomorrow we're moving the overflow to the gym at the Iracema Lobo school. Helena Duarte, Luana's old teacher, is helping set up the cots. She's tougher than she looks. You'd like her.\nI need two things from you. First: if Luana turns up at the farm, keep her. Don't send her back to town, even if she cries, even if I'm the one asking. Second: Dad says the calves are drinking from the Ribeirão again. Stop them. Use the well. Three of my patients work at the factory upstream and I don't like what I'm seeing.\nI'm fine. I'm tired the way you were tired when Dad had his heart scare. I remember you kept going anyway.\nKisses to Pipoca. Not to Dad, he still owes me an apology for Christmas.\nMarta",
-            "pt_BR": "Mãe,\nEstou escrevendo porque os telefones do hospital agora são só para ‘uso oficial’, como se minha mãe não fosse oficial.\nAmanhã vamos levar os pacientes que não cabem mais para o ginásio da escola Iracema Lobo. A Helena Duarte, a antiga professora da Luana, está ajudando a montar as camas. Ela é mais durona do que parece. A senhora ia gostar dela.\nPreciso de duas coisas. Primeira: se a Luana aparecer no sítio, segure ela aí. Não mande de volta para a cidade, nem que ela chore, nem que seja eu pedindo. Segunda: o pai disse que os bezerros voltaram a beber no Ribeirão. Não deixem. Usem o poço. Três pacientes meus trabalham na fábrica lá de cima e não estou gostando do que vejo.\nEstou bem. Cansada do jeito que a senhora ficou quando o pai teve aquele susto do coração. Lembro que a senhora aguentou mesmo assim.\nBeijos na Pipoca. No pai não, que ele ainda me deve desculpas pelo Natal.\nMarta"
-          },
-          "where": ["farm", "residential"],
-          "date": "2004-03-02"
-        },
-        {
-          "id": "mem_nm_3",
-          "order": 3,
-          "type": "diary",
-          "title": {"en": "Row C", "pt_BR": "Fileira C"},
-          "text": {
-            "en": "6 March. School gym, row C.\nSeu Valter, the one who bit Renato on the first night, died at 3:10. I closed his eyes and wrote down the time. At 3:40 he sat up.\nI'm not going to describe the rest. Dr. Fausto and two soldiers took him outside. Nobody signed anything.\nWe've started tying wrists. We tell the families it's for the fever, so they don't fall out of bed. Some of them believe us.\nWe're running out of everything. I hid two boxes of sterile dressings and the last suture kits under the folded gym mats in the storeroom behind the stage, because the soldiers keep ‘borrowing’ ours. If I don't come back for them, whoever finds this: they're yours. Clean a wound before you close it. Always.\nLuana left a sandwich at the gate. She cut it into triangles, like I used to. I ate it standing up, then cried in the storeroom where nobody could see.",
-            "pt_BR": "6 de março. Ginásio da escola, fileira C.\nO seu Valter, aquele que mordeu o Renato na primeira noite, morreu às 3h10. Fechei os olhos dele e anotei a hora. Às 3h40 ele sentou na cama.\nNão vou descrever o resto. O Dr. Fausto e dois soldados levaram ele lá pra fora. Ninguém assinou nada.\nComeçamos a amarrar os pulsos. Dizemos às famílias que é por causa da febre, pra não caírem da cama. Alguns acreditam.\nEstá faltando tudo. Escondi duas caixas de curativo estéril e os últimos kits de sutura debaixo dos colchonetes de ginástica dobrados, no depósito atrás do palco, porque os soldados vivem ‘pegando emprestado’ os nossos. Se eu não voltar pra buscar, quem achar isto: são seus. Limpe a ferida antes de fechar. Sempre.\nA Luana deixou um sanduíche no portão. Cortou em triângulos, como eu fazia. Comi em pé e depois chorei no depósito, onde ninguém via."
-          },
-          "where": ["school", "hospital"],
-          "date": "2004-03-06"
-        },
-        {
-          "id": "mem_nm_4",
-          "order": 4,
-          "type": "photo",
-          "title": {"en": "The Syringe Cake", "pt_BR": "O Bolo de Seringa"},
-          "text": {
-            "en": "A color snapshot from a staff Christmas party. Eleven people in scrubs and paper crowns crowd around a cake shaped like a syringe, which somebody clearly thought was hilarious. Marta is in the middle, laughing so hard her eyes are shut, holding up a plastic cup like a trophy. Dr. Fausto is half out of frame, trying to escape.\nOn the back, names in blue ballpoint, left to right: ‘Renato, Cláudia, Dr. Fausto, Bete, Jaci, me, Tânia, Rose, Dr. Moacir, Gil, Neide. Christmas 2003. Never again with the syringe cake.’\nLater, in pencil, small crosses have been added beside six of the names. The cross next to ‘Renato’ has been gone over so many times that the paper has torn.",
-            "pt_BR": "Uma foto colorida da confraternização de Natal da equipe. Onze pessoas de jaleco e coroa de papel se espremem em volta de um bolo em forma de seringa, que alguém claramente achou hilário. A Marta está no meio, rindo tanto que fechou os olhos, erguendo um copo de plástico como se fosse troféu. O Dr. Fausto aparece pela metade, tentando fugir do enquadramento.\nNo verso, nomes de caneta azul, da esquerda para a direita: ‘Renato, Cláudia, Dr. Fausto, Bete, Jaci, eu, Tânia, Rose, Dr. Moacir, Gil, Neide. Natal 2003. Bolo de seringa nunca mais.’\nDepois, a lápis, foram acrescentadas cruzinhas ao lado de seis nomes. A cruz ao lado de ‘Renato’ foi riscada tantas vezes que o papel rasgou."
-          },
-          "where": ["hospital"],
-          "date": ""
-        },
-        {
-          "id": "mem_nm_5",
-          "order": 5,
-          "type": "note",
-          "title": {"en": "For Lu", "pt_BR": "Para a Lu"},
-          "text": {
-            "en": "Lu,\nIf this reached you, Helena kept her promise. Good. Now listen to me the way you never do.\nI'm not leaving the gym. There are nineteen people here who can't walk and four of us who can still stand. I know what you're going to say. Say it to me later, at the farm, and I'll let you win the argument for once.\nGo to Grandma and Grandpa's. Take the dirt road past the cemetery, not the highway. The soldiers at the bridge are scared, and scared boys shoot. If nobody answers at the farm, the spare key is under the fern pot by the kitchen door. Grandma hasn't moved it in thirty years and she won't start now.\nBoil any water you drink. Eat something every day, even if it's horrible.\nYou're the best thing I ever did, and I did it mostly by accident.\nMom",
-            "pt_BR": "Lu,\nSe isto chegou até você, a Helena cumpriu a promessa. Ótimo. Agora me escuta do jeito que você nunca escuta.\nEu não vou sair do ginásio. Tem dezenove pessoas aqui que não andam e quatro de nós que ainda ficam de pé. Sei o que você vai dizer. Me diga depois, lá no sítio, e eu te deixo ganhar a discussão pelo menos uma vez.\nVai para a casa da vó e do vô. Pega a estrada de terra depois do cemitério, não a rodovia. Os soldados da ponte estão com medo, e menino com medo atira. Se ninguém atender no sítio, a chave reserva fica debaixo do vaso de samambaia, do lado da porta da cozinha. Sua avó não muda ela de lugar há trinta anos e não vai começar agora.\nFerva toda água que for beber. Coma alguma coisa todo dia, nem que seja horrível.\nVocê é a melhor coisa que eu já fiz, e fiz quase sem querer.\nMãe"
-          },
-          "where": ["school", "residential"],
-          "date": "2004-03-12"
-        }
-      ]
+     "id": "mem_ra_2",
+     "order": 2,
+     "type": "radio",
+     "title": {
+      "en": "Twelve Days to Go",
+      "pt_BR": "Faltam Doze Dias"
+     },
+     "text": {
+      "en": "[Rádio Aurora 1040 AM — 6 March 2004, 07:15]\nGood morning, Aurora. Twelve days to go. Notices first, then music, because I'm still a radio host and not just a bulletin board.\nOne: Joaquim from the water plant called. Boil your tap water. A hard boil, he says, longer than you think. Don't argue with him; he sounded like a man who hasn't slept since Carnival.\nTwo: Supermercado Girassol opens from eight to noon only. Two bags per family. Edson, the night manager, asks you to remember that he is one man and has a bad knee.\nThree: the power company will cut electricity by neighborhood in the evenings. Rosa from the North Substation promises the hospital stays lit no matter what.\n[static]\nAnd a message for Sérgio, on guard at the bridge: your mother says eat something hot and keep your jacket closed. Seu Biu from the Recanto do Turvo says he'll take care of the hot part.",
+      "pt_BR": "[Rádio Aurora 1040 AM — 06/03/2004, 7h15]\nBom dia, Aurora. Faltam doze dias. Primeiro os avisos, depois música, porque eu ainda sou locutor e não mural de recados.\nUm: o Joaquim, da estação de tratamento, ligou. Fervam a água da torneira. Fervura forte, diz ele, mais tempo do que vocês acham. E não discutam, que ele estava com voz de quem não dorme desde o Carnaval.\nDois: o Supermercado Girassol abre só das oito ao meio-dia. Duas sacolas por família. O Edson, gerente da noite, pede que lembrem que ele é um homem só e tem o joelho ruim.\nTrês: a companhia de força vai cortar a luz por bairro, à noite. A Rosa, da Subestação Norte, garante que o hospital não apaga de jeito nenhum.\n[estática]\nE um recado para o Sérgio, que está de guarda na ponte: sua mãe mandou comer alguma coisa quente e fechar a jaqueta. O seu Biu, do Recanto do Turvo, disse que da parte quente ele cuida."
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-06"
     },
     {
-      "id": "arc_teacher_helena",
-      "title": {"en": "Fourth Grade B", "pt_BR": "4ª Série B"},
-      "reward": "mental",
-      "fragments": [
-        {
-          "id": "mem_th_1",
-          "order": 1,
-          "type": "diary",
-          "title": {"en": "A New Word", "pt_BR": "Uma Palavra Nova"},
-          "text": {
-            "en": "27 February.\nHalf the class was missing today, and the other half came in with a new word: the Grey Fever. Pedrinho Rocha says it's called that because it started on Ash Wednesday, and also because his dad's hands went grey, ‘like Miss's fingers after the chalkboard’. He said it proudly, as if his father had won a prize.\nGilmar works in safety at the factory. Pedrinho says his dad told his mom ‘it was the tank’, and then they shut the kitchen door.\nI had the kids wash their hands to a song, then we drew our families for the noticeboard. Twenty-one drawings. In nine of them, someone is lying in bed.\nI told myself it's flu. Carnival, crowds, strange weather. Everyone gets sick after Carnival.\nThe principal called a staff meeting for Monday. She didn't say why. She always says why.",
-            "pt_BR": "27 de fevereiro.\nMetade da turma faltou hoje, e a outra metade chegou com uma palavra nova: Febre Cinza. O Pedrinho Rocha diz que tem esse nome porque começou na Quarta-Feira de Cinzas, e também porque as mãos do pai dele ficaram cinzentas, ‘que nem o dedo da tia depois do giz’. Contou com orgulho, como se o pai tivesse ganhado um prêmio.\nO Gilmar trabalha na segurança da fábrica. O Pedrinho diz que o pai falou pra mãe ‘foi o tanque’, e depois fecharam a porta da cozinha.\nFiz as crianças lavarem as mãos cantando e depois desenhamos as famílias pro mural. Vinte e um desenhos. Em nove deles, tem alguém deitado na cama.\nDisse a mim mesma que é gripe. Carnaval, aglomeração, tempo virado. Todo mundo adoece depois do Carnaval.\nA diretora marcou reunião para segunda. Não disse o motivo. Ela sempre diz o motivo."
-          },
-          "where": ["school", "residential"],
-          "date": "2004-02-27"
-        },
-        {
-          "id": "mem_th_2",
-          "order": 2,
-          "type": "photo",
-          "title": {"en": "Fourth Grade B, 2004", "pt_BR": "4ª Série B, 2004"},
-          "text": {
-            "en": "A class photo taken on the school steps under a harsh midday sun. Twenty-one children in white-and-blue uniforms, the front row cross-legged, the back row on tiptoe. One boy is pulling a face; one girl has her eyes shut. At the end stands a young woman with her hair in a bun skewered by a pencil, one hand raised mid-gesture, clearly telling someone to stop pulling faces.\nOn the back, in a teacher's round handwriting: ‘4th grade B, 2004. First day. 21 angels and 1 teacher already out of patience.’\nBelow it, added later in a different pen and in a hurry, a list: ‘Pedrinho — with his aunt? Carla — farm. Davi, Mel, Tiago — parents came Mar 2. Bruno — ??? Kauã — ???’ The list goes on. Most names have a tick beside them. Four have question marks traced over until they're nearly black.",
-            "pt_BR": "Foto de turma tirada na escadaria da escola, sob um sol de meio-dia. Vinte e um alunos de uniforme branco e azul, a fila da frente sentada de pernas cruzadas, a de trás na ponta dos pés. Um menino está fazendo careta; uma menina saiu de olho fechado. Na ponta, uma moça de coque preso com um lápis, a mão erguida no meio de um gesto, claramente mandando alguém parar com a careta.\nNo verso, em letra redonda de professora: ‘4ª série B, 2004. Primeiro dia. 21 anjos e 1 professora já sem paciência.’\nEmbaixo, acrescentada depois, com outra caneta e com pressa, uma lista: ‘Pedrinho — com a tia? Carla — sítio. Davi, Mel, Tiago — pais vieram buscar 2/3. Bruno — ??? Kauã — ???’ A lista continua. Quase todos os nomes têm um visto ao lado. Quatro têm pontos de interrogação cobertos tantas vezes que estão quase pretos."
-          },
-          "where": ["school"],
-          "date": ""
-        },
-        {
-          "id": "mem_th_3",
-          "order": 3,
-          "type": "document",
-          "title": {"en": "Notice to Parents", "pt_BR": "Comunicado aos Pais"},
-          "text": {
-            "en": "IRACEMA LOBO STATE SCHOOL — NOTICE TO PARENTS AND GUARDIANS\nBy order of the Municipal Health Office, classes are suspended from Tuesday, 2 March, until further notice.\nThe school gymnasium has been made available to the Municipal Hospital as a support ward. Access to the school grounds is restricted to health staff and authorized personnel.\nChildren not collected by 6 p.m. today will remain in the library in the care of the teaching staff. Please collect them as soon as possible. If you cannot come, send a signed note with the name of the adult authorized to collect the child.\nWe ask families to keep children at home, wash hands often and go to the health post if there is a fever above 38 °C.\nWe will reopen as soon as possible. We miss them already.\nSônia Amaral, Principal\n(Handwritten underneath: ‘That last line was me, H.D. Sônia didn't want it. I don't care.’)",
-            "pt_BR": "ESCOLA ESTADUAL PROFESSORA IRACEMA LOBO — COMUNICADO AOS PAIS E RESPONSÁVEIS\nPor determinação da Secretaria Municipal de Saúde, as aulas estão suspensas a partir de terça-feira, 2 de março, até segunda ordem.\nO ginásio da escola foi cedido ao Hospital Municipal como enfermaria de apoio. O acesso às dependências da escola fica restrito à equipe de saúde e a pessoas autorizadas.\nAs crianças que não forem buscadas até as 18h de hoje permanecerão na biblioteca, sob os cuidados do corpo docente. Pedimos que venham buscá-las o quanto antes. Se não puderem vir, enviem bilhete assinado com o nome do adulto autorizado a retirar a criança.\nPedimos às famílias que mantenham as crianças em casa, lavem as mãos com frequência e procurem o posto de saúde em caso de febre acima de 38 °C.\nReabriremos assim que possível. Já estamos com saudade deles.\nSônia Amaral, Diretora\n(Escrito à mão embaixo: ‘A última linha fui eu, H.D. A Sônia não queria. Não me importo.’)"
-          },
-          "where": ["school", "street"],
-          "date": "2004-03-01"
-        },
-        {
-          "id": "mem_th_4",
-          "order": 4,
-          "type": "note",
-          "title": {"en": "From the Janitor", "pt_BR": "Do Zelador"},
-          "text": {
-            "en": "Dona Helena,\nI'm going to fetch my wife from her sister's and I don't know if they'll let me back in. So here's what you asked for, written down so you don't have to depend on me.\nThe generator is in the basement, under the kitchen. The door is the green one next to the gas cylinders; the key is on the board in my booth, the one with red tape. The diesel is in the two blue drums beside it. Open the little valve, squeeze the black bulb until it goes hard, then pull the cord. It coughs twice and then it starts. If it doesn't, kick it on the left side. Gently. It likes that.\nIt's enough for the gym lights and the medicine fridge, not much more. Don't plug in the kettle or it'll trip.\nThe children's drawings are still on the noticeboard. I didn't take them down. Didn't have the heart.\nAdemir",
-            "pt_BR": "Dona Helena,\nVou buscar minha mulher na casa da irmã dela e não sei se vão me deixar voltar. Então deixo escrito o que a senhora pediu, pra não depender de mim.\nO gerador fica no porão, embaixo da cozinha. A porta é a verde, do lado dos botijões de gás; a chave está no quadro da minha guarita, a da fita vermelha. O diesel está nos dois tambores azuis do lado. Abre a torneirinha, aperta a bolinha preta até ela ficar dura e puxa a cordinha. Ele tosse duas vezes e aí pega. Se não pegar, dá um chute do lado esquerdo. Devagarinho. Ele gosta.\nDá para as luzes do ginásio e a geladeira dos remédios, não muito mais que isso. Não liga a chaleira que desarma.\nOs desenhos das crianças continuam no mural. Não tirei. Não tive coragem.\nAdemir"
-          },
-          "where": ["school"],
-          "date": "2004-03-08"
-        },
-        {
-          "id": "mem_th_5",
-          "order": 5,
-          "type": "diary",
-          "title": {"en": "The Hen Who Wanted to See the Sea", "pt_BR": "A Galinha que Queria Ver o Mar"},
-          "text": {
-            "en": "12 March.\nI gave Marta's letter to Luana at the gate. She read it twice, called her mother a stubborn mule, hugged me so hard my glasses bent, and rode off on her bicycle toward the cemetery road. I watched until the dust settled. I hope I did the right thing.\nThe generator coughed twice and started, just as Ademir promised. I've decided I love that man.\nAt night I read aloud to the ward. The ones who are still themselves seem to like it. We're on the fourth-grade reader, the story of the hen who wanted to see the sea. Dona Ilda laughed at the ending, then went quiet, and then Marta asked me to step outside for a while.\nOn the battery radio, Valdir counts down every night. Last night he said seven days to go. He sounded like he believed it. I leave the radio by the cots so they can hear a voice that isn't ours.\nIf the school ever reopens, someone please take the drawings down gently. They're numbered on the back.",
-            "pt_BR": "12 de março.\nEntreguei a carta da Marta pra Luana no portão. Ela leu duas vezes, chamou a mãe de cabeça-dura, me abraçou com tanta força que entortou meus óculos e foi embora de bicicleta pela estrada do cemitério. Fiquei olhando até a poeira baixar. Espero ter feito a coisa certa.\nO gerador tossiu duas vezes e pegou, igualzinho o Ademir prometeu. Decidi que amo aquele homem.\nDe noite eu leio em voz alta para a enfermaria. Os que ainda são eles mesmos parecem gostar. Estamos no livro de leitura da 4ª série, a história da galinha que queria ver o mar. A dona Ilda riu do final, depois ficou quieta, e depois a Marta me pediu pra sair um pouquinho.\nNo rádio de pilha, o Valdir faz a contagem toda noite. Ontem ele disse que faltam sete dias. Parecia acreditar. Deixo o rádio perto das camas, pra eles ouvirem uma voz que não seja a nossa.\nSe a escola um dia reabrir, alguém por favor tire os desenhos do mural com cuidado. Estão numerados no verso."
-          },
-          "where": ["school"],
-          "date": "2004-03-12"
-        }
-      ]
+     "id": "mem_ra_3",
+     "order": 3,
+     "type": "radio",
+     "title": {
+      "en": "Nine Days to Go",
+      "pt_BR": "Faltam Nove Dias"
+     },
+     "text": {
+      "en": "[Rádio Aurora 1040 AM — 9 March 2004, 22:40]\nNine days to go. Zé Carlos didn't come in today, so if the sound jumps, that's me fighting the mixing desk with one hand.\nSomeone slipped a letter under the station door. No stamp. I'll read it as written: ‘Seu Valdir, my mom is a nurse and she's sleeping at the school gym now because the hospital is full. She says not to worry. I worry anyway. Can you play something for her? She likes the old waltzes. — L., 16.’\nL., the old waltzes are gone. The station sold the old records to pay the electric bill years ago. But I'll hum one. Nurses at the gym, turn up your radios.\n[humming, about forty seconds]\n[static]\nThat was terrible. She'll know it was meant well.",
+      "pt_BR": "[Rádio Aurora 1040 AM — 09/03/2004, 22h40]\nFaltam nove dias. O Zé Carlos não veio hoje, então se o som pular, sou eu brigando com a mesa de som com uma mão só.\nPassaram uma carta por baixo da porta da rádio. Sem selo. Vou ler do jeito que está: ‘Seu Valdir, minha mãe é enfermeira e agora dorme no ginásio da escola, porque o hospital lotou. Ela diz pra eu não me preocupar. Eu me preocupo do mesmo jeito. O senhor pode tocar alguma coisa pra ela? Ela gosta das valsas antigas. — L., 16 anos.’\nL., as valsas antigas não estão mais aqui; a rádio vendeu os discos velhos pra pagar a conta de luz, faz anos. Mas eu cantarolo uma. Enfermeiras do ginásio, aumentem o rádio.\n[cantarolando, uns quarenta segundos]\n[estática]\nFicou horrível. Ela vai saber que foi de coração."
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-09"
+    },
+    {
+     "id": "mem_ra_4",
+     "order": 4,
+     "type": "radio",
+     "title": {
+      "en": "Seven Days to Go",
+      "pt_BR": "Faltam Sete Dias"
+     },
+     "text": {
+      "en": "[Rádio Aurora 1040 AM — 11 March 2004, 03:12]\nSeven days to go. That's the official number and I'm going to keep saying it, because I promised.\nThe power went at midnight. We're on the station generator now. Tonho from the Ferraz garage brought me two drums of diesel in a wheelbarrow, in the middle of the curfew, and wouldn't take a cent. Tonho, you're a criminal and a saint.\nToday's note from the Health Office speaks of ‘isolated cases of aggressive behavior associated with high fever’. I'm going to stop reading their notes. Here's mine instead: from this window I can see Seu Aristeu from the bakery standing in the middle of Rua das Acácias. He's been standing there for two hours. His skin is the color of ash. He doesn't blink.\n[static]\nLock your doors. Don't open them for anyone who doesn't answer when you call their name. I'm staying on the air.",
+      "pt_BR": "[Rádio Aurora 1040 AM — 11/03/2004, 3h12]\nFaltam sete dias. Esse é o número oficial e eu vou continuar repetindo, porque prometi.\nA luz caiu à meia-noite. Estamos no gerador da rádio. O Tonho, da oficina Ferraz, me trouxe dois tambores de diesel num carrinho de mão, em pleno toque de recolher, e não quis receber um tostão. Tonho, você é um criminoso e um santo.\nA nota da Secretaria de Saúde hoje fala em ‘casos isolados de comportamento agressivo associados à febre alta’. Vou parar de ler as notas deles. Fica a minha no lugar: desta janela eu vejo o seu Aristeu, da padaria, parado no meio da Rua das Acácias. Faz duas horas que ele está ali. A pele dele está da cor de cinza. Ele não pisca.\n[estática]\nTranquem as portas. Não abram pra quem não responde quando vocês chamam pelo nome. Eu continuo no ar."
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-11"
+    },
+    {
+     "id": "mem_ra_5",
+     "order": 5,
+     "type": "radio",
+     "title": {
+      "en": "Five Days to Go",
+      "pt_BR": "Faltam Cinco Dias"
+     },
+     "text": {
+      "en": "[Rádio Aurora 1040 AM — 13 March 2004, 18:55]\nFive days to go. There's diesel for maybe one more hour, so let me be useful.\nSergeant Ivo says the police post is still holding and still has room. Knock three times and say your name. If you need water, Joaquim told me before the phones died: the old houses on Rua das Paineiras collect rainwater. Check the drums out back. The pharmacy is empty. Don't die for it.\nI don't know if anyone out there is listening. I've been talking into this microphone for thirty-one years, and most nights I didn't know then either. It never stopped me.\n[static]\nIf the Army opens the bridge in five days, somebody come back here and tell the town. If they don't, somebody come back here anyway. The switch is the red one. The microphone is on the left. Say good evening first. People like that.\n[static — carrier signal ends]",
+      "pt_BR": "[Rádio Aurora 1040 AM — 13/03/2004, 18h55]\nFaltam cinco dias. Tem diesel pra mais uma hora, talvez, então deixa eu ser útil.\nO sargento Ivo diz que o posto policial continua de pé e ainda tem lugar. Bata três vezes e diga o seu nome. Quem precisar de água: o Joaquim me disse, antes de o telefone morrer, que as casas antigas da Rua das Paineiras juntam água da chuva. Procurem os tambores nos fundos. A farmácia está vazia. Não morram por ela.\nNão sei se tem alguém ouvindo. Faz trinta e um anos que eu falo neste microfone, e na maioria das noites eu também não sabia. Isso nunca me impediu.\n[estática]\nSe o Exército abrir a ponte daqui a cinco dias, alguém volte aqui e avise a cidade. Se não abrir, alguém volte aqui mesmo assim. A chave é a vermelha. O microfone fica à esquerda. Diga boa noite primeiro. O povo gosta.\n[estática — fim do sinal]"
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-13"
+    },
+    {
+     "id": "mem_ra_6",
+     "order": 6,
+     "type": "photo",
+     "title": {
+      "en": "First Day on Air",
+      "pt_BR": "Primeiro Dia no Ar"
+     },
+     "text": {
+      "en": "A black-and-white photograph, its edges soft from handling. A very young man with enormous sideburns leans toward a microphone the size of a fist, eyes wide, caught mid-word. Behind him, a hand-painted sign on the wall reads RÁDIO AURORA — A VOZ DO PLANALTO. Someone has drawn a little heart in ballpoint on the studio window; you can see it in the reflection.\nOn the back, two different handwritings. The first, neat, in blue ink: ‘Valdir, first day on air. Try not to talk so fast. — Lurdes.’\nThe second, shaky and recent, in pencil: ‘Talked fast for 31 years anyway. Still miss you. The station is the only house where you're still in every room.’",
+      "pt_BR": "Uma fotografia em preto e branco, de bordas gastas de tanto manuseio. Um rapaz muito novo, de costeletas enormes, se inclina para um microfone do tamanho de um punho, olhos arregalados, no meio de uma palavra. Atrás dele, uma placa pintada à mão na parede: RÁDIO AURORA — A VOZ DO PLANALTO. Alguém desenhou um coraçãozinho de caneta no vidro da janela do estúdio; dá para ver no reflexo.\nNo verso, duas letras diferentes. A primeira, caprichada, em tinta azul: ‘Valdir, primeiro dia no ar. Tente não falar tão rápido. — Lurdes.’\nA segunda, tremida e recente, a lápis: ‘Falei rápido por 31 anos mesmo assim. Ainda sinto sua falta. A rádio é a única casa em que você ainda está em todos os cômodos.’"
+     },
+     "where": [
+      "office"
+     ],
+     "date": ""
     }
-  ]
+   ]
+  },
+  {
+   "id": "arc_nurse_marta",
+   "title": {
+    "en": "The Endless Shift",
+    "pt_BR": "O Plantão Sem Fim"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_nm_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Triage Sheet, Night Shift",
+      "pt_BR": "Ficha de Triagem, Plantão Noturno"
+     },
+     "text": {
+      "en": "SANTA AURORA MUNICIPAL HOSPITAL — EMERGENCY TRIAGE SHEET — 28 Feb 2004 — Night shift — Nurse in charge: M. P. Silveira\n1. Gilmar R., 41, Química Ribeirão Velho (safety) — 39.8 °C, greyish pallor on hands and neck — YELLOW\n2. Valter S., 29, Química R.V. (production) — 40.6 °C, confused, bit the orderly — RED, restrained\n3. Joana M., 33, Química R.V. (canteen) — 39.1 °C — YELLOW\n4. Aristeu P., 62, baker — 38.7 °C — GREEN, sent home with fluids\n5. Child, 7, name not given, brought in by a neighbor — 39.5 °C — YELLOW\nIn the margin, same pen, pressed hard: ‘Third night in a row the factory sends us people and the factory doctor doesn't answer his phone. Dr. Fausto says not to put it in writing. I'm putting it in writing.’",
+      "pt_BR": "HOSPITAL MUNICIPAL DE SANTA AURORA — FICHA DE TRIAGEM DO PRONTO-SOCORRO — 28/02/2004 — Plantão noturno — Enfermeira responsável: M. P. Silveira\n1. Gilmar R., 41, Química Ribeirão Velho (segurança) — 39,8 °C, palidez acinzentada nas mãos e no pescoço — AMARELO\n2. Valter S., 29, Química R.V. (produção) — 40,6 °C, confuso, mordeu o maqueiro — VERMELHO, contido\n3. Joana M., 33, Química R.V. (refeitório) — 39,1 °C — AMARELO\n4. Aristeu P., 62, padeiro — 38,7 °C — VERDE, liberado com hidratação\n5. Criança, 7 anos, sem nome informado, trazida por uma vizinha — 39,5 °C — AMARELO\nNa margem, mesma caneta, apertada com força: ‘Terceira noite seguida que a fábrica manda gente pra cá e o médico da fábrica não atende o telefone. O Dr. Fausto disse pra não pôr isso no papel. Estou pondo no papel.’"
+     },
+     "where": [
+      "hospital"
+     ],
+     "date": "2004-02-28"
+    },
+    {
+     "id": "mem_nm_2",
+     "order": 2,
+     "type": "letter",
+     "title": {
+      "en": "Letter to Mom",
+      "pt_BR": "Carta para a Mãe"
+     },
+     "text": {
+      "en": "Mom,\nI'm writing because the hospital phones are now ‘for official use only’, as if my mother weren't official.\nTomorrow we're moving the overflow to the gym at the Iracema Lobo school. Helena Duarte, Luana's old teacher, is helping set up the cots. She's tougher than she looks. You'd like her.\nI need two things from you. First: if Luana turns up at the farm, keep her. Don't send her back to town, even if she cries, even if I'm the one asking. Second: Dad says the calves are drinking from the Ribeirão again. Stop them. Use the well. Three of my patients work at the factory upstream and I don't like what I'm seeing.\nI'm fine. I'm tired the way you were tired when Dad had his heart scare. I remember you kept going anyway.\nKisses to Pipoca. Not to Dad, he still owes me an apology for Christmas.\nMarta",
+      "pt_BR": "Mãe,\nEstou escrevendo porque os telefones do hospital agora são só para ‘uso oficial’, como se minha mãe não fosse oficial.\nAmanhã vamos levar os pacientes que não cabem mais para o ginásio da escola Iracema Lobo. A Helena Duarte, a antiga professora da Luana, está ajudando a montar as camas. Ela é mais durona do que parece. A senhora ia gostar dela.\nPreciso de duas coisas. Primeira: se a Luana aparecer no sítio, segure ela aí. Não mande de volta para a cidade, nem que ela chore, nem que seja eu pedindo. Segunda: o pai disse que os bezerros voltaram a beber no Ribeirão. Não deixem. Usem o poço. Três pacientes meus trabalham na fábrica lá de cima e não estou gostando do que vejo.\nEstou bem. Cansada do jeito que a senhora ficou quando o pai teve aquele susto do coração. Lembro que a senhora aguentou mesmo assim.\nBeijos na Pipoca. No pai não, que ele ainda me deve desculpas pelo Natal.\nMarta"
+     },
+     "where": [
+      "farm",
+      "residential"
+     ],
+     "date": "2004-03-02"
+    },
+    {
+     "id": "mem_nm_3",
+     "order": 3,
+     "type": "diary",
+     "title": {
+      "en": "Row C",
+      "pt_BR": "Fileira C"
+     },
+     "text": {
+      "en": "6 March. School gym, row C.\nSeu Valter, the one who bit Renato on the first night, died at 3:10. I closed his eyes and wrote down the time. At 3:40 he sat up.\nI'm not going to describe the rest. Dr. Fausto and two soldiers took him outside. Nobody signed anything.\nWe've started tying wrists. We tell the families it's for the fever, so they don't fall out of bed. Some of them believe us.\nWe're running out of everything. I hid two boxes of sterile dressings and the last suture kits under the folded gym mats in the storeroom behind the stage, because the soldiers keep ‘borrowing’ ours. If I don't come back for them, whoever finds this: they're yours. Clean a wound before you close it. Always.\nLuana left a sandwich at the gate. She cut it into triangles, like I used to. I ate it standing up, then cried in the storeroom where nobody could see.",
+      "pt_BR": "6 de março. Ginásio da escola, fileira C.\nO seu Valter, aquele que mordeu o Renato na primeira noite, morreu às 3h10. Fechei os olhos dele e anotei a hora. Às 3h40 ele sentou na cama.\nNão vou descrever o resto. O Dr. Fausto e dois soldados levaram ele lá pra fora. Ninguém assinou nada.\nComeçamos a amarrar os pulsos. Dizemos às famílias que é por causa da febre, pra não caírem da cama. Alguns acreditam.\nEstá faltando tudo. Escondi duas caixas de curativo estéril e os últimos kits de sutura debaixo dos colchonetes de ginástica dobrados, no depósito atrás do palco, porque os soldados vivem ‘pegando emprestado’ os nossos. Se eu não voltar pra buscar, quem achar isto: são seus. Limpe a ferida antes de fechar. Sempre.\nA Luana deixou um sanduíche no portão. Cortou em triângulos, como eu fazia. Comi em pé e depois chorei no depósito, onde ninguém via."
+     },
+     "where": [
+      "school",
+      "hospital"
+     ],
+     "date": "2004-03-06"
+    },
+    {
+     "id": "mem_nm_4",
+     "order": 4,
+     "type": "photo",
+     "title": {
+      "en": "The Syringe Cake",
+      "pt_BR": "O Bolo de Seringa"
+     },
+     "text": {
+      "en": "A color snapshot from a staff Christmas party. Eleven people in scrubs and paper crowns crowd around a cake shaped like a syringe, which somebody clearly thought was hilarious. Marta is in the middle, laughing so hard her eyes are shut, holding up a plastic cup like a trophy. Dr. Fausto is half out of frame, trying to escape.\nOn the back, names in blue ballpoint, left to right: ‘Renato, Cláudia, Dr. Fausto, Bete, Jaci, me, Tânia, Rose, Dr. Moacir, Gil, Neide. Christmas 2003. Never again with the syringe cake.’\nLater, in pencil, small crosses have been added beside six of the names. The cross next to ‘Renato’ has been gone over so many times that the paper has torn.",
+      "pt_BR": "Uma foto colorida da confraternização de Natal da equipe. Onze pessoas de jaleco e coroa de papel se espremem em volta de um bolo em forma de seringa, que alguém claramente achou hilário. A Marta está no meio, rindo tanto que fechou os olhos, erguendo um copo de plástico como se fosse troféu. O Dr. Fausto aparece pela metade, tentando fugir do enquadramento.\nNo verso, nomes de caneta azul, da esquerda para a direita: ‘Renato, Cláudia, Dr. Fausto, Bete, Jaci, eu, Tânia, Rose, Dr. Moacir, Gil, Neide. Natal 2003. Bolo de seringa nunca mais.’\nDepois, a lápis, foram acrescentadas cruzinhas ao lado de seis nomes. A cruz ao lado de ‘Renato’ foi riscada tantas vezes que o papel rasgou."
+     },
+     "where": [
+      "hospital"
+     ],
+     "date": ""
+    },
+    {
+     "id": "mem_nm_5",
+     "order": 5,
+     "type": "note",
+     "title": {
+      "en": "For Lu",
+      "pt_BR": "Para a Lu"
+     },
+     "text": {
+      "en": "Lu,\nIf this reached you, Helena kept her promise. Good. Now listen to me the way you never do.\nI'm not leaving the gym. There are nineteen people here who can't walk and four of us who can still stand. I know what you're going to say. Say it to me later, at the farm, and I'll let you win the argument for once.\nGo to Grandma and Grandpa's. Take the dirt road past the cemetery, not the highway. The soldiers at the bridge are scared, and scared boys shoot. If nobody answers at the farm, the spare key is under the fern pot by the kitchen door. Grandma hasn't moved it in thirty years and she won't start now.\nBoil any water you drink. Eat something every day, even if it's horrible.\nYou're the best thing I ever did, and I did it mostly by accident.\nMom",
+      "pt_BR": "Lu,\nSe isto chegou até você, a Helena cumpriu a promessa. Ótimo. Agora me escuta do jeito que você nunca escuta.\nEu não vou sair do ginásio. Tem dezenove pessoas aqui que não andam e quatro de nós que ainda ficam de pé. Sei o que você vai dizer. Me diga depois, lá no sítio, e eu te deixo ganhar a discussão pelo menos uma vez.\nVai para a casa da vó e do vô. Pega a estrada de terra depois do cemitério, não a rodovia. Os soldados da ponte estão com medo, e menino com medo atira. Se ninguém atender no sítio, a chave reserva fica debaixo do vaso de samambaia, do lado da porta da cozinha. Sua avó não muda ela de lugar há trinta anos e não vai começar agora.\nFerva toda água que for beber. Coma alguma coisa todo dia, nem que seja horrível.\nVocê é a melhor coisa que eu já fiz, e fiz quase sem querer.\nMãe"
+     },
+     "where": [
+      "school",
+      "residential"
+     ],
+     "date": "2004-03-12"
+    }
+   ]
+  },
+  {
+   "id": "arc_teacher_helena",
+   "title": {
+    "en": "Fourth Grade B",
+    "pt_BR": "4ª Série B"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_th_1",
+     "order": 1,
+     "type": "diary",
+     "title": {
+      "en": "A New Word",
+      "pt_BR": "Uma Palavra Nova"
+     },
+     "text": {
+      "en": "27 February.\nHalf the class was missing today, and the other half came in with a new word: the Grey Fever. Pedrinho Rocha says it's called that because it started on Ash Wednesday, and also because his dad's hands went grey, ‘like Miss's fingers after the chalkboard’. He said it proudly, as if his father had won a prize.\nGilmar works in safety at the factory. Pedrinho says his dad told his mom ‘it was the tank’, and then they shut the kitchen door.\nI had the kids wash their hands to a song, then we drew our families for the noticeboard. Twenty-one drawings. In nine of them, someone is lying in bed.\nI told myself it's flu. Carnival, crowds, strange weather. Everyone gets sick after Carnival.\nThe principal called a staff meeting for Monday. She didn't say why. She always says why.",
+      "pt_BR": "27 de fevereiro.\nMetade da turma faltou hoje, e a outra metade chegou com uma palavra nova: Febre Cinza. O Pedrinho Rocha diz que tem esse nome porque começou na Quarta-Feira de Cinzas, e também porque as mãos do pai dele ficaram cinzentas, ‘que nem o dedo da tia depois do giz’. Contou com orgulho, como se o pai tivesse ganhado um prêmio.\nO Gilmar trabalha na segurança da fábrica. O Pedrinho diz que o pai falou pra mãe ‘foi o tanque’, e depois fecharam a porta da cozinha.\nFiz as crianças lavarem as mãos cantando e depois desenhamos as famílias pro mural. Vinte e um desenhos. Em nove deles, tem alguém deitado na cama.\nDisse a mim mesma que é gripe. Carnaval, aglomeração, tempo virado. Todo mundo adoece depois do Carnaval.\nA diretora marcou reunião para segunda. Não disse o motivo. Ela sempre diz o motivo."
+     },
+     "where": [
+      "school",
+      "residential"
+     ],
+     "date": "2004-02-27"
+    },
+    {
+     "id": "mem_th_2",
+     "order": 2,
+     "type": "photo",
+     "title": {
+      "en": "Fourth Grade B, 2004",
+      "pt_BR": "4ª Série B, 2004"
+     },
+     "text": {
+      "en": "A class photo taken on the school steps under a harsh midday sun. Twenty-one children in white-and-blue uniforms, the front row cross-legged, the back row on tiptoe. One boy is pulling a face; one girl has her eyes shut. At the end stands a young woman with her hair in a bun skewered by a pencil, one hand raised mid-gesture, clearly telling someone to stop pulling faces.\nOn the back, in a teacher's round handwriting: ‘4th grade B, 2004. First day. 21 angels and 1 teacher already out of patience.’\nBelow it, added later in a different pen and in a hurry, a list: ‘Pedrinho — with his aunt? Carla — farm. Davi, Mel, Tiago — parents came Mar 2. Bruno — ??? Kauã — ???’ The list goes on. Most names have a tick beside them. Four have question marks traced over until they're nearly black.",
+      "pt_BR": "Foto de turma tirada na escadaria da escola, sob um sol de meio-dia. Vinte e um alunos de uniforme branco e azul, a fila da frente sentada de pernas cruzadas, a de trás na ponta dos pés. Um menino está fazendo careta; uma menina saiu de olho fechado. Na ponta, uma moça de coque preso com um lápis, a mão erguida no meio de um gesto, claramente mandando alguém parar com a careta.\nNo verso, em letra redonda de professora: ‘4ª série B, 2004. Primeiro dia. 21 anjos e 1 professora já sem paciência.’\nEmbaixo, acrescentada depois, com outra caneta e com pressa, uma lista: ‘Pedrinho — com a tia? Carla — sítio. Davi, Mel, Tiago — pais vieram buscar 2/3. Bruno — ??? Kauã — ???’ A lista continua. Quase todos os nomes têm um visto ao lado. Quatro têm pontos de interrogação cobertos tantas vezes que estão quase pretos."
+     },
+     "where": [
+      "school"
+     ],
+     "date": ""
+    },
+    {
+     "id": "mem_th_3",
+     "order": 3,
+     "type": "document",
+     "title": {
+      "en": "Notice to Parents",
+      "pt_BR": "Comunicado aos Pais"
+     },
+     "text": {
+      "en": "IRACEMA LOBO STATE SCHOOL — NOTICE TO PARENTS AND GUARDIANS\nBy order of the Municipal Health Office, classes are suspended from Tuesday, 2 March, until further notice.\nThe school gymnasium has been made available to the Municipal Hospital as a support ward. Access to the school grounds is restricted to health staff and authorized personnel.\nChildren not collected by 6 p.m. today will remain in the library in the care of the teaching staff. Please collect them as soon as possible. If you cannot come, send a signed note with the name of the adult authorized to collect the child.\nWe ask families to keep children at home, wash hands often and go to the health post if there is a fever above 38 °C.\nWe will reopen as soon as possible. We miss them already.\nSônia Amaral, Principal\n(Handwritten underneath: ‘That last line was me, H.D. Sônia didn't want it. I don't care.’)",
+      "pt_BR": "ESCOLA ESTADUAL PROFESSORA IRACEMA LOBO — COMUNICADO AOS PAIS E RESPONSÁVEIS\nPor determinação da Secretaria Municipal de Saúde, as aulas estão suspensas a partir de terça-feira, 2 de março, até segunda ordem.\nO ginásio da escola foi cedido ao Hospital Municipal como enfermaria de apoio. O acesso às dependências da escola fica restrito à equipe de saúde e a pessoas autorizadas.\nAs crianças que não forem buscadas até as 18h de hoje permanecerão na biblioteca, sob os cuidados do corpo docente. Pedimos que venham buscá-las o quanto antes. Se não puderem vir, enviem bilhete assinado com o nome do adulto autorizado a retirar a criança.\nPedimos às famílias que mantenham as crianças em casa, lavem as mãos com frequência e procurem o posto de saúde em caso de febre acima de 38 °C.\nReabriremos assim que possível. Já estamos com saudade deles.\nSônia Amaral, Diretora\n(Escrito à mão embaixo: ‘A última linha fui eu, H.D. A Sônia não queria. Não me importo.’)"
+     },
+     "where": [
+      "school",
+      "street"
+     ],
+     "date": "2004-03-01"
+    },
+    {
+     "id": "mem_th_4",
+     "order": 4,
+     "type": "note",
+     "title": {
+      "en": "From the Janitor",
+      "pt_BR": "Do Zelador"
+     },
+     "text": {
+      "en": "Dona Helena,\nI'm going to fetch my wife from her sister's and I don't know if they'll let me back in. So here's what you asked for, written down so you don't have to depend on me.\nThe generator is in the basement, under the kitchen. The door is the green one next to the gas cylinders; the key is on the board in my booth, the one with red tape. The diesel is in the two blue drums beside it. Open the little valve, squeeze the black bulb until it goes hard, then pull the cord. It coughs twice and then it starts. If it doesn't, kick it on the left side. Gently. It likes that.\nIt's enough for the gym lights and the medicine fridge, not much more. Don't plug in the kettle or it'll trip.\nThe children's drawings are still on the noticeboard. I didn't take them down. Didn't have the heart.\nAdemir",
+      "pt_BR": "Dona Helena,\nVou buscar minha mulher na casa da irmã dela e não sei se vão me deixar voltar. Então deixo escrito o que a senhora pediu, pra não depender de mim.\nO gerador fica no porão, embaixo da cozinha. A porta é a verde, do lado dos botijões de gás; a chave está no quadro da minha guarita, a da fita vermelha. O diesel está nos dois tambores azuis do lado. Abre a torneirinha, aperta a bolinha preta até ela ficar dura e puxa a cordinha. Ele tosse duas vezes e aí pega. Se não pegar, dá um chute do lado esquerdo. Devagarinho. Ele gosta.\nDá para as luzes do ginásio e a geladeira dos remédios, não muito mais que isso. Não liga a chaleira que desarma.\nOs desenhos das crianças continuam no mural. Não tirei. Não tive coragem.\nAdemir"
+     },
+     "where": [
+      "school"
+     ],
+     "date": "2004-03-08"
+    },
+    {
+     "id": "mem_th_5",
+     "order": 5,
+     "type": "diary",
+     "title": {
+      "en": "The Hen Who Wanted to See the Sea",
+      "pt_BR": "A Galinha que Queria Ver o Mar"
+     },
+     "text": {
+      "en": "12 March.\nI gave Marta's letter to Luana at the gate. She read it twice, called her mother a stubborn mule, hugged me so hard my glasses bent, and rode off on her bicycle toward the cemetery road. I watched until the dust settled. I hope I did the right thing.\nThe generator coughed twice and started, just as Ademir promised. I've decided I love that man.\nAt night I read aloud to the ward. The ones who are still themselves seem to like it. We're on the fourth-grade reader, the story of the hen who wanted to see the sea. Dona Ilda laughed at the ending, then went quiet, and then Marta asked me to step outside for a while.\nOn the battery radio, Valdir counts down every night. Last night he said seven days to go. He sounded like he believed it. I leave the radio by the cots so they can hear a voice that isn't ours.\nIf the school ever reopens, someone please take the drawings down gently. They're numbered on the back.",
+      "pt_BR": "12 de março.\nEntreguei a carta da Marta pra Luana no portão. Ela leu duas vezes, chamou a mãe de cabeça-dura, me abraçou com tanta força que entortou meus óculos e foi embora de bicicleta pela estrada do cemitério. Fiquei olhando até a poeira baixar. Espero ter feito a coisa certa.\nO gerador tossiu duas vezes e pegou, igualzinho o Ademir prometeu. Decidi que amo aquele homem.\nDe noite eu leio em voz alta para a enfermaria. Os que ainda são eles mesmos parecem gostar. Estamos no livro de leitura da 4ª série, a história da galinha que queria ver o mar. A dona Ilda riu do final, depois ficou quieta, e depois a Marta me pediu pra sair um pouquinho.\nNo rádio de pilha, o Valdir faz a contagem toda noite. Ontem ele disse que faltam sete dias. Parecia acreditar. Deixo o rádio perto das camas, pra eles ouvirem uma voz que não seja a nossa.\nSe a escola um dia reabrir, alguém por favor tire os desenhos do mural com cuidado. Estão numerados no verso."
+     },
+     "where": [
+      "school"
+     ],
+     "date": "2004-03-12"
+    }
+   ]
+  },
+  {
+   "id": "arc_pharmacy_celia",
+   "title": {
+    "en": "Behind the Counter",
+    "pt_BR": "Atrás do Balcão"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_pc_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Invoice No. 004417",
+      "pt_BR": "Nota Nº 004417"
+     },
+     "text": {
+      "en": "FARMÁCIA VITÓRIA — INVOICE No. 004417 — 21 Feb 2004 (Saturday)\nCustomer: Química Ribeirão Velho S.A. — Company Medical Service\nOrdered by: Dr. Rubens Tavares (company physician)\n— Dipyrone 500 mg, boxes: 60\n— Paracetamol 750 mg, boxes: 40\n— Oral antifungal, boxes: ALL IN STOCK (12)\n— Antifungal cream, tubes: ALL IN STOCK (31)\n— Surgical masks, boxes: 15\n— Disposable gloves, boxes: 20\nPayment: company check. Delivery: same day, factory back gate, ‘no need to call ahead’.\nPharmacist's note, handwritten below the total: ‘Asked what it was for. He said “first aid kits, inspection next week”. Nobody needs every antifungal in town for a first aid kit. — C.N.’",
+      "pt_BR": "FARMÁCIA VITÓRIA — NOTA Nº 004417 — 21/02/2004 (sábado)\nCliente: Química Ribeirão Velho S.A. — Serviço Médico da Empresa\nSolicitante: Dr. Rubens Tavares (médico do trabalho)\n— Dipirona 500 mg, caixas: 60\n— Paracetamol 750 mg, caixas: 40\n— Antifúngico oral, caixas: TODO O ESTOQUE (12)\n— Pomada antifúngica, bisnagas: TODO O ESTOQUE (31)\n— Máscaras cirúrgicas, caixas: 15\n— Luvas descartáveis, caixas: 20\nPagamento: cheque da empresa. Entrega: no mesmo dia, portão dos fundos da fábrica, ‘não precisa avisar antes’.\nAnotação da farmacêutica, à mão, abaixo do total: ‘Perguntei para que era. Ele disse “kits de primeiros socorros, fiscalização semana que vem”. Ninguém precisa de todo antifúngico da cidade para kit de primeiros socorros. — C.N.’"
+     },
+     "where": [
+      "pharmacy",
+      "office"
+     ],
+     "date": "2004-02-21"
+    },
+    {
+     "id": "mem_pc_2",
+     "order": 2,
+     "type": "document",
+     "title": {
+      "en": "Circular No. 07/2004",
+      "pt_BR": "Circular Nº 07/2004"
+     },
+     "text": {
+      "en": "MUNICIPALITY OF SANTA AURORA — MUNICIPAL HEALTH OFFICE\nCIRCULAR No. 07/2004 — To: all pharmacies in the municipality — 1 March 2004\n1. Sales of fever reducers are limited to ONE box per customer, on presentation of ID.\n2. The name and address of any customer reporting a fever above 38 °C, greyish discoloration of the skin or a bite wound must be recorded and sent daily to this Office.\n3. Establishments must not comment on the current health situation to the press or the public. Information will be released through official channels only.\n4. Use of the expression ‘Grey Fever’ on posters, signs or receipts is to be avoided, as it causes unnecessary alarm.\nWe count on everyone's cooperation.\nDr. Otávio Lemos, Municipal Health Secretary\n(Pinned to the pharmacy wall. Across the bottom, someone has written in marker: ‘UNNECESSARY ALARM’, and drawn a little skull.)",
+      "pt_BR": "PREFEITURA MUNICIPAL DE SANTA AURORA — SECRETARIA MUNICIPAL DE SAÚDE\nCIRCULAR Nº 07/2004 — Aos estabelecimentos farmacêuticos do município — 01/03/2004\n1. Fica limitada a venda de antitérmicos a UMA caixa por cliente, mediante apresentação de documento.\n2. Todo cliente que relatar febre acima de 38 °C, coloração acinzentada da pele ou ferimento por mordida deverá ter nome e endereço anotados e encaminhados diariamente a esta Secretaria.\n3. Os estabelecimentos não devem se manifestar sobre a situação sanitária atual junto à imprensa ou ao público. As informações serão divulgadas exclusivamente pelos canais oficiais.\n4. Deve ser evitado o uso da expressão ‘Febre Cinza’ em cartazes, avisos ou notas fiscais, por causar alarme desnecessário.\nContamos com a colaboração de todos.\nDr. Otávio Lemos, Secretário Municipal de Saúde\n(Preso na parede da farmácia. Alguém escreveu atravessado no rodapé, de pincel atômico: ‘ALARME DESNECESSÁRIO’, e desenhou uma caveirinha.)"
+     },
+     "where": [
+      "pharmacy",
+      "hospital"
+     ],
+     "date": "2004-03-01"
+    },
+    {
+     "id": "mem_pc_3",
+     "order": 3,
+     "type": "diary",
+     "title": {
+      "en": "The Cot in the Back Room",
+      "pt_BR": "O Colchonete dos Fundos"
+     },
+     "text": {
+      "en": "5 March. Night, on the cot in the back room.\nI don't go home anymore. If I leave, they'll have the shutter off its rails by morning. Yesterday a man I've sold blood-pressure pills to for nine years spat on my counter because I wouldn't give him a third box of dipyrone. Sergeant Ivo pulled up in the patrol car and stood at my door for an hour without saying a word. That hour was worth more than the circular.\nI keep thinking about Dr. Tavares and his ‘first aid kits’. Twelve days before the cordon. He knew something, or guessed something. I tried calling the factory. A recording said the number was temporarily out of service.\nMarta Silveira's girl came in this afternoon asking if I had anything ‘to stay awake for a week’. I gave her a chocolate bar and a lecture and sent her home. She took the chocolate and left the lecture on the counter.\nJéssica didn't come in to work. I'm not going to think about why.",
+      "pt_BR": "5 de março. Noite, no colchonete do quartinho dos fundos.\nNão vou mais pra casa. Se eu sair, até de manhã arrancam a porta de aço do trilho. Ontem um homem a quem eu vendo remédio de pressão há nove anos cuspiu no meu balcão porque não dei uma terceira caixa de dipirona. O sargento Ivo parou a viatura e ficou na minha porta uma hora inteira, sem dizer nada. Aquela hora valeu mais que a circular.\nNão paro de pensar no Dr. Tavares e nos ‘kits de primeiros socorros’. Doze dias antes do cerco. Ele sabia de alguma coisa, ou adivinhou. Tentei ligar para a fábrica. Uma gravação disse que o número estava temporariamente fora de serviço.\nA filha da Marta Silveira veio hoje à tarde perguntar se eu tinha alguma coisa ‘pra ficar acordada uma semana’. Dei uma barra de chocolate e um sermão e mandei pra casa. Ela levou o chocolate e deixou o sermão no balcão.\nA Jéssica não veio trabalhar. Não vou pensar no porquê."
+     },
+     "where": [
+      "pharmacy"
+     ],
+     "date": "2004-03-05"
+    },
+    {
+     "id": "mem_pc_4",
+     "order": 4,
+     "type": "note",
+     "title": {
+      "en": "To Whoever Comes In After Me",
+      "pt_BR": "Para Quem Entrar Depois de Mim"
+     },
+     "text": {
+      "en": "To whoever comes in after me,\nThe shelves are empty because I emptied them. Most of it went to the school gym, to Marta's ward, in two trips with a shopping cart at four in the morning. Not stolen. Given. Write that down somewhere.\nI kept a little back, because I'm a pharmacist and I can't help myself. Under the compounding bench at the back there's a drawer with no handle. Push the right side and it slides out. Antibiotics, gauze, antiseptic, a few painkillers. It isn't much. Read the leaflets. I can't promise any of it helps against the grey; I watched all of it fail for a week.\nIf you're the man who spat on my counter: it's fine. Take what you need. I'd rather be robbed by the living.\nCélia Nogueira, pharmacist. Licensed, for whatever that's worth now.",
+      "pt_BR": "Para quem entrar depois de mim,\nAs prateleiras estão vazias porque eu esvaziei. Quase tudo foi para o ginásio da escola, para a enfermaria da Marta, em duas viagens com um carrinho de supermercado às quatro da manhã. Não foi roubado. Foi doado. Anotem isso em algum lugar.\nGuardei um pouco, porque sou farmacêutica e não consigo evitar. Embaixo da bancada de manipulação, lá nos fundos, tem uma gaveta sem puxador. Empurre o lado direito que ela desliza pra fora. Antibiótico, gaze, antisséptico, uns analgésicos. Não é muito. Leiam a bula. Não posso prometer que nada disso ajude contra a cinza; vi tudo falhar durante uma semana.\nSe você é o homem que cuspiu no meu balcão: tudo bem. Leve o que precisar. Prefiro ser roubada pelos vivos.\nCélia Nogueira, farmacêutica. Com registro e tudo, pro que isso vale agora."
+     },
+     "where": [
+      "pharmacy"
+     ],
+     "date": "2004-03-10"
+    },
+    {
+     "id": "mem_pc_5",
+     "order": 5,
+     "type": "photo",
+     "title": {
+      "en": "Opening Day",
+      "pt_BR": "Inauguração"
+     },
+     "text": {
+      "en": "A faded instant photo, found taped inside the cash drawer. A narrow shopfront with a green cross that isn't lit yet and a hand-painted sign: FARMÁCIA VITÓRIA. In front of it, a young woman in a white coat that's too big for her holds a pair of oversized ribbon-cutting scissors. A man with a mustache stands beside her, pretending to faint into her arms. Behind them, the street is still dirt.\nOn the back, in ballpoint: ‘Opening day. Osvaldo says we'll retire in ten years. Liar.’\nUnderneath, in newer ink: ‘Twelve years without you behind the counter. You'd have hated this week. You'd have stayed anyway. So I'm staying.’",
+      "pt_BR": "Uma foto instantânea desbotada, encontrada colada com fita dentro da gaveta do caixa. Uma fachada estreita, com uma cruz verde ainda apagada e uma placa pintada à mão: FARMÁCIA VITÓRIA. Na frente, uma moça de jaleco branco grande demais segura uma tesoura enorme de cortar fita. Um homem de bigode, ao lado dela, finge desmaiar nos braços dela. Atrás deles, a rua ainda é de terra.\nNo verso, de caneta: ‘Inauguração. O Osvaldo diz que em dez anos a gente se aposenta. Mentiroso.’\nEmbaixo, com tinta mais nova: ‘Doze anos sem você atrás do balcão. Você ia odiar esta semana. Ia ficar mesmo assim. Então eu fico.’"
+     },
+     "where": [
+      "pharmacy"
+     ],
+     "date": ""
+    }
+   ]
+  },
+  {
+   "id": "arc_farm_prado",
+   "title": {
+    "en": "The Boa Vista Farm",
+    "pt_BR": "Sítio Boa Vista"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_fp_1",
+     "order": 1,
+     "type": "diary",
+     "title": {
+      "en": "Carnival Tuesday",
+      "pt_BR": "Terça de Carnaval"
+     },
+     "text": {
+      "en": "24 Feb. Carnival Tuesday. No carnival out here, only cows.\nMimosa and the two red calves won't eat. Their muzzles have a grey crust, like dried mud, but it doesn't wash off. They drank from the Ribeirão on Sunday when the fence by the bamboo came down.\nThe water down there smells wrong. Sweet, like bread gone off. There's grey foam caught on the rocks under the footbridge, and dead minnows floating belly-up in the backwater.\nTwice this week I've heard trucks on the factory road after midnight. No headlights. Who drives that road with no headlights? Someone who doesn't want to be seen, Zuleide says. Someone who's drunk, I say. We'll find out who's right. We always do.\nCalled the vet in town. His wife says he's in bed with a fever.\nMended the fence. Moved the calves to the paddock by the well.",
+      "pt_BR": "24/2. Terça de Carnaval. Aqui não tem carnaval, só vaca.\nA Mimosa e os dois bezerros vermelhos não querem comer. O focinho está com uma crosta cinzenta, feito barro seco, mas não sai com água. Beberam no Ribeirão no domingo, quando a cerca do bambuzal caiu.\nA água lá embaixo está com cheiro errado. Doce, feito pão passado. Tem uma espuma cinza presa nas pedras debaixo da pinguela e lambari morto boiando de barriga pra cima no remanso.\nDuas vezes esta semana ouvi caminhão na estrada da fábrica depois da meia-noite. Sem farol. Quem anda sem farol naquela estrada? Quem não quer ser visto, diz a Zuleide. Quem está bêbado, digo eu. Vamos ver quem tem razão. A gente sempre vê.\nLiguei pro veterinário da cidade. A mulher dele disse que ele está de cama, com febre.\nConsertei a cerca. Passei os bezerros pro piquete do poço."
+     },
+     "where": [
+      "farm"
+     ],
+     "date": "2004-02-24"
+    },
+    {
+     "id": "mem_fp_2",
+     "order": 2,
+     "type": "photo",
+     "title": {
+      "en": "Forty Years",
+      "pt_BR": "Quarenta Anos"
+     },
+     "text": {
+      "en": "A color photograph of an old couple on the veranda of a whitewashed farmhouse. She sits bolt upright in a wicker chair, hair pinned up, a dish towel over one shoulder, as if she'd been called away from the stove just for this. He stands behind her with a hand on her shoulder, wearing a hat he clearly refused to take off. A fat yellow dog sleeps across both their feet. By the kitchen door, a huge fern spills out of a clay pot, so big it's practically one of the family.\nOn the back, in pencil: ‘Lauro and Zuleide, 40 years. He still hasn't learned to close the gate. Pipoca bit the photographer. Photo by Lu.’\nUnderneath, in a teenager's handwriting: ‘I'm the photographer. She bit me twice.’",
+      "pt_BR": "Uma fotografia colorida de um casal de idosos na varanda de uma casa de sítio caiada. Ela, sentada bem reta numa cadeira de vime, cabelo preso, pano de prato no ombro, como se tivesse sido chamada do fogão só pra isso. Ele, de pé atrás, com a mão no ombro dela, de chapéu que claramente se recusou a tirar. Uma cachorra amarela e gorda dorme atravessada nos pés dos dois. Do lado da porta da cozinha, uma samambaia enorme transborda de um vaso de barro, tão grande que quase faz parte da família.\nNo verso, a lápis: ‘Lauro e Zuleide, 40 anos. Ele ainda não aprendeu a fechar a porteira. A Pipoca mordeu o fotógrafo. Foto da Lu.’\nEmbaixo, em letra de adolescente: ‘O fotógrafo sou eu. Ela me mordeu duas vezes.’"
+     },
+     "where": [
+      "farm",
+      "residential"
+     ],
+     "date": ""
+    },
+    {
+     "id": "mem_fp_3",
+     "order": 3,
+     "type": "letter",
+     "title": {
+      "en": "A Letter from the Farm",
+      "pt_BR": "Carta do Sítio"
+     },
+     "text": {
+      "en": "Marta, my daughter,\nYour letter came with the milk truck. The last one, the driver says. They're closing the roads tomorrow. He said it like he was talking about the weather.\nDon't worry about us. Your father has moved every animal up to the well paddock and he's grumbling, which means he's healthy. Mimosa died on Saturday. We burned her by the bamboo, the way the vet would have told us to, if the vet were still answering. Your father cried behind the shed and thinks I didn't see.\nTonho Ferraz came out on Monday and fixed the truck, so if you need us to come and get you, we will. Just say so. I'm not afraid of soldiers. I raised you.\nLuana is welcome here for as long as the world needs to calm down. The key is where it has always been. Tell her there's banana cake and that her grandfather learned a new card trick. It's a lie, but she'll come for the cake.\nYour mother,\nZuleide",
+      "pt_BR": "Marta, minha filha,\nSua carta chegou com o caminhão do leite. O último, diz o motorista. Amanhã fecham as estradas. Ele falou como quem fala de chuva.\nNão se preocupe com a gente. Seu pai levou todos os bichos pro piquete do poço e está resmungando, o que quer dizer que está com saúde. A Mimosa morreu no sábado. Queimamos ela perto do bambuzal, como o veterinário mandaria, se o veterinário ainda atendesse. Seu pai chorou atrás do galpão e acha que eu não vi.\nO Tonho Ferraz veio na segunda e consertou a caminhonete, então se precisar que a gente vá te buscar, a gente vai. É só falar. Não tenho medo de soldado. Eu criei você.\nA Luana pode ficar aqui o tempo que o mundo precisar pra se acalmar. A chave está onde sempre esteve. Diga a ela que tem bolo de banana e que o avô aprendeu uma mágica nova com baralho. É mentira, mas pelo bolo ela vem.\nSua mãe,\nZuleide"
+     },
+     "where": [
+      "hospital",
+      "school"
+     ],
+     "date": "2004-03-03"
+    },
+    {
+     "id": "mem_fp_4",
+     "order": 4,
+     "type": "diary",
+     "title": {
+      "en": "Calves Don't Bite",
+      "pt_BR": "Bezerro Não Morde"
+     },
+     "text": {
+      "en": "9 March.\nThe red calf, the one with the crust on its muzzle, got out of the paddock last night. I went to bring it in with the lantern. It came at me with its mouth open, not its head. Calves don't bite. This one bit me on the forearm and wouldn't let go until I hit it with the lantern.\nZuleide cleaned it with cachaça, then said a prayer and a swear word, in that order.\nToday I have a fever. Thirty-nine, the thermometer says. My fingertips look like I've spent the day sorting charcoal.\nI'm writing this down because I'm a practical man, and practical men write things down. If it gets worse, I'll sleep in the barn, and Zuleide will lock it from the outside and keep the key. She'll argue. For once in her life she's going to lose.\nThe truck is fueled. The key is in the ignition. She knows the way to town.",
+      "pt_BR": "9/3.\nO bezerro vermelho, o da crosta no focinho, fugiu do piquete ontem à noite. Fui buscar com o lampião. Ele veio pra cima de mim de boca aberta, não de cabeça. Bezerro não morde. Esse me mordeu no antebraço e só largou quando bati com o lampião.\nA Zuleide limpou com cachaça, depois rezou e xingou, nessa ordem.\nHoje estou com febre. Trinta e nove, diz o termômetro. A ponta dos dedos parece de quem passou o dia separando carvão.\nEstou escrevendo porque sou homem prático, e homem prático anota as coisas. Se piorar, vou dormir no galpão, e a Zuleide vai trancar por fora e ficar com a chave. Ela vai discutir. Pela primeira vez na vida, ela vai perder.\nA caminhonete está abastecida. A chave está no contato. Ela sabe o caminho da cidade."
+     },
+     "where": [
+      "farm"
+     ],
+     "date": "2004-03-09"
+    },
+    {
+     "id": "mem_fp_5",
+     "order": 5,
+     "type": "note",
+     "title": {
+      "en": "Do Not Open the Barn",
+      "pt_BR": "Não Abra o Galpão"
+     },
+     "text": {
+      "en": "Lu, my love,\nIf you're reading this, you found the key under the fern. Good girl. Come in and lock the door behind you.\nThere's banana cake in the tin on top of the fridge. It's two days old; eat it anyway. Rice and beans in the pantry. Drink from the well, not the tap, and never from the Ribeirão. The bucket is by the sink.\nDO NOT OPEN THE BARN. Not even if you hear him calling. It isn't your grandfather anymore. I sat by that door for two nights to be sure. The barn key is on a string around my neck, and that's where it stays.\nI've taken the truck to town to find your mother. If I'm not back by the time the cake runs out, don't come after me. Stay. Pipoca will keep you company. She's under the bed and won't come out. She's smarter than all of us.\nGrandma",
+      "pt_BR": "Lu, meu amor,\nSe você está lendo isto, achou a chave debaixo da samambaia. Muito bem. Entra e tranca a porta.\nTem bolo de banana na lata em cima da geladeira. É de dois dias atrás; come mesmo assim. Arroz e feijão na despensa. Bebe água do poço, não da torneira, e nunca do Ribeirão. O balde está do lado da pia.\nNÃO ABRA O GALPÃO. Nem se ouvir ele chamando. Não é mais o seu avô. Passei duas noites sentada do lado daquela porta pra ter certeza. A chave do galpão está num barbante no meu pescoço e vai continuar ali.\nPeguei a caminhonete e fui pra cidade atrás da sua mãe. Se eu não voltar até acabar o bolo, não venha atrás de mim. Fica. A Pipoca te faz companhia. Está debaixo da cama e não quer sair. É mais esperta que todos nós.\nVó"
+     },
+     "where": [
+      "farm"
+     ],
+     "date": "2004-03-13"
+    }
+   ]
+  },
+  {
+   "id": "arc_teen_luana",
+   "title": {
+    "en": "Luana, 16",
+    "pt_BR": "Luana, 16 Anos"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_tl_1",
+     "order": 1,
+     "type": "diary",
+     "title": {
+      "en": "The Day After Ash Wednesday",
+      "pt_BR": "O Dia Depois das Cinzas"
+     },
+     "text": {
+      "en": "Thursday, Feb 26. The day after Ash Wednesday, a.k.a. the second most depressing day of the year.\nThe Carnival dance at the club was the best night of my life, up to the part where Thiago's cousin threw up on my sneakers. Bia says it's not a kiss if it lasts less than three seconds. I say it counts if you counted. (I counted.)\nMom did three shifts in a row. She came home at seven in the morning smelling of hospital and fell asleep with one shoe on. I took it off and she said ‘thanks, Renato’ in her sleep. Renato is the orderly. Should I be worried?? (Joke. He's like fifty.)\nHalf the people from the dance are sick. Bia's dad too, the one who works at the factory. Everyone's calling it the Grey Fever, because of Ash Wednesday. People in this town will name anything.\nTomorrow: school, Thiago, and pretending I don't care about Thiago.",
+      "pt_BR": "Quinta, 26/2. O dia depois da Quarta-Feira de Cinzas, também conhecido como o segundo dia mais deprimente do ano.\nO baile de Carnaval do clube foi a melhor noite da minha vida até a parte em que o primo do Thiago vomitou no meu tênis. A Bia diz que beijo de menos de três segundos não conta. Eu digo que conta se você contou. (Eu contei.)\nA mãe fez três plantões seguidos. Chegou às sete da manhã com cheiro de hospital e dormiu de um sapato só. Tirei o sapato e ela disse ‘obrigada, Renato’ dormindo. Renato é o maqueiro. Devo me preocupar?? (Brincadeira. Ele tem tipo cinquenta anos.)\nMetade do pessoal do baile está doente. O pai da Bia também, o que trabalha na fábrica. Todo mundo está chamando de Febre Cinza, por causa da Quarta de Cinzas. O povo desta cidade dá nome pra qualquer coisa.\nAmanhã: escola, Thiago e fingir que não ligo pro Thiago."
+     },
+     "where": [
+      "residential"
+     ],
+     "date": "2004-02-26"
+    },
+    {
+     "id": "mem_tl_2",
+     "order": 2,
+     "type": "photo",
+     "title": {
+      "en": "Photo Booth",
+      "pt_BR": "Cabine de Fotos"
+     },
+     "text": {
+      "en": "A strip of four photo-booth pictures, slightly curled. Two girls with glitter on their cheeks and cheap feather masks pushed up on their foreheads. Frame one: serious, posing like models. Frame two: one is licking the other's face. Frame three: both shrieking with laughter. Frame four: a blurry boy has stuck his head in from the side and both girls are shoving him out.\nOn the back, in purple gel pen, with hearts over the i's: ‘Lu & Bia, Carnival Saturday 2004, best friends until we're old and annoying. P.S. The intruder is Thiago. Do NOT tell him I kept this.’\nAdded later in ordinary blue ballpoint, smaller: ‘Bia's dad went into the hospital on the 27th. Bia stopped answering on the 5th. I'm keeping this anyway.’",
+      "pt_BR": "Uma tira de quatro fotos de cabine, meio enrolada. Duas meninas com glitter no rosto e máscaras baratas de pluma levantadas na testa. Quadro um: sérias, posando de modelo. Quadro dois: uma lambe a cara da outra. Quadro três: as duas gritando de rir. Quadro quatro: um menino borrado enfiou a cabeça pelo lado e as duas estão empurrando ele pra fora.\nNo verso, de caneta gel roxa, com coraçãozinho no pingo do i: ‘Lu & Bia, sábado de Carnaval 2004, melhores amigas até ficarmos velhas e chatas. P.S.: o intruso é o Thiago. NÃO conte pra ele que eu guardei.’\nAcrescentado depois, de caneta azul comum, menor: ‘O pai da Bia foi pro hospital dia 27. A Bia parou de responder dia 5. Vou guardar mesmo assim.’"
+     },
+     "where": [
+      "residential",
+      "school"
+     ],
+     "date": "2004-02-21"
+    },
+    {
+     "id": "mem_tl_3",
+     "order": 3,
+     "type": "diary",
+     "title": {
+      "en": "They Closed the Roads",
+      "pt_BR": "Fecharam as Estradas"
+     },
+     "text": {
+      "en": "Thursday, Mar 4.\nThey closed the roads. Officially. With the Army. Like a movie, except the soldiers look about my age, and one of them in the supermarket line asked me where he could buy cigarettes.\nThe line at Girassol went around the block. Edson, the night manager, was handing out numbered bits of cardboard and shouting ‘ONE DOZEN EGGS, I SAID ONE’. I got rice, beans, two packs of cookies and a pineapple, because there was nothing else and I panicked.\nMom called from the hospital. She's sleeping there ‘for a few days’. I know what ‘a few days’ means in Mom language. It means a month.\nValdir on the AM radio said fourteen days to go. Grandma listens to him every morning, so tonight I put him on too. It's dumb, but the house feels less empty with an old man talking about the weather.\nThiago texted ‘u ok?’. I replied ‘yes’ after eleven drafts.",
+      "pt_BR": "Quinta, 4/3.\nFecharam as estradas. Oficialmente. Com o Exército. Igual filme, só que os soldados parecem ter a minha idade e um deles, na fila do supermercado, me perguntou onde dava pra comprar cigarro.\nA fila do Girassol dava a volta no quarteirão. O Edson, gerente da noite, distribuía pedacinhos de papelão numerados e gritava ‘UMA DÚZIA DE OVOS, EU FALEI UMA’. Peguei arroz, feijão, dois pacotes de bolacha e um abacaxi, porque não tinha mais nada e eu entrei em pânico.\nA mãe ligou do hospital. Vai dormir lá ‘uns dias’. Eu sei o que ‘uns dias’ quer dizer na língua da minha mãe. Quer dizer um mês.\nO Valdir, na rádio AM, disse que faltam quatorze dias. A vó escuta ele toda manhã, então hoje à noite eu liguei também. É besteira, mas a casa parece menos vazia com um senhor falando do tempo.\nO Thiago mandou mensagem: ‘td bem?’. Respondi ‘sim’ depois de onze rascunhos."
+     },
+     "where": [
+      "residential",
+      "market"
+     ],
+     "date": "2004-03-04"
+    },
+    {
+     "id": "mem_tl_4",
+     "order": 4,
+     "type": "note",
+     "title": {
+      "en": "Draft of a Letter",
+      "pt_BR": "Rascunho de uma Carta"
+     },
+     "text": {
+      "en": "[A sheet torn from a school notebook, full of crossings-out.]\nDear Mr. Valdir [crossed out] Seu Valdir,\nYou don't know me, but my grandma has listened to you every morning since before I was born, and she says you were a hunk in the seventies (sorry).\nMy mom is a nurse and she's sleeping at the school gym now because the hospital is full. She says not to worry. I worry anyway.\nI'm not scared. [crossed out] I'm a bit scared. [crossed out] I'm scared.\nCan you play something for her? She likes the old waltzes. She sings them really badly when she's cleaning and thinks nobody can hear.\n— L., 16\n[At the bottom of the page, apart from the rest:] Don't say my name on the air or she'll kill me. Don't say the hunk thing either.",
+      "pt_BR": "[Uma folha arrancada de caderno escolar, cheia de rasuras.]\nPrezado Sr. Valdir [riscado] Seu Valdir,\nO senhor não me conhece, mas minha avó escuta o senhor toda manhã desde antes de eu nascer e diz que o senhor era um gato nos anos setenta (desculpa).\nMinha mãe é enfermeira e agora dorme no ginásio da escola, porque o hospital lotou. Ela diz pra eu não me preocupar. Eu me preocupo do mesmo jeito.\nNão estou com medo. [riscado] Estou com um pouco de medo. [riscado] Estou com medo.\nO senhor pode tocar alguma coisa pra ela? Ela gosta das valsas antigas. Canta muito mal quando está fazendo faxina e acha que ninguém escuta.\n— L., 16 anos\n[No pé da página, separado do resto:] Não fala meu nome no ar, senão ela me mata. Nem a parte do gato."
+     },
+     "where": [
+      "residential",
+      "office"
+     ],
+     "date": "2004-03-08"
+    },
+    {
+     "id": "mem_tl_5",
+     "order": 5,
+     "type": "diary",
+     "title": {
+      "en": "No Water",
+      "pt_BR": "Sem Água"
+     },
+     "text": {
+      "en": "Wednesday, Mar 10.\nNo water. I turned the faucet and it went ‘hhhhk’ like an old man, and then nothing. The whole street is outside with buckets, staring at the sky like that'll help.\nDona Odete, in the blue house on the corner of Rua das Paineiras, has two big rain drums behind her kitchen from back when her husband was obsessed with saving money. She filled my bottles and wouldn't take anything. She said her husband would finally be proud of something.\nThe power goes off at seven every night now. I read by flashlight and listen to Valdir on batteries. Batteries are the new money.\nSomething happened on Rua das Acácias last night. I heard screaming and then not-screaming. This morning there was a shoe in the road. Just one.\nValdir read my letter on the radio last night!!! He hummed for Mom. He was so off-key I laughed until I cried, and then I just cried.\nGoing to see Mom at the gym tomorrow. Bringing triangles again.",
+      "pt_BR": "Quarta, 10/3.\nSem água. Abri a torneira e ela fez ‘hhhhk’ que nem um velho, e depois nada. A rua inteira está lá fora com balde, olhando pro céu como se isso fosse adiantar.\nA dona Odete, da casa azul da esquina da Rua das Paineiras, tem dois tambores grandes de água da chuva atrás da cozinha, do tempo em que o marido dela era obcecado por economizar. Ela encheu minhas garrafas e não quis nada. Disse que o marido finalmente ia ter orgulho de alguma coisa.\nA luz agora cai toda noite às sete. Leio de lanterna e escuto o Valdir no rádio de pilha. Pilha é o novo dinheiro.\nAconteceu alguma coisa na Rua das Acácias ontem à noite. Ouvi gritos e depois não-gritos. Hoje de manhã tinha um sapato no meio da rua. Um só.\nO Valdir leu minha carta no rádio ontem à noite!!! Cantarolou pra mãe. Desafinou tanto que eu ri até chorar, e depois só chorei.\nAmanhã vou ver a mãe no ginásio. Vou levar triângulos de novo."
+     },
+     "where": [
+      "residential",
+      "street"
+     ],
+     "date": "2004-03-10"
+    },
+    {
+     "id": "mem_tl_6",
+     "order": 6,
+     "type": "note",
+     "title": {
+      "en": "The Long Way",
+      "pt_BR": "O Caminho Mais Longo"
+     },
+     "text": {
+      "en": "MOM (or Thiago, or anyone who isn't grey),\nI've gone to Grandma and Grandpa's, like you told me. I'm taking the bike along the cemetery road, not the highway. I've got water from Dona Odete, two packs of cookies, the flashlight, the radio, and Grandpa's harmonica that I never gave back.\nYou called me the best thing you ever did. You're not allowed to write things like that and then not come. That's cheating.\nThe house key is in the electricity meter box, on the little ledge at the top. I left you rice in the pan. It's probably disgusting by now. Eat it anyway, you always say that.\nThiago: if it's you, I counted. Four seconds, not three.\nI love you. I'm taking the long way. I'll be careful. I'll actually be careful this time.\nLu",
+      "pt_BR": "MÃE (ou Thiago, ou qualquer pessoa que não seja cinzenta),\nFui pra casa da vó e do vô, como você mandou. Vou de bicicleta, pela estrada do cemitério, não pela rodovia. Levei água da dona Odete, dois pacotes de bolacha, a lanterna, o rádio e a gaita do vô que eu nunca devolvi.\nVocê disse que eu sou a melhor coisa que você já fez. Não pode escrever uma coisa dessas e depois não vir. Isso é trapaça.\nA chave de casa está na caixa do relógio de luz, na prateleirinha de cima. Deixei arroz na panela. A essa altura deve estar nojento. Come mesmo assim, você sempre diz isso.\nThiago: se for você, eu contei. Quatro segundos, não três.\nTe amo. Vou pelo caminho mais longo. Vou tomar cuidado. Desta vez vou tomar cuidado de verdade.\nLu"
+     },
+     "where": [
+      "residential"
+     ],
+     "date": "2004-03-12"
+    }
+   ]
+  },
+  {
+   "id": "arc_sergeant_ivo",
+   "title": {
+    "en": "Holding the Post",
+    "pt_BR": "Segurando o Posto"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_si_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Occurrence Book",
+      "pt_BR": "Livro de Ocorrências"
+     },
+     "text": {
+      "en": "SANTA AURORA POLICE POST — OCCURRENCE BOOK — On duty: Sgt. I. Bezerra\n27 Feb, 23:10 — Disturbance at the Recreation Club. Male, approx. 30, feverish, bit a doorman. Taken to the Municipal Hospital.\n29 Feb, 02:25 — Call from Química Ribeirão Velho. Night watchman reports ‘unauthorized removal of drums’ by the factory's own trucks. On arrival, gate locked, nobody answering. Watchman not found.\n2 Mar, 21:30 — Attempted break-in at Farmácia Vitória. Suspect fled. Pharmacist unharmed and very angry.\n3 Mar, 14:00 — Health Office requests a vehicle to escort a ‘patient transfer’ to the school gymnasium. Done.\n3 Mar, 17:45 — Message from Army liaison: roads close tomorrow at 12:00. Police post to ‘support the cordon and keep order in town’. Requested written orders. Told ‘they'll come’.\nIn the margin, in the same hand: ‘They didn't come.’",
+      "pt_BR": "POSTO POLICIAL DE SANTA AURORA — LIVRO DE OCORRÊNCIAS — De serviço: Sgt. I. Bezerra\n27/02, 23h10 — Tumulto no Clube Recreativo. Homem, aprox. 30 anos, febril, mordeu um porteiro. Encaminhado ao Hospital Municipal.\n29/02, 2h25 — Ligação da Química Ribeirão Velho. Vigia noturno relata ‘retirada não autorizada de tambores’ pelos próprios caminhões da fábrica. No local, portão trancado, ninguém atende. Vigia não localizado.\n02/03, 21h30 — Tentativa de arrombamento na Farmácia Vitória. Suspeito fugiu. Farmacêutica ilesa e muito brava.\n03/03, 14h00 — Secretaria de Saúde solicita viatura para escoltar ‘transferência de pacientes’ para o ginásio da escola. Atendido.\n03/03, 17h45 — Recado do oficial de ligação do Exército: estradas fecham amanhã às 12h. Posto deve ‘apoiar o cerco e manter a ordem na cidade’. Pedi ordens por escrito. Responderam ‘vão chegar’.\nNa margem, mesma letra: ‘Não chegaram.’"
+     },
+     "where": [
+      "police"
+     ],
+     "date": "2004-03-03"
+    },
+    {
+     "id": "mem_si_2",
+     "order": 2,
+     "type": "note",
+     "title": {
+      "en": "New Combination",
+      "pt_BR": "Combinação Nova"
+     },
+     "text": {
+      "en": "Fernandes,\nI changed the combination on the weapons locker, because Kátia's boyfriend knew the old one, and so, apparently, did half the Recreation Club.\nNew code: 0-4-0-3. Today's date, day then month. Nobody in this town is going to forget it, and anyone who does deserves to be locked out.\nRules, until written orders arrive (they won't):\n1. Nothing leaves that locker without going in the book. Name, time, what, why.\n2. Nobody gets a shotgun because they're scared. Scared is not a qualification. Everyone's scared.\n3. If someone comes to the door with a fever, they wait in the courtyard, not the cells. The cells are for people who chose to be in trouble.\nI'm going to the bridge to talk to the lieutenant. If I'm not back by dark, you're in charge. God help us.\nSgt. Ivo",
+      "pt_BR": "Fernandes,\nMudei a combinação do armário de armas, porque o namorado da Kátia sabia a antiga, e pelo jeito metade do Clube Recreativo também.\nCódigo novo: 0-4-0-3. A data de hoje, dia e mês. Ninguém nesta cidade vai esquecer, e quem esquecer merece ficar trancado do lado de fora.\nRegras, até chegarem as ordens por escrito (não vão chegar):\n1. Nada sai daquele armário sem ir pro livro. Nome, hora, o quê, por quê.\n2. Ninguém leva espingarda porque está com medo. Medo não é qualificação. Todo mundo está com medo.\n3. Se alguém chegar na porta com febre, espera no pátio, não nas celas. Cela é pra quem escolheu se meter em encrenca.\nVou até a ponte conversar com o tenente. Se eu não voltar até escurecer, você está no comando. Deus nos ajude.\nSgt. Ivo"
+     },
+     "where": [
+      "police"
+     ],
+     "date": "2004-03-04"
+    },
+    {
+     "id": "mem_si_3",
+     "order": 3,
+     "type": "letter",
+     "title": {
+      "en": "Dear Clarinha",
+      "pt_BR": "Querida Clarinha"
+     },
+     "text": {
+      "en": "Dear Clarinha,\nI don't know if this letter will get past the bridge. The lieutenant says mail is ‘under evaluation’. I hope whoever evaluates it skips straight to this part: I'm fine, and I miss you.\nThe post has become a bit of everything. A dormitory, a kitchen, a lost-and-found for children. Fourteen people are sleeping in the courtyard under tarps, and two of them snore at championship level.\nSeu Biu from the restaurant by the bridge sends us a pot of beans every afternoon. He says it's ‘for the troops' morality’. I think he means morale. I didn't correct him.\nDona Célia from the pharmacy says ‘Sergeant’ in exactly the tone your mother used to say ‘Ivo’. It works the same way.\nWhen this is over, I'm going to sit on your balcony in the capital and not answer a single call. You'll make that terrible coffee and I'll tell you it's good.\nYour father,\nIvo",
+      "pt_BR": "Querida Clarinha,\nNão sei se esta carta passa da ponte. O tenente diz que a correspondência está ‘em avaliação’. Espero que quem avaliar pule direto pra esta parte: estou bem e estou com saudade.\nO posto virou um pouco de tudo. Dormitório, cozinha, achados e perdidos de criança. Tem quatorze pessoas dormindo no pátio debaixo de lona, e duas roncam em nível de campeonato.\nO seu Biu, do restaurante perto da ponte, manda pra gente uma panela de feijão toda tarde. Diz que é ‘pela moral da tropa’. Acho que ele quis dizer ‘o moral’. Não corrigi.\nA dona Célia, da farmácia, fala ‘Sargento’ exatamente no tom em que sua mãe falava ‘Ivo’. Funciona do mesmo jeito.\nQuando isso acabar, vou sentar na sua varanda na capital e não vou atender um telefonema sequer. Você vai fazer aquele café horrível e eu vou dizer que está bom.\nSeu pai,\nIvo"
+     },
+     "where": [
+      "police",
+      "residential"
+     ],
+     "date": "2004-03-07"
+    },
+    {
+     "id": "mem_si_4",
+     "order": 4,
+     "type": "radio",
+     "title": {
+      "en": "Channel 2",
+      "pt_BR": "Canal 2"
+     },
+     "text": {
+      "en": "[Police radio transcript, channel 2 — 10 March 2004, 16:22]\nPOST: Bridge, this is Santa Aurora post, Sergeant Bezerra. I have a hospital ambulance at the junction. Two children, high fever. Requesting passage to the regional hospital. Over.\nBRIDGE: Negative, post. No vehicle crosses. Orders. Over.\nPOST: Lieutenant, they're seven and nine. They're not grey. Not yet. Over.\nBRIDGE: [static] ...understood, Sergeant. Negative. Take the vehicle back to town. Over.\nPOST: Then send a doctor this way. Just one. I'll drive him myself. Over.\nBRIDGE: [long silence] ...Nobody's coming in either, Ivo. I'm sorry. I've got a brother in Santa Aurora too. Out.\nPOST: [unclear] ...Kátia, turn the ambulance around. Take them to the gym. Tell Marta I said sorry. Tell her I'll keep asking.",
+      "pt_BR": "[Transcrição do rádio da polícia, canal 2 — 10/03/2004, 16h22]\nPOSTO: Ponte, aqui é o posto de Santa Aurora, sargento Bezerra. Estou com uma ambulância do hospital no trevo. Duas crianças, febre alta. Solicito passagem para o hospital regional. Câmbio.\nPONTE: Negativo, posto. Nenhum veículo atravessa. Ordens. Câmbio.\nPOSTO: Tenente, elas têm sete e nove anos. Não estão cinzentas. Ainda não. Câmbio.\nPONTE: [estática] ...entendido, sargento. Negativo. Retorne o veículo para a cidade. Câmbio.\nPOSTO: Então mande um médico pra cá. Um só. Eu mesmo vou buscar. Câmbio.\nPONTE: [silêncio longo] ...Ninguém entra também, Ivo. Sinto muito. Eu também tenho um irmão em Santa Aurora. Desligo.\nPOSTO: [inaudível] ...Kátia, vira a ambulância. Leva pro ginásio. Diz pra Marta que eu pedi desculpa. Diz que eu vou continuar pedindo."
+     },
+     "where": [
+      "police",
+      "any"
+     ],
+     "date": "2004-03-10"
+    },
+    {
+     "id": "mem_si_5",
+     "order": 5,
+     "type": "note",
+     "title": {
+      "en": "To Whoever Is at the Door",
+      "pt_BR": "A Quem Estiver na Porta"
+     },
+     "text": {
+      "en": "TO WHOEVER IS AT THE DOOR,\nIf the post is quiet, we left at dawn on the 14th for the old quarry, where the Army says there will be a checkpoint ‘for civilians’. I don't believe them. I'm going anyway, because there are eleven people left here and they do.\nIf you're alive and you need it, the locker code is still the date the roads closed. Check the book first. Write your name in it. You're not a thief if you write your name.\nFernandes didn't make it. Kátia did; she's driving. Seu Biu stopped sending beans on the 11th and nobody answers at the restaurant.\nI asked Valdir to tell people to knock three times and say their names. Some of the ones who knocked couldn't say their names anymore. We didn't open. I think about that every minute.\nKeep order, if there's anyone left to keep it for. Be decent. It's the only uniform that doesn't come off.\nSgt. Ivo Bezerra, Santa Aurora Police Post",
+      "pt_BR": "A QUEM ESTIVER NA PORTA,\nSe o posto estiver em silêncio, saímos de madrugada no dia 14 em direção à pedreira velha, onde o Exército diz que vai ter um posto de controle ‘para civis’. Não acredito neles. Vou mesmo assim, porque restam onze pessoas aqui e elas acreditam.\nSe você está vivo e precisa, o código do armário continua sendo a data em que fecharam as estradas. Olhe o livro primeiro. Escreva seu nome nele. Quem escreve o nome não é ladrão.\nO Fernandes não resistiu. A Kátia sim; ela vai dirigindo. O seu Biu parou de mandar feijão no dia 11 e ninguém atende no restaurante.\nPedi ao Valdir pra avisar o povo: bater três vezes e dizer o nome. Alguns dos que bateram já não conseguiam dizer o nome. Não abrimos. Penso nisso o tempo todo.\nMantenham a ordem, se ainda houver alguém pra quem mantê-la. Sejam decentes. É a única farda que não sai do corpo.\nSgt. Ivo Bezerra, Posto Policial de Santa Aurora"
+     },
+     "where": [
+      "police",
+      "street"
+     ],
+     "date": "2004-03-13"
+    }
+   ]
+  },
+  {
+   "id": "arc_mechanic_tonho",
+   "title": {
+    "en": "We Fix Everything",
+    "pt_BR": "A Gente Conserta Tudo"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_mt_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Service Orders",
+      "pt_BR": "Ordens de Serviço"
+     },
+     "text": {
+      "en": "OFICINA FERRAZ — SERVICE ORDERS (carbon copies)\nNo. 2211 — 23 Feb — Tanker truck, Química Ribeirão Velho. Leaking valve on the rear tank. Grey sludge in the hose, smells like sour dough. Driver said ‘just wash it out, don't ask’. Paid cash, didn't want a receipt. Washed it out. Duda's hands itched all afternoon.\nNo. 2214 — 26 Feb — Nélson Brito's car (Química, Bia's father). Battery. He looked terrible, sweating. Sent him home.\nNo. 2219 — 1 Mar — Lauro Prado's pickup, Boa Vista farm. Clutch and starter motor. Zuleide paid in eggs and a banana cake. Best payment all year.\nNo. 2223 to 2240 — 2–3 Mar — Everybody. Everybody wants to get out of town before tomorrow. Tires, brakes, full tanks. I stopped writing down names.\nNo. 2241 — 4 Mar — The factory doctor. Wanted his car ready in an hour, offered double. I said there's a line. He offered triple. I said there's still a line.",
+      "pt_BR": "OFICINA FERRAZ — ORDENS DE SERVIÇO (segundas vias)\nNº 2211 — 23/02 — Caminhão-tanque, Química Ribeirão Velho. Válvula vazando no tanque traseiro. Lodo cinza na mangueira, cheiro de massa azeda. Motorista disse ‘só lava, não pergunta’. Pagou em dinheiro, não quis nota. Lavei. A mão do Duda coçou a tarde toda.\nNº 2214 — 26/02 — Carro do Nélson Brito (Química, pai da Bia). Bateria. Estava com uma cara péssima, suando. Mandei pra casa.\nNº 2219 — 01/03 — Caminhonete do Lauro Prado, Sítio Boa Vista. Embreagem e motor de arranque. A Zuleide pagou em ovos e um bolo de banana. Melhor pagamento do ano.\nNº 2223 a 2240 — 02/03 a 03/03 — Todo mundo. Todo mundo quer sair da cidade antes de amanhã. Pneu, freio, tanque cheio. Parei de anotar os nomes.\nNº 2241 — 04/03 — O médico da fábrica. Queria o carro pronto em uma hora, ofereceu o dobro. Falei que tem fila. Ofereceu o triplo. Falei que continua tendo fila."
+     },
+     "where": [
+      "mechanic"
+     ],
+     "date": "2004-03-04"
+    },
+    {
+     "id": "mem_mt_2",
+     "order": 2,
+     "type": "photo",
+     "title": {
+      "en": "The Ferraz Band",
+      "pt_BR": "A Banda Ferraz"
+     },
+     "text": {
+      "en": "A photo taken with a cheap camera, the flash too bright. Inside a garage with oil stains like continents on the floor. A broad man in blue coveralls with a grey mustache holds a wrench like a microphone. Next to him, a skinny teenager in an identical, much too big pair of coveralls does the same with a screwdriver. Behind them, a hand-lettered sign: ‘WE FIX EVERYTHING EXCEPT BROKEN HEARTS AND POLITICIANS.’\nOn the back, in thick capitals: ‘TONHO & DUDA — THE FERRAZ BAND. FIRST AND LAST CONCERT.’\nBelow, in pencil, in smaller, careful handwriting that clearly took effort: ‘Duda, 17, apprentice. Best hands I ever saw on an engine. Went grey on the 8th. I did it myself. Nobody else was going to do it right.’",
+      "pt_BR": "Uma foto tirada com câmera barata, o flash forte demais. Dentro de uma oficina com manchas de óleo no chão do tamanho de continentes. Um homem largo, de macacão azul e bigode grisalho, segura uma chave inglesa como se fosse microfone. Do lado dele, um adolescente magrelo, num macacão idêntico e enorme, faz o mesmo com uma chave de fenda. Atrás, uma placa escrita à mão: ‘CONSERTAMOS TUDO, MENOS CORAÇÃO PARTIDO E POLÍTICO.’\nNo verso, em letra de forma grossa: ‘TONHO & DUDA — A BANDA FERRAZ. PRIMEIRO E ÚLTIMO SHOW.’\nEmbaixo, a lápis, numa letra menor e caprichada, que claramente deu trabalho: ‘Duda, 17 anos, aprendiz. A melhor mão pra motor que eu já vi. Ficou cinzento no dia 8. Eu mesmo fiz. Ninguém mais ia fazer direito.’"
+     },
+     "where": [
+      "mechanic"
+     ],
+     "date": ""
+    },
+    {
+     "id": "mem_mt_3",
+     "order": 3,
+     "type": "diary",
+     "title": {
+      "en": "Man to Man",
+      "pt_BR": "De Homem pra Homem"
+     },
+     "text": {
+      "en": "6 March. Back of the order book, since nobody's ordering anything.\nTried the bridge today. Me, the pickup, and the Silva family from across the street, their two kids in the back under a tarp. I figured if I explained it to the boys at the barrier, man to man, they'd let a mechanic and a couple of kids through.\nThey fired into the river. Not at us. Into the river. It was enough. The little girl wet herself and said sorry, as if it was her fault.\nWe ate at Biu's on the way back, because the kids were crying and Biu doesn't let anyone cry hungry. There was a trucker there who calls himself Andorinha, stuck at the barrier for two days with a load of cement. He says on the CB there are people stuck on the other side too, trying to get in. Crazy world. Everybody wants to be on the side they're not on.\nFrom now on I fix generators. Generators keep people in. Cars take them to the bridge.",
+      "pt_BR": "6 de março. Verso do livro de ordens, já que ninguém está encomendando nada.\nTentei a ponte hoje. Eu, a caminhonete e a família Silva, aqui da frente, com as duas crianças na carroceria debaixo de uma lona. Achei que, se eu explicasse pros meninos da barreira, de homem pra homem, eles deixavam passar um mecânico e duas crianças.\nAtiraram no rio. Não na gente. No rio. Foi o suficiente. A menorzinha fez xixi na roupa e pediu desculpa, como se a culpa fosse dela.\nNa volta comemos no Biu, porque as crianças estavam chorando e o Biu não deixa ninguém chorar com fome. Tinha um caminhoneiro lá, Andorinha ele se chama, preso na barreira faz dois dias com uma carga de cimento. Ele diz que pelo PX tem gente presa do outro lado também, tentando entrar. Mundo doido. Todo mundo quer estar do lado em que não está.\nDe agora em diante eu conserto gerador. Gerador segura o povo em casa. Carro leva o povo pra ponte."
+     },
+     "where": [
+      "mechanic",
+      "restaurant"
+     ],
+     "date": "2004-03-06"
+    },
+    {
+     "id": "mem_mt_4",
+     "order": 4,
+     "type": "note",
+     "title": {
+      "en": "For Whoever Needs It More",
+      "pt_BR": "Pra Quem Precisar Mais"
+     },
+     "text": {
+      "en": "For whoever needs it more than I do,\nThe tow truck behind the garage, under the blue tarp, has a full tank. I've kept it full for a week, siphoned from cars nobody's coming back for. It's ugly, it's slow, and it'll go through a wall if you ask nicely.\nThe key is on the nail behind the calendar in the office. The calendar is from 1998 and has a tractor on it. Don't ask.\nThere are two gas cans buried in the sand pile by the back wall, under the old tires. Dig gently.\nI took my last diesel to Valdir at the radio station. A town without a voice gives up faster than a town without cars. I'm going back to sit with him. He talks too much and I don't talk at all. We'll even each other out.\nAntônio Ferraz — Tonho",
+      "pt_BR": "Pra quem precisar mais do que eu,\nO guincho atrás da oficina, debaixo da lona azul, está de tanque cheio. Faz uma semana que mantenho cheio, com combustível tirado de carro que ninguém vai voltar pra buscar. É feio, é lento e atravessa uma parede se você pedir com jeito.\nA chave está no prego atrás do calendário, no escritório. O calendário é de 1998 e tem um trator. Não pergunte.\nTem dois galões de gasolina enterrados no monte de areia junto do muro dos fundos, debaixo dos pneus velhos. Cave com cuidado.\nLevei meu último diesel pro Valdir, na rádio. Cidade sem voz desiste mais rápido que cidade sem carro. Vou voltar lá e ficar com ele. Ele fala demais e eu não falo nada. A gente se equilibra.\nAntônio Ferraz — Tonho"
+     },
+     "where": [
+      "mechanic",
+      "gas_station"
+     ],
+     "date": "2004-03-12"
+    }
+   ]
+  },
+  {
+   "id": "arc_market_edson",
+   "title": {
+    "en": "Night Manager",
+    "pt_BR": "Gerente da Noite"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_me_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Night Shift Report",
+      "pt_BR": "Relatório do Turno da Noite"
+     },
+     "text": {
+      "en": "SUPERMERCADO GIRASSOL — NIGHT SHIFT REPORT — 3 March 2004 — Manager: Edson Paiva\nTo: Seu Amadeu (owner)\nSold out today: bottled water (all), rice (all), beans (all), canned sardines (all), candles (all), batteries (all), cachaça (all, obviously).\nStill in stock: 340 jars of hearts of palm. I don't understand this town either.\nIncidents: two fights in aisle 3, one in the parking lot, and one between two sisters over the last bag of flour that ended with both of them crying and splitting it. I gave them a second bag from the stockroom. Take it out of my pay.\nCashier Rosilene went home with a fever. Cashier Paulo went home because Rosilene went home with a fever.\nRecommendation: open mornings only, with a limit per family, before somebody gets hurt. Also, please answer the phone, Seu Amadeu. I know you're at your beach house. Everybody knows.",
+      "pt_BR": "SUPERMERCADO GIRASSOL — RELATÓRIO DO TURNO DA NOITE — 03/03/2004 — Gerente: Edson Paiva\nPara: seu Amadeu (proprietário)\nEsgotado hoje: água mineral (toda), arroz (todo), feijão (todo), sardinha em lata (toda), vela (toda), pilha (toda), cachaça (toda, obviamente).\nAinda em estoque: 340 vidros de palmito. Também não entendo esta cidade.\nOcorrências: duas brigas no corredor 3, uma no estacionamento e uma entre duas irmãs pelo último pacote de farinha de trigo, que terminou com as duas chorando e dividindo. Dei um segundo pacote do estoque. Desconte do meu salário.\nA caixa Rosilene foi pra casa com febre. O caixa Paulo foi pra casa porque a Rosilene foi pra casa com febre.\nRecomendação: abrir só de manhã, com limite por família, antes que alguém se machuque. E, por favor, atenda o telefone, seu Amadeu. Eu sei que o senhor está na casa de praia. Todo mundo sabe."
+     },
+     "where": [
+      "market",
+      "office"
+     ],
+     "date": "2004-03-03"
+    },
+    {
+     "id": "mem_me_2",
+     "order": 2,
+     "type": "diary",
+     "title": {
+      "en": "Slow Knocks",
+      "pt_BR": "Batidas Lentas"
+     },
+     "text": {
+      "en": "7 March, 1 a.m. Manager's office, door locked.\nFourth day of rationing. Eight to noon, two bags per family, numbers on cardboard squares. Valdir announced it on the radio, so now when people yell at me, they yell ‘but Valdir said’.\nPeople have started checking each other at the door. Roll up your sleeve. Show your neck. One woman refused and the line nearly ate her alive. I let her in through the loading dock. She wasn't grey. She just had her ex-husband's name tattooed on her arm and didn't want anyone to see it.\nSergeant Ivo sends a patrol car at opening time. It helps. Usually it's Kátia, who is twenty-two and terrifying.\nSeu Amadeu still isn't answering. I've decided that until he does, I'm the owner. My first act as owner was to eat half a box of chocolate wafers in the cold room. My second was to give the other half to the kids in line.\nSomething keeps knocking on the warehouse door at the back. Slow knocks. I'm not opening it until daylight.",
+      "pt_BR": "7 de março, 1h da manhã. Escritório da gerência, porta trancada.\nQuarto dia de racionamento. Das oito ao meio-dia, duas sacolas por família, números em quadradinhos de papelão. O Valdir anunciou no rádio, então agora, quando gritam comigo, gritam ‘mas o Valdir falou’.\nO povo começou a se revistar na porta. Levanta a manga. Mostra o pescoço. Uma mulher se recusou e a fila quase comeu ela viva. Deixei ela entrar pela doca de carga. Não estava cinzenta. Só tinha o nome do ex-marido tatuado no braço e não queria que ninguém visse.\nO sargento Ivo manda uma viatura na hora de abrir. Ajuda. Quase sempre é a Kátia, que tem vinte e dois anos e é apavorante.\nO seu Amadeu continua sem atender. Decidi que, até ele atender, o dono sou eu. Meu primeiro ato como dono foi comer meia caixa de wafer de chocolate dentro da câmara fria. O segundo foi dar a outra metade pras crianças da fila.\nAlguma coisa fica batendo na porta do depósito, lá nos fundos. Batidas lentas. Não abro antes de clarear."
+     },
+     "where": [
+      "market"
+     ],
+     "date": "2004-03-07"
+    },
+    {
+     "id": "mem_me_3",
+     "order": 3,
+     "type": "note",
+     "title": {
+      "en": "Personal",
+      "pt_BR": "Particular"
+     },
+     "text": {
+      "en": "KÁTIA OR SERGEANT IVO — PERSONAL\nThe store is empty. The store is officially empty. That's what I told the line, and that's what I'll keep telling them, or they'll tear the place down.\nIt isn't completely empty. Up on the mezzanine in the warehouse, behind the wall of laundry detergent boxes, there are about twenty boxes of canned food, powdered milk, rice and bottled water. I moved them up there on the night of the 3rd, alone, with my bad knee, so you'd better appreciate it.\nHalf is for the school gym, for Marta's patients. Half is for the police post. If I'm not around, take it. The ladder is behind the fridge with the broken compressor. Count the boxes out loud. It makes people feel it's fair.\nIf anyone asks how you knew: you didn't. You just got lucky.\nE.",
+      "pt_BR": "KÁTIA OU SARGENTO IVO — PARTICULAR\nA loja está vazia. A loja está oficialmente vazia. Foi o que eu disse pra fila e é o que vou continuar dizendo, senão eles põem o prédio abaixo.\nNão está totalmente vazia. Lá em cima, no mezanino do depósito, atrás da parede de caixas de sabão em pó, tem umas vinte caixas de enlatados, leite em pó, arroz e água mineral. Levei tudo pra lá na noite do dia 3, sozinho, com o meu joelho ruim, então tratem de dar valor.\nMetade é pro ginásio da escola, pros pacientes da Marta. Metade é pro posto policial. Se eu não estiver por perto, peguem. A escada fica atrás da geladeira do compressor quebrado. Contem as caixas em voz alta. O povo se sente tratado com justiça.\nSe alguém perguntar como vocês sabiam: não sabiam. Foi sorte.\nE."
+     },
+     "where": [
+      "market",
+      "warehouse"
+     ],
+     "date": "2004-03-09"
+    },
+    {
+     "id": "mem_me_4",
+     "order": 4,
+     "type": "photo",
+     "title": {
+      "en": "Employee of the Month",
+      "pt_BR": "Funcionário do Mês"
+     },
+     "text": {
+      "en": "A framed photo taken down from the wall by the checkouts. A heavyset man in a sunflower-yellow uniform shirt grins awkwardly under a paper banner that reads EMPLOYEE OF THE MONTH — FEBRUARY. He's holding his certificate upside down. Someone has drawn a crown on the glass in lipstick.\nOn the back of the photo, several handwritings. ‘Congrats, boss, about time — Rosi.’ ‘You only won because you're the only one who works nights. — Paulo.’ ‘Now buy us cake. — everyone.’\nAt the bottom, newer, in Edson's careful block capitals: ‘MARCH: NO EMPLOYEE OF THE MONTH. ROSI, PAULO, DONA CLEIDE, JÚNIOR — YOU WERE ALL EMPLOYEE OF THE MONTH. I'M KEEPING THE STORE OPEN AS LONG AS THERE'S A STORE. THEN I'M GOING TO THE GYM TO HELP MARTA. SOMEBODY HAS TO CARRY THE HEAVY STUFF.’",
+      "pt_BR": "Uma foto emoldurada, tirada da parede perto dos caixas. Um homem corpulento, de camisa de uniforme amarelo-girassol, sorri sem jeito debaixo de uma faixa de papel que diz FUNCIONÁRIO DO MÊS — FEVEREIRO. Ele segura o certificado de cabeça pra baixo. Alguém desenhou uma coroa de batom no vidro.\nNo verso da foto, várias letras. ‘Parabéns, chefe, já não era sem tempo — Rosi.’ ‘Só ganhou porque é o único que trabalha de noite. — Paulo.’ ‘Agora paga o bolo. — todo mundo.’\nNo pé, mais recente, na letra de forma caprichada do Edson: ‘MARÇO: SEM FUNCIONÁRIO DO MÊS. ROSI, PAULO, DONA CLEIDE, JÚNIOR — TODOS VOCÊS FORAM FUNCIONÁRIOS DO MÊS. VOU MANTER A LOJA ABERTA ENQUANTO HOUVER LOJA. DEPOIS VOU PRO GINÁSIO AJUDAR A MARTA. ALGUÉM TEM QUE CARREGAR O PESADO.’"
+     },
+     "where": [
+      "market"
+     ],
+     "date": ""
+    },
+    {
+     "id": "mem_me_5",
+     "order": 5,
+     "type": "diary",
+     "title": {
+      "en": "It Balanced",
+      "pt_BR": "Bateu Certinho"
+     },
+     "text": {
+      "en": "11 March. Cold room, written on the back of a price list.\nThey came in through the warehouse at closing time. Five, six, I don't know. All I know is they kept coming, like the line on the first day.\nI got the last customers out through the loading dock: a grandmother, two boys, the woman with the tattoo. Then I pulled the dock shutter down from the inside, because somebody had to pull it down from the inside.\nI'm in the cold room now. The power's been off since midnight, so it isn't cold anymore, just dark. The door is good and heavy. I can hear them on the other side. Patient.\nIf you find this, the mezzanine stash is still there, unless Kátia already took it. Behind the detergent. Use the ladder.\nTell Seu Amadeu I closed the store properly. Tell him I did the end-of-day count. Tell him it balanced.\nEdson Paiva, night manager",
+      "pt_BR": "11 de março. Câmara fria, escrito no verso de uma tabela de preços.\nEles entraram pelo depósito na hora de fechar. Cinco, seis, não sei. Só sei que não paravam de chegar, que nem a fila do primeiro dia.\nTirei os últimos clientes pela doca de carga: uma avó, dois meninos, a mulher da tatuagem. Depois baixei a porta de aço da doca por dentro, porque alguém tinha que baixar por dentro.\nAgora estou na câmara fria. A luz caiu à meia-noite, então ela não está mais fria, só escura. A porta é boa e pesada. Dá pra ouvir eles do outro lado. Pacientes.\nSe você achar isto, o estoque do mezanino continua lá, a não ser que a Kátia já tenha pegado. Atrás do sabão em pó. Use a escada.\nDiga ao seu Amadeu que eu fechei a loja direitinho. Diga que eu fiz o fechamento do caixa. Diga que bateu certinho.\nEdson Paiva, gerente da noite"
+     },
+     "where": [
+      "warehouse",
+      "market"
+     ],
+     "date": "2004-03-11"
+    }
+   ]
+  },
+  {
+   "id": "arc_cook_biu",
+   "title": {
+    "en": "Biu's Kitchen",
+    "pt_BR": "A Cozinha do Biu"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_cb_1",
+     "order": 1,
+     "type": "note",
+     "title": {
+      "en": "Order Pad",
+      "pt_BR": "Bloco de Pedidos"
+     },
+     "text": {
+      "en": "[Order pad, Restaurante Recanto do Turvo, in pencil]\nTODAY — 6 March\nFor the boys at the bridge (38 portions):\n— beans with bacon, thick, the way the tall one from up north likes them\n— rice\n— fried cassava\n— collard greens, because they need something green even if they complain\n— rice pudding with cinnamon. Make extra. The lieutenant pretends he doesn't eat sweets.\nFor the police post (15 portions, tell Ivo):\n— same beans, no bacon for Dona Marli, who doesn't eat pork\nDon't charge anyone.\nNote to self: the redheaded soldier, Sérgio, 19. His mother sent him a message on the radio this morning. Put an extra piece of cassava in his tin and don't tell the others or they'll mutiny.",
+      "pt_BR": "[Bloco de pedidos, Restaurante Recanto do Turvo, a lápis]\nHOJE — 06/03\nPros meninos da ponte (38 marmitas):\n— feijão com bacon, grosso, do jeito que o alto lá do norte gosta\n— arroz\n— mandioca frita\n— couve, porque eles precisam de alguma coisa verde, nem que reclamem\n— arroz-doce com canela. Fazer a mais. O tenente finge que não come doce.\nPro posto policial (15 marmitas, avisar o Ivo):\n— o mesmo feijão, sem bacon pra dona Marli, que não come porco\nNão cobrar de ninguém.\nLembrete pra mim: o soldado ruivo, Sérgio, 19 anos. A mãe dele mandou recado pelo rádio hoje de manhã. Pôr um pedaço a mais de mandioca na marmita dele e não contar pros outros, senão vira motim."
+     },
+     "where": [
+      "restaurant"
+     ],
+     "date": "2004-03-06"
+    },
+    {
+     "id": "mem_cb_2",
+     "order": 2,
+     "type": "photo",
+     "title": {
+      "en": "My Boys",
+      "pt_BR": "Meus Meninos"
+     },
+     "text": {
+      "en": "A slightly crooked photograph of a roadside restaurant's terrace at dusk. Long plastic tables with red-checked oilcloth. A dozen soldiers in fatigues, helmets on the floor and rifles leaning against the wall, eat from aluminum tins with their heads down, like schoolboys. One is laughing with his mouth full. In the background, through the trees, you can make out the floodlights and coiled wire of the barrier on the Turvo bridge.\nOn the back, in shaky ballpoint, the writing of someone more used to order pads than letters: ‘My boys. 6/3/04. Children in costumes. Sérgio is the one laughing. God look after them, because the Army won't.’",
+      "pt_BR": "Uma fotografia meio torta da varanda de um restaurante de beira de estrada, ao entardecer. Mesas compridas de plástico, toalhas de oleado xadrez vermelho. Uma dúzia de soldados de farda camuflada, capacetes no chão e fuzis encostados na parede, comem em marmitas de alumínio de cabeça baixa, que nem colegiais. Um ri de boca cheia. Ao fundo, entre as árvores, dá pra ver os holofotes e as espirais de arame da barreira na ponte do Turvo.\nNo verso, de caneta, numa letra tremida de quem está mais acostumado com bloco de pedido do que com carta: ‘Meus meninos. 6/3/04. Criança fantasiada. O Sérgio é o que está rindo. Deus cuide deles, porque o Exército não cuida.’"
+     },
+     "where": [
+      "restaurant"
+     ],
+     "date": "2004-03-06"
+    },
+    {
+     "id": "mem_cb_3",
+     "order": 3,
+     "type": "diary",
+     "title": {
+      "en": "The Shallows",
+      "pt_BR": "O Raso"
+     },
+     "text": {
+      "en": "8 March. Kitchen, after closing. Can't sleep.\nLast night a family tried to cross the Turvo at the shallows downstream, where the cattle cross in the dry season. The father had the youngest on his shoulders. The searchlight found them halfway.\nI heard the shouting from here. ‘Go back! Go back!’ Then the shots. I don't know if they shot at them or near them. I don't want to know.\nThis morning the boys came in for coffee and nobody said a word. Sérgio didn't eat. The lieutenant sat outside on the curb with his face in his hands. I took him a coffee and he said, ‘Seu Biu, I've got orders,’ like he was asking me something. I said, ‘I know, son.’ What else do you say?\nAndorinha, the trucker who's been parked out front for four days, says on his radio the other side is just as bad. He says the Army over there calls us ‘the zone’. As if we were a spot on a map and not a town with a name.",
+      "pt_BR": "8 de março. Cozinha, depois de fechar. Sem sono.\nOntem à noite uma família tentou atravessar o Turvo pelo raso, rio abaixo, onde o gado passa na seca. O pai levava o menorzinho no ombro. O holofote achou eles no meio do caminho.\nOuvi a gritaria daqui. ‘Volta! Volta!’ Depois os tiros. Não sei se atiraram neles ou perto deles. Não quero saber.\nHoje de manhã os meninos vieram tomar café e ninguém falou nada. O Sérgio não comeu. O tenente sentou lá fora, no meio-fio, com a cara nas mãos. Levei um café e ele disse: ‘Seu Biu, eu tenho ordens’, como se estivesse me perguntando alguma coisa. Eu disse: ‘Eu sei, meu filho.’ O que mais a gente diz?\nO Andorinha, o caminhoneiro que está parado aqui na frente faz quatro dias, diz que pelo rádio o outro lado está igual. Diz que o Exército de lá chama a gente de ‘a zona’. Como se a gente fosse um ponto no mapa, e não uma cidade com nome."
+     },
+     "where": [
+      "restaurant"
+     ],
+     "date": "2004-03-08"
+    },
+    {
+     "id": "mem_cb_4",
+     "order": 4,
+     "type": "letter",
+     "title": {
+      "en": "For Socorro",
+      "pt_BR": "Para a Socorro"
+     },
+     "text": {
+      "en": "Socorro,\nI know you won't read this. I write anyway, the same way I kept setting your place at the table for a whole year after. People think I'm going soft. I was always soft. You just hid it for me.\nThe town is dying, my love. The water stopped this morning. I'm cooking with what's in the rain tank behind the kitchen, the one you made me install and I complained about for six months. You were right. Put it on the list with everything else you were right about.\nThe soldiers still come for lunch. Fewer every day. I don't ask where the others went.\nI keep the pantry locked now. There's rice and beans in there, enough for a while. The key is in the coffee tin on the top shelf, the blue one with the chipped lid, because nobody in their right mind looks for anything in a coffee tin.\nTonight I'm making your chicken soup. I never got it right. I'm going to keep trying.\nYour Biu",
+      "pt_BR": "Socorro,\nSei que você não vai ler isto. Escrevo mesmo assim, do mesmo jeito que continuei pondo seu prato na mesa um ano inteiro depois. O povo acha que estou ficando mole. Sempre fui mole. Você é que escondia isso por mim.\nA cidade está morrendo, minha velha. A água acabou hoje de manhã. Estou cozinhando com o que tem na caixa de chuva atrás da cozinha, aquela que você me obrigou a instalar e eu reclamei seis meses. Você tinha razão. Põe na lista, junto com tudo mais em que você tinha razão.\nOs soldados ainda vêm almoçar. Menos a cada dia. Não pergunto pra onde foram os outros.\nAgora deixo a despensa trancada. Tem arroz e feijão lá dentro, o bastante pra um tempo. A chave está na lata de café da prateleira de cima, a azul de tampa lascada, porque ninguém em sã consciência procura nada numa lata de café.\nHoje à noite vou fazer a sua canja. Nunca acertei. Vou continuar tentando.\nSeu Biu"
+     },
+     "where": [
+      "restaurant",
+      "residential"
+     ],
+     "date": "2004-03-10"
+    },
+    {
+     "id": "mem_cb_5",
+     "order": 5,
+     "type": "note",
+     "title": {
+      "en": "Today: Closed",
+      "pt_BR": "Hoje: Fechado"
+     },
+     "text": {
+      "en": "[Written in chalk on the menu board by the door, the letters getting smaller toward the bottom]\nTODAY: CLOSED.\nSorry, boys. The cook has a fever.\nThere's soup in the big pot. Heat it well. The bread in the oven isn't fresh; dunk it.\nIvo, I couldn't send the beans. Send someone for the pantry. You know where the key is. Everybody knows by now. I told too many people. I talk too much when I cook.\nSérgio: eat.\nLieutenant: you're a good boy. Tell your mother I said so.\nIf I come back into the kitchen and I'm not myself anymore, don't let me near the stove. Do it outside. Don't make a mess of the floor, I just mopped it.\n— Biu",
+      "pt_BR": "[Escrito a giz no quadro do cardápio, perto da porta, com as letras diminuindo até o pé]\nHOJE: FECHADO.\nDesculpa, meninos. O cozinheiro está com febre.\nTem sopa no panelão. Esquentem bem. O pão no forno não está fresco; molhem na sopa.\nIvo, não consegui mandar o feijão. Mande alguém buscar na despensa. Você sabe onde fica a chave. A essa altura todo mundo sabe. Contei pra gente demais. Falo demais quando cozinho.\nSérgio: come.\nTenente: você é um bom menino. Diga isso pra sua mãe, que eu mandei.\nSe eu voltar pra cozinha e não for mais eu, não me deixem chegar perto do fogão. Façam lá fora. Não sujem o chão, que eu acabei de passar pano.\n— Biu"
+     },
+     "where": [
+      "restaurant"
+     ],
+     "date": "2004-03-11"
+    }
+   ]
+  },
+  {
+   "id": "arc_substation_rosa",
+   "title": {
+    "en": "Keeping the Lights On",
+    "pt_BR": "Enquanto Houver Luz"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_sr_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Load-Shedding Schedule",
+      "pt_BR": "Escala de Racionamento"
+     },
+     "text": {
+      "en": "SANTA AURORA POWER & LIGHT — NORTH SUBSTATION\nEMERGENCY LOAD-SHEDDING SCHEDULE — effective 6 March 2004\nDue to reduced staff, and because no fuel or parts can reach the municipality, supply will be cut by sector as follows:\n— Sector 1 (Downtown, Rua das Acácias, Rua das Paineiras): off 19:00–23:00\n— Sector 2 (Vila Nova, Industrial District): off 23:00–03:00\n— Sector 3 (Riverside, Highway): off 03:00–07:00\n— PRIORITY FEEDER (Municipal Hospital, water treatment plant, Iracema Lobo school, police post): NOT TO BE INTERRUPTED\nSigned: Eng. Clóvis Pinto, Operations Manager\nHandwritten underneath, in a different pen: ‘Clóvis signed this on the 3rd and left town that same night. I'm the one keeping it. If anyone from head office asks: the priority feeder stays on until I drop. — Rosa T., shift electrician’",
+      "pt_BR": "COMPANHIA DE FORÇA E LUZ DE SANTA AURORA — SUBESTAÇÃO NORTE\nESCALA DE RACIONAMENTO DE EMERGÊNCIA — a partir de 06/03/2004\nDevido à redução do quadro de pessoal e à impossibilidade de chegada de combustível e peças ao município, o fornecimento será interrompido por setor, conforme abaixo:\n— Setor 1 (Centro, Rua das Acácias, Rua das Paineiras): desligado das 19h às 23h\n— Setor 2 (Vila Nova, Distrito Industrial): desligado das 23h às 3h\n— Setor 3 (Beira-Rio, Rodovia): desligado das 3h às 7h\n— ALIMENTADOR PRIORITÁRIO (Hospital Municipal, estação de tratamento de água, escola Iracema Lobo, posto policial): NÃO INTERROMPER\nAssinado: Eng. Clóvis Pinto, Gerente de Operações\nEscrito à mão embaixo, com outra caneta: ‘O Clóvis assinou isto no dia 3 e saiu da cidade na mesma noite. Quem está segurando sou eu. Se alguém do escritório perguntar: o alimentador prioritário fica ligado até eu cair dura. — Rosa T., eletricista de plantão’"
+     },
+     "where": [
+      "office",
+      "street"
+     ],
+     "date": "2004-03-06"
+    },
+    {
+     "id": "mem_sr_2",
+     "order": 2,
+     "type": "diary",
+     "title": {
+      "en": "Vintage Heart",
+      "pt_BR": "Coração Modelo Antigo"
+     },
+     "text": {
+      "en": "8 March. Control room, sixth night shift in a row.\nIt's just me and Damião now. Damião is sixty-one and has a heart he describes as ‘vintage’. Every time a breaker trips he says, ‘That wasn't my heart, that was the transformer.’\nJoaquim from the water plant calls every two hours. If his pumps lose power, the town loses water. It's that simple. I told him the plant is on the priority feeder and that I'd cut my own house before I cut his pumps. He said, ‘Rosa, you live in the substation now.’ True. I'll cut the coffee machine, then.\nThere's a man standing at the fence by Transformer 2. He's been there since sunset. He doesn't answer. He keeps putting his hand on the wire mesh, slowly, over and over, like he's trying to remember how gates work.\nThe fence isn't electrified. I've checked twice. I'm almost disappointed.\nDamião says get some sleep. I said I'll sleep when the Army opens the bridge. He laughed for a full minute.",
+      "pt_BR": "8 de março. Sala de comando, sexto plantão noturno seguido.\nAgora somos só eu e o Damião. O Damião tem sessenta e um anos e um coração que ele chama de ‘modelo antigo’. Toda vez que um disjuntor desarma, ele diz: ‘Não foi o meu coração, foi o transformador.’\nO Joaquim, da estação de tratamento, liga de duas em duas horas. Se as bombas dele ficarem sem energia, a cidade fica sem água. Simples assim. Falei que a estação está no alimentador prioritário e que eu cortava a minha casa antes de cortar as bombas dele. Ele disse: ‘Rosa, você mora na subestação agora.’ Verdade. Então corto a cafeteira.\nTem um homem parado na cerca, perto do Transformador 2. Está ali desde o pôr do sol. Não responde. Fica pondo a mão na tela de arame, devagar, de novo e de novo, como quem tenta lembrar como funciona um portão.\nA cerca não é eletrificada. Conferi duas vezes. Quase fiquei decepcionada.\nO Damião mandou eu ir dormir. Eu disse que durmo quando o Exército abrir a ponte. Ele riu um minuto inteiro."
+     },
+     "where": [
+      "office"
+     ],
+     "date": "2004-03-08"
+    },
+    {
+     "id": "mem_sr_3",
+     "order": 3,
+     "type": "radio",
+     "title": {
+      "en": "Maintenance Channel",
+      "pt_BR": "Canal de Manutenção"
+     },
+     "text": {
+      "en": "[Company radio transcript, maintenance channel — 10 March 2004, 05:48]\nSUBSTATION: Quim, it's Rosa. Transformer 1 is gone. I've got one transformer and two priority loads. I can't hold the hospital and your pumps together. Over.\nPLANT: [static] ...how long can you give me? Over.\nSUBSTATION: None, Quim. If I keep you both, the whole feeder trips and everybody goes dark. Over.\nPLANT: The gym's on the hospital line too? Over.\nSUBSTATION: Yes. Marta's ward. The medicine fridges. Over.\nPLANT: [long pause] ...Then cut me. I've got a little in the high tank. It'll last the morning. People have pots. Over.\nSUBSTATION: I'm sorry. Over.\nPLANT: Don't be. Get Valdir to tell people. Fill everything. Bathtubs, buckets, everything. Over and out.\n[static]\nSUBSTATION: [to someone in the room] Damião. Open breaker four. ...No, I'll do it. Give it here.",
+      "pt_BR": "[Transcrição do rádio da companhia, canal de manutenção — 10/03/2004, 5h48]\nSUBESTAÇÃO: Quim, é a Rosa. O Transformador 1 foi embora. Tenho um transformador só e duas cargas prioritárias. Não consigo segurar o hospital e as suas bombas juntos. Câmbio.\nESTAÇÃO: [estática] ...quanto tempo você me dá? Câmbio.\nSUBESTAÇÃO: Nenhum, Quim. Se eu mantiver os dois, o alimentador inteiro desarma e todo mundo fica no escuro. Câmbio.\nESTAÇÃO: O ginásio também está na linha do hospital? Câmbio.\nSUBESTAÇÃO: Está. A enfermaria da Marta. As geladeiras dos remédios. Câmbio.\nESTAÇÃO: [pausa longa] ...Então me corta. Tenho um pouco no reservatório alto. Dá pra manhã. O povo tem panela. Câmbio.\nSUBESTAÇÃO: Desculpa. Câmbio.\nESTAÇÃO: Não precisa. Pede pro Valdir avisar o povo. Encham tudo. Banheira, balde, tudo. Câmbio, desligo.\n[estática]\nSUBESTAÇÃO: [para alguém na sala] Damião. Abre o disjuntor quatro. ...Não, deixa que eu faço. Me dá aqui."
+     },
+     "where": [
+      "office",
+      "any"
+     ],
+     "date": "2004-03-10"
+    },
+    {
+     "id": "mem_sr_4",
+     "order": 4,
+     "type": "note",
+     "title": {
+      "en": "Notice on the Gate",
+      "pt_BR": "Aviso no Portão"
+     },
+     "text": {
+      "en": "TAPED TO THE SUBSTATION GATE\nTo the people of Santa Aurora,\nThe power is off and it is not coming back. Transformer 2 failed at midnight. There are no parts, no crew, and nobody coming across the bridge with either.\nDamião and I held it as long as we could. I'm sorry. Truly.\nSome practical advice from someone who has been shocked enough times to know:\n— A wire on the ground can still kill you. Somebody's generator, hooked up wrong, can push current back into the lines. Don't touch it, don't step on it, go around.\n— If you run a generator, keep it outside. The fumes kill quietly. More quietly than anything walking around out there.\nI'm going to the school gym. They have a generator there, and Marta needs someone who knows which end of a cable is which.\nRosângela Teixeira, electrician",
+      "pt_BR": "COLADO NO PORTÃO DA SUBESTAÇÃO\nAo povo de Santa Aurora,\nA energia acabou e não vai voltar. O Transformador 2 queimou à meia-noite. Não tem peça, não tem equipe e não tem ninguém atravessando a ponte com uma coisa ou outra.\nO Damião e eu seguramos o quanto deu. Sinto muito. De verdade.\nUns conselhos práticos de quem já levou choque o bastante pra saber:\n— Fio no chão ainda pode matar. O gerador de alguém, ligado errado, pode jogar corrente de volta na rede. Não encoste, não pise, dê a volta.\n— Se usar gerador, deixe do lado de fora. A fumaça mata quieta. Mais quieta que qualquer coisa que anda lá fora.\nVou para o ginásio da escola. Lá tem gerador, e a Marta precisa de alguém que saiba qual ponta do cabo é qual.\nRosângela Teixeira, eletricista"
+     },
+     "where": [
+      "street",
+      "office"
+     ],
+     "date": "2004-03-11"
+    },
+    {
+     "id": "mem_sr_5",
+     "order": 5,
+     "type": "photo",
+     "title": {
+      "en": "Damião's Last Climb",
+      "pt_BR": "A Última Subida do Damião"
+     },
+     "text": {
+      "en": "A photograph taken from the ground, looking up. Two line workers in harnesses and orange helmets at the top of a concrete pole, framed against a perfectly blue sky. The woman on the left gives the camera a thumbs-up. The older man on the right is pointing at her and laughing, as if she's just said something outrageous. Below them hangs a transformer with ‘T2’ stenciled on its side.\nOn the back, in ballpoint: ‘Damião's last climb before retirement. 27/02/04. He says he'll miss the view. Says he won't miss me. Liar.’\nAdded below in pencil: ‘Retirement party was supposed to be 1 March. The cake is still in the control-room fridge. The fridge has no power. Neither do we. He's still here. So am I.’",
+      "pt_BR": "Uma fotografia tirada do chão, de baixo pra cima. Dois eletricistas de cinto de segurança e capacete laranja no alto de um poste de concreto, recortados contra um céu perfeitamente azul. A mulher da esquerda faz joinha pra câmera. O homem mais velho, à direita, aponta pra ela e ri, como se ela tivesse acabado de dizer um absurdo. Embaixo deles, um transformador com ‘T2’ pintado em estêncil.\nNo verso, de caneta: ‘Última subida do Damião antes da aposentadoria. 27/02/04. Ele diz que vai sentir falta da vista. Diz que de mim não. Mentiroso.’\nAcrescentado embaixo, a lápis: ‘A festa de aposentadoria ia ser dia 1º de março. O bolo continua na geladeira da sala de comando. A geladeira está sem energia. A gente também. Ele continua aqui. Eu também.’"
+     },
+     "where": [
+      "office"
+     ],
+     "date": "2004-02-27"
+    }
+   ]
+  },
+  {
+   "id": "arc_water_quim",
+   "title": {
+    "en": "In Three Copies",
+    "pt_BR": "Em Três Vias"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_wq_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Raw Water Analysis",
+      "pt_BR": "Análise de Água Bruta"
+     },
+     "text": {
+      "en": "MUNICIPAL WATER TREATMENT PLANT — SANTA AURORA\nRAW WATER ANALYSIS — Sample 0226-A — Intake: Turvo River, 300 m below the mouth of the Ribeirão Velho\nCollected: 26 Feb 2004, 06:30\nColor: greyish. Odor: sweetish, fermented. Turbidity: high.\nMicroscopy: abundant grey filamentous structures, not consistent with algae. Not identified with available reference material.\nNote: the same material observed as a film on the surface of filter beds 2 and 3. Filters backwashed twice. Film returned within 24 h.\nAction: chlorine dose raised to the regulatory maximum. Sample split and sent to the State Laboratory by bus courier, 26 Feb, 14:00.\nTechnician: Joaquim Batista\nHandwritten at the bottom, dated 3 Mar: ‘No reply from the State Lab. No reply from the Health Office. The bus doesn't run anymore. The Ribeirão comes down from the factory. I'm writing it here so it's written somewhere.’",
+      "pt_BR": "ESTAÇÃO MUNICIPAL DE TRATAMENTO DE ÁGUA — SANTA AURORA\nLAUDO DE ANÁLISE DE ÁGUA BRUTA — Amostra 0226-A — Captação: Rio Turvo, 300 m abaixo da foz do Ribeirão Velho\nColeta: 26/02/2004, 6h30\nCor: acinzentada. Odor: adocicado, fermentado. Turbidez: alta.\nMicroscopia: abundantes estruturas filamentosas cinzentas, incompatíveis com algas. Não identificadas com o material de referência disponível.\nObservação: o mesmo material foi observado como película na superfície dos filtros 2 e 3. Filtros retrolavados duas vezes. A película voltou em menos de 24 h.\nProvidência: dosagem de cloro elevada ao máximo permitido. Amostra dividida e enviada ao Laboratório Estadual por portador de ônibus, 26/02, 14h.\nTécnico: Joaquim Batista\nEscrito à mão no rodapé, com data de 03/03: ‘Nenhuma resposta do Laboratório Estadual. Nenhuma resposta da Secretaria de Saúde. O ônibus não circula mais. O Ribeirão desce da fábrica. Estou escrevendo aqui pra que fique escrito em algum lugar.’"
+     },
+     "where": [
+      "office"
+     ],
+     "date": "2004-02-26"
+    },
+    {
+     "id": "mem_wq_2",
+     "order": 2,
+     "type": "diary",
+     "title": {
+      "en": "Put It in Writing",
+      "pt_BR": "Por Escrito"
+     },
+     "text": {
+      "en": "2 March.\nCalled the Química again. A woman at reception said there is ‘no discharge of any kind’ into the Ribeirão and that I should put my request in writing. I put it in writing. In three copies.\nThis afternoon I took the plant's truck up the factory road and walked the last stretch along the stream. Old Lauro Prado from Boa Vista showed me the way and told me about his cows. Above his land, where the factory's runoff channel meets the stream, the rocks are coated in grey, thick, like wet felt. Same smell as my filters. Sweet. Like bread left in a damp bag.\nA security guard with a radio came down the bank and told us it was private property. Lauro told him the stream belonged to God and the cows. The guard said God and the cows should put it in writing.\nI took samples in two jam jars. One for the State Lab, if there's still a State Lab. One for me, in the plant fridge, labeled in red: DO NOT DRINK. As if anyone would.",
+      "pt_BR": "2 de março.\nLiguei de novo pra Química. Uma moça da recepção disse que não há ‘nenhum tipo de despejo’ no Ribeirão e que eu devia fazer a solicitação por escrito. Fiz por escrito. Em três vias.\nÀ tarde subi a estrada da fábrica com a caminhonete da estação e fiz o último trecho a pé, pela beira do córrego. O velho Lauro Prado, do Sítio Boa Vista, me mostrou o caminho e me contou das vacas. Acima das terras dele, onde o canal de águas pluviais da fábrica encontra o córrego, as pedras estão cobertas de cinza, grosso, feito feltro molhado. O mesmo cheiro dos meus filtros. Doce. Feito pão esquecido num saco úmido.\nUm segurança com rádio desceu o barranco e disse que era propriedade particular. O Lauro respondeu que o córrego era de Deus e das vacas. O segurança disse que Deus e as vacas fizessem a solicitação por escrito.\nColhi amostras em dois vidros de geleia. Um pro Laboratório Estadual, se ainda existir Laboratório Estadual. Outro pra mim, na geladeira da estação, com etiqueta em vermelho: NÃO BEBER. Como se alguém fosse beber."
+     },
+     "where": [
+      "office",
+      "farm"
+     ],
+     "date": "2004-03-02"
+    },
+    {
+     "id": "mem_wq_3",
+     "order": 3,
+     "type": "note",
+     "title": {
+      "en": "Unofficial Notice",
+      "pt_BR": "Aviso Não Oficial"
+     },
+     "text": {
+      "en": "[Handwritten notice, photocopied, taped to poles and doors]\nTO ALL RESIDENTS — FROM THE WATER PLANT (unofficial, because the official one isn't coming)\n1. BOIL all tap water before drinking or cooking with it. A hard boil. Not warm. Boiling.\n2. While the taps still work, fill every clean container you have: bottles, buckets, the bathtub. The supply may stop without warning.\n3. Do NOT drink from the Turvo or the Ribeirão Velho, and don't let animals drink from them either.\n4. The old houses on Rua das Paineiras still have their rain drums from the dry years. Dona Odete, in the blue house on the corner, has two and has offered to share. Be polite. Bring your own bottles.\n5. If your tap water comes out grey or smells sweet, close the tap and tell me.\n— Joaquim Batista, water plant technician. I'm at the plant day and night. Knock loud, the pumps are noisy.",
+      "pt_BR": "[Aviso escrito à mão, fotocopiado, colado em postes e portas]\nAOS MORADORES — DA ESTAÇÃO DE TRATAMENTO (não oficial, porque o oficial não vem)\n1. FERVAM toda água da torneira antes de beber ou cozinhar. Fervura forte. Não é morna. É fervendo.\n2. Enquanto as torneiras ainda funcionam, encham todo recipiente limpo que tiverem: garrafas, baldes, a banheira. O abastecimento pode parar sem aviso.\n3. NÃO bebam água do Turvo nem do Ribeirão Velho, e não deixem os animais beberem também.\n4. As casas antigas da Rua das Paineiras ainda têm os tambores de chuva do tempo da seca. A dona Odete, da casa azul da esquina, tem dois e se ofereceu pra dividir. Sejam educados. Levem as próprias garrafas.\n5. Se a água da torneira sair cinza ou com cheiro doce, fechem a torneira e me avisem.\n— Joaquim Batista, técnico da estação de tratamento. Estou na estação dia e noite. Batam forte, as bombas fazem barulho."
+     },
+     "where": [
+      "street",
+      "residential"
+     ],
+     "date": "2004-03-05"
+    },
+    {
+     "id": "mem_wq_4",
+     "order": 4,
+     "type": "letter",
+     "title": {
+      "en": "Letter to Nair",
+      "pt_BR": "Carta para a Nair"
+     },
+     "text": {
+      "en": "Nair,\nThe kids are better off at your mother's, and you're better off with them. Don't come back. I mean it, and you know how bad I am at meaning things.\nI'm sleeping at the plant. The pumps sound like your snoring, which is a comfort.\nThe truth, since you always want the truth: I don't think the treatment is working anymore. The grey stuff comes through the filters now in thin threads, like hair. I've doubled the chlorine, the water smells like a swimming pool, and it still comes through. I've stopped drinking from the tap. I drink from the bottles I filled the first week and hid in the chemical store, where nobody goes because of the skull signs.\nRosa from the substation says she may have to choose between the hospital and the pumps. If she asks, I'll tell her the hospital. People can carry water. They can't carry a fridge full of medicine.\nKiss the kids. Tell Caio his dad is a hero, but say it laughing, so he doesn't worry.\nQuim",
+      "pt_BR": "Nair,\nAs crianças estão melhor na casa da sua mãe, e você está melhor com elas. Não volte. Estou falando sério, e você sabe como eu sou ruim em falar sério.\nEstou dormindo na estação. As bombas parecem o seu ronco, o que é um consolo.\nA verdade, já que você sempre quer a verdade: acho que o tratamento não está mais funcionando. O troço cinza agora passa pelos filtros em fiozinhos, feito cabelo. Dobrei o cloro, a água está com cheiro de piscina, e mesmo assim passa. Parei de beber da torneira. Bebo das garrafas que enchi na primeira semana e escondi no depósito de produtos químicos, onde ninguém entra por causa das placas de caveira.\nA Rosa, da subestação, diz que talvez tenha que escolher entre o hospital e as bombas. Se ela me perguntar, vou dizer o hospital. Gente carrega água. Ninguém carrega uma geladeira cheia de remédio.\nBeija as crianças. Diz pro Caio que o pai dele é herói, mas diz rindo, pra ele não ficar preocupado.\nQuim"
+     },
+     "where": [
+      "office",
+      "residential"
+     ],
+     "date": "2004-03-09"
+    },
+    {
+     "id": "mem_wq_5",
+     "order": 5,
+     "type": "diary",
+     "title": {
+      "en": "The Last Valve",
+      "pt_BR": "O Último Registro"
+     },
+     "text": {
+      "en": "10 March, 11:40.\nRosa cut the pumps at dawn, as we agreed. The high tank was supposed to last the morning. At nine I opened a sample tap and the water came out the color of dishwater, with threads in it. The bottom of the tank had been silting up for days and I hadn't seen it.\nSo I closed the outlet valve. Me. With my own hands. The taps in Santa Aurora are dry because I decided they should be, and I'll answer for it if anyone's left to ask.\nI've asked Valdir to tell people about the rain drums and to boil everything. Good man.\nThis afternoon I'm going up the factory road with my jam jar. Somebody up there knows what this is. I want to hear them say it. I want it in writing. In three copies.\nIf I don't come back: the plant keys are on the hook by the door. There's clean bottled water in the chemical store, bottom shelf, behind the chlorine. Ignore the skull signs. They're for the chlorine, not the water.",
+      "pt_BR": "10 de março, 11h40.\nA Rosa cortou as bombas de madrugada, como a gente combinou. O reservatório alto era pra durar a manhã. Às nove abri uma torneira de amostra e a água saiu cor de água de louça, com fiapos. O fundo do reservatório vinha assoreando havia dias e eu não tinha visto.\nEntão fechei o registro de saída. Eu. Com as minhas mãos. As torneiras de Santa Aurora estão secas porque eu decidi, e respondo por isso se sobrar alguém pra perguntar.\nPedi ao Valdir pra avisar o povo dos tambores de chuva e pra ferver tudo. Bom homem.\nÀ tarde vou subir a estrada da fábrica com o meu vidro de geleia. Alguém lá em cima sabe o que é isto. Quero ouvir dizerem. Quero por escrito. Em três vias.\nSe eu não voltar: as chaves da estação estão no gancho do lado da porta. Tem água mineral limpa no depósito de produtos químicos, na prateleira de baixo, atrás do cloro. Ignorem as placas de caveira. São pro cloro, não pra água."
+     },
+     "where": [
+      "office"
+     ],
+     "date": "2004-03-10"
+    }
+   ]
+  },
+  {
+   "id": "arc_factory_ribeirao",
+   "title": {
+    "en": "Building 7",
+    "pt_BR": "Prédio 7"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_fr_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Incident Report No. 03/2004",
+      "pt_BR": "Relatório de Ocorrência Nº 03/2004"
+     },
+     "text": {
+      "en": "QUÍMICA RIBEIRÃO VELHO S.A. — INTERNAL INCIDENT REPORT — CONFIDENTIAL\nNo. 03/2004 — Date of occurrence: 20 Feb 2004, approx. 23:15 — Area: Biologicals Unit (pilot line, Building 7)\nDescription: failure of the lower seal on fermentation tank F-2 during the night shift. Estimated loss: 2,800 liters of culture in the active growth phase. Part of the volume reached the storm drain before the containment valve was closed manually.\nExposed workers: 3 (production) + 1 (safety technician, during containment). No breach of protective equipment reported. [Handwritten beside this line: ‘lie — G.R.’]\nEnvironmental impact: ‘negligible, given the dilution capacity of the receiving water body (Ribeirão Velho)’.\nMeasures taken: tank isolated; area washed down; residue drums moved to off-site storage. Workers referred to the Company Medical Service.\nClassification: MINOR. Not subject to external notification.\nPrepared by: Eng. Paulo Sérgio Leme, Plant Manager. Medical sign-off: Dr. Rubens Tavares.",
+      "pt_BR": "QUÍMICA RIBEIRÃO VELHO S.A. — RELATÓRIO INTERNO DE OCORRÊNCIA — CONFIDENCIAL\nNº 03/2004 — Data da ocorrência: 20/02/2004, aprox. 23h15 — Área: Unidade de Biológicos (linha piloto, Prédio 7)\nDescrição: falha da vedação inferior do tanque de fermentação F-2 durante o turno da noite. Perda estimada: 2.800 litros de cultura em fase ativa de crescimento. Parte do volume atingiu a canaleta pluvial antes do fechamento manual da válvula de contenção.\nColaboradores expostos: 3 (produção) + 1 (técnico de segurança, durante a contenção). Não houve falha de EPI relatada. [Escrito à mão ao lado desta linha: ‘mentira — G.R.’]\nImpacto ambiental: ‘desprezível, dada a capacidade de diluição do corpo receptor (Ribeirão Velho)’.\nMedidas adotadas: tanque isolado; área lavada; tambores de resíduo removidos para armazenamento externo. Colaboradores encaminhados ao Serviço Médico da Empresa.\nClassificação: LEVE. Não sujeita a notificação externa.\nElaborado por: Eng. Paulo Sérgio Leme, Gerente da Unidade. Liberação médica: Dr. Rubens Tavares."
+     },
+     "where": [
+      "office",
+      "warehouse"
+     ],
+     "date": "2004-02-21"
+    },
+    {
+     "id": "mem_fr_2",
+     "order": 2,
+     "type": "letter",
+     "title": {
+      "en": "Letter to the Editor",
+      "pt_BR": "Carta ao Editor"
+     },
+     "text": {
+      "en": "To the editor of O Aurorense — PLEASE DO NOT PRINT MY NAME\nI am a safety technician at Química Ribeirão Velho. On the night of the 20th, a tank in the Biologicals Unit failed and thousands of liters of live culture went into the Ribeirão. I closed the valve myself. I was soaked to the knees.\nThe official report says ‘minor’. It says nobody was exposed without protection. I wasn't wearing any. Neither were the three boys from production.\nThe unit was developing a new biological pesticide. A living product, made to feed on other living things. I don't know the details; they kept those in Building 7, behind its own lock. I do know the residue drums went out at night, without headlights, to somewhere ‘off site’.\nSince Saturday I've had a fever that won't break. My fingertips have gone grey. The company doctor gave me antifungal cream and told me to rest.\nSomebody needs to test that stream. Somebody needs to ask.\n— A worker whose son swims in that river",
+      "pt_BR": "Ao editor do jornal O Aurorense — POR FAVOR, NÃO PUBLIQUEM MEU NOME\nSou técnico de segurança da Química Ribeirão Velho. Na noite do dia 20, um tanque da Unidade de Biológicos falhou e milhares de litros de cultura viva foram parar no Ribeirão. Eu mesmo fechei a válvula. Fiquei molhado até os joelhos.\nO relatório oficial diz ‘leve’. Diz que ninguém foi exposto sem proteção. Eu estava sem. Os três rapazes da produção também.\nA unidade estava desenvolvendo um novo defensivo biológico. Um produto vivo, feito pra se alimentar de outros seres vivos. Não sei os detalhes; guardavam tudo no Prédio 7, com chave própria. Sei que os tambores de resíduo saíram de noite, de farol apagado, para algum lugar ‘externo’.\nDesde sábado estou com uma febre que não cede. A ponta dos meus dedos ficou cinzenta. O médico da empresa me deu pomada antifúngica e mandou descansar.\nAlguém precisa analisar aquele córrego. Alguém precisa perguntar.\n— Um funcionário que tem um filho que nada naquele rio"
+     },
+     "where": [
+      "office",
+      "residential"
+     ],
+     "date": "2004-02-23"
+    },
+    {
+     "id": "mem_fr_3",
+     "order": 3,
+     "type": "document",
+     "title": {
+      "en": "Communication Guidelines",
+      "pt_BR": "Orientações de Comunicação"
+     },
+     "text": {
+      "en": "QUÍMICA RIBEIRÃO VELHO S.A. — INTERNAL MEMO — 25 Feb 2004\nFrom: Plant Management — To: all employees\nSubject: Communication guidelines\n1. In view of the seasonal flu outbreak affecting the region after the Carnival holiday, employees with a fever must stay home and contact the Company Medical Service only. Do not go to the Municipal Hospital, which is overloaded.\n2. Employees must not discuss internal operational matters with third parties, including family members, the press and public agencies. All inquiries are to be forwarded to Management.\n3. Rumors circulating about the Ribeirão Velho have no technical basis and damage the company's image and, consequently, everyone's jobs.\n4. Building 7 will remain closed for scheduled maintenance until further notice.\nWe count on the maturity of our team.\nEng. Paulo Sérgio Leme, Plant Manager\n(Pinned to the canteen board. Underneath, in ballpoint, several hands: ‘seasonal flu, my foot’ / ‘Joana from the canteen went to the hospital anyway’ / ‘where's Gilmar?’ / ‘where's Valter?’)",
+      "pt_BR": "QUÍMICA RIBEIRÃO VELHO S.A. — COMUNICADO INTERNO — 25/02/2004\nDe: Gerência da Unidade — Para: todos os colaboradores\nAssunto: Orientações de comunicação\n1. Em vista do surto de gripe sazonal que atinge a região após o feriado de Carnaval, colaboradores com febre devem permanecer em casa e procurar exclusivamente o Serviço Médico da Empresa. Não procurem o Hospital Municipal, que está sobrecarregado.\n2. Os colaboradores não devem comentar assuntos operacionais internos com terceiros, incluindo familiares, imprensa e órgãos públicos. Qualquer consulta deve ser encaminhada à Gerência.\n3. Os boatos que circulam sobre o Ribeirão Velho não têm fundamento técnico e prejudicam a imagem da empresa e, consequentemente, o emprego de todos.\n4. O Prédio 7 permanecerá fechado para manutenção programada até segunda ordem.\nContamos com a maturidade da nossa equipe.\nEng. Paulo Sérgio Leme, Gerente da Unidade\n(Preso no mural do refeitório. Embaixo, de caneta, várias letras: ‘gripe sazonal o caramba’ / ‘a Joana do refeitório foi pro hospital mesmo assim’ / ‘cadê o Gilmar?’ / ‘cadê o Valter?’)"
+     },
+     "where": [
+      "office",
+      "warehouse"
+     ],
+     "date": "2004-02-25"
+    },
+    {
+     "id": "mem_fr_4",
+     "order": 4,
+     "type": "radio",
+     "title": {
+      "en": "Clinical Notes, Tape",
+      "pt_BR": "Notas Clínicas, Fita"
+     },
+     "text": {
+      "en": "[Micro-cassette labeled ‘RT — clinical notes — DO NOT ERASE’. Transcript.]\n[click] March third. Rubens Tavares, company physician. For the record, since apparently there's going to be a record.\nOf the four exposed on the twentieth, Josué died at home on the first. His wife says he got up afterward. I didn't see it. I'm recording that I didn't see it.\nGilmar is at the Municipal, progressing like the others. Fever, then the grey at the extremities. Under the lens I find fine filaments in the skin. Could be secondary. Could be anything. I'm not a specialist. The antifungals have done nothing. I keep prescribing them. I need something to write on the prescription.\nPaulo wants the drums moved again. I told him moving them is how this got into the stream in the first place. He told me to mind my clinic.\n[long pause]\nI bought every antifungal in town on the twenty-first. I suspected. I'm saying it into this tape so someone has it: I suspected on the twenty-first, and I said nothing.\n[static] [click]",
+      "pt_BR": "[Microcassete com etiqueta ‘RT — notas clínicas — NÃO APAGAR’. Transcrição.]\n[clique] Três de março. Rubens Tavares, médico do trabalho. Para registro, já que pelo jeito vai haver registro.\nDos quatro expostos no dia vinte, o Josué morreu em casa no dia primeiro. A mulher dele diz que ele levantou depois. Eu não vi. Estou registrando que não vi.\nO Gilmar está no Municipal, evoluindo como os outros. Febre, depois o cinza nas extremidades. No microscópio encontro filamentos finos na pele. Pode ser secundário. Pode ser qualquer coisa. Não sou especialista. Os antifúngicos não fizeram nada. Continuo receitando. Preciso escrever alguma coisa na receita.\nO Paulo quer mudar os tambores de lugar de novo. Eu disse que foi mudando os tambores de lugar que isso foi parar no córrego, pra começo de conversa. Ele mandou eu cuidar do meu ambulatório.\n[pausa longa]\nComprei todo antifúngico da cidade no dia vinte e um. Eu desconfiava. Estou dizendo nesta fita pra que alguém tenha: eu desconfiava desde o dia vinte e um, e não disse nada.\n[estática] [clique]"
+     },
+     "where": [
+      "office",
+      "hospital"
+     ],
+     "date": "2004-03-03"
+    },
+    {
+     "id": "mem_fr_5",
+     "order": 5,
+     "type": "document",
+     "title": {
+      "en": "Gatehouse Log",
+      "pt_BR": "Livro da Portaria"
+     },
+     "text": {
+      "en": "[Page torn from the night-watch logbook at the Química Ribeirão Velho gatehouse, folded small]\n28 Feb — 23:50 — Two of our own trucks leave by the back gate, headlights off. Driver says ‘Seu Paulo's orders’. No paperwork. I wrote down the plates anyway.\n29 Feb — 01:30 — Trucks return empty. The back of one smells of that sweet stuff from Building 7. Driver coughing.\n29 Feb — 02:10 — Asked where they took the drums. ‘The old dairy cold store on the Vila Nova road. Forget I told you.’ I'm not going to forget.\n29 Feb — 02:25 — Called the police post to report it. If anyone asks, I called.\n29 Feb — 02:35 — Someone coming up the path from Building 7. Walking strangely. Going to see who it is.\n[Nothing else is written on the page.]",
+      "pt_BR": "[Página arrancada do livro da vigilância noturna da portaria da Química Ribeirão Velho, dobrada bem pequena]\n28/02 — 23h50 — Dois caminhões da própria empresa saem pelo portão dos fundos, de farol apagado. Motorista diz ‘ordem do seu Paulo’. Sem papelada. Anotei as placas mesmo assim.\n29/02 — 1h30 — Caminhões voltam vazios. A carroceria de um está com cheiro daquele troço doce do Prédio 7. Motorista tossindo.\n29/02 — 2h10 — Perguntei pra onde levaram os tambores. ‘Pro frigorífico velho do laticínio, na estrada da Vila Nova. Esquece que eu te contei.’ Não vou esquecer.\n29/02 — 2h25 — Liguei pro posto policial pra comunicar. Se alguém perguntar, eu liguei.\n29/02 — 2h35 — Tem alguém subindo o caminho que vem do Prédio 7. Andando esquisito. Vou ver quem é.\n[Não há mais nada escrito na página.]"
+     },
+     "where": [
+      "warehouse",
+      "office"
+     ],
+     "date": "2004-02-29"
+    }
+   ]
+  },
+  {
+   "id": "arc_cordon_bridge",
+   "title": {
+    "en": "The Turvo Bridge",
+    "pt_BR": "A Ponte do Turvo"
+   },
+   "reward": "mental",
+   "fragments": [
+    {
+     "id": "mem_cd_1",
+     "order": 1,
+     "type": "document",
+     "title": {
+      "en": "Notice to the Population",
+      "pt_BR": "Aviso à População"
+     },
+     "text": {
+      "en": "ARMY — TURVO OPERATIONAL COMMAND\nNOTICE TO THE POPULATION — SANITARY CORDON\nFrom 12:00 on 4 March 2004, the municipality of Santa Aurora is under a SANITARY CORDON for an estimated period of FOURTEEN (14) DAYS.\n1. Movement of people, vehicles and animals across the municipal boundary is PROHIBITED in both directions.\n2. The only authorized checkpoints are the Turvo River bridge and the highway junction. Any other crossing will be treated as an attempt to breach the cordon.\n3. Residents must remain in their homes, observe the curfew from 20:00 to 06:00, and follow the instructions of the Municipal Health Office.\n4. Food and medical supplies will be organized by the competent authorities.\n5. DO NOT APPROACH THE BARRIERS. Troops are authorized to use the means necessary to maintain the cordon.\nLt. Col. A. M. Barreto, Commanding\n(Pasted to a lamppost near the bridge. Someone has crossed out ‘will be organized’ and written above it: ‘when?’)",
+      "pt_BR": "EXÉRCITO — COMANDO OPERACIONAL TURVO\nAVISO À POPULAÇÃO — CORDÃO SANITÁRIO\nA partir das 12h do dia 04/03/2004, o município de Santa Aurora encontra-se sob CORDÃO SANITÁRIO pelo prazo estimado de QUATORZE (14) DIAS.\n1. Fica PROIBIDA a circulação de pessoas, veículos e animais através dos limites do município, em ambos os sentidos.\n2. Os únicos postos de controle autorizados são a ponte do Rio Turvo e o trevo da rodovia. Qualquer outra travessia será tratada como tentativa de romper o cordão.\n3. Os moradores devem permanecer em suas residências, respeitar o toque de recolher das 20h às 6h e seguir as orientações da Secretaria Municipal de Saúde.\n4. O abastecimento de alimentos e medicamentos será organizado pelas autoridades competentes.\n5. NÃO SE APROXIME DAS BARREIRAS. A tropa está autorizada a empregar os meios necessários para a manutenção do cordão.\nTen.-Cel. A. M. Barreto, Comandante\n(Colado num poste perto da ponte. Alguém riscou ‘será organizado’ e escreveu em cima: ‘quando?’)"
+     },
+     "where": [
+      "street",
+      "gas_station"
+     ],
+     "date": "2004-03-04"
+    },
+    {
+     "id": "mem_cd_2",
+     "order": 2,
+     "type": "radio",
+     "title": {
+      "en": "CB Tape, Side A",
+      "pt_BR": "Fita do PX, Lado A"
+     },
+     "text": {
+      "en": "[Cassette found in a truck cab, labeled ‘CB — Andorinha — don't tape over’. Transcript.]\n[5 March, around 21:00]\nANDORINHA: ...Andorinha calling anyone on nineteen. I'm at the Turvo bridge, wrong side. Twenty-eight tons of cement and a heart full of hope. Over.\nCORUJA: [static] Coruja here, Andorinha. I'm at the same bridge, other side. The right side. Over.\nANDORINHA: Depends who you ask, friend. What's it like over there? Over.\nCORUJA: Tanks. Tents. Guys in white suits spraying the asphalt. They turned back a whole bus this afternoon. People are saying it came out of some factory. Over.\nANDORINHA: Here they say it came from Carnival. Here they say a lot of things. There's a cook here, Seu Biu, feeds me like I'm his own son. If I don't get out, at least I'll die fat. Over.\nCORUJA: Don't talk like that. Over.\nANDORINHA: [laughs] Fine. Then I'll talk about the cement. It's very good cement. Over.\n[static]",
+      "pt_BR": "[Fita cassete achada na cabine de um caminhão, com etiqueta ‘PX — Andorinha — não gravar por cima’. Transcrição.]\n[05/03, por volta das 21h]\nANDORINHA: ...Andorinha chamando qualquer um no canal dezenove. Estou na ponte do Turvo, do lado errado. Vinte e oito toneladas de cimento e um coração cheio de esperança. Câmbio.\nCORUJA: [estática] Coruja na escuta, Andorinha. Estou na mesma ponte, do outro lado. O lado certo. Câmbio.\nANDORINHA: Depende de quem você pergunta, amigo. Como está aí? Câmbio.\nCORUJA: Tanque. Barraca. Uns caras de roupa branca borrifando o asfalto. Hoje à tarde mandaram voltar um ônibus inteiro. O povo diz que saiu de alguma fábrica. Câmbio.\nANDORINHA: Aqui dizem que veio do Carnaval. Aqui dizem muita coisa. Tem um cozinheiro aqui, o seu Biu, que me trata que nem filho. Se eu não sair, pelo menos morro gordo. Câmbio.\nCORUJA: Não fala assim. Câmbio.\nANDORINHA: [ri] Tá bom. Então falo do cimento. É um cimento muito bom. Câmbio.\n[estática]"
+     },
+     "where": [
+      "street",
+      "gas_station"
+     ],
+     "date": "2004-03-05"
+    },
+    {
+     "id": "mem_cd_3",
+     "order": 3,
+     "type": "photo",
+     "title": {
+      "en": "Twenty Minutes",
+      "pt_BR": "Vinte Minutos"
+     },
+     "text": {
+      "en": "A color photo taken through a dirty windshield. A line of cars, pickups and a bus stretches toward a bridge, where a barrier of concrete blocks, razor wire and two olive-green trucks closes the road. Soldiers in gas masks stand in front of it. On the left, a gas station with its price board frozen on numbers that no longer mean anything. People have got out of their cars and stand on the hot asphalt, shading their eyes, as if waiting for a parade.\nOn the back, written in a hurry: ‘Turvo bridge, 4/3, 12:20. We missed it by twenty minutes. TWENTY MINUTES. Daniel wanted to stop for coffee.’\nUnderneath, in a different hand: ‘It wasn't the coffee. Stop blaming me. — D.’",
+      "pt_BR": "Uma foto colorida tirada através de um para-brisa sujo. Uma fila de carros, caminhonetes e um ônibus se estende até uma ponte, onde uma barreira de blocos de concreto, arame farpado e dois caminhões verde-oliva fecha a estrada. Soldados de máscara de gás estão parados na frente. À esquerda, um posto de gasolina com o painel de preços travado em números que já não significam nada. As pessoas desceram dos carros e estão em pé no asfalto quente, protegendo os olhos do sol, como se esperassem um desfile.\nNo verso, escrito às pressas: ‘Ponte do Turvo, 4/3, 12h20. Perdemos por vinte minutos. VINTE MINUTOS. O Daniel quis parar pra tomar café.’\nEmbaixo, em outra letra: ‘Não foi o café. Para de pôr a culpa em mim. — D.’"
+     },
+     "where": [
+      "street",
+      "gas_station"
+     ],
+     "date": "2004-03-04"
+    },
+    {
+     "id": "mem_cd_4",
+     "order": 4,
+     "type": "radio",
+     "title": {
+      "en": "Under Control",
+      "pt_BR": "Sob Controle"
+     },
+     "text": {
+      "en": "[Recorded off AM 1040 — emergency transmission overriding regular programming — 8 March 2004, 06:00. Repeats every fifteen minutes.]\n[tone] [tone] [tone]\nThis is an official message from Civil Defense and the Turvo Operational Command.\nThe sanitary cordon around the municipality of Santa Aurora remains in force. The situation is under control.\nResidents must stay at home. Avoid contact with anyone showing high fever, greyish skin or disoriented behavior. Do not attempt to transport sick people out of the municipality.\nDo not approach the barriers. Do not attempt to cross the Turvo River.\nDistribution of supplies will be announced on this frequency.\n[tone] [tone] [tone]\nThis is an official message...\n[static]\nVALDIR (off mic, faint): ...fifteen minutes of ‘under control’, and then they give me back my own station. Zé, write down the time. One day somebody's going to ask how long they kept saying ‘under control’.",
+      "pt_BR": "[Gravado da AM 1040 — transmissão de emergência sobreposta à programação — 08/03/2004, 6h. Repete a cada quinze minutos.]\n[bipe] [bipe] [bipe]\nEsta é uma mensagem oficial da Defesa Civil e do Comando Operacional Turvo.\nO cordão sanitário do município de Santa Aurora permanece em vigor. A situação está sob controle.\nOs moradores devem permanecer em casa. Evitem contato com pessoas que apresentem febre alta, pele acinzentada ou comportamento desorientado. Não tentem transportar doentes para fora do município.\nNão se aproximem das barreiras. Não tentem atravessar o Rio Turvo.\nA distribuição de mantimentos será anunciada nesta frequência.\n[bipe] [bipe] [bipe]\nEsta é uma mensagem oficial...\n[estática]\nVALDIR (fora do microfone, baixinho): ...quinze minutos de ‘sob controle’ e depois me devolvem a minha própria rádio. Zé, anota o horário. Um dia alguém vai perguntar por quanto tempo eles disseram ‘sob controle’."
+     },
+     "where": [
+      "any"
+     ],
+     "date": "2004-03-08"
+    },
+    {
+     "id": "mem_cd_5",
+     "order": 5,
+     "type": "radio",
+     "title": {
+      "en": "CB Tape, Side B",
+      "pt_BR": "Fita do PX, Lado B"
+     },
+     "text": {
+      "en": "[Same cassette, side B. Transcript.]\n[12 March, night, no time given]\nANDORINHA: Coruja. Coruja, you there? Over.\n[static]\nANDORINHA: Okay. Talking to the tape, then. The soldiers pulled back to the far end of the bridge this afternoon and left the floodlights on. The greys have been gathering at the barrier all evening. Forty, maybe more, leaning on the wire.\nThere are six people hiding in the gas station store. Two kids. If that crowd turns around, it walks straight into them.\nSo here's the plan. I've got a horn that could wake the dead. Sorry. Bad joke. I'm going to roll down the riverside road nice and slow, horn on, and see if the parade follows me. Twenty-eight tons of cement, finally good for something.\n[engine starting]\nCoruja, if you ever hear this: my real name is Raimundo. Nobody ever called me that on the radio. Somebody should know it.\n[horn, long and continuous] [static]",
+      "pt_BR": "[Mesma fita, lado B. Transcrição.]\n[12/03, noite, sem horário]\nANDORINHA: Coruja. Coruja, tá na escuta? Câmbio.\n[estática]\nANDORINHA: Tá bom. Então falo com a fita. Os soldados recuaram pra outra cabeceira da ponte hoje à tarde e deixaram os holofotes acesos. Os cinzentos passaram a noite se juntando na barreira. Quarenta, talvez mais, encostados no arame.\nTem seis pessoas escondidas na loja do posto de gasolina. Duas crianças. Se aquele povo virar, dá de cara com elas.\nEntão o plano é este. Tenho uma buzina que acorda até defunto. Desculpa. Piada ruim. Vou descer devagarinho pela estrada da beira-rio, buzinando, e ver se o desfile vem atrás de mim. Vinte e oito toneladas de cimento, finalmente servindo pra alguma coisa.\n[motor dando partida]\nCoruja, se um dia você ouvir isto: meu nome de verdade é Raimundo. Ninguém nunca me chamou assim no rádio. Alguém devia saber.\n[buzina, longa e contínua] [estática]"
+     },
+     "where": [
+      "street",
+      "gas_station"
+     ],
+     "date": "2004-03-12"
+    }
+   ]
+  }
+ ]
 }

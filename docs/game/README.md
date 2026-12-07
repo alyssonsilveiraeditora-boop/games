@@ -59,7 +59,7 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Modos:** Sobrevivente, Apocalipse, Construtor e Sandbox, com morte
   permanente. A tela final mostra as estatísticas e o recorde.
 - **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
-  contêineres. A versão 0.1.0 traz 3 arcos (veja as limitações).
+  contêineres. A versão 0.1.0 traz 14 arcos, com 71 fragmentos.
 - **Interface e opções:**
   - Menus, configurações (vídeo, áudio, controles remapeáveis, idioma) e
     tutorial.

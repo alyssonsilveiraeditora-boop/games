@@ -47,7 +47,7 @@ Primeira versão jogável.
     hordas.
 - **Modos**: Sobrevivente, Apocalipse, Construtor e Sandbox. Morte permanente
   e recordes.
-- **Memórias da Cidade**: arcos 1–3, com 16 fragmentos e recompensas por arco
+- **Memórias da Cidade**: 14 arcos, com 71 fragmentos e recompensas por arco
   completo.
 - **Menus**: principal, novo jogo, criação de personagem, configurações
   (vídeo, áudio, controles, idioma), carregar, conquistas, créditos, pausa e
@@ -70,6 +70,5 @@ Primeira versão jogável.
 
 Veja [roadmap-limitations.md](roadmap-limitations.md). Os principais pontos:
 
-- Os textos dentro do jogo e os arcos 4–14 aguardam aprovação.
 - O `.exe` não foi executado no Windows.
 - A Steam não está integrada.

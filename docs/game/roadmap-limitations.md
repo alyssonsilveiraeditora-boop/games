@@ -3,13 +3,6 @@
 Lista honesta do que **não** está pronto, do que foi feito de forma
 simplificada e do que não pôde ser testado.
 
-## Bloqueios que dependem de aprovação
-
-| Item | Situação | Para resolver |
-|---|---|---|
-| **Textos do jogo (HUD, janelas, menus de contexto, tutorial, mensagens)** | A tabela `strings_game.json`, com 556 chaves em PT-BR e EN, está pronta e validada em `production/drafts/`. **Ainda não está instalada no jogo.** Sem ela, a interface **dentro** do jogo mostra as chaves cruas (`act_eat`, `win_inventory`…). Os menus principais já estão traduzidos (`strings_menu.json`). | Aprovar a cópia para `assets/i18n/strings_game.json` |
-| **Memórias da Cidade, arcos 4–14** | Estão escritos: 11 arcos, 55 fragmentos, PT e EN, em `production/drafts/memories_arcs_04-14.json`. **O jogo tem só os arcos 1–3** (16 fragmentos). | Aprovar a junção em `assets/data/memories.json` |
-
 ## Não testado
 
 - **O `.exe` do Windows nunca foi executado.** Ele foi exportado, e o pacote de
@@ -65,14 +58,13 @@ simplificada e do que não pôde ser testado.
 
 ## Próximos passos sugeridos
 
-1. Instalar a tabela de textos e os arcos 4–14, se aprovados.
-2. Rodar o `.exe` em Windows 10 e 11, numa máquina modesta, e medir FPS.
-3. Gamepad e modo para daltônicos.
-4. Capturas de tela de todas as janelas em 1280×720 e 1920×1080, com escala de
+1. Rodar o `.exe` em Windows 10 e 11, numa máquina modesta, e medir FPS.
+2. Gamepad e modo para daltônicos.
+3. Capturas de tela de todas as janelas em 1280×720 e 1920×1080, com escala de
    interface de 100% e de 150%.
-5. Integração Steam real, seguindo o roteiro em
+4. Integração Steam real, seguindo o roteiro em
    [steam-integration.md](steam-integration.md).
-6. Arte e som finais, substituindo os gerados por script e mantendo os mesmos
+5. Arte e som finais, substituindo os gerados por script e mantendo os mesmos
    formatos (veja [asset-contract.md](asset-contract.md)).
-7. Andares superiores e porões; mais tipos de prédio; um segundo bairro.
-8. Carregamento de setor do disco, se o mapa crescer além de cerca de 256×256.
+6. Andares superiores e porões; mais tipos de prédio; um segundo bairro.
+7. Carregamento de setor do disco, se o mapa crescer além de cerca de 256×256.

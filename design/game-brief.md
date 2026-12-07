@@ -69,7 +69,7 @@ abates, causa da morte e recorde.
 ## Escopo da versão 0.1.0
 
 - **Dentro:** um bairro com 28 prédios, todos os sistemas listados em
-  [docs/game/README.md](../docs/game/README.md), 4 modos, 10 profissões e 3
+  [docs/game/README.md](../docs/game/README.md), 4 modos, 10 profissões e 14
   arcos de Memórias.
 - **Fora:** multiplayer, mods oficiais, gamepad, andares superiores, mapa
   maior que um bairro e integração Steam. Veja
