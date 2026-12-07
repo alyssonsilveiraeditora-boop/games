@@ -1,0 +1,2226 @@
+{
+  "_doc": {
+    "en": "In-game strings (HUD, log messages, actions, context menus, windows, dynamic families prop_/part_/wound_/status_/tag_...). Placeholders are String.format positional {0}, {1}. Owner: localization-lead.",
+    "pt_BR": "Textos do jogo (HUD, mensagens, ações, menus de contexto, janelas e famílias dinâmicas). Marcadores posicionais {0}, {1}. Responsável: localization-lead."
+  },
+  "act_add_fuel": {
+    "en": "Add fuel",
+    "pt_BR": "Alimentar o fogo"
+  },
+  "act_barricade": {
+    "en": "Barricade",
+    "pt_BR": "Fazer barricada"
+  },
+  "act_change_tire": {
+    "en": "Change tire",
+    "pt_BR": "Trocar pneu"
+  },
+  "act_clear_dead_crop": {
+    "en": "Clear dead crop",
+    "pt_BR": "Limpar planta morta"
+  },
+  "act_clear_glass": {
+    "en": "Clear broken glass",
+    "pt_BR": "Tirar cacos de vidro"
+  },
+  "act_climb_fence": {
+    "en": "Climb fence",
+    "pt_BR": "Pular cerca"
+  },
+  "act_climb_window": {
+    "en": "Climb through window",
+    "pt_BR": "Pular janela"
+  },
+  "act_close_door": {
+    "en": "Close door",
+    "pt_BR": "Fechar porta"
+  },
+  "act_close_window": {
+    "en": "Close window",
+    "pt_BR": "Fechar janela"
+  },
+  "act_cook": {
+    "en": "Cook",
+    "pt_BR": "Cozinhar"
+  },
+  "act_craft": {
+    "en": "Craft",
+    "pt_BR": "Fabricar"
+  },
+  "act_dismantle": {
+    "en": "Dismantle",
+    "pt_BR": "Desmontar"
+  },
+  "act_drink": {
+    "en": "Drink",
+    "pt_BR": "Beber"
+  },
+  "act_drink_from": {
+    "en": "Drink water ({0})",
+    "pt_BR": "Beber água ({0})"
+  },
+  "act_eat": {
+    "en": "Eat: {0}",
+    "pt_BR": "Comer: {0}"
+  },
+  "act_enter_vehicle": {
+    "en": "Get in: {0}",
+    "pt_BR": "Entrar: {0}"
+  },
+  "act_fill_containers": {
+    "en": "Fill containers",
+    "pt_BR": "Encher recipientes"
+  },
+  "act_fill_fuel": {
+    "en": "Fill fuel can",
+    "pt_BR": "Encher galão"
+  },
+  "act_generator_off": {
+    "en": "Turn generator off",
+    "pt_BR": "Desligar gerador"
+  },
+  "act_generator_on": {
+    "en": "Turn generator on",
+    "pt_BR": "Ligar gerador"
+  },
+  "act_glovebox": {
+    "en": "Open glovebox",
+    "pt_BR": "Abrir porta-luvas"
+  },
+  "act_harvest": {
+    "en": "Harvest",
+    "pt_BR": "Colher"
+  },
+  "act_hotwire": {
+    "en": "Hotwire",
+    "pt_BR": "Fazer ligação direta"
+  },
+  "act_inspect": {
+    "en": "Inspect",
+    "pt_BR": "Examinar"
+  },
+  "act_inspect_crop": {
+    "en": "Inspect crop",
+    "pt_BR": "Examinar planta"
+  },
+  "act_inspect_vehicle": {
+    "en": "Inspect vehicle",
+    "pt_BR": "Examinar veículo"
+  },
+  "act_install_battery": {
+    "en": "Install battery",
+    "pt_BR": "Instalar bateria"
+  },
+  "act_kick_door": {
+    "en": "Kick door",
+    "pt_BR": "Chutar porta"
+  },
+  "act_light_fire": {
+    "en": "Light fire",
+    "pt_BR": "Acender fogueira"
+  },
+  "act_listen_radio": {
+    "en": "Listen to radio",
+    "pt_BR": "Ouvir rádio"
+  },
+  "act_loot_ground": {
+    "en": "Check the ground",
+    "pt_BR": "Ver o chão"
+  },
+  "act_open_door": {
+    "en": "Open door",
+    "pt_BR": "Abrir porta"
+  },
+  "act_open_window": {
+    "en": "Open window",
+    "pt_BR": "Abrir janela"
+  },
+  "act_place": {
+    "en": "Set up",
+    "pt_BR": "Montar"
+  },
+  "act_plant": {
+    "en": "Plant: {0}",
+    "pt_BR": "Plantar: {0}"
+  },
+  "act_pry_door": {
+    "en": "Pry door open",
+    "pt_BR": "Arrombar porta"
+  },
+  "act_put_out_fire": {
+    "en": "Put out fire",
+    "pt_BR": "Apagar fogueira"
+  },
+  "act_read": {
+    "en": "Read: {0}",
+    "pt_BR": "Ler: {0}"
+  },
+  "act_refuel_generator": {
+    "en": "Refuel generator",
+    "pt_BR": "Abastecer gerador"
+  },
+  "act_refuel_vehicle": {
+    "en": "Refuel vehicle",
+    "pt_BR": "Abastecer veículo"
+  },
+  "act_remove_barricade": {
+    "en": "Remove barricade",
+    "pt_BR": "Remover barricada"
+  },
+  "act_search": {
+    "en": "Search: {0}",
+    "pt_BR": "Vasculhar: {0}"
+  },
+  "act_search_corpse": {
+    "en": "Search body",
+    "pt_BR": "Revistar corpo"
+  },
+  "act_sleep": {
+    "en": "Sleep",
+    "pt_BR": "Dormir"
+  },
+  "act_smash_car_window": {
+    "en": "Smash car window",
+    "pt_BR": "Quebrar vidro do carro"
+  },
+  "act_smash_window": {
+    "en": "Smash window",
+    "pt_BR": "Quebrar janela"
+  },
+  "act_start_engine": {
+    "en": "Start engine",
+    "pt_BR": "Dar partida"
+  },
+  "act_take_pills": {
+    "en": "Take pill",
+    "pt_BR": "Tomar comprimido"
+  },
+  "act_treat": {
+    "en": "Treat: {0}",
+    "pt_BR": "Tratar: {0}"
+  },
+  "act_trunk": {
+    "en": "Open trunk",
+    "pt_BR": "Abrir porta-malas"
+  },
+  "act_try_door": {
+    "en": "Try the door",
+    "pt_BR": "Tentar abrir a porta"
+  },
+  "act_try_vehicle_door": {
+    "en": "Try the door",
+    "pt_BR": "Tentar abrir a porta"
+  },
+  "act_unlock_vehicle": {
+    "en": "Unlock: {0}",
+    "pt_BR": "Destrancar: {0}"
+  },
+  "act_wash": {
+    "en": "Wash up",
+    "pt_BR": "Lavar-se"
+  },
+  "act_watch_tv": {
+    "en": "Watch TV",
+    "pt_BR": "Ver TV"
+  },
+  "act_water_crop": {
+    "en": "Water crop",
+    "pt_BR": "Regar planta"
+  },
+  "act_wear": {
+    "en": "Put on: {0}",
+    "pt_BR": "Vestir: {0}"
+  },
+  "ctx_apply": {
+    "en": "Apply",
+    "pt_BR": "Aplicar"
+  },
+  "ctx_drink": {
+    "en": "Drink",
+    "pt_BR": "Beber"
+  },
+  "ctx_drop": {
+    "en": "Drop",
+    "pt_BR": "Largar no chão"
+  },
+  "ctx_eat": {
+    "en": "Eat",
+    "pt_BR": "Comer"
+  },
+  "ctx_eat_half": {
+    "en": "Eat half",
+    "pt_BR": "Comer metade"
+  },
+  "ctx_empty_fluid": {
+    "en": "Empty out",
+    "pt_BR": "Esvaziar"
+  },
+  "ctx_equip_primary": {
+    "en": "Equip (main hand)",
+    "pt_BR": "Empunhar (mão principal)"
+  },
+  "ctx_equip_secondary": {
+    "en": "Equip (off hand)",
+    "pt_BR": "Empunhar (outra mão)"
+  },
+  "ctx_hotbar": {
+    "en": "Assign to hotbar",
+    "pt_BR": "Pôr no atalho"
+  },
+  "ctx_hotbar_clear": {
+    "en": "Remove from hotbar",
+    "pt_BR": "Tirar do atalho"
+  },
+  "ctx_hotbar_slot": {
+    "en": "Slot {0}: {1}",
+    "pt_BR": "Atalho {0}: {1}"
+  },
+  "ctx_open_health": {
+    "en": "Open health",
+    "pt_BR": "Abrir saúde"
+  },
+  "ctx_place": {
+    "en": "Place",
+    "pt_BR": "Posicionar"
+  },
+  "ctx_put": {
+    "en": "Put in: {0}",
+    "pt_BR": "Pôr em: {0}"
+  },
+  "ctx_read": {
+    "en": "Read",
+    "pt_BR": "Ler"
+  },
+  "ctx_split": {
+    "en": "Split stack",
+    "pt_BR": "Dividir pilha"
+  },
+  "ctx_take": {
+    "en": "Take",
+    "pt_BR": "Pegar"
+  },
+  "ctx_take_one": {
+    "en": "Take one",
+    "pt_BR": "Pegar um"
+  },
+  "ctx_take_pill": {
+    "en": "Take pill",
+    "pt_BR": "Tomar comprimido"
+  },
+  "ctx_to_bag": {
+    "en": "Move to backpack",
+    "pt_BR": "Pôr na mochila"
+  },
+  "ctx_to_main": {
+    "en": "Move to inventory",
+    "pt_BR": "Pôr no inventário"
+  },
+  "ctx_unequip": {
+    "en": "Unequip",
+    "pt_BR": "Desequipar"
+  },
+  "ctx_unload": {
+    "en": "Unload",
+    "pt_BR": "Descarregar"
+  },
+  "ctx_use": {
+    "en": "Use",
+    "pt_BR": "Usar"
+  },
+  "ctx_wear": {
+    "en": "Wear",
+    "pt_BR": "Vestir"
+  },
+  "ev_alarm": {
+    "en": "An alarm is going off nearby.",
+    "pt_BR": "Um alarme disparou por perto."
+  },
+  "ev_gunshots": {
+    "en": "Gunshots in the distance.",
+    "pt_BR": "Tiros ao longe."
+  },
+  "ev_helicopter": {
+    "en": "A helicopter passes low. They follow the noise.",
+    "pt_BR": "Um helicóptero passa baixo. Eles vão atrás do barulho."
+  },
+  "ev_migration": {
+    "en": "A horde is moving nearby.",
+    "pt_BR": "Uma horda se move por perto."
+  },
+  "ev_scream": {
+    "en": "A scream, somewhere.",
+    "pt_BR": "Um grito, em algum lugar."
+  },
+  "msg_radio_day0": {
+    "en": "Radio: \"…stay indoors, doors locked. Civil Defense teams are on their way.\"",
+    "pt_BR": "Rádio: \"…permaneçam em casa, portas trancadas. Equipes da Defesa Civil estão a caminho.\""
+  },
+  "msg_radio_day1": {
+    "en": "Radio: \"…shelter at the municipal gym until six p.m. Bring ID and water.\"",
+    "pt_BR": "Rádio: \"…abrigo no ginásio municipal até as dezoito horas. Tragam documentos e água.\""
+  },
+  "msg_radio_day2": {
+    "en": "Radio: \"…the gym shelter is closed. Repeat: do not go to the gym.\"",
+    "pt_BR": "Rádio: \"…o abrigo do ginásio está fechado. Repito: não se dirijam ao ginásio.\""
+  },
+  "msg_radio_day3": {
+    "en": "Radio: an automated recording repeats evacuation orders to an empty town.",
+    "pt_BR": "Rádio: uma gravação automática repete instruções de evacuação para uma cidade vazia."
+  },
+  "msg_radio_day4": {
+    "en": "Radio: static on every frequency.",
+    "pt_BR": "Rádio: só chiado em todas as frequências."
+  },
+  "hud_bare_hands": {
+    "en": "Bare hands",
+    "pt_BR": "Mãos vazias"
+  },
+  "hud_date": {
+    "en": "{1} {0} · Day {2} · {3}",
+    "pt_BR": "{0} de {1} · Dia {2} · {3}"
+  },
+  "hud_endurance": {
+    "en": "Endurance",
+    "pt_BR": "Fôlego"
+  },
+  "hud_health": {
+    "en": "Health",
+    "pt_BR": "Saúde"
+  },
+  "hud_sleeping": {
+    "en": "Sleeping… {0}",
+    "pt_BR": "Dormindo… {0}"
+  },
+  "hud_power_on": {
+    "en": "Power: on",
+    "pt_BR": "Energia: ligada"
+  },
+  "hud_power_off": {
+    "en": "Power: cut",
+    "pt_BR": "Energia: cortada"
+  },
+  "hud_water_on": {
+    "en": "Water: running",
+    "pt_BR": "Água: ligada"
+  },
+  "hud_water_off": {
+    "en": "Water: cut",
+    "pt_BR": "Água: cortada"
+  },
+  "item.empty": {
+    "en": "Empty",
+    "pt_BR": "Vazio"
+  },
+  "item.rotten": {
+    "en": "Rotten",
+    "pt_BR": "Podre"
+  },
+  "item.stale": {
+    "en": "Stale",
+    "pt_BR": "Estragando"
+  },
+  "label_corpse": {
+    "en": "Body",
+    "pt_BR": "Corpo"
+  },
+  "label_glovebox": {
+    "en": "Glovebox",
+    "pt_BR": "Porta-luvas"
+  },
+  "label_trunk": {
+    "en": "Trunk",
+    "pt_BR": "Porta-malas"
+  },
+  "msg_arc_complete": {
+    "en": "Story pieced together: {0}.",
+    "pt_BR": "História reunida: {0}."
+  },
+  "msg_autosaved": {
+    "en": "Autosaved.",
+    "pt_BR": "Jogo salvo automaticamente."
+  },
+  "msg_battery_dead": {
+    "en": "The battery is dead.",
+    "pt_BR": "Sem bateria."
+  },
+  "msg_blocked": {
+    "en": "Something blocks the way.",
+    "pt_BR": "Algo bloqueia a passagem."
+  },
+  "msg_cant_equip": {
+    "en": "That doesn't go in that slot.",
+    "pt_BR": "Isso não vai nesse espaço."
+  },
+  "msg_cant_place": {
+    "en": "Can't place that here.",
+    "pt_BR": "Não dá para pôr aqui."
+  },
+  "msg_cant_sleep_danger": {
+    "en": "You can't sleep with them this close.",
+    "pt_BR": "Impossível dormir com eles tão perto."
+  },
+  "msg_cant_use": {
+    "en": "No way to use {0}.",
+    "pt_BR": "{0}: não há como usar."
+  },
+  "msg_car_alarm": {
+    "en": "The car alarm is going off.",
+    "pt_BR": "O alarme do carro disparou."
+  },
+  "msg_clothes_saved": {
+    "en": "Your clothing took the hit ({0}).",
+    "pt_BR": "A roupa segurou o golpe ({0})."
+  },
+  "msg_container_empty": {
+    "en": "There's nothing in it.",
+    "pt_BR": "Não há nada dentro."
+  },
+  "msg_container_full": {
+    "en": "No room left.",
+    "pt_BR": "Não cabe mais nada."
+  },
+  "msg_craft_failed": {
+    "en": "Materials ran short. Nothing was made.",
+    "pt_BR": "Faltou material. Nada foi feito."
+  },
+  "msg_crafted": {
+    "en": "Crafted: {0}.",
+    "pt_BR": "Fabricado: {0}."
+  },
+  "msg_crash_hurt": {
+    "en": "The impact throws you into the dash.",
+    "pt_BR": "O impacto te joga contra o painel."
+  },
+  "msg_crop_state": {
+    "en": "{0} · stage {1}/4 · water {2}% · health {3}%",
+    "pt_BR": "{0} · estágio {1}/4 · água {2}% · saúde {3}%"
+  },
+  "msg_cut_glass": {
+    "en": "You cut yourself on the glass.",
+    "pt_BR": "Você se corta no vidro."
+  },
+  "msg_door_kicked_open": {
+    "en": "The door gives way.",
+    "pt_BR": "A porta cede."
+  },
+  "msg_door_locked": {
+    "en": "It's locked.",
+    "pt_BR": "Trancada."
+  },
+  "msg_door_pried": {
+    "en": "The lock gives.",
+    "pt_BR": "A fechadura cede."
+  },
+  "msg_dragged_down": {
+    "en": "They drag you down.",
+    "pt_BR": "Eles te derrubam."
+  },
+  "msg_engine_failed_try_again": {
+    "en": "The engine sputters and dies. Try again.",
+    "pt_BR": "O motor engasga e morre. Tente de novo."
+  },
+  "msg_engine_wont_start": {
+    "en": "The engine won't turn over.",
+    "pt_BR": "O motor não pega."
+  },
+  "msg_filled": {
+    "en": "Containers filled.",
+    "pt_BR": "Recipientes cheios."
+  },
+  "msg_flashlight_dead": {
+    "en": "The flashlight dies. The battery is flat.",
+    "pt_BR": "A lanterna apagou. Sem bateria."
+  },
+  "msg_food_poison": {
+    "en": "Your stomach turns. Something was off.",
+    "pt_BR": "O estômago revira. Algo estava estragado."
+  },
+  "msg_fuel_filled": {
+    "en": "Fuel can filled.",
+    "pt_BR": "Galão cheio."
+  },
+  "msg_generator_fuel": {
+    "en": "Generator fuel: {0} L.",
+    "pt_BR": "Combustível no gerador: {0} L."
+  },
+  "msg_generator_no_fuel": {
+    "en": "The generator has no fuel.",
+    "pt_BR": "O gerador está sem combustível."
+  },
+  "msg_gun_broke": {
+    "en": "{0} has jammed for good.",
+    "pt_BR": "{0} emperrou de vez."
+  },
+  "msg_harvested": {
+    "en": "Harvested {1}× {0}.",
+    "pt_BR": "Colheu {1}× {0}."
+  },
+  "msg_hotbar_missing": {
+    "en": "You don't have {0}.",
+    "pt_BR": "Sem {0} com você."
+  },
+  "msg_in_vehicle": {
+    "en": "Behind the wheel. [Interact] to get out.",
+    "pt_BR": "No volante. [Interagir] para sair."
+  },
+  "msg_memory_found": {
+    "en": "A memory of Santa Aurora. It's in your journal.",
+    "pt_BR": "Uma memória de Santa Aurora. Está no caderno."
+  },
+  "msg_missing": {
+    "en": "Missing: {0}.",
+    "pt_BR": "Falta: {0}."
+  },
+  "msg_need_fuel_can": {
+    "en": "You need a fuel can.",
+    "pt_BR": "Você precisa de um galão."
+  },
+  "msg_need_key": {
+    "en": "No key, and you don't know how to hotwire it.",
+    "pt_BR": "Sem a chave, e você não sabe fazer ligação direta."
+  },
+  "msg_need_tool": {
+    "en": "You need: {0}.",
+    "pt_BR": "Precisa de: {0}."
+  },
+  "msg_no_ammo": {
+    "en": "Empty magazine.",
+    "pt_BR": "Pente vazio."
+  },
+  "msg_no_ammo_reload": {
+    "en": "No ammo to reload.",
+    "pt_BR": "Sem munição para recarregar."
+  },
+  "msg_no_flashlight": {
+    "en": "You have no flashlight.",
+    "pt_BR": "Você não tem lanterna."
+  },
+  "msg_no_water": {
+    "en": "There's no water.",
+    "pt_BR": "Não há água."
+  },
+  "msg_no_wound_to_treat": {
+    "en": "No wound this can treat.",
+    "pt_BR": "Nenhum ferimento que isso trate."
+  },
+  "msg_not_hungry": {
+    "en": "You're not hungry.",
+    "pt_BR": "Sem fome agora."
+  },
+  "msg_not_tired": {
+    "en": "You're not tired.",
+    "pt_BR": "Sem sono agora."
+  },
+  "msg_nothing_here": {
+    "en": "Nothing here.",
+    "pt_BR": "Nada aqui."
+  },
+  "msg_out_of_fuel": {
+    "en": "The tank runs dry. The engine dies.",
+    "pt_BR": "O tanque secou. O motor morre."
+  },
+  "msg_place_hint": {
+    "en": "[Attack] place · [Aim] cancel · [Reload] rotate",
+    "pt_BR": "[Atacar] posicionar · [Mirar] cancelar · [Recarregar] girar"
+  },
+  "msg_power_off": {
+    "en": "The power is gone. The town goes dark.",
+    "pt_BR": "A energia caiu. A cidade escureceu."
+  },
+  "msg_pry_failed": {
+    "en": "The lock holds.",
+    "pt_BR": "A fechadura resiste."
+  },
+  "msg_pump_no_power": {
+    "en": "Without power, the pump is dead.",
+    "pt_BR": "Sem energia, a bomba não funciona."
+  },
+  "msg_read_book": {
+    "en": "Finished reading. {0} now improves faster.",
+    "pt_BR": "Leitura concluída. {0} evolui mais rápido."
+  },
+  "msg_refueled": {
+    "en": "Added {0} L of fuel.",
+    "pt_BR": "Abasteceu {0} L."
+  },
+  "msg_save_failed": {
+    "en": "Save failed.",
+    "pt_BR": "Falha ao salvar o jogo."
+  },
+  "msg_saved": {
+    "en": "Game saved.",
+    "pt_BR": "Jogo salvo."
+  },
+  "msg_screenshot": {
+    "en": "Screenshot saved.",
+    "pt_BR": "Captura de tela salva."
+  },
+  "msg_seed_hint": {
+    "en": "Seeds go in a garden plot.",
+    "pt_BR": "Sementes vão num canteiro."
+  },
+  "msg_tainted_water": {
+    "en": "The water tasted wrong.",
+    "pt_BR": "A água tinha gosto ruim."
+  },
+  "msg_too_dark_read": {
+    "en": "Too dark to read.",
+    "pt_BR": "Escuro demais para ler."
+  },
+  "msg_too_heavy": {
+    "en": "Too heavy to carry.",
+    "pt_BR": "Peso demais para carregar."
+  },
+  "msg_treatment_failed": {
+    "en": "The treatment didn't take.",
+    "pt_BR": "O tratamento não funcionou."
+  },
+  "msg_tv_news": {
+    "en": "Breaking news: roads blocked, hospitals full. \"Stay indoors.\"",
+    "pt_BR": "Plantão: ruas bloqueadas, hospitais lotados. \"Fiquem em casa.\""
+  },
+  "msg_tv_static": {
+    "en": "Only static.",
+    "pt_BR": "Só chiado."
+  },
+  "msg_vehicle_locked": {
+    "en": "The door is locked.",
+    "pt_BR": "Porta trancada."
+  },
+  "msg_vehicle_state": {
+    "en": "Engine {0}% · Battery {1}% · Fuel {2} L · Body {3}% · Tires {4}%",
+    "pt_BR": "Motor {0}% · Bateria {1}% · Combustível {2} L · Lataria {3}% · Pneus {4}%"
+  },
+  "msg_water_off": {
+    "en": "The taps have run dry.",
+    "pt_BR": "As torneiras secaram."
+  },
+  "msg_weapon_broke": {
+    "en": "{0} broke.",
+    "pt_BR": "{0} quebrou."
+  },
+  "msg_welcome": {
+    "en": "{0}. Santa Aurora has fallen. No one is coming for you.",
+    "pt_BR": "{0}. Santa Aurora caiu. Ninguém virá buscar você."
+  },
+  "msg_woken": {
+    "en": "You wake to a noise. They're here.",
+    "pt_BR": "Você acorda com um barulho. Eles estão aqui."
+  },
+  "msg_you_died": {
+    "en": "You died.",
+    "pt_BR": "Você morreu."
+  },
+  "msg_generator_on": {
+    "en": "Generator running.",
+    "pt_BR": "Gerador ligado."
+  },
+  "msg_generator_off": {
+    "en": "Generator off.",
+    "pt_BR": "Gerador desligado."
+  },
+  "win_all": {
+    "en": "All",
+    "pt_BR": "Tudo"
+  },
+  "win_apply_item": {
+    "en": "Apply: {0} ({1})",
+    "pt_BR": "Aplicar: {0} ({1})"
+  },
+  "win_bag_inv": {
+    "en": "{0} · {1} / {2} kg",
+    "pt_BR": "{0} · {1} / {2} kg"
+  },
+  "win_battery": {
+    "en": "Battery: {0}%",
+    "pt_BR": "Bateria: {0}%"
+  },
+  "win_book_boost": {
+    "en": "(book read)",
+    "pt_BR": "(livro lido)"
+  },
+  "win_build_help": {
+    "en": "Press Place, then pick a spot. [Reload] rotates, [Aim] cancels.",
+    "pt_BR": "Clique em Posicionar e escolha o local. [Recarregar] gira, [Mirar] cancela."
+  },
+  "win_build_hp": {
+    "en": "Durability: {0}",
+    "pt_BR": "Resistência: {0}"
+  },
+  "win_build_pick": {
+    "en": "Pick something to build.",
+    "pt_BR": "Escolha algo para construir."
+  },
+  "win_build_place": {
+    "en": "Place",
+    "pt_BR": "Posicionar"
+  },
+  "win_carry": {
+    "en": "Load: {0} / {1} kg",
+    "pt_BR": "Carga: {0} / {1} kg"
+  },
+  "win_close": {
+    "en": "Close",
+    "pt_BR": "Fechar"
+  },
+  "win_cond_antibiotic": {
+    "en": "On antibiotics",
+    "pt_BR": "Sob antibiótico"
+  },
+  "win_cond_bleeding": {
+    "en": "Bleeding",
+    "pt_BR": "Sangrando"
+  },
+  "win_cond_fever": {
+    "en": "Fever",
+    "pt_BR": "Febre"
+  },
+  "win_cond_fracture": {
+    "en": "Fracture",
+    "pt_BR": "Fratura"
+  },
+  "win_cond_pain": {
+    "en": "Pain {0}",
+    "pt_BR": "Dor {0}"
+  },
+  "win_cond_painkiller": {
+    "en": "On painkillers",
+    "pt_BR": "Sob analgésico"
+  },
+  "win_cond_poison": {
+    "en": "Food poisoning",
+    "pt_BR": "Intoxicação alimentar"
+  },
+  "win_cond_sick": {
+    "en": "Sick",
+    "pt_BR": "Resfriado"
+  },
+  "win_cond_temp": {
+    "en": "{0} °C",
+    "pt_BR": "{0} °C"
+  },
+  "win_condition": {
+    "en": "Condition: {0}%",
+    "pt_BR": "Estado: {0}%"
+  },
+  "win_craft": {
+    "en": "Craft",
+    "pt_BR": "Fabricar"
+  },
+  "win_empty": {
+    "en": "(empty)",
+    "pt_BR": "(vazio)"
+  },
+  "win_encumbered": {
+    "en": "(overloaded)",
+    "pt_BR": "(sobrecarga)"
+  },
+  "win_food_stats": {
+    "en": "Satiety {0} · {1} kcal",
+    "pt_BR": "Sacia {0} · {1} kcal"
+  },
+  "win_ground": {
+    "en": "Ground",
+    "pt_BR": "Chão"
+  },
+  "win_gun_stats": {
+    "en": "Damage {0} · Range {1} · Mag {2}/{3} · {4}",
+    "pt_BR": "Dano {0} · Alcance {1} · Pente {2}/{3} · {4}"
+  },
+  "win_health_total": {
+    "en": "Overall health: {0}",
+    "pt_BR": "Saúde geral: {0}"
+  },
+  "win_inputs": {
+    "en": "Materials:",
+    "pt_BR": "Materiais:"
+  },
+  "win_inv_help": {
+    "en": "Right-click: options · Double-click: move · Drag between lists",
+    "pt_BR": "Clique direito: opções · Clique duplo: mover · Arraste entre as listas"
+  },
+  "win_main_inv": {
+    "en": "Inventory · {0} kg",
+    "pt_BR": "Inventário · {0} kg"
+  },
+  "win_map_help": {
+    "en": "Mouse wheel: zoom · Only what you have seen is shown",
+    "pt_BR": "Roda do mouse: zoom · Só aparece o que você já viu"
+  },
+  "win_melee_stats": {
+    "en": "Damage {0} · Reach {1} · Speed {2}",
+    "pt_BR": "Dano {0} · Alcance {1} · Velocidade {2}"
+  },
+  "win_memories_count": {
+    "en": "Memories found: {0} / {1}",
+    "pt_BR": "Memórias encontradas: {0} / {1}"
+  },
+  "win_memories_intro": {
+    "en": "Notes, letters, photos and recordings scattered across town tell what happened here. Whatever you find is kept in this journal.",
+    "pt_BR": "Bilhetes, cartas, fotos e gravações espalhados pela cidade contam o que houve aqui. O que você encontrar fica neste caderno."
+  },
+  "win_memory_pick": {
+    "en": "Pick a memory from the list.",
+    "pt_BR": "Escolha uma memória na lista."
+  },
+  "win_memory_unknown": {
+    "en": "— not yet found —",
+    "pt_BR": "— ainda não encontrada —"
+  },
+  "win_minutes": {
+    "en": "Time: {0} min",
+    "pt_BR": "Tempo: {0} min"
+  },
+  "win_no_recipes": {
+    "en": "No recipes available.",
+    "pt_BR": "Nenhuma receita disponível."
+  },
+  "win_no_treatment": {
+    "en": "You have nothing to treat this.",
+    "pt_BR": "Você não tem nada que trate esse ferimento."
+  },
+  "win_no_wounds": {
+    "en": "No wounds.",
+    "pt_BR": "Sem ferimentos."
+  },
+  "win_only_available": {
+    "en": "Craftable only",
+    "pt_BR": "Só o que dá para fazer"
+  },
+  "win_result": {
+    "en": "Makes: {0}",
+    "pt_BR": "Resultado: {0}"
+  },
+  "win_show_ground": {
+    "en": "Show ground",
+    "pt_BR": "Ver o chão"
+  },
+  "win_skill_req": {
+    "en": "{0} level {1}",
+    "pt_BR": "{0} nível {1}"
+  },
+  "win_station": {
+    "en": "Requires: {0}",
+    "pt_BR": "Requer: {0}"
+  },
+  "win_stats_line": {
+    "en": "{0} days · {1} kills · {2} km · {3} crafted · {4} built",
+    "pt_BR": "{0} dias · {1} abates · {2} km · {3} itens fabricados · {4} construções"
+  },
+  "win_take_all": {
+    "en": "Take all",
+    "pt_BR": "Pegar tudo"
+  },
+  "win_take_item": {
+    "en": "Take: {0} ({1})",
+    "pt_BR": "Tomar: {0} ({1})"
+  },
+  "win_tools": {
+    "en": "Tools: {0}",
+    "pt_BR": "Ferramentas: {0}"
+  },
+  "win_traits": {
+    "en": "Traits: {0}",
+    "pt_BR": "Características: {0}"
+  },
+  "win_treatments": {
+    "en": "Treatments:",
+    "pt_BR": "Tratamentos:"
+  },
+  "win_w_bandage_dirty": {
+    "en": "Dirty bandage",
+    "pt_BR": "Atadura suja"
+  },
+  "win_w_bandaged": {
+    "en": "Bandaged",
+    "pt_BR": "Com atadura"
+  },
+  "win_w_bleeding": {
+    "en": "Bleeding",
+    "pt_BR": "Sangramento"
+  },
+  "win_w_disinfected": {
+    "en": "Disinfected",
+    "pt_BR": "Antisséptico aplicado"
+  },
+  "win_w_embedded": {
+    "en": "Foreign object",
+    "pt_BR": "Corpo estranho"
+  },
+  "win_w_heal": {
+    "en": "Heals in ~{0} h",
+    "pt_BR": "Cura em ~{0} h"
+  },
+  "win_w_infected": {
+    "en": "Infected",
+    "pt_BR": "Infecção"
+  },
+  "win_w_splinted": {
+    "en": "Splinted",
+    "pt_BR": "Com tala"
+  },
+  "win_w_sutured": {
+    "en": "Stitched",
+    "pt_BR": "Com pontos"
+  },
+  "win_weight": {
+    "en": "Weight: {0} kg",
+    "pt_BR": "Peso: {0} kg"
+  },
+  "win_tab_memories": {
+    "en": "Memories",
+    "pt_BR": "Memórias"
+  },
+  "win_tab_stats": {
+    "en": "Statistics",
+    "pt_BR": "Estatísticas"
+  },
+  "win_inventory": {
+    "en": "Inventory",
+    "pt_BR": "Inventário"
+  },
+  "win_health": {
+    "en": "Health",
+    "pt_BR": "Saúde"
+  },
+  "win_skills": {
+    "en": "Skills",
+    "pt_BR": "Habilidades"
+  },
+  "win_map": {
+    "en": "Map",
+    "pt_BR": "Mapa"
+  },
+  "win_build": {
+    "en": "Build",
+    "pt_BR": "Construir"
+  },
+  "win_crafting": {
+    "en": "Crafting",
+    "pt_BR": "Fabricar"
+  },
+  "win_journal": {
+    "en": "Journal",
+    "pt_BR": "Caderno"
+  },
+  "win_sev_low": {
+    "en": "minor",
+    "pt_BR": "leve"
+  },
+  "win_sev_mid": {
+    "en": "moderate",
+    "pt_BR": "considerável"
+  },
+  "win_sev_high": {
+    "en": "severe",
+    "pt_BR": "grave"
+  },
+  "win_st_days": {
+    "en": "Days survived",
+    "pt_BR": "Dias sobrevividos"
+  },
+  "win_st_date": {
+    "en": "Date",
+    "pt_BR": "Data"
+  },
+  "win_st_kills": {
+    "en": "Kills",
+    "pt_BR": "Abates"
+  },
+  "win_st_distance": {
+    "en": "Distance travelled",
+    "pt_BR": "Distância percorrida"
+  },
+  "win_st_shots": {
+    "en": "Shots fired",
+    "pt_BR": "Disparos"
+  },
+  "win_st_crafted": {
+    "en": "Items crafted",
+    "pt_BR": "Itens fabricados"
+  },
+  "win_st_built": {
+    "en": "Structures built",
+    "pt_BR": "Construções"
+  },
+  "win_st_looted": {
+    "en": "Items looted",
+    "pt_BR": "Itens saqueados"
+  },
+  "win_st_slept": {
+    "en": "Hours slept",
+    "pt_BR": "Horas dormidas"
+  },
+  "win_st_memories": {
+    "en": "Memories found",
+    "pt_BR": "Memórias"
+  },
+  "win_st_mode": {
+    "en": "Mode",
+    "pt_BR": "Modo"
+  },
+  "tut_move": {
+    "en": "[{0}] to move. Stay off the main streets.",
+    "pt_BR": "[{0}] para andar. Fique longe das ruas principais."
+  },
+  "tut_interact": {
+    "en": "[{1}] interacts with what's in front of you: doors, furniture, bodies.",
+    "pt_BR": "[{1}] interage com o que está à frente: portas, móveis, corpos."
+  },
+  "tut_inventory": {
+    "en": "[{2}] opens the inventory. Right-click an item for options.",
+    "pt_BR": "[{2}] abre o inventário. Clique direito num item para ver as opções."
+  },
+  "tut_combat": {
+    "en": "Attack toward the cursor. [{3}] shoves anything that gets too close.",
+    "pt_BR": "Ataque na direção do cursor. [{3}] empurra quem chegar perto demais."
+  },
+  "tut_needs": {
+    "en": "Hunger, thirst and sleep wear you down. [{4}] shows your wounds. Treat them early.",
+    "pt_BR": "Fome, sede e sono pesam. [{4}] mostra seus ferimentos. Trate-os cedo."
+  },
+  "tut_stealth": {
+    "en": "[{5}] to sneak. They follow sound and light.",
+    "pt_BR": "[{5}] para andar agachado. Eles seguem o som e a luz."
+  },
+  "tut_build": {
+    "en": "[{6}] opens building. Barricades buy time, not safety.",
+    "pt_BR": "[{6}] abre a construção. Barricadas compram tempo, não segurança."
+  },
+  "tut_end": {
+    "en": "That's all. Last as long as you can.",
+    "pt_BR": "Isso é tudo. Dure o quanto puder."
+  },
+  "prop_armchair": {
+    "en": "Armchair",
+    "pt_BR": "Poltrona"
+  },
+  "prop_bathroom_sink": {
+    "en": "Bathroom sink",
+    "pt_BR": "Pia do banheiro"
+  },
+  "prop_bathtub": {
+    "en": "Bathtub",
+    "pt_BR": "Banheira"
+  },
+  "prop_bed_built": {
+    "en": "Makeshift bed",
+    "pt_BR": "Cama improvisada"
+  },
+  "prop_bed_double": {
+    "en": "Double bed",
+    "pt_BR": "Cama de casal"
+  },
+  "prop_bed_single": {
+    "en": "Single bed",
+    "pt_BR": "Cama de solteiro"
+  },
+  "prop_bench": {
+    "en": "Bench",
+    "pt_BR": "Banco"
+  },
+  "prop_bookshelf": {
+    "en": "Bookshelf",
+    "pt_BR": "Estante"
+  },
+  "prop_bus_stop": {
+    "en": "Bus stop",
+    "pt_BR": "Ponto de ônibus"
+  },
+  "prop_bush": {
+    "en": "Bush",
+    "pt_BR": "Arbusto"
+  },
+  "prop_campfire": {
+    "en": "Campfire",
+    "pt_BR": "Fogueira"
+  },
+  "prop_campfire_lit": {
+    "en": "Lit campfire",
+    "pt_BR": "Fogueira acesa"
+  },
+  "prop_car_lift": {
+    "en": "Car lift",
+    "pt_BR": "Elevador automotivo"
+  },
+  "prop_cardboard_box": {
+    "en": "Cardboard box",
+    "pt_BR": "Caixa de papelão"
+  },
+  "prop_cash_register": {
+    "en": "Cash register",
+    "pt_BR": "Caixa registradora"
+  },
+  "prop_chair": {
+    "en": "Chair",
+    "pt_BR": "Cadeira"
+  },
+  "prop_chair_built": {
+    "en": "Makeshift chair",
+    "pt_BR": "Cadeira improvisada"
+  },
+  "prop_checkout_counter": {
+    "en": "Checkout counter",
+    "pt_BR": "Balcão do caixa"
+  },
+  "prop_coat_rack": {
+    "en": "Coat rack",
+    "pt_BR": "Cabideiro"
+  },
+  "prop_crate_built": {
+    "en": "Makeshift crate",
+    "pt_BR": "Caixote improvisado"
+  },
+  "prop_crate_wood": {
+    "en": "Wooden crate",
+    "pt_BR": "Caixote de madeira"
+  },
+  "prop_crop_cabbage_0": {
+    "en": "Cabbage (sprout)",
+    "pt_BR": "Repolho (broto)"
+  },
+  "prop_crop_cabbage_1": {
+    "en": "Cabbage (growing)",
+    "pt_BR": "Repolho (crescendo)"
+  },
+  "prop_crop_cabbage_2": {
+    "en": "Cabbage (almost ready)",
+    "pt_BR": "Repolho (quase pronto)"
+  },
+  "prop_crop_cabbage_3": {
+    "en": "Cabbage (ready)",
+    "pt_BR": "Repolho (pronto)"
+  },
+  "prop_crop_carrot_0": {
+    "en": "Carrot (sprout)",
+    "pt_BR": "Cenoura (broto)"
+  },
+  "prop_crop_carrot_1": {
+    "en": "Carrot (growing)",
+    "pt_BR": "Cenoura (crescendo)"
+  },
+  "prop_crop_carrot_2": {
+    "en": "Carrot (almost ready)",
+    "pt_BR": "Cenoura (quase pronto)"
+  },
+  "prop_crop_carrot_3": {
+    "en": "Carrot (ready)",
+    "pt_BR": "Cenoura (pronto)"
+  },
+  "prop_crop_corn_0": {
+    "en": "Corn (sprout)",
+    "pt_BR": "Milho (broto)"
+  },
+  "prop_crop_corn_1": {
+    "en": "Corn (growing)",
+    "pt_BR": "Milho (crescendo)"
+  },
+  "prop_crop_corn_2": {
+    "en": "Corn (almost ready)",
+    "pt_BR": "Milho (quase pronto)"
+  },
+  "prop_crop_corn_3": {
+    "en": "Corn (ready)",
+    "pt_BR": "Milho (pronto)"
+  },
+  "prop_crop_potato_0": {
+    "en": "Potato (sprout)",
+    "pt_BR": "Batata (broto)"
+  },
+  "prop_crop_potato_1": {
+    "en": "Potato (growing)",
+    "pt_BR": "Batata (crescendo)"
+  },
+  "prop_crop_potato_2": {
+    "en": "Potato (almost ready)",
+    "pt_BR": "Batata (quase pronto)"
+  },
+  "prop_crop_potato_3": {
+    "en": "Potato (ready)",
+    "pt_BR": "Batata (pronto)"
+  },
+  "prop_crop_strawberry_0": {
+    "en": "Strawberry (sprout)",
+    "pt_BR": "Morango (broto)"
+  },
+  "prop_crop_strawberry_1": {
+    "en": "Strawberry (growing)",
+    "pt_BR": "Morango (crescendo)"
+  },
+  "prop_crop_strawberry_2": {
+    "en": "Strawberry (almost ready)",
+    "pt_BR": "Morango (quase pronto)"
+  },
+  "prop_crop_strawberry_3": {
+    "en": "Strawberry (ready)",
+    "pt_BR": "Morango (pronto)"
+  },
+  "prop_crop_tomato_0": {
+    "en": "Tomato (sprout)",
+    "pt_BR": "Tomate (broto)"
+  },
+  "prop_crop_tomato_1": {
+    "en": "Tomato (growing)",
+    "pt_BR": "Tomate (crescendo)"
+  },
+  "prop_crop_tomato_2": {
+    "en": "Tomato (almost ready)",
+    "pt_BR": "Tomate (quase pronto)"
+  },
+  "prop_crop_tomato_3": {
+    "en": "Tomato (ready)",
+    "pt_BR": "Tomate (pronto)"
+  },
+  "prop_cupboard": {
+    "en": "Cupboard",
+    "pt_BR": "Armário"
+  },
+  "prop_desk": {
+    "en": "Desk",
+    "pt_BR": "Escrivaninha"
+  },
+  "prop_dresser": {
+    "en": "Dresser",
+    "pt_BR": "Cômoda"
+  },
+  "prop_dumpster": {
+    "en": "Dumpster",
+    "pt_BR": "Caçamba de lixo"
+  },
+  "prop_farm_plot": {
+    "en": "Garden plot",
+    "pt_BR": "Canteiro"
+  },
+  "prop_filing_cabinet": {
+    "en": "Filing cabinet",
+    "pt_BR": "Arquivo de aço"
+  },
+  "prop_fire_hydrant": {
+    "en": "Fire hydrant",
+    "pt_BR": "Hidrante"
+  },
+  "prop_flowers": {
+    "en": "Flowers",
+    "pt_BR": "Flores"
+  },
+  "prop_freezer_chest": {
+    "en": "Chest freezer",
+    "pt_BR": "Freezer horizontal"
+  },
+  "prop_fridge": {
+    "en": "Fridge",
+    "pt_BR": "Geladeira"
+  },
+  "prop_fridge_display": {
+    "en": "Display fridge",
+    "pt_BR": "Geladeira expositora"
+  },
+  "prop_gas_pump": {
+    "en": "Fuel pump",
+    "pt_BR": "Bomba de combustível"
+  },
+  "prop_generator": {
+    "en": "Generator",
+    "pt_BR": "Gerador"
+  },
+  "prop_grass_tuft_0": {
+    "en": "Grass tuft",
+    "pt_BR": "Capim"
+  },
+  "prop_grass_tuft_1": {
+    "en": "Grass tuft",
+    "pt_BR": "Capim"
+  },
+  "prop_grass_tuft_2": {
+    "en": "Grass tuft",
+    "pt_BR": "Capim"
+  },
+  "prop_gun_rack": {
+    "en": "Gun rack",
+    "pt_BR": "Armeiro"
+  },
+  "prop_hay_bale": {
+    "en": "Hay bale",
+    "pt_BR": "Fardo de feno"
+  },
+  "prop_hedge": {
+    "en": "Hedge",
+    "pt_BR": "Cerca viva"
+  },
+  "prop_hospital_bed": {
+    "en": "Hospital bed",
+    "pt_BR": "Leito hospitalar"
+  },
+  "prop_jail_bed": {
+    "en": "Cell bunk",
+    "pt_BR": "Catre de cela"
+  },
+  "prop_kitchen_counter": {
+    "en": "Kitchen counter",
+    "pt_BR": "Bancada da cozinha"
+  },
+  "prop_kitchen_sink": {
+    "en": "Kitchen sink",
+    "pt_BR": "Pia da cozinha"
+  },
+  "prop_lamp_floor": {
+    "en": "Floor lamp",
+    "pt_BR": "Luminária de chão"
+  },
+  "prop_log_pile": {
+    "en": "Log pile",
+    "pt_BR": "Pilha de lenha"
+  },
+  "prop_mailbox": {
+    "en": "Mailbox",
+    "pt_BR": "Caixa de correio"
+  },
+  "prop_medical_cabinet": {
+    "en": "Medicine cabinet",
+    "pt_BR": "Armário de remédios"
+  },
+  "prop_metal_locker": {
+    "en": "Metal locker",
+    "pt_BR": "Armário de metal"
+  },
+  "prop_nightstand": {
+    "en": "Nightstand",
+    "pt_BR": "Criado-mudo"
+  },
+  "prop_office_desk": {
+    "en": "Office desk",
+    "pt_BR": "Mesa de escritório"
+  },
+  "prop_oil_barrel": {
+    "en": "Oil drum",
+    "pt_BR": "Tambor de óleo"
+  },
+  "prop_pallet": {
+    "en": "Pallet",
+    "pt_BR": "Palete"
+  },
+  "prop_picnic_table": {
+    "en": "Picnic table",
+    "pt_BR": "Mesa de piquenique"
+  },
+  "prop_plant_pot": {
+    "en": "Plant pot",
+    "pt_BR": "Vaso de planta"
+  },
+  "prop_rain_collector": {
+    "en": "Rain collector",
+    "pt_BR": "Coletor de chuva"
+  },
+  "prop_rock": {
+    "en": "Rock",
+    "pt_BR": "Pedra"
+  },
+  "prop_school_desk": {
+    "en": "School desk",
+    "pt_BR": "Carteira escolar"
+  },
+  "prop_shelf_metal": {
+    "en": "Metal shelf",
+    "pt_BR": "Prateleira de metal"
+  },
+  "prop_shelf_store": {
+    "en": "Store shelf",
+    "pt_BR": "Gôndola"
+  },
+  "prop_shelf_store_empty": {
+    "en": "Empty store shelf",
+    "pt_BR": "Gôndola vazia"
+  },
+  "prop_sofa": {
+    "en": "Sofa",
+    "pt_BR": "Sofá"
+  },
+  "prop_stove": {
+    "en": "Stove",
+    "pt_BR": "Fogão"
+  },
+  "prop_street_lamp": {
+    "en": "Street lamp",
+    "pt_BR": "Poste de luz"
+  },
+  "prop_table_built": {
+    "en": "Makeshift table",
+    "pt_BR": "Mesa improvisada"
+  },
+  "prop_table_wood": {
+    "en": "Wooden table",
+    "pt_BR": "Mesa de madeira"
+  },
+  "prop_teacher_desk": {
+    "en": "Teacher's desk",
+    "pt_BR": "Mesa do professor"
+  },
+  "prop_tire_stack": {
+    "en": "Tire stack",
+    "pt_BR": "Pilha de pneus"
+  },
+  "prop_toilet": {
+    "en": "Toilet",
+    "pt_BR": "Vaso sanitário"
+  },
+  "prop_toolbox_cabinet": {
+    "en": "Tool cabinet",
+    "pt_BR": "Gaveteiro de ferramentas"
+  },
+  "prop_traffic_cone": {
+    "en": "Traffic cone",
+    "pt_BR": "Cone de trânsito"
+  },
+  "prop_trap_snare": {
+    "en": "Snare trap",
+    "pt_BR": "Armadilha de laço"
+  },
+  "prop_trap_spike": {
+    "en": "Spike trap",
+    "pt_BR": "Armadilha de estacas"
+  },
+  "prop_trash_can": {
+    "en": "Trash can",
+    "pt_BR": "Lixeira"
+  },
+  "prop_tree_birch": {
+    "en": "Birch tree",
+    "pt_BR": "Bétula"
+  },
+  "prop_tree_dead": {
+    "en": "Dead tree",
+    "pt_BR": "Árvore morta"
+  },
+  "prop_tree_oak": {
+    "en": "Oak tree",
+    "pt_BR": "Carvalho"
+  },
+  "prop_tree_pine": {
+    "en": "Pine tree",
+    "pt_BR": "Pinheiro"
+  },
+  "prop_tv_stand": {
+    "en": "TV stand",
+    "pt_BR": "Rack da TV"
+  },
+  "prop_wardrobe": {
+    "en": "Wardrobe",
+    "pt_BR": "Guarda-roupa"
+  },
+  "prop_washing_machine": {
+    "en": "Washing machine",
+    "pt_BR": "Máquina de lavar"
+  },
+  "prop_well": {
+    "en": "Well",
+    "pt_BR": "Poço"
+  },
+  "prop_workbench": {
+    "en": "Workbench",
+    "pt_BR": "Bancada de trabalho"
+  },
+  "prop_workbench_built": {
+    "en": "Makeshift workbench",
+    "pt_BR": "Bancada improvisada"
+  },
+  "prop_generator_placed": {
+    "en": "Generator",
+    "pt_BR": "Gerador"
+  },
+  "part_head": {
+    "en": "Head",
+    "pt_BR": "Cabeça"
+  },
+  "part_neck": {
+    "en": "Neck",
+    "pt_BR": "Pescoço"
+  },
+  "part_torso": {
+    "en": "Torso",
+    "pt_BR": "Tórax"
+  },
+  "part_abdomen": {
+    "en": "Abdomen",
+    "pt_BR": "Abdome"
+  },
+  "part_arm_l": {
+    "en": "Left arm",
+    "pt_BR": "Braço esq."
+  },
+  "part_arm_r": {
+    "en": "Right arm",
+    "pt_BR": "Braço dir."
+  },
+  "part_hand_l": {
+    "en": "Left hand",
+    "pt_BR": "Mão esq."
+  },
+  "part_hand_r": {
+    "en": "Right hand",
+    "pt_BR": "Mão dir."
+  },
+  "part_leg_l": {
+    "en": "Left leg",
+    "pt_BR": "Perna esq."
+  },
+  "part_leg_r": {
+    "en": "Right leg",
+    "pt_BR": "Perna dir."
+  },
+  "part_foot_l": {
+    "en": "Left foot",
+    "pt_BR": "Pé esq."
+  },
+  "part_foot_r": {
+    "en": "Right foot",
+    "pt_BR": "Pé dir."
+  },
+  "wound_scratch": {
+    "en": "Scratch",
+    "pt_BR": "Arranhão"
+  },
+  "wound_laceration": {
+    "en": "Laceration",
+    "pt_BR": "Laceração"
+  },
+  "wound_bite": {
+    "en": "Bite",
+    "pt_BR": "Mordida"
+  },
+  "wound_deep": {
+    "en": "Deep wound",
+    "pt_BR": "Corte profundo"
+  },
+  "wound_fracture": {
+    "en": "Fracture",
+    "pt_BR": "Fratura"
+  },
+  "wound_burn": {
+    "en": "Burn",
+    "pt_BR": "Queimadura"
+  },
+  "wound_bullet": {
+    "en": "Gunshot wound",
+    "pt_BR": "Ferimento a bala"
+  },
+  "wound_glass": {
+    "en": "Glass cut",
+    "pt_BR": "Corte de vidro"
+  },
+  "msg_wound_scratch": {
+    "en": "Scratched — {0}.",
+    "pt_BR": "Arranhão — {0}."
+  },
+  "msg_wound_laceration": {
+    "en": "Torn open — {0}.",
+    "pt_BR": "Laceração — {0}."
+  },
+  "msg_wound_bite": {
+    "en": "Bitten — {0}.",
+    "pt_BR": "Mordida — {0}."
+  },
+  "status_hunger": {
+    "en": "Hungry",
+    "pt_BR": "Fome"
+  },
+  "status_hunger_desc": {
+    "en": "Your stomach aches. Eat something.",
+    "pt_BR": "O estômago reclama. Coma algo."
+  },
+  "status_thirst": {
+    "en": "Thirsty",
+    "pt_BR": "Sede"
+  },
+  "status_thirst_desc": {
+    "en": "Drink before your head starts to spin.",
+    "pt_BR": "Beba água antes que a cabeça comece a girar."
+  },
+  "status_tired": {
+    "en": "Tired",
+    "pt_BR": "Sono"
+  },
+  "status_tired_desc": {
+    "en": "Your eyes are heavy. Sleep somewhere safe.",
+    "pt_BR": "Os olhos pesam. Durma num lugar seguro."
+  },
+  "status_exhausted_endurance": {
+    "en": "Exhausted",
+    "pt_BR": "Exaustão"
+  },
+  "status_exhausted_endurance_desc": {
+    "en": "Out of breath. Rest before you fight or run.",
+    "pt_BR": "Sem fôlego. Pare antes de lutar ou correr."
+  },
+  "status_pain": {
+    "en": "Pain",
+    "pt_BR": "Dor"
+  },
+  "status_pain_desc": {
+    "en": "Slower moves, shaky aim. Painkillers help.",
+    "pt_BR": "Movimentos lentos, mira trêmula. Analgésicos ajudam."
+  },
+  "status_bleeding": {
+    "en": "Bleeding",
+    "pt_BR": "Sangramento"
+  },
+  "status_bleeding_desc": {
+    "en": "You are losing blood. Bandage it now.",
+    "pt_BR": "Você está perdendo sangue. Faça um curativo já."
+  },
+  "status_panic": {
+    "en": "Panic",
+    "pt_BR": "Pânico"
+  },
+  "status_panic_desc": {
+    "en": "Hands shake, vision narrows. Get away from them.",
+    "pt_BR": "Mãos tremem, a visão estreita. Afaste-se deles."
+  },
+  "status_stress": {
+    "en": "Stressed",
+    "pt_BR": "Estresse"
+  },
+  "status_stress_desc": {
+    "en": "Tension builds. Rest, read, eat something decent.",
+    "pt_BR": "A tensão se acumula. Descanse, leia, coma algo decente."
+  },
+  "status_bored": {
+    "en": "Bored",
+    "pt_BR": "Tédio"
+  },
+  "status_bored_desc": {
+    "en": "Nothing to occupy the mind. Read or listen to something.",
+    "pt_BR": "Nada para ocupar a mente. Leia ou ouça algo."
+  },
+  "status_unhappy": {
+    "en": "Unhappy",
+    "pt_BR": "Tristeza"
+  },
+  "status_unhappy_desc": {
+    "en": "The weight of it all. Small comforts help.",
+    "pt_BR": "O peso de tudo isso. Pequenos confortos ajudam."
+  },
+  "status_hygiene": {
+    "en": "Dirty",
+    "pt_BR": "Sujeira"
+  },
+  "status_hygiene_desc": {
+    "en": "Caked in blood and dirt. Wash when you can.",
+    "pt_BR": "Coberto de sangue e terra. Lave-se quando puder."
+  },
+  "status_wet": {
+    "en": "Wet",
+    "pt_BR": "Roupa molhada"
+  },
+  "status_wet_desc": {
+    "en": "Soaked through. You lose heat faster.",
+    "pt_BR": "Roupa encharcada. Você perde calor mais rápido."
+  },
+  "status_sick": {
+    "en": "Sick",
+    "pt_BR": "Mal-estar"
+  },
+  "status_sick_desc": {
+    "en": "Nausea and weakness. Rest and drink water.",
+    "pt_BR": "Náusea e fraqueza. Descanse e beba água."
+  },
+  "status_zombie_infection": {
+    "en": "Infected",
+    "pt_BR": "Infecção"
+  },
+  "status_zombie_infection_desc": {
+    "en": "A fever that won't break. Something is wrong in your blood.",
+    "pt_BR": "Febre que não cede. Algo está errado no seu sangue."
+  },
+  "status_fracture": {
+    "en": "Fracture",
+    "pt_BR": "Fratura"
+  },
+  "status_fracture_desc": {
+    "en": "Broken bone. Set it with a splint.",
+    "pt_BR": "Osso quebrado. Imobilize com uma tala."
+  },
+  "status_cold": {
+    "en": "Cold",
+    "pt_BR": "Frio"
+  },
+  "status_cold_desc": {
+    "en": "Your body is losing heat. Dress warmer or find a fire.",
+    "pt_BR": "O corpo perde calor. Agasalhe-se ou ache fogo."
+  },
+  "status_hot": {
+    "en": "Overheated",
+    "pt_BR": "Calor"
+  },
+  "status_hot_desc": {
+    "en": "Your body is overheating. Shed layers and drink.",
+    "pt_BR": "O corpo superaquece. Tire camadas e beba água."
+  },
+  "status_drunk": {
+    "en": "Drunk",
+    "pt_BR": "Embriaguez"
+  },
+  "status_drunk_desc": {
+    "en": "Slow reflexes, unsteady steps.",
+    "pt_BR": "Reflexos lentos, passos incertos."
+  },
+  "status_encumbered": {
+    "en": "Encumbered",
+    "pt_BR": "Sobrecarga"
+  },
+  "status_encumbered_desc": {
+    "en": "Carrying too much. You move slowly and tire fast.",
+    "pt_BR": "Peso demais. Você anda devagar e cansa rápido."
+  },
+  "status_injured": {
+    "en": "Injured",
+    "pt_BR": "Ferimentos"
+  },
+  "status_injured_desc": {
+    "en": "You have wounds to tend. Check your health.",
+    "pt_BR": "Há ferimentos para tratar. Veja a saúde."
+  },
+  "tag_axe": {
+    "en": "Axe",
+    "pt_BR": "Machado"
+  },
+  "tag_bait": {
+    "en": "Bait",
+    "pt_BR": "Isca"
+  },
+  "tag_blunt": {
+    "en": "Blunt object",
+    "pt_BR": "Objeto contundente"
+  },
+  "tag_can_opener": {
+    "en": "Can opener",
+    "pt_BR": "Abridor de latas"
+  },
+  "tag_container_water": {
+    "en": "Water container",
+    "pt_BR": "Recipiente para água"
+  },
+  "tag_cooking_pan": {
+    "en": "Frying pan",
+    "pt_BR": "Frigideira"
+  },
+  "tag_cooking_pot": {
+    "en": "Cooking pot",
+    "pt_BR": "Panela"
+  },
+  "tag_cotton": {
+    "en": "Cotton fabric",
+    "pt_BR": "Tecido de algodão"
+  },
+  "tag_denim": {
+    "en": "Denim",
+    "pt_BR": "Jeans"
+  },
+  "tag_dirty": {
+    "en": "Dirty item",
+    "pt_BR": "Item sujo"
+  },
+  "tag_firestarter": {
+    "en": "Fire starter",
+    "pt_BR": "Algo para fazer fogo"
+  },
+  "tag_fishing_rod": {
+    "en": "Fishing rod",
+    "pt_BR": "Vara de pesca"
+  },
+  "tag_fuel_source": {
+    "en": "Something to burn",
+    "pt_BR": "Algo que queime"
+  },
+  "tag_hammer": {
+    "en": "Hammer",
+    "pt_BR": "Martelo"
+  },
+  "tag_jack": {
+    "en": "Car jack",
+    "pt_BR": "Macaco"
+  },
+  "tag_knife": {
+    "en": "Knife",
+    "pt_BR": "Faca"
+  },
+  "tag_leather": {
+    "en": "Leather",
+    "pt_BR": "Couro"
+  },
+  "tag_light_source": {
+    "en": "Light source",
+    "pt_BR": "Fonte de luz"
+  },
+  "tag_lighter": {
+    "en": "Lighter",
+    "pt_BR": "Isqueiro"
+  },
+  "tag_lug_wrench": {
+    "en": "Lug wrench",
+    "pt_BR": "Chave de roda"
+  },
+  "tag_needle": {
+    "en": "Needle",
+    "pt_BR": "Agulha"
+  },
+  "tag_pen": {
+    "en": "Pen",
+    "pt_BR": "Caneta"
+  },
+  "tag_radio": {
+    "en": "Radio",
+    "pt_BR": "Rádio"
+  },
+  "tag_saw": {
+    "en": "Saw",
+    "pt_BR": "Serrote"
+  },
+  "tag_screwdriver": {
+    "en": "Screwdriver",
+    "pt_BR": "Chave de fenda"
+  },
+  "tag_sewing": {
+    "en": "Sewing supplies",
+    "pt_BR": "Material de costura"
+  },
+  "tag_sharp": {
+    "en": "Something sharp",
+    "pt_BR": "Algo afiado"
+  },
+  "tag_shovel": {
+    "en": "Shovel",
+    "pt_BR": "Pá"
+  },
+  "tag_sterile": {
+    "en": "Something sterile",
+    "pt_BR": "Algo estéril"
+  },
+  "tag_tinned": {
+    "en": "Canned food",
+    "pt_BR": "Comida enlatada"
+  },
+  "tag_wrench": {
+    "en": "Wrench",
+    "pt_BR": "Chave inglesa"
+  },
+  "station_fire": {
+    "en": "Fire",
+    "pt_BR": "Fogo"
+  },
+  "station_stove": {
+    "en": "Stove",
+    "pt_BR": "Fogão"
+  },
+  "station_workbench": {
+    "en": "Workbench",
+    "pt_BR": "Bancada"
+  },
+  "weather_clear": {
+    "en": "Clear",
+    "pt_BR": "Céu limpo"
+  },
+  "weather_cloudy": {
+    "en": "Cloudy",
+    "pt_BR": "Nublado"
+  },
+  "weather_rain": {
+    "en": "Rain",
+    "pt_BR": "Chuva"
+  },
+  "weather_storm": {
+    "en": "Storm",
+    "pt_BR": "Tempestade"
+  },
+  "weather_fog": {
+    "en": "Fog",
+    "pt_BR": "Neblina"
+  },
+  "season_summer": {
+    "en": "Summer",
+    "pt_BR": "Verão"
+  },
+  "season_autumn": {
+    "en": "Autumn",
+    "pt_BR": "Outono"
+  },
+  "season_winter": {
+    "en": "Winter",
+    "pt_BR": "Inverno"
+  },
+  "season_spring": {
+    "en": "Spring",
+    "pt_BR": "Primavera"
+  },
+  "month_1": {
+    "en": "January",
+    "pt_BR": "janeiro"
+  },
+  "month_2": {
+    "en": "February",
+    "pt_BR": "fevereiro"
+  },
+  "month_3": {
+    "en": "March",
+    "pt_BR": "março"
+  },
+  "month_4": {
+    "en": "April",
+    "pt_BR": "abril"
+  },
+  "month_5": {
+    "en": "May",
+    "pt_BR": "maio"
+  },
+  "month_6": {
+    "en": "June",
+    "pt_BR": "junho"
+  },
+  "month_7": {
+    "en": "July",
+    "pt_BR": "julho"
+  },
+  "month_8": {
+    "en": "August",
+    "pt_BR": "agosto"
+  },
+  "month_9": {
+    "en": "September",
+    "pt_BR": "setembro"
+  },
+  "month_10": {
+    "en": "October",
+    "pt_BR": "outubro"
+  },
+  "month_11": {
+    "en": "November",
+    "pt_BR": "novembro"
+  },
+  "month_12": {
+    "en": "December",
+    "pt_BR": "dezembro"
+  },
+  "slot_primary": {
+    "en": "Main hand",
+    "pt_BR": "Mão principal"
+  },
+  "slot_secondary": {
+    "en": "Off hand",
+    "pt_BR": "Outra mão"
+  },
+  "slot_back": {
+    "en": "Back",
+    "pt_BR": "Costas"
+  },
+  "slot_head": {
+    "en": "Head",
+    "pt_BR": "Cabeça"
+  },
+  "slot_torso": {
+    "en": "Torso",
+    "pt_BR": "Tronco"
+  },
+  "slot_torso_outer": {
+    "en": "Outerwear",
+    "pt_BR": "Agasalho"
+  },
+  "slot_legs": {
+    "en": "Legs",
+    "pt_BR": "Pernas"
+  },
+  "slot_feet": {
+    "en": "Feet",
+    "pt_BR": "Pés"
+  },
+  "slot_hands": {
+    "en": "Hands",
+    "pt_BR": "Mãos"
+  },
+  "rcat_cooking": {
+    "en": "Cooking",
+    "pt_BR": "Culinária"
+  },
+  "rcat_electrical": {
+    "en": "Electrical",
+    "pt_BR": "Elétrica"
+  },
+  "rcat_farming": {
+    "en": "Farming",
+    "pt_BR": "Cultivo"
+  },
+  "rcat_fishing": {
+    "en": "Fishing",
+    "pt_BR": "Pesca"
+  },
+  "rcat_materials": {
+    "en": "Materials",
+    "pt_BR": "Materiais"
+  },
+  "rcat_mechanics": {
+    "en": "Mechanics",
+    "pt_BR": "Mecânica"
+  },
+  "rcat_medical": {
+    "en": "Medical",
+    "pt_BR": "Medicina"
+  },
+  "rcat_survival": {
+    "en": "Survival",
+    "pt_BR": "Sobrevivência"
+  },
+  "rcat_weapons": {
+    "en": "Weapons",
+    "pt_BR": "Armas"
+  },
+  "bcat_defense": {
+    "en": "Defense",
+    "pt_BR": "Defesa"
+  },
+  "bcat_storage": {
+    "en": "Storage",
+    "pt_BR": "Armazenamento"
+  },
+  "bcat_farming": {
+    "en": "Farming",
+    "pt_BR": "Cultivo"
+  },
+  "bcat_survival": {
+    "en": "Survival",
+    "pt_BR": "Sobrevivência"
+  },
+  "bcat_structure": {
+    "en": "Structure",
+    "pt_BR": "Estrutura"
+  },
+  "bcat_furniture": {
+    "en": "Furniture",
+    "pt_BR": "Móveis"
+  },
+  "mem_type_radio": {
+    "en": "Radio recording",
+    "pt_BR": "Gravação de rádio"
+  },
+  "mem_type_letter": {
+    "en": "Letter",
+    "pt_BR": "Carta"
+  },
+  "mem_type_diary": {
+    "en": "Diary page",
+    "pt_BR": "Página de diário"
+  },
+  "mem_type_photo": {
+    "en": "Photograph",
+    "pt_BR": "Fotografia"
+  },
+  "mem_type_note": {
+    "en": "Note",
+    "pt_BR": "Bilhete"
+  },
+  "mem_type_document": {
+    "en": "Document",
+    "pt_BR": "Documento"
+  },
+  "vehicle_sedan_red": {
+    "en": "Red sedan",
+    "pt_BR": "Sedã vermelho"
+  },
+  "vehicle_sedan_blue": {
+    "en": "Blue sedan",
+    "pt_BR": "Sedã azul"
+  },
+  "vehicle_sedan_white": {
+    "en": "White sedan",
+    "pt_BR": "Sedã branco"
+  },
+  "vehicle_sedan_black": {
+    "en": "Black sedan",
+    "pt_BR": "Sedã preto"
+  },
+  "vehicle_pickup_green": {
+    "en": "Green pickup",
+    "pt_BR": "Picape verde"
+  },
+  "vehicle_pickup_gray": {
+    "en": "Gray pickup",
+    "pt_BR": "Picape cinza"
+  },
+  "vehicle_van_white": {
+    "en": "White van",
+    "pt_BR": "Van branca"
+  },
+  "vehicle_police": {
+    "en": "Police car",
+    "pt_BR": "Viatura da polícia"
+  },
+  "vehicle_wreck_burnt": {
+    "en": "Burnt-out wreck",
+    "pt_BR": "Carcaça queimada"
+  },
+  "fluid.water": {
+    "en": "Water",
+    "pt_BR": "Água"
+  },
+  "fluid.tainted_water": {
+    "en": "Tainted water",
+    "pt_BR": "Água contaminada"
+  },
+  "fluid.gasoline": {
+    "en": "Gasoline",
+    "pt_BR": "Gasolina"
+  },
+  "act_douse": {
+    "en": "Douse fire",
+    "pt_BR": "Apagar o fogo"
+  },
+  "act_douse_need_water": {
+    "en": "Douse fire (no water)",
+    "pt_BR": "Apagar o fogo (sem água)"
+  },
+  "act_fish": {
+    "en": "Fish",
+    "pt_BR": "Pescar"
+  },
+  "act_fish_need_rod": {
+    "en": "Fish (no rod)",
+    "pt_BR": "Pescar (sem vara)"
+  },
+  "act_fishing": {
+    "en": "Fish",
+    "pt_BR": "Pescar"
+  },
+  "act_throw": {
+    "en": "Throw",
+    "pt_BR": "Arremessar"
+  },
+  "ev_fire": {
+    "en": "Smoke on the horizon. Something is burning.",
+    "pt_BR": "Fumaça no horizonte. Algo está queimando."
+  },
+  "msg_burning": {
+    "en": "The fire burns you.",
+    "pt_BR": "O fogo te queima."
+  },
+  "msg_fire_out": {
+    "en": "The fire is out.",
+    "pt_BR": "O fogo apagou."
+  },
+  "msg_fish_caught": {
+    "en": "Caught: {0}.",
+    "pt_BR": "Pescou: {0}."
+  },
+  "msg_fish_none": {
+    "en": "Nothing bites.",
+    "pt_BR": "Nada mordeu a isca."
+  },
+  "msg_need_rod": {
+    "en": "You need a fishing rod.",
+    "pt_BR": "Você precisa de uma vara de pesca."
+  },
+  "msg_need_water_fire": {
+    "en": "You need water to put out the fire.",
+    "pt_BR": "Precisa de água para apagar o fogo."
+  },
+  "msg_rod_broke": {
+    "en": "The fishing rod snapped.",
+    "pt_BR": "A vara de pesca quebrou."
+  }
+}

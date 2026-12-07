@@ -1,0 +1,91 @@
+# DEAD CITY – ÚLTIMO SOBREVIVENTE
+
+Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
+**Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
+fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
+
+Versão atual: **0.1.0** (primeira versão jogável, não é release comercial).
+
+## Como rodar
+
+1. Instale o Godot **4.7.2** (versão padrão, não a .NET).
+2. Abra `project.godot` na raiz do repositório.
+3. Aperte **F5**. A cena inicial é `src/scenes/boot.tscn`.
+
+Pela linha de comando:
+
+```bash
+godot --path .
+```
+
+Para gerar o `.exe` do Windows, veja [build.md](build.md).
+
+## O que está jogável
+
+- **Mapa e exploração:** mapa de 192×192 tiles com 28 prédios. Há casas,
+  supermercado, farmácia, clínica, delegacia, escola, oficina, posto,
+  restaurante, armazéns, prédio de apartamentos e celeiro. Em volta ficam
+  fazenda, mata, rio e lago.
+- **Interiores:** paredes ficam transparentes quando o jogador está atrás delas
+  e o telhado some quando você entra.
+- **Zumbis:**
+  - Cerca de 520 por partida.
+  - Usam visão e audição, andam em hordas e migram.
+  - Batem em portas, alguns rastejam, e a velocidade depende do modo.
+- **Combate:**
+  - Corpo a corpo e armas de fogo, com munição, recarga e ruído.
+  - Empurrão, esquiva e coquetel molotov.
+- **Inventário:**
+  - Arrastar e soltar, com peso e contêineres.
+  - Durabilidade, hotbar de 9 slots, roupas e mochila.
+  - Itens no chão. O loot muda conforme o tipo do prédio.
+- **Sobrevivência:**
+  - Fome, sede, cansaço, sono, tédio, estresse, temperatura e molhado.
+  - A comida estraga.
+  - Luz e água caem nas primeiras semanas.
+- **Saúde:** dano por parte do corpo. Os ferimentos são arranhão, laceração,
+  mordida, corte de vidro, queimadura e fratura. Há infecção, curativos,
+  desinfetante, tala e remédios.
+- **Atividades:** construção, crafting (68 receitas), agricultura, pesca,
+  cozinha, gerador, coleta de chuva e armadilhas.
+- **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
+- **Fogo:** espalha por paredes de madeira, é apagado por chuva e água, e
+  deixa cinzas.
+- **Personagem:** 10 profissões e 48 traços. As habilidades sobem com a
+  prática e com livros.
+- **Ambiente e eventos:**
+  - Calendário, estações, clima (chuva, tempestade, neblina) e ciclo dia/noite.
+  - Eventos aleatórios: alarmes, incêndios, hordas e helicóptero.
+- **Modos:** Sobrevivente, Apocalipse, Construtor e Sandbox, com morte
+  permanente. A tela final mostra as estatísticas e o recorde.
+- **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
+  contêineres. A versão 0.1.0 traz 3 arcos (veja as limitações).
+- **Interface e opções:**
+  - Menus, configurações (vídeo, áudio, controles remapeáveis, idioma) e
+    tutorial.
+  - Conquistas locais, créditos e idiomas PT-BR e EN.
+
+O que **não** está pronto ou não foi testado está listado em
+[roadmap-limitations.md](roadmap-limitations.md). Leia antes de considerar
+qualquer item acima "pronto para a Steam".
+
+## Documentos
+
+| Documento | Conteúdo |
+|---|---|
+| [controls.md](controls.md) | Controles padrão |
+| [architecture.md](architecture.md) | Estrutura do código e dos dados |
+| [build.md](build.md) | Testes, export Windows e verificação |
+| [steam-integration.md](steam-integration.md) | Estado real da integração Steam |
+| [roadmap-limitations.md](roadmap-limitations.md) | Limitações conhecidas e próximos passos |
+| [CHANGELOG.md](CHANGELOG.md) | Histórico de versões do jogo |
+| [data-schema.md](data-schema.md) | Formato dos arquivos JSON de dados |
+| [asset-contract.md](asset-contract.md) | Formato dos sprites e atlas |
+| [../../design/game-brief.md](../../design/game-brief.md) | Visão do jogo |
+
+## Originalidade
+
+O jogo é inspirado no gênero de sobrevivência zumbi isométrica. Mapa,
+personagens, sprites, sons, código, interface e história foram criados para
+este projeto. Os sprites e sons são gerados por scripts em
+`tools/asset-pipeline/`. Não há conteúdo copiado de outro jogo.

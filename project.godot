@@ -1,0 +1,66 @@
+; Engine configuration file.
+; DEAD CITY – ÚLTIMO SOBREVIVENTE
+
+config_version=5
+
+[application]
+
+config/name="DEAD CITY – ÚLTIMO SOBREVIVENTE"
+config/description="Isometric zombie survival. Survive as long as you can in the abandoned town of Santa Aurora."
+config/version="0.1.0"
+run/main_scene="res://src/scenes/boot.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="DeadCity"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.02, 0.02, 0.025, 1)
+boot_splash/show_image=false
+config/icon="res://assets/sprites/ui/icon.png"
+
+[autoload]
+
+Events="*res://src/autoload/events.gd"
+Data="*res://src/autoload/data.gd"
+Settings="*res://src/autoload/settings.gd"
+Platform="*res://src/autoload/platform.gd"
+Audio="*res://src/autoload/audio.gd"
+SaveManager="*res://src/autoload/save_manager.gd"
+Router="*res://src/autoload/router.gd"
+
+[debug]
+
+gdscript/warnings/unused_parameter=0
+gdscript/warnings/unused_variable=1
+gdscript/warnings/integer_division=0
+gdscript/warnings/narrowing_conversion=0
+gdscript/warnings/unused_signal=0
+gdscript/warnings/return_value_discarded=0
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/min_width=1024
+window/size/min_height=600
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/vsync/vsync_mode=1
+
+[gui]
+
+common/snap_controls_to_pixels=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
+2d/snap/snap_2d_vertices_to_pixel=false

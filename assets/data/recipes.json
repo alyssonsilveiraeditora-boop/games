@@ -1,0 +1,2419 @@
+{
+  "recipes": [
+    {
+      "id": "rip_clothing",
+      "name": {
+        "en": "Rip Into Rags",
+        "pt_BR": "Rasgar em Trapos"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "tag": "cotton",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "medicine": 0
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "rag",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "medicine": 2
+      }
+    },
+    {
+      "id": "make_bandages",
+      "name": {
+        "en": "Cut Bandages from a Sheet",
+        "pt_BR": "Fazer Ataduras com Lençol"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "bed_sheet",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp",
+        "cooking_pot"
+      ],
+      "skills": {
+        "medicine": 1
+      },
+      "station": "fire",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "bandage",
+          "count": 4
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "medicine": 4
+      }
+    },
+    {
+      "id": "sterilise_bandage",
+      "name": {
+        "en": "Sterilise Bandages",
+        "pt_BR": "Esterilizar Ataduras"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "bandage",
+          "count": 2
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "medicine": 1
+      },
+      "station": "fire",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "sterile_bandage",
+          "count": 2
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "medicine": 3
+      }
+    },
+    {
+      "id": "boil_rags",
+      "name": {
+        "en": "Boil Dirty Rags",
+        "pt_BR": "Ferver Panos Sujos"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "rag_dirty",
+          "count": 3
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "medicine": 0
+      },
+      "station": "fire",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "rag",
+          "count": 3
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "medicine": 1
+      }
+    },
+    {
+      "id": "splint_plank",
+      "name": {
+        "en": "Make Splints from a Plank",
+        "pt_BR": "Fazer Talas com Tábua"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "plank",
+          "count": 1
+        },
+        {
+          "id": "rag",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "saw"
+      ],
+      "skills": {
+        "medicine": 1
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "splint",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "medicine": 3,
+        "carpentry": 1
+      }
+    },
+    {
+      "id": "splint_branch",
+      "name": {
+        "en": "Make a Branch Splint",
+        "pt_BR": "Fazer Tala com Galho"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 2
+        },
+        {
+          "id": "rag",
+          "count": 2
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "medicine": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "splint",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "medicine": 2
+      }
+    },
+    {
+      "id": "improvised_suture",
+      "name": {
+        "en": "Prepare a Suture Kit",
+        "pt_BR": "Preparar Kit de Sutura"
+      },
+      "category": "medical",
+      "inputs": [
+        {
+          "id": "sewing_needle",
+          "count": 1
+        },
+        {
+          "id": "thread",
+          "count": 2
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "medicine": 2
+      },
+      "station": "fire",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "suture_kit",
+          "count": 1
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "medicine": 5
+      }
+    },
+    {
+      "id": "spear_crafted",
+      "name": {
+        "en": "Carve a Spear",
+        "pt_BR": "Talhar uma Lança"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "spear_crafted",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 2
+      }
+    },
+    {
+      "id": "spear_knife",
+      "name": {
+        "en": "Tape a Knife to a Spear",
+        "pt_BR": "Prender Faca na Lança"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "spear_crafted",
+          "count": 1
+        },
+        {
+          "id": "kitchen_knife",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "carpentry": 1
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "spear_knife",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 2
+      }
+    },
+    {
+      "id": "plank_with_nails",
+      "name": {
+        "en": "Nail a Plank",
+        "pt_BR": "Pregar uma Tábua"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "plank",
+          "count": 1
+        },
+        {
+          "id": "nails",
+          "count": 6
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "plank_with_nails",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 2
+      }
+    },
+    {
+      "id": "stone_axe",
+      "name": {
+        "en": "Make a Stone Axe",
+        "pt_BR": "Fazer Machado de Pedra"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        },
+        {
+          "id": "stone",
+          "count": 1
+        },
+        {
+          "id": "twine",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 1
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "stone_axe",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 4
+      }
+    },
+    {
+      "id": "wooden_club",
+      "name": {
+        "en": "Whittle a Club",
+        "pt_BR": "Desbastar um Porrete"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "wooden_club",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 1
+      }
+    },
+    {
+      "id": "molotov",
+      "name": {
+        "en": "Make Molotov Cocktails",
+        "pt_BR": "Fazer Coquetéis Molotov"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "empty_glass_bottle",
+          "count": 2
+        },
+        {
+          "id": "rag",
+          "count": 2
+        },
+        {
+          "id": "gasoline_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 1
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "molotov",
+          "count": 2
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 2
+      }
+    },
+    {
+      "id": "cut_leather_strips",
+      "name": {
+        "en": "Cut Leather Strips",
+        "pt_BR": "Cortar Tiras de Couro"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "tag": "leather",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "leather_strips",
+          "count": 6
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "saw_logs",
+      "name": {
+        "en": "Saw Log into Planks",
+        "pt_BR": "Serrar Tora em Tábuas"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "log",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "saw"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "plank",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "carpentry": 3
+      }
+    },
+    {
+      "id": "split_firewood",
+      "name": {
+        "en": "Split Firewood",
+        "pt_BR": "Rachar Lenha"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "log",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "axe"
+      ],
+      "skills": {
+        "strength": 0
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "firewood",
+          "count": 4
+        }
+      ],
+      "xp": {
+        "strength": 2
+      }
+    },
+    {
+      "id": "sheet_rope",
+      "name": {
+        "en": "Knot a Sheet Rope",
+        "pt_BR": "Amarrar Corda de Lençóis"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "bed_sheet",
+          "count": 2
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "sheet_rope",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "braid_rope",
+      "name": {
+        "en": "Braid Twine into Rope",
+        "pt_BR": "Trançar Barbante em Corda"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "twine",
+          "count": 4
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 1
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "rope",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 2
+      }
+    },
+    {
+      "id": "flatten_cans",
+      "name": {
+        "en": "Flatten Cans into Scrap",
+        "pt_BR": "Amassar Latas em Sucata"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "empty_can",
+          "count": 6
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "mechanics": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "scrap_metal",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 1
+      }
+    },
+    {
+      "id": "campfire_kit",
+      "name": {
+        "en": "Gather a Campfire Kit",
+        "pt_BR": "Montar Kit de Fogueira"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "stone",
+          "count": 6
+        },
+        {
+          "id": "branch",
+          "count": 4
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "campfire_kit",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 2
+      }
+    },
+    {
+      "id": "trap_kit",
+      "name": {
+        "en": "Build a Snare Trap",
+        "pt_BR": "Montar Armadilha de Laço"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "plank",
+          "count": 2
+        },
+        {
+          "id": "nails",
+          "count": 6
+        },
+        {
+          "id": "wire",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "survival": 1
+      },
+      "station": "",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "trap_kit",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 4,
+        "carpentry": 1
+      }
+    },
+    {
+      "id": "rain_barrel_kit",
+      "name": {
+        "en": "Build a Rain Collector",
+        "pt_BR": "Montar Coletor de Chuva"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "plank",
+          "count": 4
+        },
+        {
+          "id": "nails",
+          "count": 10
+        },
+        {
+          "id": "tarp",
+          "count": 1
+        },
+        {
+          "id": "bucket",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "carpentry": 2
+      },
+      "station": "",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "rain_barrel_kit",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 4,
+        "survival": 2
+      }
+    },
+    {
+      "id": "tin_can_alarm",
+      "name": {
+        "en": "String a Tin Can Alarm",
+        "pt_BR": "Montar Alarme de Latas"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "empty_can",
+          "count": 4
+        },
+        {
+          "id": "twine",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "tin_can_alarm",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "jar_lantern",
+      "name": {
+        "en": "Make a Jar Lantern",
+        "pt_BR": "Fazer Lamparina de Pote"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "empty_jar",
+          "count": 1
+        },
+        {
+          "id": "candle",
+          "count": 1
+        },
+        {
+          "id": "wire",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "jar_lantern",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "torch_improvised",
+      "name": {
+        "en": "Wrap a Torch",
+        "pt_BR": "Enrolar uma Tocha"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        },
+        {
+          "id": "rag",
+          "count": 2
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "torch_improvised",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "boil_water",
+      "name": {
+        "en": "Boil Water",
+        "pt_BR": "Ferver Água"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "water_bottle_tainted",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "survival": 0
+      },
+      "station": "fire",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "purify_water_tablets",
+      "name": {
+        "en": "Treat Water with Tablets",
+        "pt_BR": "Tratar Água com Pastilhas"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "water_bottle_tainted",
+          "count": 1
+        },
+        {
+          "id": "purification_tablets",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "make_charcoal",
+      "name": {
+        "en": "Make Charcoal",
+        "pt_BR": "Fazer Carvão"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "firewood",
+          "count": 4
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 1
+      },
+      "station": "fire",
+      "minutes": 240,
+      "outputs": [
+        {
+          "id": "charcoal",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 3
+      }
+    },
+    {
+      "id": "charque",
+      "name": {
+        "en": "Salt and Dry Meat",
+        "pt_BR": "Salgar e Secar Carne"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "raw_meat",
+          "count": 2
+        },
+        {
+          "id": "salt",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "",
+      "minutes": 90,
+      "outputs": [
+        {
+          "id": "charque",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "cooking": 4,
+        "survival": 2
+      }
+    },
+    {
+      "id": "heat_canned_soup",
+      "name": {
+        "en": "Heat Canned Soup",
+        "pt_BR": "Esquentar Sopa em Lata"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "canned_soup",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "can_opener",
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "cooked_soup",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 1
+      }
+    },
+    {
+      "id": "vegetable_soup",
+      "name": {
+        "en": "Vegetable Soup",
+        "pt_BR": "Sopa de Legumes"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "potato",
+          "count": 1
+        },
+        {
+          "id": "carrot",
+          "count": 1
+        },
+        {
+          "id": "onion",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "stove",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "cooked_soup",
+          "count": 3
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 4
+      }
+    },
+    {
+      "id": "beef_stew",
+      "name": {
+        "en": "Beef and Potato Stew",
+        "pt_BR": "Ensopado de Carne com Batata"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_meat",
+          "count": 1
+        },
+        {
+          "id": "potato",
+          "count": 2
+        },
+        {
+          "id": "carrot",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "stew",
+          "count": 4
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 6
+      }
+    },
+    {
+      "id": "chicken_stew",
+      "name": {
+        "en": "Chicken Stew",
+        "pt_BR": "Ensopado de Frango"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_chicken",
+          "count": 1
+        },
+        {
+          "id": "potato",
+          "count": 1
+        },
+        {
+          "id": "onion",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 50,
+      "outputs": [
+        {
+          "id": "stew",
+          "count": 3
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "fish_stew",
+      "name": {
+        "en": "Fish Stew (Moqueca)",
+        "pt_BR": "Moqueca de Peixe"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_fish",
+          "count": 1
+        },
+        {
+          "id": "tomato",
+          "count": 2
+        },
+        {
+          "id": "onion",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "fish_stew",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "cook_meat",
+      "name": {
+        "en": "Cook Beef",
+        "pt_BR": "Cozinhar Carne"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_meat",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "cooked_meat",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "cook_chicken",
+      "name": {
+        "en": "Cook Chicken",
+        "pt_BR": "Cozinhar Frango"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_chicken",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "cooked_chicken",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "cook_fish",
+      "name": {
+        "en": "Cook Fish",
+        "pt_BR": "Assar Peixe"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "raw_fish",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "cooked_fish",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "grill_small_fish",
+      "name": {
+        "en": "Grill Small Fish",
+        "pt_BR": "Assar Lambaris"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "small_fish",
+          "count": 4
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "cooked_fish",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "fry_egg",
+      "name": {
+        "en": "Fry an Egg",
+        "pt_BR": "Fritar um Ovo"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "egg",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "fried_egg",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 1
+      }
+    },
+    {
+      "id": "roast_potatoes",
+      "name": {
+        "en": "Roast Potatoes",
+        "pt_BR": "Assar Batatas"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "potato",
+          "count": 2
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "baked_potato",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "cook_rice",
+      "name": {
+        "en": "Cook Rice",
+        "pt_BR": "Cozinhar Arroz"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "rice",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "cooked_rice",
+          "count": 6
+        },
+        {
+          "id": "empty_bottle",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 3
+      }
+    },
+    {
+      "id": "cook_pasta",
+      "name": {
+        "en": "Boil Pasta",
+        "pt_BR": "Cozinhar Macarrão"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "pasta",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "cooked_pasta",
+          "count": 4
+        },
+        {
+          "id": "empty_bottle",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "cook_beans",
+      "name": {
+        "en": "Cook Beans",
+        "pt_BR": "Cozinhar Feijão"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "dried_beans",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 3
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "stove",
+      "minutes": 150,
+      "outputs": [
+        {
+          "id": "cooked_beans",
+          "count": 8
+        },
+        {
+          "id": "empty_bottle",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "rice_and_beans",
+      "name": {
+        "en": "Rice and Beans",
+        "pt_BR": "Arroz com Feijão"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "cooked_rice",
+          "count": 1
+        },
+        {
+          "id": "cooked_beans",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "rice_and_beans",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 1
+      }
+    },
+    {
+      "id": "flatbread",
+      "name": {
+        "en": "Pan Flatbread",
+        "pt_BR": "Pão de Frigideira"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "flour",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "fire",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "flatbread",
+          "count": 8
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 4
+      }
+    },
+    {
+      "id": "berry_jam",
+      "name": {
+        "en": "Wild Berry Jam",
+        "pt_BR": "Geleia de Frutinhas"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "berries",
+          "count": 4
+        },
+        {
+          "id": "sugar",
+          "count": 1
+        },
+        {
+          "id": "empty_jar",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "jar_preserves",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "strawberry_jam",
+      "name": {
+        "en": "Strawberry Jam",
+        "pt_BR": "Geleia de Morango"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "strawberry",
+          "count": 4
+        },
+        {
+          "id": "sugar",
+          "count": 1
+        },
+        {
+          "id": "empty_jar",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "jar_preserves",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "pickled_vegetables",
+      "name": {
+        "en": "Pickled Vegetables",
+        "pt_BR": "Conserva de Legumes"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "carrot",
+          "count": 2
+        },
+        {
+          "id": "cabbage",
+          "count": 1
+        },
+        {
+          "id": "salt",
+          "count": 1
+        },
+        {
+          "id": "empty_jar",
+          "count": 2
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "jar_preserves",
+          "count": 2
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 5
+      }
+    },
+    {
+      "id": "makeshift_fishing_rod",
+      "name": {
+        "en": "Rig a Fishing Rod",
+        "pt_BR": "Montar Vara de Pescar"
+      },
+      "category": "fishing",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        },
+        {
+          "id": "fishing_line",
+          "count": 1
+        },
+        {
+          "id": "fish_hook",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "fishing": 0
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "makeshift_fishing_rod",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "fishing": 3
+      }
+    },
+    {
+      "id": "bent_nail_hooks",
+      "name": {
+        "en": "Bend Nails into Hooks",
+        "pt_BR": "Entortar Pregos em Anzóis"
+      },
+      "category": "fishing",
+      "inputs": [
+        {
+          "id": "nails",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "fishing": 1
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "fish_hook",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "fishing": 2
+      }
+    },
+    {
+      "id": "fishing_line_from_thread",
+      "name": {
+        "en": "Twist Fishing Line",
+        "pt_BR": "Torcer Linha de Pesca"
+      },
+      "category": "fishing",
+      "inputs": [
+        {
+          "id": "thread",
+          "count": 3
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "fishing": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "fishing_line",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "fishing": 1
+      }
+    },
+    {
+      "id": "bait_dough",
+      "name": {
+        "en": "Knead Bait Dough",
+        "pt_BR": "Amassar Isca de Massa"
+      },
+      "category": "fishing",
+      "inputs": [
+        {
+          "id": "flour",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "fishing": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "bait_dough",
+          "count": 10
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "fishing": 1
+      }
+    },
+    {
+      "id": "cut_fish_bait",
+      "name": {
+        "en": "Cut Fish Bait",
+        "pt_BR": "Cortar Isca de Peixe"
+      },
+      "category": "fishing",
+      "inputs": [
+        {
+          "id": "small_fish",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "fishing": 0
+      },
+      "station": "",
+      "minutes": 3,
+      "outputs": [
+        {
+          "id": "fish_bait",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "fishing": 1
+      }
+    },
+    {
+      "id": "save_tomato_seeds",
+      "name": {
+        "en": "Save Tomato Seeds",
+        "pt_BR": "Guardar Sementes de Tomate"
+      },
+      "category": "farming",
+      "inputs": [
+        {
+          "id": "tomato",
+          "count": 3
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "farming": 1
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "seeds_tomato",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "farming": 3
+      }
+    },
+    {
+      "id": "cut_seed_potatoes",
+      "name": {
+        "en": "Cut Seed Potatoes",
+        "pt_BR": "Cortar Batata-Semente"
+      },
+      "category": "farming",
+      "inputs": [
+        {
+          "id": "potato",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "farming": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "seeds_potato",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "farming": 2
+      }
+    },
+    {
+      "id": "save_corn_seeds",
+      "name": {
+        "en": "Save Corn Seeds",
+        "pt_BR": "Guardar Sementes de Milho"
+      },
+      "category": "farming",
+      "inputs": [
+        {
+          "id": "corn",
+          "count": 2
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "farming": 1
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "seeds_corn",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "farming": 2
+      }
+    },
+    {
+      "id": "save_strawberry_seeds",
+      "name": {
+        "en": "Save Strawberry Seeds",
+        "pt_BR": "Guardar Sementes de Morango"
+      },
+      "category": "farming",
+      "inputs": [
+        {
+          "id": "strawberry",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "farming": 2
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "seeds_strawberry",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "farming": 3
+      }
+    },
+    {
+      "id": "makeshift_watering_can",
+      "name": {
+        "en": "Punch a Watering Can",
+        "pt_BR": "Furar um Regador"
+      },
+      "category": "farming",
+      "inputs": [
+        {
+          "id": "plastic_jug",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "farming": 0
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "watering_can",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "farming": 1
+      }
+    },
+    {
+      "id": "noise_maker",
+      "name": {
+        "en": "Rig a Noise Maker",
+        "pt_BR": "Montar Distração Barulhenta"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "alarm_clock",
+          "count": 1
+        },
+        {
+          "id": "battery",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 1
+      },
+      "station": "",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "noise_maker",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "electrical": 4
+      }
+    },
+    {
+      "id": "dismantle_radio",
+      "name": {
+        "en": "Dismantle Radio",
+        "pt_BR": "Desmontar Rádio"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "radio_portable",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "electronic_scrap",
+          "count": 3
+        },
+        {
+          "id": "copper_wire",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "electrical": 2
+      }
+    },
+    {
+      "id": "dismantle_walkie_talkie",
+      "name": {
+        "en": "Dismantle Walkie-Talkie",
+        "pt_BR": "Desmontar Rádio Comunicador"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "walkie_talkie",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "electronic_scrap",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "electrical": 2
+      }
+    },
+    {
+      "id": "dismantle_alarm_clock",
+      "name": {
+        "en": "Dismantle Alarm Clock",
+        "pt_BR": "Desmontar Despertador"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "alarm_clock",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 0
+      },
+      "station": "",
+      "minutes": 5,
+      "outputs": [
+        {
+          "id": "electronic_scrap",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "electrical": 1
+      }
+    },
+    {
+      "id": "makeshift_radio",
+      "name": {
+        "en": "Assemble a Radio",
+        "pt_BR": "Montar um Rádio"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "electronic_scrap",
+          "count": 4
+        },
+        {
+          "id": "copper_wire",
+          "count": 2
+        },
+        {
+          "id": "battery",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 3
+      },
+      "station": "workbench",
+      "minutes": 90,
+      "outputs": [
+        {
+          "id": "radio_portable",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "electrical": 8
+      }
+    },
+    {
+      "id": "makeshift_flashlight",
+      "name": {
+        "en": "Assemble a Flashlight",
+        "pt_BR": "Montar uma Lanterna"
+      },
+      "category": "electrical",
+      "inputs": [
+        {
+          "id": "electronic_scrap",
+          "count": 1
+        },
+        {
+          "id": "battery",
+          "count": 2
+        },
+        {
+          "id": "empty_can",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "screwdriver"
+      ],
+      "skills": {
+        "electrical": 2
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "flashlight",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "electrical": 4
+      }
+    },
+    {
+      "id": "decant_fuel",
+      "name": {
+        "en": "Decant Fuel into Bottles",
+        "pt_BR": "Passar Gasolina para Garrafas"
+      },
+      "category": "mechanics",
+      "inputs": [
+        {
+          "id": "fuel_can",
+          "count": 1
+        },
+        {
+          "id": "empty_bottle",
+          "count": 6
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "mechanics": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "gasoline_bottle",
+          "count": 6
+        },
+        {
+          "id": "fuel_can_empty",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 1
+      }
+    },
+    {
+      "id": "metal_sheet_from_scrap",
+      "name": {
+        "en": "Hammer Scrap into Sheet",
+        "pt_BR": "Martelar Sucata em Chapa"
+      },
+      "category": "mechanics",
+      "inputs": [
+        {
+          "id": "scrap_metal",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "mechanics": 1
+      },
+      "station": "workbench",
+      "minutes": 45,
+      "outputs": [
+        {
+          "id": "metal_sheet",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 4
+      }
+    },
+    {
+      "id": "scrap_armor_vest",
+      "name": {
+        "en": "Make a Scrap Metal Vest",
+        "pt_BR": "Fazer Colete de Sucata"
+      },
+      "category": "mechanics",
+      "inputs": [
+        {
+          "id": "metal_sheet",
+          "count": 2
+        },
+        {
+          "id": "leather_strips",
+          "count": 4
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "hammer",
+        "sharp"
+      ],
+      "skills": {
+        "mechanics": 2
+      },
+      "station": "workbench",
+      "minutes": 120,
+      "outputs": [
+        {
+          "id": "scrap_armor_vest",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 8
+      }
+    },
+    {
+      "id": "assemble_generator_parts",
+      "name": {
+        "en": "Assemble Generator Parts",
+        "pt_BR": "Montar Peças de Gerador"
+      },
+      "category": "mechanics",
+      "inputs": [
+        {
+          "id": "scrap_metal",
+          "count": 3
+        },
+        {
+          "id": "copper_wire",
+          "count": 2
+        },
+        {
+          "id": "electronic_scrap",
+          "count": 3
+        },
+        {
+          "id": "screws",
+          "count": 8
+        }
+      ],
+      "tools": [
+        "wrench",
+        "screwdriver"
+      ],
+      "skills": {
+        "mechanics": 3,
+        "electrical": 2
+      },
+      "station": "workbench",
+      "minutes": 180,
+      "outputs": [
+        {
+          "id": "generator_parts",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 8,
+        "electrical": 4
+      }
+    }
+  ]
+}

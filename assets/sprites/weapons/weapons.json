@@ -1,0 +1,116 @@
+{
+ "bat": {
+  "grip": [
+   6,
+   4
+  ]
+ },
+ "axe": {
+  "grip": [
+   4,
+   7
+  ]
+ },
+ "hammer": {
+  "grip": [
+   3,
+   5
+  ]
+ },
+ "crowbar": {
+  "grip": [
+   7,
+   5
+  ]
+ },
+ "knife": {
+  "grip": [
+   3,
+   3
+  ]
+ },
+ "machete": {
+  "grip": [
+   3,
+   4
+  ]
+ },
+ "shovel": {
+  "grip": [
+   3,
+   6
+  ]
+ },
+ "pipe": {
+  "grip": [
+   4,
+   4
+  ]
+ },
+ "spear": {
+  "grip": [
+   20,
+   4
+  ]
+ },
+ "plank_nails": {
+  "grip": [
+   4,
+   6
+  ]
+ },
+ "frying_pan": {
+  "grip": [
+   3,
+   6
+  ]
+ },
+ "golf_club": {
+  "grip": [
+   4,
+   3
+  ]
+ },
+ "wrench": {
+  "grip": [
+   7,
+   5
+  ]
+ },
+ "pistol": {
+  "grip": [
+   3,
+   5
+  ]
+ },
+ "revolver": {
+  "grip": [
+   2,
+   5
+  ]
+ },
+ "shotgun": {
+  "grip": [
+   13,
+   5
+  ]
+ },
+ "rifle": {
+  "grip": [
+   12,
+   6
+  ]
+ },
+ "hunting_rifle": {
+  "grip": [
+   15,
+   7
+  ]
+ },
+ "flashlight": {
+  "grip": [
+   3,
+   4
+  ]
+ }
+}

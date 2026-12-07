@@ -1,0 +1,349 @@
+class_name Survivor
+extends RefCounted
+## Data model of the player character: profile (name, appearance, profession,
+## traits), needs, body, skills, inventory, equipment and hotbar. Pure data +
+## rules, no nodes — fully serialisable and unit-testable.
+##
+## Usage:
+## [codeblock]
+## var s := Survivor.new(rng)
+## s.create({"name": "Ana", "profession": "doctor", "traits": ["athletic"]})
+## s.main.add(Items.make("bandage", 2))
+## s.equip_item(bat_item)
+## [/codeblock]
+
+const EQUIP_SLOTS := ["primary", "secondary", "back", "head", "torso", "torso_outer", "legs", "feet", "hands"]
+
+var rng: RandomNumberGenerator
+var profile: Dictionary = {"name": "", "profession": "unemployed", "traits": [], "appearance": {}}
+var survival := Survival.new()
+var body: BodyHealth
+var skills := Skills.new()
+var main := Inventory.new([], 20.0)
+## slot -> item dictionary (empty dictionary when free)
+var equip: Dictionary = {}
+## 9 hotbar entries: item ids or "".
+var hotbar: Array = ["", "", "", "", "", "", "", "", ""]
+## Merged trait/profession effects (see traits.json effect keys).
+var effects: Dictionary = {}
+var known_recipes: Array = []
+## Run statistics for the end screen.
+var stats: Dictionary = {"kills": 0, "distance": 0.0, "built": 0, "crafted": 0, "memories": 0,
+	"items_looted": 0, "shots": 0, "hours_slept": 0.0}
+
+
+func _init(r: RandomNumberGenerator = null) -> void:
+	rng = r if r else RandomNumberGenerator.new()
+	body = BodyHealth.new(rng)
+	for s in EQUIP_SLOTS:
+		equip[s] = {}
+
+
+## Builds a fresh character from creation options:
+## {name, profession, traits: [ids], appearance: {...}}.
+func create(opts: Dictionary) -> void:
+	profile = {
+		"name": str(opts.get("name", "Sobrevivente")),
+		"profession": str(opts.get("profession", "unemployed")),
+		"traits": opts.get("traits", []),
+		"appearance": opts.get("appearance", Appearance.to_save(Appearance.default_survivor())),
+	}
+	effects = {}
+	var prof: Dictionary = Data.professions_by_id.get(profile["profession"], {})
+	for sk in prof.get("skills", {}).keys():
+		skills.set_level(sk, int(prof["skills"][sk]))
+	for sk in prof.get("xp_mult", {}).keys():
+		skills.mult[sk] = float(prof["xp_mult"][sk])
+	var all_traits: Array = (profile["traits"] as Array).duplicate()
+	for t in prof.get("traits", []):
+		if not t in all_traits:
+			all_traits.append(t)
+	profile["traits"] = all_traits
+	for tid in all_traits:
+		var t: Dictionary = Data.traits_by_id.get(tid, {})
+		for k in t.get("effects", {}).keys():
+			var v := float(t["effects"][k])
+			if k == "carry_capacity":
+				effects[k] = float(effects.get(k, 0.0)) + v
+			else:
+				effects[k] = float(effects.get(k, 1.0)) * v
+	_apply_effects()
+	# Starting kit: profession items + basic clothes.
+	for id in prof.get("items", []):
+		if Data.items.has(id):
+			main.add(Items.make(id))
+	for id in ["tshirt", "jeans", "sneakers"]:
+		if Data.items.has(id):
+			equip_item(Items.make(id))
+	for id in ["water_bottle", "chips"]:
+		if Data.items.has(id):
+			main.add(Items.make(id))
+
+
+func _apply_effects() -> void:
+	var rate_keys := ["hunger_rate", "thirst_rate", "fatigue_rate", "endurance_regen", "endurance_cost",
+		"panic_rate", "stress_rate", "boredom_rate", "sleep_need", "cold_resist", "heat_resist", "weight_gain"]
+	for k in rate_keys:
+		if effects.has(k):
+			survival.rates[k] = effects[k]
+	body.healing_rate = float(effects.get("healing_rate", 1.0))
+	body.wound_infection_mult = float(effects.get("wound_infection", 1.0))
+	skills.global_mult = float(effects.get("xp_all", 1.0))
+	for sk in Skills.IDS:
+		if effects.has("xp_" + sk):
+			skills.mult[sk] = float(skills.mult.get(sk, 1.0)) * float(effects["xp_" + sk])
+
+
+## Trait effect multiplier (1.0 when absent).
+func fx(key: String) -> float:
+	return float(effects.get(key, 1.0))
+
+
+# --- Carrying --------------------------------------------------------------
+
+## Comfortable carry limit in kg.
+func carry_limit() -> float:
+	return 12.0 + skills.level("strength") * 1.5 + float(effects.get("carry_capacity", 0.0))
+
+
+## Equipped bag inventory or null.
+func bag() -> Inventory:
+	var b: Dictionary = equip["back"]
+	if b.is_empty() or not b.has("inv"):
+		return null
+	var cap := float(Data.item(str(b["id"])).get("bag", {}).get("capacity", 10.0))
+	return Inventory.new(b["inv"], cap)
+
+
+## All inventories the player can use directly (main, then bag).
+func inventories() -> Array:
+	var out: Array = [main]
+	var b := bag()
+	if b:
+		out.append(b)
+	return out
+
+
+func carried_weight() -> float:
+	var w := main.total_weight()
+	var b: Dictionary = equip["back"]
+	if not b.is_empty():
+		w += Items.weight(b)
+	for s in EQUIP_SLOTS:
+		if s == "back":
+			continue
+		var it: Dictionary = equip[s]
+		if not it.is_empty():
+			w += Items.weight(it) * (0.5 if Items.wear_slot(str(it["id"])) != "" else 1.0)
+	return w
+
+
+## Carried weight / carry limit (>1 means encumbered).
+func encumbrance() -> float:
+	return carried_weight() / maxf(carry_limit(), 1.0)
+
+
+# --- Items -----------------------------------------------------------------
+
+## Finds a usable item with [param tag] in inventories or hands.
+func find_tag(tag: String) -> Dictionary:
+	for slot in ["primary", "secondary"]:
+		var it: Dictionary = equip[slot]
+		if not it.is_empty() and Data.item_has_tag(str(it["id"]), tag):
+			return it
+	for inv in inventories():
+		var f: Dictionary = (inv as Inventory).find_tag(tag)
+		if not f.is_empty():
+			return f
+	return {}
+
+
+func has_tag(tag: String) -> bool:
+	return not find_tag(tag).is_empty()
+
+
+func count_item(id: String) -> int:
+	var n := 0
+	for inv in inventories():
+		n += (inv as Inventory).count_of(id)
+	return n
+
+
+func count_tag(tag: String) -> int:
+	var n := 0
+	for inv in inventories():
+		n += (inv as Inventory).count_tag(tag)
+	return n
+
+
+## Consumes [param count] of [param id] across inventories. Returns removed count.
+func consume(id: String, count: int) -> int:
+	var left := count
+	for inv in inventories():
+		left -= (inv as Inventory).take(id, left)
+		if left <= 0:
+			break
+	return count - left
+
+
+func consume_tag(tag: String, count: int) -> int:
+	var left := count
+	for inv in inventories():
+		left -= (inv as Inventory).take_tag(tag, left)
+		if left <= 0:
+			break
+	return count - left
+
+
+## Removes an exact item instance from wherever it is (inventories or equipment).
+func remove_instance(it: Dictionary) -> bool:
+	for s in EQUIP_SLOTS:
+		if is_same(equip[s], it):
+			equip[s] = {}
+			return true
+	for inv in inventories():
+		if (inv as Inventory).remove(it):
+			return true
+	return false
+
+
+## Picks up an item into the main inventory or bag. Returns false if too heavy.
+func give(it: Dictionary) -> bool:
+	var w := Items.weight(it)
+	if main.total_weight() + w <= carry_limit() * 1.5:
+		main.add(it)
+		return true
+	var b := bag()
+	if b and b.can_fit(it):
+		b.add(it)
+		return true
+	return false
+
+
+# --- Equipment -------------------------------------------------------------
+
+## Equips an item (removing it from inventories first). Previously equipped
+## item in that slot goes back to the main inventory.
+func equip_item(it: Dictionary, slot: String = "") -> bool:
+	var id := str(it.get("id", ""))
+	var def := Data.item(id)
+	if def.is_empty():
+		return false
+	if slot == "":
+		slot = Items.wear_slot(id)
+		if slot == "":
+			slot = "primary"
+	remove_instance(it)
+	var prev: Dictionary = equip[slot]
+	if not prev.is_empty():
+		main.add(prev)
+	equip[slot] = it
+	var two_handed := bool(def.get("melee", def.get("firearm", {})).get("two_handed", false))
+	if slot == "primary" and two_handed and not (equip["secondary"] as Dictionary).is_empty():
+		main.add(equip["secondary"])
+		equip["secondary"] = {}
+	return true
+
+
+func unequip(slot: String) -> void:
+	var it: Dictionary = equip.get(slot, {})
+	if it.is_empty():
+		return
+	equip[slot] = {}
+	main.add(it)
+
+
+## Definition block of the weapon in the primary hand ({} when bare-handed).
+func weapon_def() -> Dictionary:
+	var it: Dictionary = equip["primary"]
+	if it.is_empty():
+		return {}
+	return Data.item(str(it["id"]))
+
+
+func is_firearm_equipped() -> bool:
+	return weapon_def().has("firearm")
+
+
+## Total insulation 0-1 from clothing.
+func insulation() -> float:
+	var t := 0.0
+	for s in ["head", "torso", "torso_outer", "legs", "feet", "hands"]:
+		var it: Dictionary = equip[s]
+		if not it.is_empty():
+			t += float(Data.item(str(it["id"])).get("clothing", {}).get("insulation", 0.0))
+	return clampf(t, 0.0, 1.0)
+
+
+## Chance (0-1) clothing stops a wound of [param kind] ("bite"/"scratch") on [param part].
+func protection(part: String, kind: String) -> float:
+	var best := 0.0
+	for s in BodyHealth.SLOT_COVERS.keys():
+		if not part in BodyHealth.SLOT_COVERS[s]:
+			continue
+		var it: Dictionary = equip.get(s, {})
+		if it.is_empty():
+			continue
+		var c: Dictionary = Data.item(str(it["id"])).get("clothing", {})
+		var key := "bite" if kind == "bite" else "scratch"
+		best = maxf(best, float(c.get(key, 0.0)) * float(it.get("c", 1.0)))
+	return best
+
+
+## Appearance for the sprite, with equipped clothes tinting the palette.
+func sprite_appearance() -> Dictionary:
+	var a := Appearance.from_save(profile.get("appearance", {}))
+	if a.is_empty():
+		a = Appearance.default_survivor()
+	var top: Dictionary = equip["torso_outer"] if not (equip["torso_outer"] as Dictionary).is_empty() else equip["torso"]
+	if not top.is_empty():
+		var c: Dictionary = Data.item(str(top["id"])).get("clothing", {})
+		if c.has("tint"):
+			a["top"] = Color.html(str(c["tint"]))
+		a["top_style"] = str(c.get("visual", "tshirt"))
+	else:
+		a["top_style"] = "none"
+	var legs: Dictionary = equip["legs"]
+	if not legs.is_empty():
+		var c2: Dictionary = Data.item(str(legs["id"])).get("clothing", {})
+		if c2.has("tint"):
+			a["bottom"] = Color.html(str(c2["tint"]))
+		a["bottom_style"] = "shorts" if str(c2.get("visual", "pants")) == "shorts" else "pants"
+	var feet: Dictionary = equip["feet"]
+	if not feet.is_empty():
+		var c3: Dictionary = Data.item(str(feet["id"])).get("clothing", {})
+		if c3.has("tint"):
+			a["shoes"] = Color.html(str(c3["tint"]))
+	var hands: Dictionary = equip["hands"]
+	if not hands.is_empty():
+		a["gloves"] = Color.html(str(Data.item(str(hands["id"])).get("clothing", {}).get("tint", "#3a3530")))
+	var head: Dictionary = equip["head"]
+	a["cap"] = not head.is_empty()
+	if not head.is_empty():
+		a["cap_color"] = Color.html(str(Data.item(str(head["id"])).get("clothing", {}).get("tint", "#3a3a3a")))
+	a["backpack"] = not (equip["back"] as Dictionary).is_empty()
+	a["gore"] = clampf(survival.hygiene / 140.0, 0.0, 0.6)
+	return a
+
+
+func to_dict() -> Dictionary:
+	return {"profile": profile, "survival": survival.to_dict(), "body": body.to_dict(),
+		"skills": skills.to_dict(), "main": main.items, "equip": equip, "hotbar": hotbar,
+		"effects": effects, "recipes": known_recipes, "stats": stats}
+
+
+func from_dict(d: Dictionary) -> void:
+	profile = d.get("profile", profile)
+	survival.from_dict(d.get("survival", {}))
+	body.from_dict(d.get("body", {}))
+	skills.from_dict(d.get("skills", {}))
+	main = Inventory.new(d.get("main", []), 20.0)
+	equip = d.get("equip", equip)
+	for s in EQUIP_SLOTS:
+		if not equip.has(s):
+			equip[s] = {}
+	hotbar = d.get("hotbar", hotbar)
+	effects = d.get("effects", {})
+	known_recipes = d.get("recipes", [])
+	stats = d.get("stats", stats)
+	_apply_effects()

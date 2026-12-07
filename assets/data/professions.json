@@ -1,0 +1,300 @@
+{
+  "professions": [
+    {
+      "id": "doctor",
+      "name": {
+        "en": "Doctor",
+        "pt_BR": "Médica(o)"
+      },
+      "desc": {
+        "en": "A general practitioner from the municipal hospital. Knows wounds and infection better than anyone left in town.",
+        "pt_BR": "Clínico geral do hospital municipal. Entende de ferimentos e infecções como ninguém que restou na cidade."
+      },
+      "skills": {
+        "medicine": 3
+      },
+      "xp_mult": {
+        "medicine": 1.3
+      },
+      "items": [
+        "sterile_bandage",
+        "painkillers",
+        "suture_kit"
+      ],
+      "traits": [],
+      "points": -2,
+      "clothing": {
+        "top": "#d9d9d0",
+        "bottom": "#3c4048"
+      }
+    },
+    {
+      "id": "police",
+      "name": {
+        "en": "Police Officer",
+        "pt_BR": "Policial"
+      },
+      "desc": {
+        "en": "A military police officer from the Santa Aurora battalion. Trained with firearms and used to keeping calm.",
+        "pt_BR": "Policial militar do batalhão de Santa Aurora. Treinado com armas de fogo e acostumado a manter a calma."
+      },
+      "skills": {
+        "aiming": 3,
+        "melee": 1,
+        "sprinting": 1
+      },
+      "xp_mult": {
+        "aiming": 1.3,
+        "melee": 1.1
+      },
+      "items": [
+        "police_baton",
+        "flashlight",
+        "walkie_talkie"
+      ],
+      "traits": [],
+      "points": -2,
+      "clothing": {
+        "top": "#3b4656",
+        "bottom": "#2e3440"
+      }
+    },
+    {
+      "id": "firefighter",
+      "name": {
+        "en": "Firefighter",
+        "pt_BR": "Bombeiro(a)"
+      },
+      "desc": {
+        "en": "Fit, strong and used to breaking down doors. Stays steady when everything is on fire.",
+        "pt_BR": "Em forma, forte e acostumado a arrombar portas. Mantém o sangue-frio quando tudo pega fogo."
+      },
+      "skills": {
+        "strength": 2,
+        "sprinting": 2,
+        "melee": 1
+      },
+      "xp_mult": {
+        "strength": 1.2,
+        "sprinting": 1.2
+      },
+      "items": [
+        "crowbar",
+        "work_gloves",
+        "firefighter_helmet"
+      ],
+      "traits": [
+        "cool_headed"
+      ],
+      "points": -1,
+      "clothing": {
+        "top": "#7a4a3a",
+        "bottom": "#3a3a36"
+      }
+    },
+    {
+      "id": "mechanic",
+      "name": {
+        "en": "Mechanic",
+        "pt_BR": "Mecânico(a)"
+      },
+      "desc": {
+        "en": "Ran a workshop on the main avenue. Can get engines and generators running again.",
+        "pt_BR": "Tinha uma oficina na avenida principal. Sabe fazer motores e geradores funcionarem de novo."
+      },
+      "skills": {
+        "mechanics": 3,
+        "electrical": 1
+      },
+      "xp_mult": {
+        "mechanics": 1.3,
+        "electrical": 1.1
+      },
+      "items": [
+        "wrench",
+        "screwdriver",
+        "duct_tape"
+      ],
+      "traits": [],
+      "points": 0,
+      "clothing": {
+        "top": "#4a5a6a",
+        "bottom": "#4a5a6a"
+      }
+    },
+    {
+      "id": "carpenter",
+      "name": {
+        "en": "Carpenter",
+        "pt_BR": "Carpinteiro(a)"
+      },
+      "desc": {
+        "en": "Builds roofs, doors and furniture. Barricades go up fast and hold.",
+        "pt_BR": "Faz telhados, portas e móveis. Ergue barricadas rápido, e elas aguentam."
+      },
+      "skills": {
+        "carpentry": 3,
+        "construction": 2
+      },
+      "xp_mult": {
+        "carpentry": 1.3,
+        "construction": 1.2
+      },
+      "items": [
+        "hammer",
+        "saw"
+      ],
+      "traits": [],
+      "points": 0,
+      "clothing": {
+        "top": "#8a7a5a",
+        "bottom": "#4c4a3e"
+      }
+    },
+    {
+      "id": "farmer",
+      "name": {
+        "en": "Farmer",
+        "pt_BR": "Agricultor(a)"
+      },
+      "desc": {
+        "en": "Grew vegetables on a small plot outside town. Knows soil, seasons and hard work.",
+        "pt_BR": "Plantava hortaliças num sítio fora da cidade. Conhece a terra, as estações e o trabalho pesado."
+      },
+      "skills": {
+        "farming": 3,
+        "survival": 1,
+        "strength": 1
+      },
+      "xp_mult": {
+        "farming": 1.3,
+        "survival": 1.1
+      },
+      "items": [
+        "garden_hoe",
+        "seeds_tomato",
+        "seeds_potato"
+      ],
+      "traits": [
+        "green_fingers"
+      ],
+      "points": 0,
+      "clothing": {
+        "top": "#6a5a48",
+        "bottom": "#3e4a5a"
+      }
+    },
+    {
+      "id": "cook",
+      "name": {
+        "en": "Cook",
+        "pt_BR": "Cozinheiro(a)"
+      },
+      "desc": {
+        "en": "Worked the line at a busy diner. Turns rice, beans and scraps into real meals.",
+        "pt_BR": "Trabalhava na cozinha de um restaurante movimentado. Transforma arroz, feijão e sobras em comida de verdade."
+      },
+      "skills": {
+        "cooking": 3,
+        "melee": 1
+      },
+      "xp_mult": {
+        "cooking": 1.3
+      },
+      "items": [
+        "kitchen_knife",
+        "cooking_pot",
+        "salt"
+      ],
+      "traits": [],
+      "points": 2,
+      "clothing": {
+        "top": "#d6d2c4",
+        "bottom": "#3a3a3a"
+      }
+    },
+    {
+      "id": "electrician",
+      "name": {
+        "en": "Electrician",
+        "pt_BR": "Eletricista"
+      },
+      "desc": {
+        "en": "Wired half the houses in the neighbourhood. Can keep the lights on after the grid dies.",
+        "pt_BR": "Fez a instalação de metade das casas do bairro. Consegue manter as luzes acesas depois que a rede cair."
+      },
+      "skills": {
+        "electrical": 3,
+        "construction": 1
+      },
+      "xp_mult": {
+        "electrical": 1.3,
+        "mechanics": 1.1
+      },
+      "items": [
+        "screwdriver",
+        "flashlight",
+        "battery"
+      ],
+      "traits": [],
+      "points": 0,
+      "clothing": {
+        "top": "#5a6650",
+        "bottom": "#3a3f44"
+      }
+    },
+    {
+      "id": "teacher",
+      "name": {
+        "en": "Teacher",
+        "pt_BR": "Professor(a)"
+      },
+      "desc": {
+        "en": "Taught at the state school. Learns quickly from books and stays patient under pressure.",
+        "pt_BR": "Dava aula na escola estadual. Aprende rápido com livros e mantém a paciência sob pressão."
+      },
+      "skills": {
+        "medicine": 1
+      },
+      "xp_mult": {
+        "medicine": 1.1,
+        "cooking": 1.1,
+        "farming": 1.1,
+        "electrical": 1.1,
+        "carpentry": 1.1
+      },
+      "items": [
+        "novel_paperback",
+        "pen"
+      ],
+      "traits": [
+        "avid_reader"
+      ],
+      "points": 3,
+      "clothing": {
+        "top": "#7a6e62",
+        "bottom": "#4a4640"
+      }
+    },
+    {
+      "id": "unemployed",
+      "name": {
+        "en": "Unemployed",
+        "pt_BR": "Desempregado(a)"
+      },
+      "desc": {
+        "en": "Between jobs when the cordon closed. No particular skills, but nothing to unlearn either.",
+        "pt_BR": "Estava sem emprego quando o cerco fechou. Nenhuma habilidade especial, mas também nada a desaprender."
+      },
+      "skills": {},
+      "xp_mult": {},
+      "items": [],
+      "traits": [],
+      "points": 8,
+      "clothing": {
+        "top": "#5a5f4a",
+        "bottom": "#3d4450"
+      }
+    }
+  ]
+}

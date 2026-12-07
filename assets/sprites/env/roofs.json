@@ -1,0 +1,15 @@
+{
+ "frame_size": [
+  64,
+  32
+ ],
+ "columns": 8,
+ "frames": {
+  "roof_shingle_red": 0,
+  "roof_shingle_gray": 1,
+  "roof_shingle_brown": 2,
+  "roof_flat_concrete": 3,
+  "roof_metal": 4,
+  "roof_tar": 5
+ }
+}

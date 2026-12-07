@@ -1,0 +1,921 @@
+class_name GameSession
+extends Node2D
+## The running game. Owns the world, every simulation system and the
+## in-game UI, wires input to the player, and handles save/load, utilities
+## shutoff, sleeping and death. Other systems receive this node and use its
+## small public API (emit_noise, message, splatter, damage_edge...).
+
+signal world_message(text: String, kind: String)
+
+const ZOOMS := [0.75, 1.0, 1.5, 2.0, 3.0]
+
+var world: WorldData
+var renderer: WorldRenderer
+var physics: GridPhysics
+var nav: NavGrid
+var clock: GameClock
+var weather: Weather
+var survivor: Survivor
+var player: Player
+var zombies: ZombieManager
+var loot: LootSystem
+var interactions: Interactions
+var director: EventDirector
+var vehicles: VehicleSystem
+var fires: FireSystem
+## Build placement state (see [BuildSystem]); empty when not placing.
+var placing: Dictionary = {}
+## Object ids of placed generators (refreshed hourly).
+var generators: Array = []
+var rng := RandomNumberGenerator.new()
+
+var options: Dictionary = {}
+var mode_id := "survivor"
+var world_seed := 0
+var slot := ""
+var power_on := true
+var water_on := true
+var power_off_day := 14
+var water_off_day := 14
+var power_off_hours := -1.0
+
+var camera: Camera2D
+var fx: FXLayer
+var corpse_view: CorpseView
+var lighting: LightingOverlay
+var weather_fx: WeatherFX
+var hud: HUD
+var windows: GameWindows
+var pause_menu: Control
+
+var _zoom_i := 2
+var _attack_held := false
+var _attack_click := false
+var _queued: Dictionary = {}
+var _autosave_t := 0.0
+var _hour_t := 0.0
+var _dead := false
+var _sleep_hours := 0.0
+var _ended := false
+var _stats_t := 0.0
+var started_real_time := 0.0
+var _music_calm_t := 0.0
+var _start_cd := 0.0
+var _trap_t := 0.0
+var _music_t := 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	rng.randomize()
+	if Router.pending_load_slot != "":
+		if not _load(Router.pending_load_slot):
+			push_error("GameSession: failed to load " + Router.pending_load_slot + "; starting new game")
+			_new_game(Router.pending_world, Router.pending_character)
+	else:
+		_new_game(Router.pending_world, Router.pending_character)
+	_build_scene()
+	started_real_time = Time.get_ticks_msec() / 1000.0
+	if Router.pending_load_slot == "":
+		save()
+		message(Data.t("msg_welcome", [str(survivor.profile.get("name", ""))]), "info")
+		if bool(Settings.get_value("game", "tutorial")):
+			hud.show_tutorial()
+	Router.pending_load_slot = ""
+	Audio.play_music("")
+	_update_ambient()
+
+
+# --- Setup -----------------------------------------------------------------
+
+func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
+	mode_id = str(world_opts.get("mode", "survivor"))
+	var mode: Dictionary = Data.modes.get(mode_id, Data.modes.get("survivor", {}))
+	options = (mode.get("options", {}) as Dictionary).duplicate(true)
+	var over: Dictionary = world_opts.get("options", {})
+	for k in over.keys():
+		options[k] = over[k]
+	world_seed = int(world_opts.get("seed", 0))
+	if world_seed == 0:
+		world_seed = rng.randi_range(1, 2147483646)
+	rng.seed = world_seed
+	var gen := WorldGen.new()
+	world = gen.generate(world_seed)
+	clock = GameClock.new(float(options.get("day_length_minutes", 60.0)))
+	clock.set_start_month(int(options.get("start_month", 3)))
+	weather = Weather.new(rng)
+	weather.intensity = float(options.get("weather_extremes", 1.0))
+	survivor = Survivor.new(rng)
+	var copts := char_opts.duplicate(true)
+	if str(copts.get("name", "")) == "":
+		copts["name"] = "Sobrevivente"
+	survivor.create(copts)
+	survivor.skills.global_mult *= float(options.get("xp_mult", 1.0))
+	survivor.survival.needs_mult = float(options.get("needs_mult", 1.0))
+	_start_kit(str(options.get("start_kit", "basic")))
+	var pr: Array = options.get("power_off_days", [7, 21])
+	var wr: Array = options.get("water_off_days", [7, 21])
+	power_off_day = rng.randi_range(int(pr[0]), int(pr[1]))
+	water_off_day = rng.randi_range(int(wr[0]), int(wr[1]))
+	loot = LootSystem.new(world_seed, float(options.get("loot_mult", 1.0)))
+	slot = SaveManager.new_slot_name()
+	_make_systems()
+	zombies.populate()
+	player.setup(self, survivor, world.spawn_point)
+
+
+func _start_kit(kit: String) -> void:
+	match kit:
+		"none":
+			survivor.main.items.clear()
+		"builder":
+			for pair in [["hammer", 1], ["nails", 40], ["plank", 6], ["saw", 1], ["canned_beans", 3], ["water_bottle", 2]]:
+				if Data.items.has(pair[0]):
+					survivor.main.add(Items.make(str(pair[0]), int(pair[1])))
+		_:
+			for id in ["kitchen_knife", "bandage"]:
+				if Data.items.has(id):
+					survivor.main.add(Items.make(id))
+
+
+func _make_systems() -> void:
+	physics = GridPhysics.new(world)
+	nav = NavGrid.new(world)
+	nav.rebuild()
+	renderer = WorldRenderer.new()
+	renderer.name = "World"
+	add_child(renderer)
+	renderer.setup(world)
+	interactions = Interactions.new(self)
+	director = EventDirector.new(self)
+	zombies = ZombieManager.new()
+	zombies.name = "Zombies"
+	add_child(zombies)
+	zombies.setup(self, renderer.entities)
+	player = Player.new()
+	player.name = "Player"
+	renderer.entities.add_child(player)
+	vehicles = VehicleSystem.new()
+	vehicles.name = "Vehicles"
+	add_child(vehicles)
+	vehicles.setup(self, renderer.entities)
+	fires = FireSystem.new()
+	fires.name = "Fires"
+	add_child(fires)
+	fires.setup(self, renderer.entities)
+
+
+func _build_scene() -> void:
+	fx = FXLayer.new()
+	fx.name = "FX"
+	fx.z_index = 5
+	add_child(fx)
+	fx.setup(self)
+	corpse_view = CorpseView.new()
+	corpse_view.setup(self, renderer.entities)
+	add_child(corpse_view)
+	camera = Camera2D.new()
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = 9.0
+	add_child(camera)
+	camera.make_current()
+	_zoom_i = clampi(int(Settings.get_value("game", "zoom_index") if Settings.get_value("game", "zoom_index") != null else 2), 0, ZOOMS.size() - 1)
+	camera.zoom = Vector2.ONE * float(ZOOMS[_zoom_i])
+	camera.position = Iso.to_screen(player.world_pos) + Vector2(0, -24)
+	camera.reset_smoothing()
+	lighting = LightingOverlay.new()
+	add_child(lighting)
+	lighting.setup(self)
+	weather_fx = WeatherFX.new()
+	add_child(weather_fx)
+	weather_fx.setup(self)
+	hud = HUD.new()
+	add_child(hud)
+	hud.setup(self)
+	windows = GameWindows.new()
+	add_child(windows)
+	windows.setup(self)
+	var pl := CanvasLayer.new()
+	pl.layer = 20
+	pl.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(pl)
+	pause_menu = PauseMenu.new()
+	pl.add_child(pause_menu)
+	pause_menu.visible = false
+	pause_menu.resume_requested.connect(_on_resume)
+	pause_menu.save_requested.connect(func() -> void:
+		save()
+		message(Data.t("msg_saved"), "info"))
+	pause_menu.quit_to_menu_requested.connect(func() -> void:
+		save()
+		Router.go("menu"))
+	pause_menu.quit_game_requested.connect(func() -> void:
+		save()
+		get_tree().quit())
+	clock.hour_changed.connect(_on_hour)
+	clock.day_changed.connect(_on_day)
+	weather.lightning.connect(func() -> void:
+		weather_fx.lightning()
+		Audio.play_ui("thunder", -4.0))
+	player.action_finished.connect(func(label: String, ok: bool) -> void: hud.refresh_action())
+	_check_utilities(true)
+	renderer.update_view(player.world_pos, 0.0)
+	for i in 40:
+		renderer.update_view(player.world_pos, 0.016)
+
+
+# --- Main loop -------------------------------------------------------------
+
+func _process(delta: float) -> void:
+	if _ended:
+		return
+	delta = minf(delta, 0.1)
+	var dh := clock.advance_real(delta)
+	var inp := _gather_input()
+	if player.state == "drive":
+		if bool(_queued.get("reload", false)) or (inp["move"] as Vector2).y < -0.5 and not bool(vehicles.driving.get("running", false)) and _start_cd <= 0.0:
+			_start_cd = 3.0
+			vehicles.try_start()
+		vehicles.update_driving(delta, inp)
+	else:
+		vehicles.update_driving(delta, {})
+	_start_cd = maxf(_start_cd - delta, 0.0)
+	if not placing.is_empty():
+		inp["attack"] = false
+		BuildSystem.update_ghost(self, inp["mouse_world"])
+	player.update(delta, inp)
+	if player.state != "drive":
+		player.world_pos = vehicles.push_out(player.world_pos, Player.RADIUS)
+		player.sync()
+	_attack_click = false
+	_queued.clear()
+	zombies.update(delta)
+	fires.update_world(dh)
+	fires.update_view(delta)
+	vehicles.update_view(delta)
+	_trap_t -= delta
+	if _trap_t <= 0.0:
+		_trap_t = 0.5
+		var et := player.tile()
+		world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
+		BuildSystem.tick_traps(self)
+	_update_survival(delta, dh)
+	weather.update(dh, clock)
+	renderer.wind_strength = weather.wind
+	renderer.set_player(player.world_pos)
+	renderer.update_view(player.world_pos, delta)
+	_update_camera(delta)
+	_update_listener()
+	corpse_view.update_view(delta)
+	fx.update_fx(delta)
+	lighting.update_overlay(delta)
+	weather_fx.update_fx(delta)
+	hud.update_hud(delta)
+	windows.update_windows(delta)
+	_update_sleep(dh)
+	_music_t += delta
+	if _music_t >= 3.0:
+		_music_t = 0.0
+		_update_music()
+		_update_ambient()
+	_autosave_t += dh
+	var every := float(Settings.get_value("game", "autosave_hours"))
+	if every > 0.0 and _autosave_t >= every and player.state != "dead":
+		_autosave_t = 0.0
+		save()
+		message(Data.t("msg_autosaved"), "dim")
+
+
+func _gather_input() -> Dictionary:
+	var ui_block := windows.blocks_input() or pause_menu.visible
+	var mv := Vector2.ZERO
+	if not ui_block or windows.allows_movement():
+		mv = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var mouse := Iso.to_world(get_global_mouse_position())
+	var attack := false
+	if not ui_block:
+		attack = _attack_click or (_attack_held and not survivor.is_firearm_equipped())
+	return {
+		"move": mv,
+		"run": Input.is_action_pressed("run"),
+		"sneak": Input.is_action_pressed("sneak"),
+		"aim": Input.is_action_pressed("aim") and not ui_block,
+		"attack": attack,
+		"push": bool(_queued.get("push", false)),
+		"dodge": bool(_queued.get("dodge", false)),
+		"reload": bool(_queued.get("reload", false)),
+		"mouse_world": mouse,
+	}
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("attack"):
+		_attack_held = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _ended:
+		return
+	if event.is_action_pressed("pause"):
+		if not placing.is_empty():
+			BuildSystem.cancel(self)
+			get_viewport().set_input_as_handled()
+			return
+		if windows.close_top():
+			get_viewport().set_input_as_handled()
+			return
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
+	if pause_menu.visible or player.state == "dead":
+		return
+	if not placing.is_empty():
+		if event.is_action_pressed("attack"):
+			BuildSystem.confirm(self, Iso.to_world(get_global_mouse_position()))
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("aim"):
+			BuildSystem.cancel(self)
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("reload"):
+			placing["rot"] = (int(placing.get("rot", 0)) + 1) % 4
+			return
+	if player.state == "drive":
+		if event.is_action_pressed("interact"):
+			vehicles.exit_vehicle()
+		elif event.is_action_pressed("push"):
+			vehicles.horn()
+		elif event.is_action_pressed("flashlight"):
+			vehicles.toggle_headlights()
+		elif event.is_action_pressed("reload"):
+			_queued["reload"] = true
+		elif event.is_action_pressed("inventory"):
+			windows.toggle("inventory")
+		elif event.is_action_pressed("map"):
+			windows.toggle("map")
+		elif event.is_action_pressed("zoom_in"):
+			_set_zoom(_zoom_i + 1)
+		elif event.is_action_pressed("zoom_out"):
+			_set_zoom(_zoom_i - 1)
+		return
+	if event.is_action_pressed("attack"):
+		_attack_held = true
+		_attack_click = true
+	elif event.is_action_pressed("push"):
+		_queued["push"] = true
+	elif event.is_action_pressed("dodge"):
+		_queued["dodge"] = true
+	elif event.is_action_pressed("reload"):
+		_queued["reload"] = true
+	elif event.is_action_pressed("interact"):
+		interactions.interact_at(Iso.to_world(get_global_mouse_position()))
+	elif event.is_action_pressed("inventory"):
+		windows.toggle("inventory")
+	elif event.is_action_pressed("health"):
+		windows.toggle("health")
+	elif event.is_action_pressed("skills"):
+		windows.toggle("skills")
+	elif event.is_action_pressed("map"):
+		windows.toggle("map")
+	elif event.is_action_pressed("build"):
+		windows.toggle("build")
+	elif event.is_action_pressed("crafting"):
+		windows.toggle("crafting")
+	elif event.is_action_pressed("journal"):
+		windows.toggle("journal")
+	elif event.is_action_pressed("flashlight"):
+		toggle_flashlight()
+	elif event.is_action_pressed("quick_save"):
+		save()
+		message(Data.t("msg_saved"), "info")
+	elif event.is_action_pressed("zoom_in"):
+		_set_zoom(_zoom_i + 1)
+	elif event.is_action_pressed("zoom_out"):
+		_set_zoom(_zoom_i - 1)
+	elif event.is_action_pressed("screenshot"):
+		_screenshot()
+	else:
+		for i in 9:
+			if event.is_action_pressed("hotbar_%d" % (i + 1)):
+				use_hotbar(i)
+				break
+	if event is InputEventMouseButton or event is InputEventKey:
+		pass
+
+
+func _toggle_pause() -> void:
+	var p := not pause_menu.visible
+	pause_menu.visible = p
+	get_tree().paused = p
+	if p:
+		Audio.play_ui("ui_click")
+
+
+func _on_resume() -> void:
+	pause_menu.visible = false
+	get_tree().paused = false
+
+
+func _set_zoom(i: int) -> void:
+	_zoom_i = clampi(i, 0, ZOOMS.size() - 1)
+	Settings.set_value("game", "zoom_index", _zoom_i)
+
+
+func _update_camera(delta: float) -> void:
+	var target := Iso.to_screen(player.world_pos, player.height) + Vector2(0, -28)
+	if player.aiming:
+		var mp := get_global_mouse_position()
+		target = target.lerp(mp, 0.25)
+	camera.position = target
+	var z := float(ZOOMS[_zoom_i])
+	camera.zoom = camera.zoom.lerp(Vector2.ONE * z, minf(delta * 10.0, 1.0))
+
+
+func _update_listener() -> void:
+	Audio.listener_world = player.world_pos
+
+
+func _screenshot() -> void:
+	var dir := "user://screenshots/"
+	DirAccess.make_dir_recursive_absolute(dir)
+	var path := dir + "deadcity_%d.png" % int(Time.get_unix_time_from_system())
+	get_viewport().get_texture().get_image().save_png(path)
+	message(Data.t("msg_screenshot"), "dim")
+
+
+# --- Survival / body -------------------------------------------------------
+
+func _update_survival(delta: float, dh: float) -> void:
+	if player.state == "dead":
+		return
+	var s := survivor
+	var pt := player.tile()
+	var indoors := world.building_at(pt.x, pt.y) != 0 and world.roof[world.idx(pt.x, pt.y)] != 0
+	var air := weather.temperature(clock)
+	if indoors:
+		air = lerpf(air, 19.0 if power_on else 16.0, 0.55)
+	var activity := 0.35
+	if player.state == "sleep":
+		activity = 0.0
+	elif player.moving and player.running:
+		activity = 2.2
+	elif player.state in ["attack", "push", "dodge", "climb"]:
+		activity = 2.0
+	elif player.moving:
+		activity = 1.0
+	var threats := 0
+	var nearest := 99.0
+	for z in zombies.query(player.world_pos, 12.0):
+		if z.state in ["chase", "attack", "bash"]:
+			threats += 1
+			nearest = minf(nearest, z.pos.distance_to(player.world_pos))
+	var ctx := {
+		"activity": activity, "indoors": indoors, "air_temp": air, "insulation": s.insulation(),
+		"raining": weather.rain if not indoors else 0.0, "rain_protect": _rain_protection(),
+		"threats": threats, "threat_dist": nearest, "heard_threat": threats > 0,
+		"night": clock.is_night(), "safe_base": indoors and threats == 0, "pain": s.body.pain(),
+		"carrying_ratio": s.encumbrance(), "sleeping": player.state == "sleep",
+	}
+	s.survival.update(dh, ctx)
+	var cause := s.body.update(dh, {"hunger": s.survival.hunger, "thirst": s.survival.thirst,
+		"body_temp": s.survival.body_temp, "sleeping": player.state == "sleep"})
+	if s.body.is_dead():
+		_die(cause if cause != "" else s.body.last_damage_cause)
+
+
+func _rain_protection() -> float:
+	var p := 0.0
+	for slot_name in ["torso_outer", "head"]:
+		var it: Dictionary = survivor.equip[slot_name]
+		if not it.is_empty():
+			p += float(Data.item(str(it["id"])).get("clothing", {}).get("wind", 0.0)) * 0.6
+	if survivor.find_tag("umbrella").size() > 0:
+		p += 0.6
+	return clampf(p, 0.0, 0.95)
+
+
+func _on_hour(hour: int) -> void:
+	# Spoilage of carried food.
+	for inv in survivor.inventories():
+		for it in (inv as Inventory).items:
+			Items.age_to(it, clock.hours, 0.0)
+	# Electronics drain (flashlight).
+	if player.flashlight_on:
+		var fl := survivor.find_tag("light_source")
+		if not fl.is_empty() and fl.has("bat"):
+			fl["bat"] = maxf(float(fl["bat"]) - 1.0, 0.0)
+			if float(fl["bat"]) <= 0.0:
+				player.flashlight_on = false
+				message(Data.t("msg_flashlight_dead"), "warn")
+	interactions.on_hour()
+	director.hourly()
+	Events.hour_passed.emit(hour)
+	_update_ambient()
+
+
+func _on_day(day: int) -> void:
+	_check_utilities(false)
+	Events.day_passed.emit(day)
+	Platform.set_stat_max("days_survived_max", day)
+	if day >= 1:
+		Platform.add_stat("days_total", 1)
+	director.daily(day)
+
+
+func _check_utilities(initial: bool) -> void:
+	var day := clock.days_survived_int()
+	var p := day < power_off_day
+	var w := day < water_off_day
+	if p != power_on or w != water_on or initial:
+		var changed := (p != power_on or w != water_on) and not initial
+		if power_on and not p:
+			power_off_hours = clock.hours
+			if not initial:
+				message(Data.t("msg_power_off"), "warn")
+				Audio.play_ui("power_down")
+				Platform.unlock("lights_out")
+		if water_on and not w and not initial:
+			message(Data.t("msg_water_off"), "warn")
+		power_on = p
+		water_on = w
+		if not p and power_off_hours < 0.0:
+			power_off_hours = float(power_off_day) * 24.0
+		if changed or initial:
+			Events.utilities_changed.emit(power_on, water_on)
+
+
+## Hours the fridges have been powered for an item stamped at [param ts].
+func cold_hours_since(ts: float) -> float:
+	var end := clock.hours if power_on else power_off_hours
+	return maxf(end - ts, 0.0)
+
+
+func _update_ambient() -> void:
+	var night := clock.is_night()
+	var pt := player.tile() if player else Vector2i.ZERO
+	var indoors := world.building_at(pt.x, pt.y) != 0
+	if weather.rain > 0.1:
+		var rid := "rain" if weather.rain < 0.7 else "heavy_rain"
+		Audio.set_ambient("weather", rid, lerpf(0.25, 0.85, weather.rain) * (0.45 if indoors else 1.0))
+	else:
+		Audio.set_ambient("weather", "", 0.0)
+	var base := "indoor" if indoors else ("night" if night else ("wind" if weather.wind > 0.55 else "day"))
+	Audio.set_ambient("base", base, 0.35 if indoors else 0.55)
+	if not power_on and clock.days_survived_int() >= power_off_day:
+		Audio.set_ambient("hum", "", 0.0)
+
+
+## Picks background music from the situation (called every few seconds).
+func _update_music() -> void:
+	var threats := 0
+	for z in zombies.query(player.world_pos, 14.0):
+		if z.state in ["chase", "attack"]:
+			threats += 1
+	if threats >= 3:
+		Audio.play_music("tension_loop", 1.5)
+		_music_calm_t = 0.0
+		return
+	_music_calm_t += 3.0
+	if _music_calm_t > 45.0:
+		if rng.randf() < 0.08:
+			Audio.play_music("explore_night" if clock.is_night() else "explore_day", 4.0)
+			_music_calm_t = -240.0
+		elif _music_calm_t > 0.0 and _music_calm_t < 60.0:
+			Audio.play_music("", 6.0)
+
+
+# --- Sleep -----------------------------------------------------------------
+
+## Starts sleeping. [param quality] 0.5 (floor) to 1.0 (bed).
+func start_sleep(quality: float) -> void:
+	if survivor.survival.sleepiness < 25.0:
+		message(Data.t("msg_not_tired"), "info")
+		return
+	for z in zombies.query(player.world_pos, 10.0):
+		if z.state in ["chase", "attack", "bash"]:
+			message(Data.t("msg_cant_sleep_danger"), "warn")
+			return
+	player.state = "sleep"
+	player.state_t = 0.0
+	_sleep_hours = 0.0
+	clock.time_scale = float(Data.bal("sleep.time_scale", 45.0)) * quality
+	hud.set_sleeping(true)
+
+
+func _update_sleep(dh: float) -> void:
+	if player.state != "sleep":
+		return
+	_sleep_hours += dh
+	survivor.stats["hours_slept"] = float(survivor.stats.get("hours_slept", 0.0)) + dh
+	var wake := survivor.survival.sleepiness <= 2.0 or _sleep_hours > 12.0
+	for z in zombies.query(player.world_pos, 7.0):
+		if z.state in ["chase", "attack", "bash"]:
+			wake = true
+			message(Data.t("msg_woken"), "danger")
+			break
+	if survivor.survival.hunger > 85.0 or survivor.survival.thirst > 85.0 or survivor.body.pain() > 70.0:
+		wake = true
+	if wake:
+		stop_sleep()
+
+
+func stop_sleep() -> void:
+	if player.state == "sleep":
+		player.state = "normal"
+	clock.time_scale = 1.0
+	hud.set_sleeping(false)
+
+
+# --- Shared API ------------------------------------------------------------
+
+## Broadcasts a noise that zombies can hear (radius in tiles).
+func emit_noise(p: Vector2, radius: float, kind: String) -> void:
+	Events.noise_emitted.emit(p, radius, kind)
+	if radius >= 12.0:
+		fx.noise_ring(p, radius)
+
+
+## Shows a message in the HUD log. kind: info, warn, danger, dim, good.
+func message(text: String, kind: String = "info") -> void:
+	world_message.emit(text, kind)
+	if hud:
+		hud.log_message(text, kind)
+
+
+## Blood decal(s) around [param p].
+func splatter(p: Vector2, amount: int) -> void:
+	if not bool(Settings.get_value("graphics", "blood")):
+		return
+	for i in amount:
+		var q := p + Vector2(rng.randf_range(-0.4, 0.4), rng.randf_range(-0.4, 0.4))
+		var t := Vector2i(int(floor(q.x)), int(floor(q.y)))
+		if world.in_bounds(t.x, t.y):
+			world.add_decal(t.x, t.y, "blood", rng.randi() % 6)
+			renderer.refresh_floor(t)
+
+
+func muzzle_flash(p: Vector2) -> void:
+	fx.flash(p)
+	lighting.add_flash(p, 0.09)
+
+
+func tracer(a: Vector2, b: Vector2) -> void:
+	fx.tracer(a, b)
+
+
+## Damage to a door/window/barricade on [param edge] ([side, x, y]).
+## Returns "climb" when the edge became passable by climbing, "open" when it
+## is now open, "" otherwise.
+func damage_edge(edge: Array, dmg: float, from: Vector2) -> String:
+	var side: int = edge[0]
+	var x: int = edge[1]
+	var y: int = edge[2]
+	var key := world.edge_key(side, x, y)
+	var kind := world.edge_kind(side, x, y)
+	emit_noise(Vector2(x, y), float(Data.bal("zombie.bash_noise", 9.0)), "bang")
+	var res := ""
+	if kind == WorldData.Kind.WINDOW:
+		var wi: Dictionary = world.windows.get(key, {})
+		if int(wi.get("barricade", 0)) > 0:
+			res = _damage_barricade(wi, dmg, Vector2(x, y))
+		elif str(wi.get("state", "closed")) == "closed":
+			wi["hp"] = float(wi.get("hp", 12.0)) - dmg * 4.0
+			Audio.play_at("glass_hit", Vector2(x, y), -4.0)
+			if float(wi["hp"]) <= 0.0:
+				break_window(side, x, y)
+				res = "climb"
+		else:
+			res = "climb"
+	elif kind == WorldData.Kind.DOOR or kind == WorldData.Kind.GATE:
+		var d: Dictionary = world.doors.get(key, {})
+		if int(d.get("barricade", 0)) > 0:
+			res = _damage_barricade(d, dmg, Vector2(x, y))
+		else:
+			d["hp"] = float(d.get("hp", 60.0)) - dmg
+			Audio.play_at("door_bang", Vector2(x, y), -2.0)
+			if float(d["hp"]) <= 0.0:
+				d["open"] = true
+				d["broken"] = true
+				d["locked"] = false
+				Audio.play_at("door_break", Vector2(x, y))
+				emit_noise(Vector2(x, y), 14.0, "break")
+				res = "open"
+	elif kind == WorldData.Kind.FENCE:
+		res = "climb"
+	if res != "":
+		refresh_edge(side, x, y)
+	return res
+
+
+func _damage_barricade(d: Dictionary, dmg: float, p: Vector2) -> String:
+	d["barricade_hp"] = float(d.get("barricade_hp", 12.0)) - dmg
+	Audio.play_at("wood_hit", p, -3.0)
+	if float(d["barricade_hp"]) <= 0.0:
+		d["barricade"] = maxi(int(d.get("barricade", 0)) - 1, 0)
+		d["barricade_hp"] = float(Data.bal("build.plank_hp", 12.0))
+		Audio.play_at("wood_break", p)
+		return "changed"
+	return ""
+
+
+func break_window(side: int, x: int, y: int) -> void:
+	var wi: Dictionary = world.windows.get(world.edge_key(side, x, y), {})
+	wi["state"] = "broken"
+	Audio.play_at("glass_break", Vector2(x, y))
+	emit_noise(Vector2(x, y), float(Data.bal("noise.glass", 14.0)), "glass")
+	world.add_decal(x, y, "glass", 0)
+	if side == WorldData.Side.N:
+		world.add_decal(x, y - 1, "glass", 0)
+	else:
+		world.add_decal(x - 1, y, "glass", 0)
+	refresh_edge(side, x, y)
+
+
+## Re-renders and re-navs an edge after its state changed.
+func refresh_edge(side: int, x: int, y: int) -> void:
+	renderer.refresh_tile(Vector2i(x, y))
+	nav.update_tile(x, y)
+	Events.world_changed.emit(Vector2i(x, y))
+
+
+func on_zombie_killed(z: Zombie, weapon_id: String) -> void:
+	survivor.stats["kills"] = int(survivor.stats.get("kills", 0)) + 1
+	var table := "zombie_pockets"
+	if z.outfit == "police":
+		table = "zombie_police"
+	elif z.outfit in ["doctor", "nurse"]:
+		table = "zombie_doctor"
+	var items := loot.roll_table(table, z.zid * 7919, clock.hours)
+	world.corpses.append({"x": z.pos.x, "y": z.pos.y, "seed": z.seed, "outfit": z.outfit, "gore": z.gore,
+		"dir": Iso.dir8_from_world(z.facing), "t": clock.hours, "cont": {"loot": "", "gen": true, "items": items, "cap": 10.0, "cold": false}})
+	Audio.play_at("zombie_die", z.pos, -4.0)
+	Events.zombie_killed.emit(z.pos, weapon_id)
+	Platform.add_stat("kills", 1)
+	survivor.survival.stress = maxf(survivor.survival.stress - 0.5, 0.0)
+
+
+## Visual range (tiles) of the player for drawing actors.
+func player_sight_range() -> float:
+	var day := clock.daylight()
+	var base := lerpf(float(Data.bal("player.sight_night", 7.0)), float(Data.bal("player.sight_day", 22.0)), day)
+	base *= lerpf(0.5, 1.0, weather.visibility())
+	base *= survivor.fx("vision_range") * float(survivor.survival.modifiers(survivor.body)["vision"])
+	if player.flashlight_on:
+		base = maxf(base, 13.0)
+	return base
+
+
+## True when the player has line of sight to [param p] (and it is in the
+## vision cone unless very close).
+func player_can_see(p: Vector2) -> bool:
+	var to := p - player.world_pos
+	var d := to.length()
+	if d < 1.6:
+		return true
+	if bool(Settings.get_value("graphics", "vision_cone")):
+		var ang := absf(player.facing.angle_to(to))
+		var half := deg_to_rad(float(Data.bal("player.vision_cone_deg", 150.0)) * 0.5)
+		if ang > half and d > 3.0:
+			return false
+	return physics.line_of_sight(player.world_pos, p)
+
+
+func toggle_flashlight() -> void:
+	var fl := survivor.find_tag("light_source")
+	if fl.is_empty():
+		message(Data.t("msg_no_flashlight"), "info")
+		player.flashlight_on = false
+		return
+	if fl.has("bat") and float(fl["bat"]) <= 0.0:
+		message(Data.t("msg_flashlight_dead"), "warn")
+		player.flashlight_on = false
+		return
+	player.flashlight_on = not player.flashlight_on
+	Audio.play_at("click", player.world_pos, -10.0)
+
+
+## Uses/equips the item assigned to hotbar slot [param i].
+func use_hotbar(i: int) -> void:
+	var id := str(survivor.hotbar[i]) if i < survivor.hotbar.size() else ""
+	if id == "":
+		return
+	var cur: Dictionary = survivor.equip["primary"]
+	if not cur.is_empty() and str(cur["id"]) == id:
+		survivor.unequip("primary")
+		player.refresh_look()
+		return
+	for inv in survivor.inventories():
+		var it: Dictionary = (inv as Inventory).find(id)
+		if not it.is_empty():
+			interactions.use_item(it)
+			return
+	message(Data.t("msg_hotbar_missing", [Data.item_name(id)]), "dim")
+
+
+# --- Death -----------------------------------------------------------------
+
+func _die(cause: String) -> void:
+	if _dead:
+		return
+	_dead = true
+	stop_sleep()
+	player.die()
+	var c := cause
+	if c in ["scratch", "laceration", "bite", "deep", "bullet", "glass"]:
+		c = "bleeding"
+	if c == "":
+		c = "unknown"
+	Audio.play_ui("death", -2.0)
+	Events.player_died.emit(c)
+	var s := survivor
+	var skills := {}
+	for sk in Skills.IDS:
+		skills[sk] = s.skills.level(sk)
+	var date: Array = clock.date()
+	var run := {
+		"name": str(s.profile.get("name", "")), "profession": str(s.profile.get("profession", "")),
+		"mode": mode_id, "days": snappedf(clock.days_survived(), 0.01),
+		"hours": int(fmod(clock.hours, 24.0)), "kills": int(s.stats.get("kills", 0)),
+		"distance_km": snappedf(float(s.stats.get("distance", 0.0)) / 1000.0, 0.01),
+		"skills": skills, "built": int(s.stats.get("built", 0)), "crafted": int(s.stats.get("crafted", 0)),
+		"memories": int(s.stats.get("memories", 0)), "cause": c,
+		"date_string": "%02d/%02d/%d" % [int(date[2]), int(date[1]), int(date[0])],
+	}
+	run = SaveManager.record_run(run)
+	var rec := SaveManager.load_records()
+	run["best_days"] = rec.get("best_days", 0.0)
+	run["best_kills"] = rec.get("best_kills", 0)
+	Router.last_run = run
+	# Permadeath: the save slot is removed.
+	SaveManager.delete_slot(slot)
+	message(Data.t("msg_you_died"), "danger")
+	var t := get_tree().create_timer(4.0)
+	t.timeout.connect(func() -> void:
+		_ended = true
+		Router.go("death"))
+
+
+# --- Save / load -----------------------------------------------------------
+
+func save() -> bool:
+	if _dead:
+		return false
+	var state := {
+		"mode": mode_id, "options": options, "seed": world_seed,
+		"world": world.to_dict(), "clock": clock.to_dict(), "weather": weather.to_dict(),
+		"survivor": survivor.to_dict(), "zombies": zombies.to_save(), "loot": loot.to_save(),
+		"player": {"x": player.world_pos.x, "y": player.world_pos.y, "fx": player.facing.x, "fy": player.facing.y,
+			"flash": player.flashlight_on},
+		"util": {"power_day": power_off_day, "water_day": water_off_day, "power_off_hours": power_off_hours},
+		"events": director.to_save(),
+		"interactions": interactions.to_save(),
+	}
+	var meta := {"name": str(survivor.profile.get("name", "")), "profession": str(survivor.profile.get("profession", "")),
+		"days": snappedf(clock.days_survived(), 0.1), "mode": mode_id, "kills": int(survivor.stats.get("kills", 0))}
+	var ok := SaveManager.save_game(slot, state, meta)
+	if not ok:
+		message(Data.t("msg_save_failed"), "danger")
+	return ok
+
+
+func _load(slot_name: String) -> bool:
+	var st := SaveManager.load_game(slot_name)
+	if st.is_empty():
+		return false
+	slot = slot_name
+	mode_id = str(st.get("mode", "survivor"))
+	options = st.get("options", {})
+	world_seed = int(st.get("seed", 1))
+	rng.seed = world_seed ^ int(Time.get_ticks_usec())
+	world = WorldData.from_dict(st.get("world", {}))
+	clock = GameClock.new(float(options.get("day_length_minutes", 60.0)))
+	clock.from_dict(st.get("clock", {}))
+	weather = Weather.new(rng)
+	weather.from_dict(st.get("weather", {}))
+	weather.intensity = float(options.get("weather_extremes", 1.0))
+	survivor = Survivor.new(rng)
+	survivor.from_dict(st.get("survivor", {}))
+	survivor.survival.needs_mult = float(options.get("needs_mult", 1.0))
+	loot = LootSystem.new(world_seed, float(options.get("loot_mult", 1.0)))
+	loot.from_save(st.get("loot", {}))
+	var u: Dictionary = st.get("util", {})
+	power_off_day = int(u.get("power_day", 14))
+	water_off_day = int(u.get("water_day", 14))
+	power_off_hours = float(u.get("power_off_hours", -1.0))
+	_make_systems()
+	zombies.from_save(st.get("zombies", {}))
+	var pd: Dictionary = st.get("player", {})
+	player.setup(self, survivor, Vector2(float(pd.get("x", world.spawn_point.x)), float(pd.get("y", world.spawn_point.y))))
+	player.facing = Vector2(float(pd.get("fx", 0.7)), float(pd.get("fy", 0.7))).normalized()
+	player.flashlight_on = bool(pd.get("flash", false))
+	director.from_save(st.get("events", {}))
+	interactions.from_save(st.get("interactions", {}))
+	power_on = clock.days_survived_int() < power_off_day
+	water_on = clock.days_survived_int() < water_off_day
+	return true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _dead and not _ended and world != null:
+		save()

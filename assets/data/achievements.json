@@ -1,0 +1,219 @@
+{
+  "_doc": "Achievements. 'stat' + 'threshold' unlock automatically when Platform.add_stat/set_stat_max reaches the threshold; entries without 'stat' are unlocked by code with Platform.unlock(id). Ids are the Steamworks API names to configure once the Steam app exists (not configured yet).",
+  "achievements": [
+    {
+      "id": "first_kill",
+      "name": {
+        "en": "First Blood",
+        "pt_BR": "Primeiro Sangue"
+      },
+      "desc": {
+        "en": "Put down your first zombie.",
+        "pt_BR": "Abata seu primeiro zumbi."
+      },
+      "stat": "kills",
+      "threshold": 1
+    },
+    {
+      "id": "kills_100",
+      "name": {
+        "en": "Street Sweeper",
+        "pt_BR": "Varredor de Rua"
+      },
+      "desc": {
+        "en": "Put down 100 zombies (all runs).",
+        "pt_BR": "Abata 100 zumbis (somando todas as partidas)."
+      },
+      "stat": "kills",
+      "threshold": 100
+    },
+    {
+      "id": "kills_1000",
+      "name": {
+        "en": "The Undertaker",
+        "pt_BR": "O Coveiro"
+      },
+      "desc": {
+        "en": "Put down 1,000 zombies (all runs).",
+        "pt_BR": "Abata 1.000 zumbis (somando todas as partidas)."
+      },
+      "stat": "kills",
+      "threshold": 1000
+    },
+    {
+      "id": "survive_3",
+      "name": {
+        "en": "Still Breathing",
+        "pt_BR": "Ainda Respirando"
+      },
+      "desc": {
+        "en": "Survive 3 days in a single run.",
+        "pt_BR": "Sobreviva 3 dias em uma única partida."
+      },
+      "stat": "days_survived_max",
+      "threshold": 3
+    },
+    {
+      "id": "survive_7",
+      "name": {
+        "en": "One Week Later",
+        "pt_BR": "Uma Semana Depois"
+      },
+      "desc": {
+        "en": "Survive 7 days in a single run.",
+        "pt_BR": "Sobreviva 7 dias em uma única partida."
+      },
+      "stat": "days_survived_max",
+      "threshold": 7
+    },
+    {
+      "id": "survive_30",
+      "name": {
+        "en": "Month of Ashes",
+        "pt_BR": "Mês de Cinzas"
+      },
+      "desc": {
+        "en": "Survive 30 days in a single run.",
+        "pt_BR": "Sobreviva 30 dias em uma única partida."
+      },
+      "stat": "days_survived_max",
+      "threshold": 30
+    },
+    {
+      "id": "survive_100",
+      "name": {
+        "en": "Last Survivor",
+        "pt_BR": "Último Sobrevivente"
+      },
+      "desc": {
+        "en": "Survive 100 days in a single run.",
+        "pt_BR": "Sobreviva 100 dias em uma única partida."
+      },
+      "stat": "days_survived_max",
+      "threshold": 100,
+      "hidden": true
+    },
+    {
+      "id": "veteran",
+      "name": {
+        "en": "Veteran",
+        "pt_BR": "Veterano"
+      },
+      "desc": {
+        "en": "Survive 60 days in total across all runs.",
+        "pt_BR": "Sobreviva 60 dias no total, somando todas as partidas."
+      },
+      "stat": "days_total",
+      "threshold": 60
+    },
+    {
+      "id": "builder_10",
+      "name": {
+        "en": "Carpenter",
+        "pt_BR": "Carpinteiro"
+      },
+      "desc": {
+        "en": "Build 10 structures.",
+        "pt_BR": "Construa 10 estruturas."
+      },
+      "stat": "built",
+      "threshold": 10
+    },
+    {
+      "id": "builder_100",
+      "name": {
+        "en": "Fortress",
+        "pt_BR": "Fortaleza"
+      },
+      "desc": {
+        "en": "Build 100 structures.",
+        "pt_BR": "Construa 100 estruturas."
+      },
+      "stat": "built",
+      "threshold": 100
+    },
+    {
+      "id": "crafter_25",
+      "name": {
+        "en": "Handyman",
+        "pt_BR": "Faz-Tudo"
+      },
+      "desc": {
+        "en": "Craft 25 items.",
+        "pt_BR": "Fabrique 25 itens."
+      },
+      "stat": "crafted",
+      "threshold": 25
+    },
+    {
+      "id": "memory_first",
+      "name": {
+        "en": "Echoes",
+        "pt_BR": "Ecos"
+      },
+      "desc": {
+        "en": "Find your first City Memory.",
+        "pt_BR": "Encontre sua primeira Memória da Cidade."
+      },
+      "stat": "memories",
+      "threshold": 1
+    },
+    {
+      "id": "memory_15",
+      "name": {
+        "en": "Keeper of Stories",
+        "pt_BR": "Guardião de Histórias"
+      },
+      "desc": {
+        "en": "Find 15 City Memories.",
+        "pt_BR": "Encontre 15 Memórias da Cidade."
+      },
+      "stat": "memories",
+      "threshold": 15
+    },
+    {
+      "id": "first_drive",
+      "name": {
+        "en": "Hit the Road",
+        "pt_BR": "Pé na Estrada"
+      },
+      "desc": {
+        "en": "Start a vehicle's engine.",
+        "pt_BR": "Ligue o motor de um veículo."
+      }
+    },
+    {
+      "id": "first_harvest",
+      "name": {
+        "en": "Green Thumb",
+        "pt_BR": "Mão Verde"
+      },
+      "desc": {
+        "en": "Harvest a crop you planted.",
+        "pt_BR": "Colha algo que você plantou."
+      }
+    },
+    {
+      "id": "lights_out",
+      "name": {
+        "en": "Lights Out",
+        "pt_BR": "Apagão"
+      },
+      "desc": {
+        "en": "Be alive when the city's power grid fails.",
+        "pt_BR": "Esteja vivo quando a rede elétrica da cidade cair."
+      }
+    },
+    {
+      "id": "arc_complete",
+      "name": {
+        "en": "The Whole Story",
+        "pt_BR": "A História Completa"
+      },
+      "desc": {
+        "en": "Complete every fragment of one City Memory arc.",
+        "pt_BR": "Complete todos os fragmentos de um arco das Memórias da Cidade."
+      }
+    }
+  ]
+}

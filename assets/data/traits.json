@@ -1,0 +1,881 @@
+{
+  "traits": [
+    {
+      "id": "marathoner",
+      "name": {
+        "en": "Marathon Lungs",
+        "pt_BR": "Fôlego de Maratonista"
+      },
+      "desc": {
+        "en": "Ran every Sunday before all this. Recovers breath fast and tires slowly.",
+        "pt_BR": "Corria todo domingo antes de tudo isso. Recupera o fôlego rápido e cansa devagar."
+      },
+      "cost": 6,
+      "effects": {
+        "endurance_regen": 1.25,
+        "endurance_cost": 0.85
+      },
+      "exclusive": [
+        "sedentary",
+        "chain_smoker",
+        "wheezy"
+      ]
+    },
+    {
+      "id": "broad_shoulders",
+      "name": {
+        "en": "Broad Shoulders",
+        "pt_BR": "Ombros Largos"
+      },
+      "desc": {
+        "en": "Built for carrying. More load, heavier blows.",
+        "pt_BR": "Feito para carregar peso. Leva mais carga e bate mais forte."
+      },
+      "cost": 6,
+      "effects": {
+        "carry_capacity": 4.0,
+        "melee_damage": 1.1
+      },
+      "exclusive": [
+        "slight_build"
+      ]
+    },
+    {
+      "id": "quick_study",
+      "name": {
+        "en": "Quick Study",
+        "pt_BR": "Aprende Rápido"
+      },
+      "desc": {
+        "en": "Picks up any skill faster than most.",
+        "pt_BR": "Aprende qualquer habilidade mais rápido que a maioria."
+      },
+      "cost": 6,
+      "effects": {
+        "xp_all": 1.15
+      },
+      "exclusive": [
+        "thick_headed"
+      ]
+    },
+    {
+      "id": "sharp_ears",
+      "name": {
+        "en": "Sharp Ears",
+        "pt_BR": "Ouvido Apurado"
+      },
+      "desc": {
+        "en": "Hears shuffling feet and breaking glass from further away.",
+        "pt_BR": "Ouve passos arrastados e vidro quebrando de mais longe."
+      },
+      "cost": 3,
+      "effects": {
+        "hearing_range": 1.3
+      },
+      "exclusive": [
+        "dull_ears"
+      ]
+    },
+    {
+      "id": "long_sight",
+      "name": {
+        "en": "Long Sight",
+        "pt_BR": "Vista Longa"
+      },
+      "desc": {
+        "en": "Spots movement at the end of the street before it spots you.",
+        "pt_BR": "Percebe movimento no fim da rua antes de ser percebido."
+      },
+      "cost": 4,
+      "effects": {
+        "vision_range": 1.2
+      },
+      "exclusive": [
+        "nearsighted"
+      ]
+    },
+    {
+      "id": "small_appetite",
+      "name": {
+        "en": "Small Appetite",
+        "pt_BR": "Come Pouco"
+      },
+      "desc": {
+        "en": "Gets by on less food than most people.",
+        "pt_BR": "Se vira com menos comida que a maioria."
+      },
+      "cost": 3,
+      "effects": {
+        "hunger_rate": 0.75
+      },
+      "exclusive": [
+        "bottomless_stomach"
+      ]
+    },
+    {
+      "id": "camel",
+      "name": {
+        "en": "Camel",
+        "pt_BR": "Camelo"
+      },
+      "desc": {
+        "en": "Goes longer between drinks without suffering.",
+        "pt_BR": "Aguenta mais tempo sem beber água."
+      },
+      "cost": 3,
+      "effects": {
+        "thirst_rate": 0.75
+      },
+      "exclusive": [
+        "always_parched"
+      ]
+    },
+    {
+      "id": "quick_mender",
+      "name": {
+        "en": "Quick Mender",
+        "pt_BR": "Cicatriza Rápido"
+      },
+      "desc": {
+        "en": "Wounds close fast and rarely get infected.",
+        "pt_BR": "Ferimentos fecham rápido e raramente infeccionam."
+      },
+      "cost": 4,
+      "effects": {
+        "healing_rate": 1.4,
+        "wound_infection": 0.8
+      },
+      "exclusive": [
+        "slow_to_mend"
+      ]
+    },
+    {
+      "id": "cool_headed",
+      "name": {
+        "en": "Cool-Headed",
+        "pt_BR": "Sangue-Frio"
+      },
+      "desc": {
+        "en": "Keeps thinking clearly when the dead are close.",
+        "pt_BR": "Continua pensando com clareza quando os mortos estão perto."
+      },
+      "cost": 5,
+      "effects": {
+        "panic_rate": 0.6,
+        "stress_rate": 0.85
+      },
+      "exclusive": [
+        "jumpy"
+      ]
+    },
+    {
+      "id": "light_footed",
+      "name": {
+        "en": "Light-Footed",
+        "pt_BR": "Pisada Leve"
+      },
+      "desc": {
+        "en": "Moves quietly without trying.",
+        "pt_BR": "Anda em silêncio sem esforço."
+      },
+      "cost": 4,
+      "effects": {
+        "stealth_noise": 0.75
+      },
+      "exclusive": [
+        "heavy_footed"
+      ]
+    },
+    {
+      "id": "night_owl",
+      "name": {
+        "en": "Night Owl",
+        "pt_BR": "Coruja"
+      },
+      "desc": {
+        "en": "Eyes adjust quickly to the dark.",
+        "pt_BR": "Os olhos se acostumam rápido ao escuro."
+      },
+      "cost": 3,
+      "effects": {
+        "night_vision": 1.35
+      },
+      "exclusive": [
+        "night_blind"
+      ]
+    },
+    {
+      "id": "short_sleeper",
+      "name": {
+        "en": "Short Sleeper",
+        "pt_BR": "Dorme Pouco"
+      },
+      "desc": {
+        "en": "Needs only a few hours of sleep to function.",
+        "pt_BR": "Precisa de poucas horas de sono para funcionar."
+      },
+      "cost": 4,
+      "effects": {
+        "sleep_need": 0.75,
+        "fatigue_rate": 0.9
+      },
+      "exclusive": [
+        "heavy_sleeper"
+      ]
+    },
+    {
+      "id": "avid_reader",
+      "name": {
+        "en": "Avid Reader",
+        "pt_BR": "Leitor Voraz"
+      },
+      "desc": {
+        "en": "Gets through books in half the time.",
+        "pt_BR": "Lê livros na metade do tempo."
+      },
+      "cost": 2,
+      "effects": {
+        "reading_speed": 1.5
+      },
+      "exclusive": [
+        "halting_reader"
+      ]
+    },
+    {
+      "id": "ostrich_stomach",
+      "name": {
+        "en": "Ostrich Stomach",
+        "pt_BR": "Estômago de Avestruz"
+      },
+      "desc": {
+        "en": "Rarely gets sick from questionable food.",
+        "pt_BR": "Raramente passa mal com comida duvidosa."
+      },
+      "cost": 3,
+      "effects": {
+        "food_poison": 0.5
+      },
+      "exclusive": [
+        "delicate_stomach"
+      ]
+    },
+    {
+      "id": "leathery_skin",
+      "name": {
+        "en": "Leathery Skin",
+        "pt_BR": "Couro Grosso"
+      },
+      "desc": {
+        "en": "Scratches and bites break the skin less often.",
+        "pt_BR": "Arranhões e mordidas rompem a pele com menos frequência."
+      },
+      "cost": 6,
+      "effects": {
+        "bite_chance": 0.9,
+        "wound_infection": 0.9
+      },
+      "exclusive": [
+        "bruises_easily"
+      ]
+    },
+    {
+      "id": "knack_for_fixing",
+      "name": {
+        "en": "Knack for Fixing",
+        "pt_BR": "Jeitoso"
+      },
+      "desc": {
+        "en": "Good with hands. Crafts and repairs go faster.",
+        "pt_BR": "Tem mão boa. Fabrica e conserta coisas mais rápido."
+      },
+      "cost": 4,
+      "effects": {
+        "craft_speed": 1.3
+      },
+      "exclusive": [
+        "butterfingers"
+      ]
+    },
+    {
+      "id": "steady_hand",
+      "name": {
+        "en": "Steady Hand",
+        "pt_BR": "Mão Firme"
+      },
+      "desc": {
+        "en": "Aims calmly, even under pressure.",
+        "pt_BR": "Mira com calma, mesmo sob pressão."
+      },
+      "cost": 4,
+      "effects": {
+        "aim_accuracy": 1.2
+      },
+      "exclusive": [
+        "shaky_hands"
+      ]
+    },
+    {
+      "id": "street_brawler",
+      "name": {
+        "en": "Street Brawler",
+        "pt_BR": "Briguento"
+      },
+      "desc": {
+        "en": "Grew up settling things with fists. Hits harder and faster.",
+        "pt_BR": "Cresceu resolvendo as coisas no braço. Bate mais forte e mais rápido."
+      },
+      "cost": 5,
+      "effects": {
+        "melee_damage": 1.15,
+        "attack_speed": 1.1
+      },
+      "exclusive": [
+        "gentle_soul"
+      ]
+    },
+    {
+      "id": "winter_hardened",
+      "name": {
+        "en": "Winter-Hardened",
+        "pt_BR": "Acostumado ao Frio"
+      },
+      "desc": {
+        "en": "Grew up with frosty southern mornings. Cold bothers you less.",
+        "pt_BR": "Cresceu com as geadas do sul. O frio incomoda menos."
+      },
+      "cost": 3,
+      "effects": {
+        "cold_resist": 1.3
+      },
+      "exclusive": [
+        "feels_the_cold"
+      ]
+    },
+    {
+      "id": "sure_footed",
+      "name": {
+        "en": "Sure-Footed",
+        "pt_BR": "Pé Firme"
+      },
+      "desc": {
+        "en": "Rarely trips or falls when running or climbing.",
+        "pt_BR": "Raramente tropeça ou cai ao correr ou escalar."
+      },
+      "cost": 4,
+      "effects": {
+        "fall_chance": 0.6,
+        "move_speed": 1.05
+      },
+      "exclusive": [
+        "klutz"
+      ]
+    },
+    {
+      "id": "patient_mind",
+      "name": {
+        "en": "Patient Mind",
+        "pt_BR": "Mente Paciente"
+      },
+      "desc": {
+        "en": "Handles long quiet hours without going stir-crazy.",
+        "pt_BR": "Aguenta longas horas de silêncio sem enlouquecer."
+      },
+      "cost": 2,
+      "effects": {
+        "boredom_rate": 0.7,
+        "stress_rate": 0.9
+      },
+      "exclusive": [
+        "restless"
+      ]
+    },
+    {
+      "id": "green_fingers",
+      "name": {
+        "en": "Green Fingers",
+        "pt_BR": "Mão Verde"
+      },
+      "desc": {
+        "en": "Kept a vegetable patch for years. Learns farming faster.",
+        "pt_BR": "Cuidou de horta por anos. Aprende agricultura mais rápido."
+      },
+      "cost": 2,
+      "effects": {
+        "xp_farming": 1.5
+      },
+      "exclusive": []
+    },
+    {
+      "id": "weekend_angler",
+      "name": {
+        "en": "Weekend Angler",
+        "pt_BR": "Pescador de Fim de Semana"
+      },
+      "desc": {
+        "en": "Spent weekends by the river. Learns fishing faster.",
+        "pt_BR": "Passava os fins de semana na beira do rio. Aprende pesca mais rápido."
+      },
+      "cost": 2,
+      "effects": {
+        "xp_fishing": 1.5
+      },
+      "exclusive": []
+    },
+    {
+      "id": "former_scout",
+      "name": {
+        "en": "Former Scout",
+        "pt_BR": "Ex-Escoteiro"
+      },
+      "desc": {
+        "en": "Learned knots and campfires as a kid. Survival skills come back quickly.",
+        "pt_BR": "Aprendeu nós e fogueiras na infância. As técnicas de sobrevivência voltam rápido."
+      },
+      "cost": 3,
+      "effects": {
+        "xp_survival": 1.4,
+        "xp_fishing": 1.1
+      },
+      "exclusive": []
+    },
+    {
+      "id": "sedentary",
+      "name": {
+        "en": "Sedentary",
+        "pt_BR": "Sedentário"
+      },
+      "desc": {
+        "en": "Years on the couch. Tires quickly and recovers slowly.",
+        "pt_BR": "Anos no sofá. Cansa rápido e se recupera devagar."
+      },
+      "cost": -6,
+      "effects": {
+        "endurance_regen": 0.75,
+        "endurance_cost": 1.2,
+        "move_speed": 0.95
+      },
+      "exclusive": [
+        "marathoner"
+      ]
+    },
+    {
+      "id": "slight_build",
+      "name": {
+        "en": "Slight Build",
+        "pt_BR": "Franzino"
+      },
+      "desc": {
+        "en": "Thin frame. Carries less and hits softer.",
+        "pt_BR": "Corpo magro. Carrega menos e bate mais fraco."
+      },
+      "cost": -6,
+      "effects": {
+        "carry_capacity": -4.0,
+        "melee_damage": 0.9
+      },
+      "exclusive": [
+        "broad_shoulders"
+      ]
+    },
+    {
+      "id": "thick_headed",
+      "name": {
+        "en": "Thick-Headed",
+        "pt_BR": "Cabeça Dura"
+      },
+      "desc": {
+        "en": "Needs to do things many times before they stick.",
+        "pt_BR": "Precisa repetir muitas vezes até aprender."
+      },
+      "cost": -5,
+      "effects": {
+        "xp_all": 0.85
+      },
+      "exclusive": [
+        "quick_study"
+      ]
+    },
+    {
+      "id": "dull_ears",
+      "name": {
+        "en": "Dull Ears",
+        "pt_BR": "Ouvido Ruim"
+      },
+      "desc": {
+        "en": "Years of loud music. Hears danger late.",
+        "pt_BR": "Anos de música alta. Escuta o perigo tarde."
+      },
+      "cost": -3,
+      "effects": {
+        "hearing_range": 0.7
+      },
+      "exclusive": [
+        "sharp_ears"
+      ]
+    },
+    {
+      "id": "nearsighted",
+      "name": {
+        "en": "Nearsighted",
+        "pt_BR": "Míope"
+      },
+      "desc": {
+        "en": "Lost the glasses in the chaos. Distant shapes blur.",
+        "pt_BR": "Perdeu os óculos na confusão. Formas distantes ficam borradas."
+      },
+      "cost": -4,
+      "effects": {
+        "vision_range": 0.8
+      },
+      "exclusive": [
+        "long_sight"
+      ]
+    },
+    {
+      "id": "bottomless_stomach",
+      "name": {
+        "en": "Bottomless Stomach",
+        "pt_BR": "Saco Sem Fundo"
+      },
+      "desc": {
+        "en": "Always hungry, no matter what.",
+        "pt_BR": "Sempre com fome, não importa o quê."
+      },
+      "cost": -3,
+      "effects": {
+        "hunger_rate": 1.35
+      },
+      "exclusive": [
+        "small_appetite"
+      ]
+    },
+    {
+      "id": "always_parched",
+      "name": {
+        "en": "Always Parched",
+        "pt_BR": "Boca Seca"
+      },
+      "desc": {
+        "en": "Needs water far more often than most.",
+        "pt_BR": "Precisa de água bem mais que a maioria."
+      },
+      "cost": -3,
+      "effects": {
+        "thirst_rate": 1.35
+      },
+      "exclusive": [
+        "camel"
+      ]
+    },
+    {
+      "id": "slow_to_mend",
+      "name": {
+        "en": "Slow to Mend",
+        "pt_BR": "Cicatrização Lenta"
+      },
+      "desc": {
+        "en": "Wounds take longer to close and infect more easily.",
+        "pt_BR": "Ferimentos demoram a fechar e infeccionam com mais facilidade."
+      },
+      "cost": -4,
+      "effects": {
+        "healing_rate": 0.65,
+        "wound_infection": 1.3
+      },
+      "exclusive": [
+        "quick_mender"
+      ]
+    },
+    {
+      "id": "jumpy",
+      "name": {
+        "en": "Jumpy",
+        "pt_BR": "Assustadiço"
+      },
+      "desc": {
+        "en": "Panics quickly and stays shaken for longer.",
+        "pt_BR": "Entra em pânico fácil e demora a se acalmar."
+      },
+      "cost": -5,
+      "effects": {
+        "panic_rate": 1.5,
+        "stress_rate": 1.15
+      },
+      "exclusive": [
+        "cool_headed"
+      ]
+    },
+    {
+      "id": "heavy_footed",
+      "name": {
+        "en": "Heavy-Footed",
+        "pt_BR": "Pé de Chumbo"
+      },
+      "desc": {
+        "en": "Every step announces you.",
+        "pt_BR": "Cada passo anuncia a sua chegada."
+      },
+      "cost": -4,
+      "effects": {
+        "stealth_noise": 1.3
+      },
+      "exclusive": [
+        "light_footed"
+      ]
+    },
+    {
+      "id": "night_blind",
+      "name": {
+        "en": "Night-Blind",
+        "pt_BR": "Cegueira Noturna"
+      },
+      "desc": {
+        "en": "Barely sees once the sun goes down.",
+        "pt_BR": "Mal enxerga depois que o sol se põe."
+      },
+      "cost": -3,
+      "effects": {
+        "night_vision": 0.7
+      },
+      "exclusive": [
+        "night_owl"
+      ]
+    },
+    {
+      "id": "heavy_sleeper",
+      "name": {
+        "en": "Heavy Sleeper",
+        "pt_BR": "Dorminhoco"
+      },
+      "desc": {
+        "en": "Needs long nights and wakes up slowly.",
+        "pt_BR": "Precisa de noites longas e acorda devagar."
+      },
+      "cost": -3,
+      "effects": {
+        "sleep_need": 1.25,
+        "fatigue_rate": 1.1
+      },
+      "exclusive": [
+        "short_sleeper"
+      ]
+    },
+    {
+      "id": "halting_reader",
+      "name": {
+        "en": "Halting Reader",
+        "pt_BR": "Lê Devagar"
+      },
+      "desc": {
+        "en": "Reading never came easily. Books take much longer.",
+        "pt_BR": "Ler nunca foi fácil. Livros demoram muito mais."
+      },
+      "cost": -2,
+      "effects": {
+        "reading_speed": 0.6
+      },
+      "exclusive": [
+        "avid_reader"
+      ]
+    },
+    {
+      "id": "delicate_stomach",
+      "name": {
+        "en": "Delicate Stomach",
+        "pt_BR": "Estômago Sensível"
+      },
+      "desc": {
+        "en": "Gets sick from food others would shrug off.",
+        "pt_BR": "Passa mal com comida que os outros nem sentiriam."
+      },
+      "cost": -3,
+      "effects": {
+        "food_poison": 1.6
+      },
+      "exclusive": [
+        "ostrich_stomach"
+      ]
+    },
+    {
+      "id": "bruises_easily",
+      "name": {
+        "en": "Bruises Easily",
+        "pt_BR": "Machuca à Toa"
+      },
+      "desc": {
+        "en": "Thin skin. Scratches turn into wounds more often.",
+        "pt_BR": "Pele fina. Arranhões viram ferimentos com mais frequência."
+      },
+      "cost": -5,
+      "effects": {
+        "bite_chance": 1.15,
+        "wound_infection": 1.1
+      },
+      "exclusive": [
+        "leathery_skin"
+      ]
+    },
+    {
+      "id": "butterfingers",
+      "name": {
+        "en": "Butterfingers",
+        "pt_BR": "Mão Furada"
+      },
+      "desc": {
+        "en": "Fumbles with tools. Crafting takes longer.",
+        "pt_BR": "Atrapalhado com ferramentas. Fabricar leva mais tempo."
+      },
+      "cost": -3,
+      "effects": {
+        "craft_speed": 0.75
+      },
+      "exclusive": [
+        "knack_for_fixing"
+      ]
+    },
+    {
+      "id": "shaky_hands",
+      "name": {
+        "en": "Shaky Hands",
+        "pt_BR": "Mãos Trêmulas"
+      },
+      "desc": {
+        "en": "A tremor that gets worse when it matters.",
+        "pt_BR": "Um tremor que piora na hora que importa."
+      },
+      "cost": -4,
+      "effects": {
+        "aim_accuracy": 0.8
+      },
+      "exclusive": [
+        "steady_hand"
+      ]
+    },
+    {
+      "id": "gentle_soul",
+      "name": {
+        "en": "Gentle Soul",
+        "pt_BR": "Alma Mansa"
+      },
+      "desc": {
+        "en": "Never hit anyone before. Holds back, and it weighs on you.",
+        "pt_BR": "Nunca bateu em ninguém. Se contém, e isso pesa na consciência."
+      },
+      "cost": -4,
+      "effects": {
+        "melee_damage": 0.85,
+        "stress_rate": 1.1
+      },
+      "exclusive": [
+        "street_brawler"
+      ]
+    },
+    {
+      "id": "feels_the_cold",
+      "name": {
+        "en": "Feels the Cold",
+        "pt_BR": "Friorento"
+      },
+      "desc": {
+        "en": "Shivers at the first cold wind.",
+        "pt_BR": "Treme com o primeiro vento frio."
+      },
+      "cost": -3,
+      "effects": {
+        "cold_resist": 0.7
+      },
+      "exclusive": [
+        "winter_hardened"
+      ]
+    },
+    {
+      "id": "klutz",
+      "name": {
+        "en": "Klutz",
+        "pt_BR": "Desastrado"
+      },
+      "desc": {
+        "en": "Trips over things, especially when running.",
+        "pt_BR": "Tropeça nas coisas, principalmente correndo."
+      },
+      "cost": -3,
+      "effects": {
+        "fall_chance": 1.6
+      },
+      "exclusive": [
+        "sure_footed"
+      ]
+    },
+    {
+      "id": "restless",
+      "name": {
+        "en": "Restless",
+        "pt_BR": "Inquieto"
+      },
+      "desc": {
+        "en": "Can't sit still. Gets bored and edgy quickly.",
+        "pt_BR": "Não consegue ficar parado. Fica entediado e irritado rápido."
+      },
+      "cost": -2,
+      "effects": {
+        "boredom_rate": 1.4
+      },
+      "exclusive": [
+        "patient_mind"
+      ]
+    },
+    {
+      "id": "chain_smoker",
+      "name": {
+        "en": "Chain Smoker",
+        "pt_BR": "Fumante Inveterado"
+      },
+      "desc": {
+        "en": "Gets stressed without cigarettes and short of breath with them.",
+        "pt_BR": "Fica estressado sem cigarro e sem fôlego com ele."
+      },
+      "cost": -3,
+      "effects": {
+        "stress_rate": 1.25,
+        "endurance_regen": 0.9
+      },
+      "exclusive": [
+        "marathoner"
+      ]
+    },
+    {
+      "id": "slow_metabolism",
+      "name": {
+        "en": "Slow Metabolism",
+        "pt_BR": "Metabolismo Lento"
+      },
+      "desc": {
+        "en": "Puts on weight easily, even on poor food.",
+        "pt_BR": "Engorda fácil, mesmo comendo mal."
+      },
+      "cost": -2,
+      "effects": {
+        "weight_gain": 1.4
+      },
+      "exclusive": []
+    },
+    {
+      "id": "wheezy",
+      "name": {
+        "en": "Wheezy",
+        "pt_BR": "Fôlego Curto"
+      },
+      "desc": {
+        "en": "Mild asthma. Every effort costs more breath.",
+        "pt_BR": "Asma leve. Todo esforço custa mais fôlego."
+      },
+      "cost": -4,
+      "effects": {
+        "endurance_cost": 1.25
+      },
+      "exclusive": [
+        "marathoner"
+      ]
+    }
+  ]
+}

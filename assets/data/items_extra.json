@@ -1,0 +1,17 @@
+{
+  "_doc": "Code-owned item definitions merged into items.json at load (Data.load_all). Memory items carry a fragment id in the instance key 'mem' (see memories.json).",
+  "items": [
+    {"id": "memory_letter", "name": {"en": "Letter", "pt_BR": "Carta"}, "desc": {"en": "A folded letter. Someone wrote this before the end.", "pt_BR": "Uma carta dobrada. Alguém escreveu isto antes do fim."},
+     "category": "memory", "weight": 0.02, "stack": 1, "value": 2, "tags": ["paper"], "icon": {"shape": "letter", "colors": ["#cfc6a8", "#6a5a48"]}},
+    {"id": "memory_photo", "name": {"en": "Photograph", "pt_BR": "Fotografia"}, "desc": {"en": "A creased photograph with writing on the back.", "pt_BR": "Uma fotografia amassada com algo escrito no verso."},
+     "category": "memory", "weight": 0.01, "stack": 1, "value": 2, "tags": ["paper"], "icon": {"shape": "photo", "colors": ["#d8d4c8", "#5a6a72"]}},
+    {"id": "memory_diary", "name": {"en": "Diary Page", "pt_BR": "Página de Diário"}, "desc": {"en": "Pages torn from a personal diary.", "pt_BR": "Páginas arrancadas de um diário pessoal."},
+     "category": "memory", "weight": 0.05, "stack": 1, "value": 2, "tags": ["paper"], "icon": {"shape": "book", "colors": ["#6a3a2a", "#cfc6a8"]}},
+    {"id": "memory_radio", "name": {"en": "Recorded Tape", "pt_BR": "Fita Gravada"}, "desc": {"en": "A cassette with a handwritten label. A broadcast was recorded on it.", "pt_BR": "Uma fita cassete com etiqueta escrita à mão. Uma transmissão foi gravada nela."},
+     "category": "memory", "weight": 0.05, "stack": 1, "value": 3, "tags": [], "icon": {"shape": "cassette", "colors": ["#2a2a2a", "#b5a27a"]}},
+    {"id": "memory_document", "name": {"en": "Document", "pt_BR": "Documento"}, "desc": {"en": "An official-looking document.", "pt_BR": "Um documento de aparência oficial."},
+     "category": "memory", "weight": 0.03, "stack": 1, "value": 2, "tags": ["paper"], "icon": {"shape": "paper", "colors": ["#e0dccf", "#7a2a22"]}},
+    {"id": "memory_note", "name": {"en": "Note", "pt_BR": "Bilhete"}, "desc": {"en": "A scribbled note.", "pt_BR": "Um bilhete rabiscado."},
+     "category": "memory", "weight": 0.01, "stack": 1, "value": 1, "tags": ["paper"], "icon": {"shape": "paper", "colors": ["#d8cf9a", "#3a3a3a"]}}
+  ]
+}

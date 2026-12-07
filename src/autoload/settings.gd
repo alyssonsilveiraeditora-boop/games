@@ -1,0 +1,217 @@
+extends Node
+## User settings (display, graphics, audio, language, controls), persisted to
+## user://settings.cfg. Also owns the input map so every key can be remapped.
+
+signal changed(section: String)
+
+const PATH := "user://settings.cfg"
+
+## Default key bindings. Each entry: action -> Array of event specs.
+## Spec: {"k": physical keycode} or {"m": mouse button index}.
+const DEFAULT_BINDINGS := {
+	"move_up": [{"k": KEY_W}],
+	"move_down": [{"k": KEY_S}],
+	"move_left": [{"k": KEY_A}],
+	"move_right": [{"k": KEY_D}],
+	"run": [{"k": KEY_SHIFT}],
+	"sneak": [{"k": KEY_CTRL}],
+	"interact": [{"k": KEY_E}],
+	"inventory": [{"k": KEY_I}, {"k": KEY_TAB}],
+	"health": [{"k": KEY_H}],
+	"map": [{"k": KEY_M}],
+	"build": [{"k": KEY_C}],
+	"crafting": [{"k": KEY_B}],
+	"skills": [{"k": KEY_K}],
+	"journal": [{"k": KEY_J}],
+	"reload": [{"k": KEY_R}],
+	"push": [{"k": KEY_SPACE}],
+	"dodge": [{"k": KEY_Q}],
+	"flashlight": [{"k": KEY_F}],
+	"pause": [{"k": KEY_ESCAPE}],
+	"attack": [{"m": MOUSE_BUTTON_LEFT}],
+	"aim": [{"m": MOUSE_BUTTON_RIGHT}],
+	"zoom_in": [{"m": MOUSE_BUTTON_WHEEL_UP}, {"k": KEY_EQUAL}],
+	"zoom_out": [{"m": MOUSE_BUTTON_WHEEL_DOWN}, {"k": KEY_MINUS}],
+	"hotbar_1": [{"k": KEY_1}],
+	"hotbar_2": [{"k": KEY_2}],
+	"hotbar_3": [{"k": KEY_3}],
+	"hotbar_4": [{"k": KEY_4}],
+	"hotbar_5": [{"k": KEY_5}],
+	"hotbar_6": [{"k": KEY_6}],
+	"hotbar_7": [{"k": KEY_7}],
+	"hotbar_8": [{"k": KEY_8}],
+	"hotbar_9": [{"k": KEY_9}],
+	"quick_save": [{"k": KEY_F5}],
+	"screenshot": [{"k": KEY_F12}],
+}
+
+## Actions the player may rebind in the controls menu (display order).
+const REBINDABLE := ["move_up", "move_down", "move_left", "move_right", "run", "sneak",
+	"interact", "attack", "aim", "push", "dodge", "reload", "flashlight", "inventory",
+	"health", "map", "build", "crafting", "skills", "journal", "zoom_in", "zoom_out", "pause"]
+
+var values: Dictionary = {
+	"display": {"fullscreen": false, "vsync": true, "max_fps": 0, "ui_scale": 1.0},
+	"graphics": {"quality": "high", "view_distance": 3, "rain_density": 1.0,
+		"vegetation_sway": true, "blood": true, "vision_cone": true, "lights": true},
+	"audio": {"master": 0.9, "music": 0.55, "sfx": 0.9, "ambient": 0.7, "ui": 0.8},
+	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true},
+	"controls": {},
+}
+
+
+func _ready() -> void:
+	load_settings()
+	_apply_bindings()
+	if str(values["game"]["language"]) == "":
+		var sys := OS.get_locale()
+		values["game"]["language"] = "pt_BR" if sys.begins_with("pt") else "en"
+	apply_all()
+
+
+## Reads settings from disk, keeping defaults for missing keys.
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(PATH) != OK:
+		return
+	for section in values.keys():
+		if not cfg.has_section(section):
+			continue
+		for key in cfg.get_section_keys(section):
+			values[section][key] = cfg.get_value(section, key)
+
+
+## Writes all settings to disk.
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	for section in values.keys():
+		for key in values[section].keys():
+			cfg.set_value(section, key, values[section][key])
+	cfg.save(PATH)
+
+
+func get_value(section: String, key: String, default: Variant = null) -> Variant:
+	return values.get(section, {}).get(key, default)
+
+
+## Sets a value, applies it immediately and persists.
+func set_value(section: String, key: String, value: Variant) -> void:
+	values[section][key] = value
+	apply_all()
+	save_settings()
+	changed.emit(section)
+
+
+## Applies display, audio and language settings to the running engine.
+func apply_all() -> void:
+	var disp: Dictionary = values["display"]
+	if not Engine.is_editor_hint() and DisplayServer.get_name() != "headless":
+		var want_fs := bool(disp["fullscreen"])
+		var cur := DisplayServer.window_get_mode()
+		var is_fs := cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
+		if want_fs and not is_fs:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		elif not want_fs and is_fs:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if disp["vsync"] else DisplayServer.VSYNC_DISABLED)
+	Engine.max_fps = int(disp["max_fps"])
+	var tree := get_tree()
+	if tree and tree.root:
+		tree.root.content_scale_factor = clampf(float(disp["ui_scale"]), 0.75, 2.0)
+	Data.locale = str(values["game"]["language"]) if str(values["game"]["language"]) != "" else "pt_BR"
+	TranslationServer.set_locale(Data.locale)
+	_apply_audio()
+
+
+func _apply_audio() -> void:
+	var a: Dictionary = values["audio"]
+	for bus_name: String in ["Master", "Music", "SFX", "Ambient", "UI"]:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx < 0:
+			continue
+		var key: String = "master" if bus_name == "Master" else bus_name.to_lower()
+		var v := clampf(float(a.get(key, 1.0)), 0.0, 1.0)
+		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(v, 0.0001)))
+		AudioServer.set_bus_mute(idx, v <= 0.001)
+
+
+# --- Input map -------------------------------------------------------------
+
+func _apply_bindings() -> void:
+	for action in DEFAULT_BINDINGS.keys():
+		if not InputMap.has_action(action):
+			InputMap.add_action(action, 0.2)
+		InputMap.action_erase_events(action)
+		var specs: Array = values["controls"].get(action, DEFAULT_BINDINGS[action])
+		for spec in specs:
+			var ev := _event_from_spec(spec)
+			if ev:
+				InputMap.action_add_event(action, ev)
+
+
+func _event_from_spec(spec: Dictionary) -> InputEvent:
+	if spec.has("k"):
+		var e := InputEventKey.new()
+		e.physical_keycode = int(spec["k"])
+		return e
+	if spec.has("m"):
+		var m := InputEventMouseButton.new()
+		m.button_index = int(spec["m"])
+		return m
+	return null
+
+
+## Spec dictionary for an input event, or empty when unsupported.
+static func spec_from_event(ev: InputEvent) -> Dictionary:
+	if ev is InputEventKey:
+		var k: InputEventKey = ev
+		var code := k.physical_keycode if k.physical_keycode != 0 else k.keycode
+		return {"k": int(code)}
+	if ev is InputEventMouseButton:
+		return {"m": int((ev as InputEventMouseButton).button_index)}
+	return {}
+
+
+## Replaces the primary binding of [param action] with [param ev].
+func rebind(action: String, ev: InputEvent) -> void:
+	var spec := spec_from_event(ev)
+	if spec.is_empty():
+		return
+	var specs: Array = (values["controls"].get(action, DEFAULT_BINDINGS[action]) as Array).duplicate()
+	if specs.is_empty():
+		specs.append(spec)
+	else:
+		specs[0] = spec
+	values["controls"][action] = specs
+	_apply_bindings()
+	save_settings()
+	changed.emit("controls")
+
+
+func reset_bindings() -> void:
+	values["controls"] = {}
+	_apply_bindings()
+	save_settings()
+	changed.emit("controls")
+
+
+## Human readable label of the primary binding of [param action].
+func binding_label(action: String) -> String:
+	var specs: Array = values["controls"].get(action, DEFAULT_BINDINGS.get(action, []))
+	if specs.is_empty():
+		return "-"
+	var spec: Dictionary = specs[0]
+	if spec.has("k"):
+		return OS.get_keycode_string(int(spec["k"]))
+	match int(spec.get("m", 0)):
+		MOUSE_BUTTON_LEFT: return Data.t("key.mouse_left")
+		MOUSE_BUTTON_RIGHT: return Data.t("key.mouse_right")
+		MOUSE_BUTTON_MIDDLE: return Data.t("key.mouse_middle")
+		MOUSE_BUTTON_WHEEL_UP: return Data.t("key.wheel_up")
+		MOUSE_BUTTON_WHEEL_DOWN: return Data.t("key.wheel_down")
+	return "Mouse %d" % int(spec.get("m", 0))
+
+
+## Chunk load radius derived from graphics settings.
+func view_radius() -> int:
+	return clampi(int(values["graphics"].get("view_distance", 3)), 2, 5)

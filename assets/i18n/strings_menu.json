@@ -1,0 +1,942 @@
+{
+  "_doc": {
+    "en": "Front-end UI strings (menus, settings, pause, death, credits). Owner: ui-programmer.",
+    "pt_BR": "Textos da interface de menus. Responsável: ui-programmer."
+  },
+  "game.title": {
+    "en": "DEAD CITY",
+    "pt_BR": "DEAD CITY"
+  },
+  "game.subtitle": {
+    "en": "ÚLTIMO SOBREVIVENTE",
+    "pt_BR": "ÚLTIMO SOBREVIVENTE"
+  },
+  "boot.load_warning": {
+    "en": "Warning: {0} data file(s) failed to load. The game may not behave correctly.",
+    "pt_BR": "Aviso: {0} arquivo(s) de dados não carregaram. O jogo pode não funcionar corretamente."
+  },
+  "menu.continue": {
+    "en": "Continue",
+    "pt_BR": "Continuar"
+  },
+  "menu.new_game": {
+    "en": "New Game",
+    "pt_BR": "Novo jogo"
+  },
+  "menu.load_game": {
+    "en": "Load Game",
+    "pt_BR": "Carregar jogo"
+  },
+  "menu.settings": {
+    "en": "Settings",
+    "pt_BR": "Configurações"
+  },
+  "menu.achievements": {
+    "en": "Achievements",
+    "pt_BR": "Conquistas"
+  },
+  "menu.credits": {
+    "en": "Credits",
+    "pt_BR": "Créditos"
+  },
+  "menu.quit": {
+    "en": "Quit",
+    "pt_BR": "Sair"
+  },
+  "menu.version": {
+    "en": "v{0}",
+    "pt_BR": "v{0}"
+  },
+  "menu.record": {
+    "en": "Best run: {0} days · {1} kills",
+    "pt_BR": "Recorde: {0} dias · {1} abates"
+  },
+  "menu.no_record": {
+    "en": "No record yet. Survive.",
+    "pt_BR": "Nenhum recorde ainda. Sobreviva."
+  },
+  "common.back": {
+    "en": "Back",
+    "pt_BR": "Voltar"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "pt_BR": "Cancelar"
+  },
+  "common.confirm": {
+    "en": "Confirm",
+    "pt_BR": "Confirmar"
+  },
+  "common.on": {
+    "en": "On",
+    "pt_BR": "Ligado"
+  },
+  "common.off": {
+    "en": "Off",
+    "pt_BR": "Desligado"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "pt_BR": "Sim"
+  },
+  "common.no": {
+    "en": "No",
+    "pt_BR": "Não"
+  },
+  "common.none": {
+    "en": "None",
+    "pt_BR": "Nenhum"
+  },
+  "unit.day": {
+    "en": "{0} day",
+    "pt_BR": "{0} dia"
+  },
+  "unit.days": {
+    "en": "{0} days",
+    "pt_BR": "{0} dias"
+  },
+  "unit.hour": {
+    "en": "{0} hour",
+    "pt_BR": "{0} hora"
+  },
+  "unit.hours": {
+    "en": "{0} hours",
+    "pt_BR": "{0} horas"
+  },
+  "unit.km": {
+    "en": "{0} km",
+    "pt_BR": "{0} km"
+  },
+  "settings.title": {
+    "en": "Settings",
+    "pt_BR": "Configurações"
+  },
+  "settings.tab_display": {
+    "en": "Display",
+    "pt_BR": "Tela"
+  },
+  "settings.tab_graphics": {
+    "en": "Graphics",
+    "pt_BR": "Gráficos"
+  },
+  "settings.tab_audio": {
+    "en": "Audio",
+    "pt_BR": "Áudio"
+  },
+  "settings.tab_controls": {
+    "en": "Controls",
+    "pt_BR": "Controles"
+  },
+  "settings.tab_game": {
+    "en": "Game",
+    "pt_BR": "Jogo"
+  },
+  "settings.fullscreen": {
+    "en": "Fullscreen",
+    "pt_BR": "Tela cheia"
+  },
+  "settings.vsync": {
+    "en": "V-Sync",
+    "pt_BR": "Sincronização vertical (V-Sync)"
+  },
+  "settings.max_fps": {
+    "en": "Frame rate limit",
+    "pt_BR": "Limite de quadros por segundo"
+  },
+  "settings.unlimited": {
+    "en": "Unlimited",
+    "pt_BR": "Ilimitado"
+  },
+  "settings.ui_scale": {
+    "en": "Interface scale",
+    "pt_BR": "Escala da interface"
+  },
+  "settings.ui_scale_hint": {
+    "en": "Enlarges every menu and the HUD. Applied immediately.",
+    "pt_BR": "Aumenta todos os menus e o HUD. A mudança é aplicada na hora."
+  },
+  "settings.quality": {
+    "en": "Graphics quality",
+    "pt_BR": "Qualidade gráfica"
+  },
+  "settings.quality_low": {
+    "en": "Low",
+    "pt_BR": "Baixa"
+  },
+  "settings.quality_medium": {
+    "en": "Medium",
+    "pt_BR": "Média"
+  },
+  "settings.quality_high": {
+    "en": "High",
+    "pt_BR": "Alta"
+  },
+  "settings.view_distance": {
+    "en": "View distance",
+    "pt_BR": "Distância de visão"
+  },
+  "settings.rain_density": {
+    "en": "Rain density",
+    "pt_BR": "Densidade da chuva"
+  },
+  "settings.vegetation_sway": {
+    "en": "Swaying vegetation",
+    "pt_BR": "Vegetação balançando"
+  },
+  "settings.blood": {
+    "en": "Blood",
+    "pt_BR": "Sangue"
+  },
+  "settings.vision_cone": {
+    "en": "Vision cone",
+    "pt_BR": "Cone de visão"
+  },
+  "settings.lights": {
+    "en": "Dynamic lights",
+    "pt_BR": "Luzes dinâmicas"
+  },
+  "settings.vol_master": {
+    "en": "Master volume",
+    "pt_BR": "Volume geral"
+  },
+  "settings.vol_music": {
+    "en": "Music",
+    "pt_BR": "Música"
+  },
+  "settings.vol_sfx": {
+    "en": "Sound effects",
+    "pt_BR": "Efeitos sonoros"
+  },
+  "settings.vol_ambient": {
+    "en": "Ambience",
+    "pt_BR": "Ambiente"
+  },
+  "settings.vol_ui": {
+    "en": "Interface",
+    "pt_BR": "Interface"
+  },
+  "settings.controls_hint": {
+    "en": "Click an action, then press a key or mouse button. Esc cancels.",
+    "pt_BR": "Clique em uma ação e depois pressione uma tecla ou um botão do mouse. Esc cancela."
+  },
+  "settings.press_key": {
+    "en": "Press a key…",
+    "pt_BR": "Pressione uma tecla…"
+  },
+  "settings.reset_bindings": {
+    "en": "Restore defaults",
+    "pt_BR": "Restaurar padrões"
+  },
+  "settings.bind_conflict": {
+    "en": "{0} is assigned to more than one action: {1}",
+    "pt_BR": "{0} está atribuída a mais de uma ação: {1}"
+  },
+  "settings.language": {
+    "en": "Language",
+    "pt_BR": "Idioma"
+  },
+  "settings.tutorial": {
+    "en": "Tutorial",
+    "pt_BR": "Tutorial"
+  },
+  "settings.show_hints": {
+    "en": "Show hints",
+    "pt_BR": "Mostrar dicas"
+  },
+  "settings.autosave": {
+    "en": "Autosave",
+    "pt_BR": "Salvamento automático"
+  },
+  "settings.every_hours": {
+    "en": "Every {0} h (in-game)",
+    "pt_BR": "A cada {0} h (no jogo)"
+  },
+  "settings.reduce_motion": {
+    "en": "Reduce motion",
+    "pt_BR": "Reduzir movimento"
+  },
+  "lang.pt_BR": {
+    "en": "Português (Brasil)",
+    "pt_BR": "Português (Brasil)"
+  },
+  "lang.en": {
+    "en": "English",
+    "pt_BR": "English"
+  },
+  "action.move_up": {
+    "en": "Move up",
+    "pt_BR": "Mover para cima"
+  },
+  "action.move_down": {
+    "en": "Move down",
+    "pt_BR": "Mover para baixo"
+  },
+  "action.move_left": {
+    "en": "Move left",
+    "pt_BR": "Mover para a esquerda"
+  },
+  "action.move_right": {
+    "en": "Move right",
+    "pt_BR": "Mover para a direita"
+  },
+  "action.run": {
+    "en": "Run",
+    "pt_BR": "Correr"
+  },
+  "action.sneak": {
+    "en": "Sneak",
+    "pt_BR": "Andar agachado"
+  },
+  "action.interact": {
+    "en": "Interact",
+    "pt_BR": "Interagir"
+  },
+  "action.attack": {
+    "en": "Attack",
+    "pt_BR": "Atacar"
+  },
+  "action.aim": {
+    "en": "Aim",
+    "pt_BR": "Mirar"
+  },
+  "action.push": {
+    "en": "Shove",
+    "pt_BR": "Empurrar"
+  },
+  "action.dodge": {
+    "en": "Dodge",
+    "pt_BR": "Esquivar"
+  },
+  "action.reload": {
+    "en": "Reload",
+    "pt_BR": "Recarregar"
+  },
+  "action.flashlight": {
+    "en": "Flashlight",
+    "pt_BR": "Lanterna"
+  },
+  "action.inventory": {
+    "en": "Inventory",
+    "pt_BR": "Inventário"
+  },
+  "action.health": {
+    "en": "Health",
+    "pt_BR": "Saúde"
+  },
+  "action.map": {
+    "en": "Map",
+    "pt_BR": "Mapa"
+  },
+  "action.build": {
+    "en": "Build",
+    "pt_BR": "Construir"
+  },
+  "action.crafting": {
+    "en": "Crafting",
+    "pt_BR": "Fabricação"
+  },
+  "action.skills": {
+    "en": "Skills",
+    "pt_BR": "Habilidades"
+  },
+  "action.journal": {
+    "en": "Journal",
+    "pt_BR": "Diário"
+  },
+  "action.zoom_in": {
+    "en": "Zoom in",
+    "pt_BR": "Aproximar"
+  },
+  "action.zoom_out": {
+    "en": "Zoom out",
+    "pt_BR": "Afastar"
+  },
+  "action.pause": {
+    "en": "Pause",
+    "pt_BR": "Pausar"
+  },
+  "action.hotbar": {
+    "en": "Hotbar slots",
+    "pt_BR": "Atalhos da barra"
+  },
+  "action.quick_save": {
+    "en": "Quick save",
+    "pt_BR": "Salvamento rápido"
+  },
+  "action.screenshot": {
+    "en": "Screenshot",
+    "pt_BR": "Captura de tela"
+  },
+  "key.mouse_left": {
+    "en": "Left mouse",
+    "pt_BR": "Botão esquerdo"
+  },
+  "key.mouse_right": {
+    "en": "Right mouse",
+    "pt_BR": "Botão direito"
+  },
+  "key.mouse_middle": {
+    "en": "Middle mouse",
+    "pt_BR": "Botão do meio"
+  },
+  "key.wheel_up": {
+    "en": "Wheel up",
+    "pt_BR": "Roda para cima"
+  },
+  "key.wheel_down": {
+    "en": "Wheel down",
+    "pt_BR": "Roda para baixo"
+  },
+  "load.title": {
+    "en": "Load Game",
+    "pt_BR": "Carregar jogo"
+  },
+  "load.empty": {
+    "en": "No saved games.",
+    "pt_BR": "Nenhum jogo salvo."
+  },
+  "load.survived": {
+    "en": "Survived {0}",
+    "pt_BR": "Sobreviveu {0}"
+  },
+  "load.load": {
+    "en": "Load",
+    "pt_BR": "Carregar"
+  },
+  "load.delete": {
+    "en": "Delete",
+    "pt_BR": "Apagar"
+  },
+  "load.delete_confirm": {
+    "en": "Delete the save of {0}? This cannot be undone.",
+    "pt_BR": "Apagar o jogo salvo de {0}? Isso não pode ser desfeito."
+  },
+  "load.other_version": {
+    "en": "saved in v{0}",
+    "pt_BR": "salvo na v{0}"
+  },
+  "ach.title": {
+    "en": "Achievements",
+    "pt_BR": "Conquistas"
+  },
+  "ach.progress": {
+    "en": "{0} of {1} unlocked",
+    "pt_BR": "{0} de {1} desbloqueadas"
+  },
+  "ach.empty": {
+    "en": "No achievements available.",
+    "pt_BR": "Nenhuma conquista disponível."
+  },
+  "ach.locked": {
+    "en": "Locked",
+    "pt_BR": "Bloqueada"
+  },
+  "ach.unlocked": {
+    "en": "Unlocked",
+    "pt_BR": "Desbloqueada"
+  },
+  "ach.hidden_desc": {
+    "en": "Secret achievement. Keep surviving.",
+    "pt_BR": "Conquista secreta. Continue sobrevivendo."
+  },
+  "pause.title": {
+    "en": "Paused",
+    "pt_BR": "Pausado"
+  },
+  "pause.resume": {
+    "en": "Resume",
+    "pt_BR": "Continuar"
+  },
+  "pause.save": {
+    "en": "Save",
+    "pt_BR": "Salvar"
+  },
+  "pause.saved": {
+    "en": "Game saved.",
+    "pt_BR": "Jogo salvo."
+  },
+  "pause.save_failed": {
+    "en": "Save failed: {0}",
+    "pt_BR": "Falha ao salvar: {0}"
+  },
+  "pause.controls": {
+    "en": "Controls",
+    "pt_BR": "Controles"
+  },
+  "pause.controls_hint": {
+    "en": "Change bindings in Settings > Controls.",
+    "pt_BR": "Altere os atalhos em Configurações > Controles."
+  },
+  "pause.quit_menu": {
+    "en": "Quit to Menu",
+    "pt_BR": "Sair para o menu"
+  },
+  "pause.quit_menu_confirm": {
+    "en": "Return to the main menu? Your run will be saved first.",
+    "pt_BR": "Voltar ao menu principal? A partida será salva antes."
+  },
+  "pause.quit_game": {
+    "en": "Quit Game",
+    "pt_BR": "Sair do jogo"
+  },
+  "pause.quit_game_confirm": {
+    "en": "Quit to the desktop? Your run will be saved first.",
+    "pt_BR": "Sair para a área de trabalho? A partida será salva antes."
+  },
+  "newgame.title": {
+    "en": "New Game",
+    "pt_BR": "Novo jogo"
+  },
+  "newgame.mode": {
+    "en": "Game mode",
+    "pt_BR": "Modo de jogo"
+  },
+  "newgame.seed": {
+    "en": "World seed",
+    "pt_BR": "Semente do mundo"
+  },
+  "newgame.seed_placeholder": {
+    "en": "Random",
+    "pt_BR": "Aleatória"
+  },
+  "newgame.seed_tip": {
+    "en": "Same seed, same town. Numbers are used as they are; any other text is converted into a number.",
+    "pt_BR": "Mesma semente, mesma cidade. Números são usados como estão; qualquer outro texto é convertido em número."
+  },
+  "newgame.seed_random": {
+    "en": "Random",
+    "pt_BR": "Sortear"
+  },
+  "newgame.rules_title": {
+    "en": "World rules — {0}",
+    "pt_BR": "Regras do mundo — {0}"
+  },
+  "newgame.rules_hint": {
+    "en": "These rules are fixed for this mode. Choose Sandbox to change them.",
+    "pt_BR": "Estas regras são fixas neste modo. Escolha Sandbox para alterá-las."
+  },
+  "newgame.sandbox_title": {
+    "en": "Sandbox rules",
+    "pt_BR": "Regras do Sandbox"
+  },
+  "newgame.sandbox_hint": {
+    "en": "Adjust every rule of the world.",
+    "pt_BR": "Ajuste cada regra do mundo."
+  },
+  "newgame.next": {
+    "en": "Next",
+    "pt_BR": "Avançar"
+  },
+  "char.title": {
+    "en": "Create Survivor",
+    "pt_BR": "Criar sobrevivente"
+  },
+  "char.identity": {
+    "en": "Survivor",
+    "pt_BR": "Sobrevivente"
+  },
+  "char.name": {
+    "en": "Name",
+    "pt_BR": "Nome"
+  },
+  "char.name_placeholder": {
+    "en": "Survivor's name",
+    "pt_BR": "Nome do sobrevivente"
+  },
+  "char.random_name": {
+    "en": "Random",
+    "pt_BR": "Sortear"
+  },
+  "char.rotate": {
+    "en": "Rotate",
+    "pt_BR": "Girar"
+  },
+  "char.random_look": {
+    "en": "Random look",
+    "pt_BR": "Visual aleatório"
+  },
+  "char.skin": {
+    "en": "Skin",
+    "pt_BR": "Pele"
+  },
+  "char.hair_style": {
+    "en": "Hair",
+    "pt_BR": "Cabelo"
+  },
+  "char.hair_color": {
+    "en": "Hair colour",
+    "pt_BR": "Cor do cabelo"
+  },
+  "char.beard": {
+    "en": "Beard",
+    "pt_BR": "Barba"
+  },
+  "char.top_style": {
+    "en": "Top",
+    "pt_BR": "Parte de cima"
+  },
+  "char.top_color": {
+    "en": "Top colour",
+    "pt_BR": "Cor de cima"
+  },
+  "char.bottom_style": {
+    "en": "Legwear",
+    "pt_BR": "Parte de baixo"
+  },
+  "char.bottom_color": {
+    "en": "Legwear colour",
+    "pt_BR": "Cor de baixo"
+  },
+  "char.shoes": {
+    "en": "Shoes",
+    "pt_BR": "Sapatos"
+  },
+  "char.uniform": {
+    "en": "Uniform",
+    "pt_BR": "Uniforme"
+  },
+  "char.hair_short": {
+    "en": "Short",
+    "pt_BR": "Curto"
+  },
+  "char.hair_long": {
+    "en": "Long",
+    "pt_BR": "Comprido"
+  },
+  "char.hair_curly": {
+    "en": "Curly",
+    "pt_BR": "Cacheado"
+  },
+  "char.hair_buzz": {
+    "en": "Buzz cut",
+    "pt_BR": "Raspado"
+  },
+  "char.hair_bald": {
+    "en": "Bald",
+    "pt_BR": "Careca"
+  },
+  "char.top_tshirt": {
+    "en": "T-shirt",
+    "pt_BR": "Camiseta"
+  },
+  "char.top_longsleeve": {
+    "en": "Long sleeve",
+    "pt_BR": "Manga comprida"
+  },
+  "char.top_jacket": {
+    "en": "Jacket",
+    "pt_BR": "Jaqueta"
+  },
+  "char.top_coat": {
+    "en": "Coat",
+    "pt_BR": "Casaco"
+  },
+  "char.top_none": {
+    "en": "Shirtless",
+    "pt_BR": "Sem camisa"
+  },
+  "char.bottom_pants": {
+    "en": "Trousers",
+    "pt_BR": "Calça"
+  },
+  "char.bottom_shorts": {
+    "en": "Shorts",
+    "pt_BR": "Bermuda"
+  },
+  "char.profession": {
+    "en": "Profession",
+    "pt_BR": "Profissão"
+  },
+  "char.no_professions": {
+    "en": "No professions available (data missing).",
+    "pt_BR": "Nenhuma profissão disponível (dados ausentes)."
+  },
+  "char.start_skills": {
+    "en": "Starting skills:",
+    "pt_BR": "Habilidades iniciais:"
+  },
+  "char.xp_bonus": {
+    "en": "Learning bonus:",
+    "pt_BR": "Bônus de aprendizado:"
+  },
+  "char.start_items": {
+    "en": "Starting items:",
+    "pt_BR": "Itens iniciais:"
+  },
+  "char.granted_traits": {
+    "en": "Included traits:",
+    "pt_BR": "Características incluídas:"
+  },
+  "char.trait_points": {
+    "en": "Trait points:",
+    "pt_BR": "Pontos de características:"
+  },
+  "char.traits": {
+    "en": "Traits",
+    "pt_BR": "Características"
+  },
+  "char.traits_positive": {
+    "en": "Positive (cost points)",
+    "pt_BR": "Positivas (custam pontos)"
+  },
+  "char.traits_negative": {
+    "en": "Negative (give points)",
+    "pt_BR": "Negativas (dão pontos)"
+  },
+  "char.traits_hint": {
+    "en": "Hover over a trait to read it. Points cannot go below zero.",
+    "pt_BR": "Passe o mouse sobre uma característica para ler a descrição. Os pontos não podem ficar abaixo de zero."
+  },
+  "char.no_traits": {
+    "en": "None available.",
+    "pt_BR": "Nenhuma disponível."
+  },
+  "char.points_left": {
+    "en": "Points available: {0}",
+    "pt_BR": "Pontos disponíveis: {0}"
+  },
+  "char.trait_cost": {
+    "en": "Costs {0} points.",
+    "pt_BR": "Custa {0} pontos."
+  },
+  "char.trait_gain": {
+    "en": "Gives {0} points.",
+    "pt_BR": "Dá {0} pontos."
+  },
+  "char.trait_exclusive": {
+    "en": "Incompatible with: {0}",
+    "pt_BR": "Incompatível com: {0}"
+  },
+  "char.err_granted": {
+    "en": "Your profession already grants this trait.",
+    "pt_BR": "Sua profissão já concede esta característica."
+  },
+  "char.err_exclusive": {
+    "en": "Incompatible with a trait you already have.",
+    "pt_BR": "Incompatível com uma característica que você já tem."
+  },
+  "char.err_points": {
+    "en": "Not enough points.",
+    "pt_BR": "Pontos insuficientes."
+  },
+  "char.err_negative_budget": {
+    "en": "Your points are below zero: pick negative traits or another profession.",
+    "pt_BR": "Seus pontos estão abaixo de zero: escolha características negativas ou outra profissão."
+  },
+  "char.summary": {
+    "en": "{0} · {1} traits · {2} points left",
+    "pt_BR": "{0} · {1} características · {2} pontos restantes"
+  },
+  "char.start": {
+    "en": "Start",
+    "pt_BR": "Começar"
+  },
+  "death.title": {
+    "en": "YOU DIED",
+    "pt_BR": "VOCÊ MORREU"
+  },
+  "death.survived": {
+    "en": "Survived {0} and {1}",
+    "pt_BR": "Sobreviveu {0} e {1}"
+  },
+  "death.cause": {
+    "en": "Cause of death: {0}",
+    "pt_BR": "Causa da morte: {0}"
+  },
+  "death.new_record": {
+    "en": "New personal record",
+    "pt_BR": "Novo recorde pessoal"
+  },
+  "death.best": {
+    "en": "Best: {0} days · {1} kills",
+    "pt_BR": "Melhor: {0} dias · {1} abates"
+  },
+  "death.kills": {
+    "en": "Zombies killed",
+    "pt_BR": "Zumbis abatidos"
+  },
+  "death.distance": {
+    "en": "Distance walked",
+    "pt_BR": "Distância percorrida"
+  },
+  "death.built": {
+    "en": "Structures built",
+    "pt_BR": "Construções erguidas"
+  },
+  "death.crafted": {
+    "en": "Items crafted",
+    "pt_BR": "Itens fabricados"
+  },
+  "death.memories": {
+    "en": "Memories found",
+    "pt_BR": "Memórias encontradas"
+  },
+  "death.mode": {
+    "en": "Mode",
+    "pt_BR": "Modo"
+  },
+  "death.top_skills": {
+    "en": "Best skills: {0}",
+    "pt_BR": "Melhores habilidades: {0}"
+  },
+  "death.no_skills": {
+    "en": "none trained",
+    "pt_BR": "nenhuma treinada"
+  },
+  "death.new_game": {
+    "en": "New Game",
+    "pt_BR": "Novo jogo"
+  },
+  "death.main_menu": {
+    "en": "Main Menu",
+    "pt_BR": "Menu principal"
+  },
+  "cause_bleeding": {
+    "en": "Bleeding",
+    "pt_BR": "Hemorragia"
+  },
+  "cause_wound_infection": {
+    "en": "Infected wound",
+    "pt_BR": "Infecção de ferimento"
+  },
+  "cause_zombie_infection": {
+    "en": "The Grey Fever (zombie infection)",
+    "pt_BR": "Febre Cinza (infecção zumbi)"
+  },
+  "cause_food_poisoning": {
+    "en": "Food poisoning",
+    "pt_BR": "Intoxicação alimentar"
+  },
+  "cause_dehydration": {
+    "en": "Dehydration",
+    "pt_BR": "Desidratação"
+  },
+  "cause_starvation": {
+    "en": "Starvation",
+    "pt_BR": "Inanição"
+  },
+  "cause_hypothermia": {
+    "en": "Hypothermia",
+    "pt_BR": "Hipotermia"
+  },
+  "cause_hyperthermia": {
+    "en": "Heatstroke",
+    "pt_BR": "Hipertermia"
+  },
+  "cause_zombie_attack": {
+    "en": "Zombie attack",
+    "pt_BR": "Ataque de zumbi"
+  },
+  "cause_fall": {
+    "en": "Fall",
+    "pt_BR": "Queda"
+  },
+  "cause_fire": {
+    "en": "Fire",
+    "pt_BR": "Fogo"
+  },
+  "cause_unknown": {
+    "en": "Unknown",
+    "pt_BR": "Desconhecida"
+  },
+  "credits.made_with": {
+    "en": "Made with",
+    "pt_BR": "Feito com"
+  },
+  "credits.engine_thanks": {
+    "en": "Thank you to everyone who builds and maintains Godot.",
+    "pt_BR": "Obrigado a todas as pessoas que constroem e mantêm o Godot."
+  },
+  "credits.originality": {
+    "en": "Original work",
+    "pt_BR": "Obra original"
+  },
+  "credits.originality_text": {
+    "en": "All art, audio, code and writing were created specifically for this project.",
+    "pt_BR": "Toda a arte, o áudio, o código e os textos foram criados especificamente para este projeto."
+  },
+  "credits.setting": {
+    "en": "Setting",
+    "pt_BR": "Ambientação"
+  },
+  "credits.setting_text": {
+    "en": "Santa Aurora is a fictional town. Any resemblance to real people or places is coincidental.",
+    "pt_BR": "Santa Aurora é uma cidade fictícia. Qualquer semelhança com pessoas ou lugares reais é mera coincidência."
+  },
+  "credits.thanks": {
+    "en": "Thanks",
+    "pt_BR": "Agradecimentos"
+  },
+  "credits.thanks_text": {
+    "en": "To everyone who playtests, reports bugs and keeps surviving. And to you, for playing.",
+    "pt_BR": "A todos que testam, relatam bugs e continuam sobrevivendo. E a você, por jogar."
+  },
+  "credits.licenses": {
+    "en": "Engine licence",
+    "pt_BR": "Licença do motor"
+  },
+  "credits.third_party": {
+    "en": "Third-party components included in Godot Engine",
+    "pt_BR": "Componentes de terceiros incluídos no Godot Engine"
+  },
+  "credits.end": {
+    "en": "Thank you for playing.",
+    "pt_BR": "Obrigado por jogar."
+  },
+  "skill_carpentry": {
+    "en": "Carpentry",
+    "pt_BR": "Carpintaria"
+  },
+  "skill_mechanics": {
+    "en": "Mechanics",
+    "pt_BR": "Mecânica"
+  },
+  "skill_medicine": {
+    "en": "Medicine",
+    "pt_BR": "Medicina"
+  },
+  "skill_farming": {
+    "en": "Farming",
+    "pt_BR": "Agricultura"
+  },
+  "skill_cooking": {
+    "en": "Cooking",
+    "pt_BR": "Culinária"
+  },
+  "skill_electrical": {
+    "en": "Electrical",
+    "pt_BR": "Elétrica"
+  },
+  "skill_stealth": {
+    "en": "Stealth",
+    "pt_BR": "Furtividade"
+  },
+  "skill_sprinting": {
+    "en": "Sprinting",
+    "pt_BR": "Corrida"
+  },
+  "skill_strength": {
+    "en": "Strength",
+    "pt_BR": "Força"
+  },
+  "skill_aiming": {
+    "en": "Aiming",
+    "pt_BR": "Pontaria"
+  },
+  "skill_melee": {
+    "en": "Melee",
+    "pt_BR": "Combate corpo a corpo"
+  },
+  "skill_fishing": {
+    "en": "Fishing",
+    "pt_BR": "Pesca"
+  },
+  "skill_construction": {
+    "en": "Construction",
+    "pt_BR": "Construção"
+  },
+  "skill_survival": {
+    "en": "Survival",
+    "pt_BR": "Sobrevivência"
+  }
+}

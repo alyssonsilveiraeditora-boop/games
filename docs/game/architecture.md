@@ -1,0 +1,110 @@
+# Arquitetura
+
+Godot 4.7.2, GDScript com tipagem estática, renderizador `gl_compatibility`
+(OpenGL 3.3 / GLES3), escolhido para rodar em PCs de entrada.
+
+## Pastas
+
+| Pasta | Conteúdo |
+|---|---|
+| `src/autoload/` | Serviços globais (singletons do Godot) |
+| `src/scenes/` | Cenas de tela: boot, menu, novo jogo, criação de personagem, jogo, morte, créditos |
+| `src/systems/` | Regras do jogo, sem desenho: saúde, sobrevivência, combate, loot, crafting… |
+| `src/world/` | Dados do mapa, geração da cidade, renderização, física de grade, navegação, luz |
+| `src/entities/` | Jogador, zumbis e os nós que os desenham |
+| `src/ui/` | HUD, janelas do jogo, menu de pausa, painéis de menu e tema visual |
+| `src/shaders/` | Escuridão e visão, clima, paleta dos personagens, vegetação, névoa do menu |
+| `assets/data/` | Todo o conteúdo e o balanceamento em JSON (veja [data-schema.md](data-schema.md)) |
+| `assets/i18n/` | Tabelas de texto PT-BR e EN |
+| `assets/sprites/`, `assets/audio/` | Arte e som gerados pelos scripts em `tools/asset-pipeline/` |
+| `tests/` | Testes unitários, de integração e ferramentas de captura de tela |
+| `tools/build/` | Script de export Windows |
+
+## Autoloads (`project.godot`)
+
+| Nome | Papel |
+|---|---|
+| `Events` | Barramento de sinais entre sistemas e interface (`memory_found`, …) |
+| `Data` | Lê todos os JSON uma vez. Fornece consultas (`Data.item`, `Data.bal("caminho.chave", padrão)`) e tradução (`Data.t(chave)`) |
+| `Settings` | Vídeo, áudio, idioma, escala da interface e teclas. Salva em `user://settings.cfg` |
+| `Platform` | Conquistas, estatísticas e nuvem atrás de uma API única. Backend LOCAL. Veja [steam-integration.md](steam-integration.md) |
+| `Audio` | Efeitos, ambiente em camadas e música, por nome lógico (`Audio.play("door_open")`) |
+| `SaveManager` | Slots de save com escrita atômica e backup. Também guarda os recordes |
+| `Router` | Troca de cenas e os dados passados de uma cena para a seguinte |
+
+## Fluxo de cenas
+
+```text
+boot → main_menu → new_game (modo e opções) → character_creation → game → death_screen
+                 ↘ carregar save ──────────────────────────────────↗
+```
+
+## A cena de jogo (`src/scenes/game.gd`)
+
+`game.gd` cria e liga os sistemas e roda o laço principal. Cada sistema
+recebe a referência ao jogo (`setup(game)`) em vez de usar um singleton, para
+poder ser testado isoladamente.
+
+| Variável | Classe | Responsabilidade |
+|---|---|---|
+| `world` | `WorldData` | Estado persistente do mapa: chão, bordas, objetos, prédios, itens no chão, fogo, exploração |
+| `renderer` | `WorldRenderer` | Desenha o mapa em pedaços de 16×16 em volta do jogador. Paredes e telhados à frente ficam transparentes |
+| `physics` / `nav` | `GridPhysics` / `NavGrid` | Colisão em grade e caminhos A* para os zumbis |
+| `clock` / `weather` | `GameClock` / `Weather` | Calendário, estações, dia e noite; chuva, tempestade, neblina e temperatura |
+| `survivor` / `player` | `Survivor` / `Player` | Estado do personagem (necessidades, saúde, habilidades, inventário) e controle |
+| `zombies` | `ZombieManager` | Simulação e percepção dos zumbis, hordas e migração |
+| `loot` | `LootSystem` | Gera o loot dos contêineres na primeira vez que são abertos, por semente, com escassez crescente |
+| `interactions` | `Interactions` | Menus de contexto e ações com tempo: comer, ler, tratar ferimentos, abrir portas, pescar… |
+| `director` | `EventDirector` | Eventos aleatórios: alarmes, tiros, gritos, helicóptero, incêndios, hordas |
+| `vehicles` | `VehicleSystem` | Direção, combustível, bateria, pneus, chaves e ligação direta |
+| `fires` | `FireSystem` | Fogo por tile: queima, se espalha, é apagado e vira cinza |
+| `hud` / `windows` | `HUD` / `GameWindows` | HUD e janelas: inventário, saúde, habilidades, crafting, construção, mapa, diário |
+
+Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
+`Farming`, `Fishing`, `Combat`, `Items`.
+
+## Mapa
+
+- Cada tile tem 1×1 m. O mapa tem 192×192 tiles (`WorldGen.SIZE`).
+- O traçado das ruas é fixo, para o jogador aprender a cidade de uma partida
+  para a outra. Interiores, móveis e veículos mudam com a semente.
+- Paredes, portas e janelas ficam nas **bordas** dos tiles, não nos tiles.
+  Por isso uma casa pode ter paredes finas e cômodos de 2 tiles.
+- O loot não existe até o contêiner ser aberto (`LootSystem.ensure`). Isso
+  mantém o save pequeno.
+- Mapa, zumbis e saves são do mundo inteiro. Só a renderização é feita por
+  setor. Veja as limitações.
+
+## Dados e balanceamento
+
+- O conteúdo fica em JSON: itens, receitas, loot, profissões, traços, modos,
+  construções, conquistas e memórias.
+- Os números de jogo ficam em `assets/data/balance.json` e são lidos com
+  `Data.bal("secao.chave", padrao)`. O valor padrão no código é igual ao do
+  JSON, então o jogo continua rodando se faltar uma chave.
+
+## Textos e idiomas
+
+- Toda string exibida passa por `Data.t("chave")`.
+- As tabelas `assets/i18n/*.json` são lidas em ordem alfabética. Uma chave
+  repetida vale como estiver no último arquivo lido.
+- Formato: `"chave": {"en": "...", "pt_BR": "..."}`. Parâmetros usam `{0}`,
+  `{1}`.
+- O idioma padrão segue o idioma do sistema operacional e pode ser trocado nas
+  configurações.
+
+## Saves
+
+- Cada save fica em `user://saves/<slot>/`:
+  - `meta.json` é pequeno e aparece no menu.
+  - `world.sav` é um Variant comprimido com zstd.
+- A escrita vai primeiro para um arquivo temporário. A versão anterior fica
+  como `world.bak`.
+- Com morte permanente, o slot é apagado e a partida vai para
+  `user://records.json`.
+- No Windows, `user://` é `%APPDATA%\DeadCity\`.
+
+## Testes
+
+Veja [build.md](build.md). O projeto usa um executor próprio
+(`tests/run_tests.gd`) no lugar do gdUnit4, que não está instalado.

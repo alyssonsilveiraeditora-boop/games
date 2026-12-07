@@ -1,0 +1,787 @@
+#!/usr/bin/env python3
+"""Validate DEAD CITY gameplay data against docs/game/data-schema.md (v1).
+
+Checks assets/data/{items,loot,recipes,professions,traits}.json:
+  * every file parses as JSON with the expected top-level shape;
+  * required ids (items, loot tables, professions) are present, ids are
+    unique snake_case ASCII;
+  * every enum value (category, icon shape, tag, medical action, clothing
+    slot/visual, bag slot, weapon visual, fluid default, crop, skill, station,
+    recipe category, trait effect key) is one the schema allows;
+  * every id reference resolves: loot entries, recipe inputs/outputs,
+    profession items/traits, firearm ammo, food cooked_id, book skills,
+    seed crops (to a crop id AND a harvest item), trait exclusives;
+  * tags used by recipes (inputs and tools) and food needs_tool exist on at
+    least one item;
+  * every bilingual string has non-empty "en" and "pt_BR";
+  * numeric ranges and cross-file rules (e.g. every item is obtainable,
+    raw food without cooked_id is cooked by some recipe, counts targets).
+
+Problems that break the schema are ERRORS (exit code 1). Things worth a look
+but not wrong per the schema are WARNINGS (printed, exit code unaffected).
+
+Usage:
+    python3 tools/asset-pipeline/validate_data.py [--data DIR] [--quiet]
+"""
+from __future__ import annotations
+
+import argparse
+import colorsys
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+# --------------------------------------------------------------------------- schema enums
+CATEGORIES = {
+    "food", "drink", "medical", "melee", "firearm", "ammo", "clothing", "bag", "tool",
+    "material", "book", "seed", "fuel", "fluid_container", "electronics", "misc", "key",
+    "memory",
+}
+# Categories that carry a data block under a key of the same name.
+BLOCK_CATEGORIES = {
+    "food", "drink", "medical", "melee", "firearm", "ammo", "clothing", "bag", "book",
+    "seed", "fuel", "fluid_container", "tool", "electronics",
+}
+UNIQUE_CATEGORIES = {"melee", "firearm", "clothing", "bag"}  # stack must be 1 (tools may stack)
+
+ICON_SHAPES = set("""
+can bottle bottle_small carton box bag_snack bread fruit_round vegetable_long leafy meat fish
+jar egg cheese chocolate_bar pill_bottle blister bandage_roll rag syringe tube spray book
+magazine paper photo letter cassette radio battery flashlight lighter matches candle knife
+machete axe hammer crowbar bat shovel pipe wrench screwdriver saw spear plank_nails
+frying_pan pot bowl golf_club pistol revolver shotgun rifle ammo_box shells magazine_gun
+backpack duffel satchel shirt jacket coat pants shorts shoes boots hat helmet gloves vest
+plank log branch nails screws metal_sheet rope duct_tape glue fuel_can water_bottle
+seed_packet watering_can fishing_rod key watch map tarp car_battery tire spark_plug
+generator_part cigarettes coffee_tin sack salt_shaker oil_bottle sewing_kit needle thread
+first_aid_kit gas_mask walkie_talkie toolbox bucket sheet_cloth stone berries mushroom worm
+trap glass_jar_water
+""".split())
+
+TAGS = set("""
+hammer saw screwdriver wrench can_opener lighter knife sharp blunt shovel axe fishing_rod
+sewing needle lug_wrench jack container_water cooking_pot cooking_pan light_source radio pen
+tinned cotton denim leather firestarter fuel_source bait sterile dirty
+""".split())
+
+MEDICAL_ACTIONS = {
+    "bandage", "rag_bandage", "disinfect", "splint", "suture", "painkiller", "antibiotic",
+    "antidepressant", "sleeping_pill", "vitamins", "tweezers", "cold_meds", "charcoal",
+    "first_aid_kit",
+}
+CLOTHING_SLOTS = {"head", "torso", "torso_outer", "legs", "feet", "hands"}
+CLOTHING_VISUALS = {
+    "tshirt", "longsleeve", "jacket", "coat", "vest", "pants", "shorts", "skirt", "shoes",
+    "boots", "gloves", "cap", "helmet", "none",
+}
+BAG_SLOTS = {"back", "hand"}
+WEAPON_VISUALS = {  # asset-contract.md section 3.4
+    "bat", "axe", "hammer", "crowbar", "knife", "machete", "shovel", "pipe", "spear",
+    "plank_nails", "frying_pan", "golf_club", "wrench", "pistol", "revolver", "shotgun",
+    "rifle", "hunting_rifle", "flashlight",
+}
+FLUID_DEFAULTS = {"empty", "water", "tainted_water", "gasoline"}
+CROPS = {"tomato", "potato", "cabbage", "carrot", "corn", "strawberry"}
+SKILLS = {
+    "carpentry", "mechanics", "medicine", "farming", "cooking", "electrical", "stealth",
+    "sprinting", "strength", "aiming", "melee", "fishing", "construction", "survival",
+}
+STATIONS = {"", "fire", "stove", "workbench"}
+RECIPE_CATEGORIES = {
+    "medical", "weapons", "tools", "materials", "cooking", "survival", "farming", "fishing",
+    "electrical", "mechanics",
+}
+TRAIT_EFFECTS = {
+    "hunger_rate", "thirst_rate", "fatigue_rate", "endurance_regen", "endurance_cost",
+    "panic_rate", "stress_rate", "boredom_rate", "melee_damage", "aim_accuracy", "move_speed",
+    "carry_capacity", "vision_range", "hearing_range", "stealth_noise", "sleep_need",
+    "healing_rate", "wound_infection", "cold_resist", "heat_resist", "xp_all", "food_poison",
+    "weight_gain", "reading_speed", "craft_speed", "night_vision", "attack_speed",
+    "fall_chance", "bite_chance",
+} | {"xp_" + s for s in SKILLS}
+ADDITIVE_EFFECTS = {"carry_capacity"}
+
+# --------------------------------------------------------------------------- required ids
+REQUIRED_ITEMS = """
+water_bottle canned_beans canned_soup canned_tuna bread apple chips chocolate soda juice_box
+milk raw_meat cooked_meat raw_fish cooked_fish rice pasta cooked_soup bandage rag
+sterile_bandage disinfectant painkillers antibiotics splint suture_kit tweezers baseball_bat
+axe hammer crowbar kitchen_knife hunting_knife machete shovel metal_pipe pistol_9mm
+revolver_38 shotgun_12 rifle_308 hunting_rifle_308 ammo_9mm ammo_38 shells_12 ammo_308 plank
+nails screws log metal_sheet duct_tape rope sheet_rope saw screwdriver wrench can_opener
+lighter matches flashlight battery fuel_can backpack_school backpack_hiking duffel_bag tshirt
+jeans sneakers leather_jacket winter_coat work_gloves police_vest car_key generator
+car_battery tire spark_plug seeds_tomato seeds_potato seeds_cabbage seeds_carrot seeds_corn
+seeds_strawberry watering_can fishing_rod worm branch stone berries mushroom_edible
+mushroom_poison tarp cooking_pot frying_pan sewing_kit book_carpentry_1 book_mechanics_1
+book_medicine_1 book_farming_1 book_cooking_1 book_electrical_1 book_fishing_1
+book_survival_1 book_construction_1 magazine_gossip walkie_talkie radio_portable
+cassette_blank spear_crafted plank_with_nails stone_axe rain_barrel_kit campfire_kit trap_kit
+jar_preserves salt sugar flour coffee cigarettes vitamins sleeping_pills antidepressants
+cold_meds charcoal_pills gas_mask riot_helmet hiking_boots wool_sweater raincoat hoodie
+cargo_pants
+""".split()
+REQUIRED_TABLES = """
+res_fridge res_freezer res_kitchen_cabinet res_counter res_pantry res_bathroom res_wardrobe
+res_dresser res_nightstand res_bookshelf res_desk res_garage res_living market_shelf_food
+market_shelf_drinks market_shelf_hygiene market_fridge market_freezer market_counter
+market_storage police_locker police_armory police_desk police_evidence hospital_cabinet
+hospital_storage hospital_desk pharmacy_shelf pharmacy_storage gas_counter gas_shelf
+restaurant_fridge restaurant_kitchen restaurant_freezer mechanic_toolbox mechanic_shelf
+warehouse_crate warehouse_shelf school_desk school_locker school_shelf office_desk farm_shed
+farm_barn trash dumpster car_trunk car_glovebox zombie_pockets zombie_police zombie_doctor
+crate_generic forage_forest forage_field fishing
+""".split()
+PROFESSION_IDS = {
+    "doctor", "police", "firefighter", "mechanic", "carpenter", "farmer", "cook",
+    "electrician", "teacher", "unemployed",
+}
+# Items the game code places itself (not via loot/recipes/professions).
+CODE_PLACED = {"car_key"}
+# Tables where firearms are expected (schema: "rare outside police/farm/gun cabinets").
+FIREARM_TABLES = {
+    "police_armory", "police_evidence", "police_locker", "zombie_police", "farm_barn",
+    "res_nightstand", "car_glovebox",
+}
+
+TARGET_ITEMS = 160
+TARGET_RECIPES = 45
+TARGET_TRAITS_EACH = 12
+DESC_MAX = 140
+
+ID_RE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
+HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+class Report:
+    """Collects errors and warnings, keyed by file."""
+
+    def __init__(self) -> None:
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def err(self, where: str, msg: str) -> None:
+        self.errors.append(f"[{where}] {msg}")
+
+    def warn(self, where: str, msg: str) -> None:
+        self.warnings.append(f"[{where}] {msg}")
+
+
+# --------------------------------------------------------------------------- helpers
+def is_num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def is_int(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def check_i18n(rep: Report, where: str, value, field: str, max_len: int | None = None) -> None:
+    if not isinstance(value, dict):
+        rep.err(where, f"'{field}' must be an i18n object {{en, pt_BR}}")
+        return
+    for lang in ("en", "pt_BR"):
+        s = value.get(lang)
+        if not isinstance(s, str) or not s.strip():
+            rep.err(where, f"'{field}.{lang}' missing or empty")
+        elif max_len is not None and len(s) > max_len:
+            rep.err(where, f"'{field}.{lang}' is {len(s)} chars (max {max_len})")
+    extra = set(value) - {"en", "pt_BR"}
+    if extra:
+        rep.err(where, f"'{field}' has unexpected language keys {sorted(extra)}")
+
+
+def walk_i18n(rep: Report, where: str, node, path: str = "") -> None:
+    """Every dict that looks like a translation must carry both languages."""
+    if isinstance(node, dict):
+        if "en" in node or "pt_BR" in node:
+            for lang in ("en", "pt_BR"):
+                if not isinstance(node.get(lang), str) or not node.get(lang, "").strip():
+                    rep.err(where, f"{path or '<root>'}: i18n string lacks '{lang}'")
+        for k, v in node.items():
+            walk_i18n(rep, where, v, f"{path}.{k}" if path else k)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            walk_i18n(rep, where, v, f"{path}[{i}]")
+
+
+def vivid(hex_color: str) -> bool:
+    """True for saturated, bright colours that break the muted palette."""
+    r, g, b = (int(hex_color[i:i + 2], 16) / 255.0 for i in (1, 3, 5))
+    _h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    return s > 0.8 and v > 0.8
+
+
+def in_range(rep: Report, where: str, block: dict, key: str, lo: float, hi: float,
+             integer: bool = False) -> None:
+    v = block.get(key)
+    if integer and not is_int(v):
+        rep.err(where, f"'{key}' must be an integer (got {v!r})")
+        return
+    if not is_num(v):
+        rep.err(where, f"'{key}' must be a number (got {v!r})")
+        return
+    if not lo <= v <= hi:
+        rep.err(where, f"'{key}'={v} outside [{lo}, {hi}]")
+
+
+def load(rep: Report, path: Path, top_key: str, top_type: type):
+    where = path.name
+    if not path.exists():
+        rep.err(where, "file missing")
+        return None
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        rep.err(where, f"invalid JSON: {e}")
+        return None
+    if not isinstance(doc, dict) or not isinstance(doc.get(top_key), top_type):
+        rep.err(where, f"top level must be {{\"{top_key}\": {top_type.__name__}}}")
+        return None
+    walk_i18n(rep, where, doc)
+    return doc[top_key]
+
+
+# --------------------------------------------------------------------------- items
+def check_items(rep: Report, items: list) -> dict:
+    by_id: dict[str, dict] = {}
+    for idx, it in enumerate(items):
+        where = f"items.json:{it.get('id', '#' + str(idx))}"
+        iid = it.get("id")
+        if not isinstance(iid, str) or not ID_RE.match(iid):
+            rep.err(where, f"bad id {iid!r} (snake_case ASCII)")
+            continue
+        if iid in by_id:
+            rep.err(where, "duplicate id")
+        by_id[iid] = it
+
+        check_i18n(rep, where, it.get("name"), "name")
+        check_i18n(rep, where, it.get("desc"), "desc", DESC_MAX)
+
+        cat = it.get("category")
+        if cat not in CATEGORIES:
+            rep.err(where, f"category {cat!r} not allowed")
+        if not is_num(it.get("weight")) or it["weight"] <= 0:
+            rep.err(where, "weight must be > 0 kg")
+        elif it["weight"] > 60:
+            rep.warn(where, f"weight {it['weight']} kg is very heavy")
+        st = it.get("stack")
+        if not is_int(st) or st < 1:
+            rep.err(where, "stack must be an int >= 1")
+        elif cat in UNIQUE_CATEGORIES and st != 1:
+            rep.err(where, f"{cat} items must have stack 1")
+        if not is_int(it.get("value")) or not 1 <= it["value"] <= 5:
+            rep.err(where, "value must be an int 1-5")
+
+        icon = it.get("icon")
+        if not isinstance(icon, dict):
+            rep.err(where, "icon missing")
+        else:
+            if icon.get("shape") not in ICON_SHAPES:
+                rep.err(where, f"icon.shape {icon.get('shape')!r} not allowed")
+            cols = icon.get("colors")
+            if not isinstance(cols, list) or not 1 <= len(cols) <= 3:
+                rep.err(where, "icon.colors must list 1-3 colours")
+            else:
+                for c in cols:
+                    if not isinstance(c, str) or not HEX_RE.match(c):
+                        rep.err(where, f"icon colour {c!r} is not #rrggbb")
+                    elif vivid(c):
+                        rep.warn(where, f"icon colour {c} is not muted")
+
+        tags = it.get("tags")
+        if not isinstance(tags, list):
+            rep.err(where, "tags must be a list")
+        else:
+            for t in tags:
+                if t not in TAGS:
+                    rep.err(where, f"tag {t!r} not in the allowed tag list")
+            if len(set(tags)) != len(tags):
+                rep.err(where, "duplicate tags")
+
+        if cat in BLOCK_CATEGORIES:
+            blk = it.get(cat)
+            if not isinstance(blk, dict):
+                rep.err(where, f"missing '{cat}' block")
+                continue
+            check_block(rep, where, cat, blk, it)
+        for other in BLOCK_CATEGORIES - {cat}:
+            if other in it:
+                rep.err(where, f"has a '{other}' block but category is {cat!r}")
+    for rid in REQUIRED_ITEMS:
+        if rid not in by_id:
+            rep.err("items.json", f"required item '{rid}' missing")
+    return by_id
+
+
+def check_block(rep: Report, where: str, cat: str, b: dict, it: dict) -> None:
+    if cat == "food":
+        for k in ("calories", "hunger", "thirst", "spoil_hours", "rot_hours", "boredom",
+                  "unhappiness", "uses", "poison_when_rotten"):
+            if not is_num(b.get(k)):
+                rep.err(where, f"food.{k} must be a number")
+        if not isinstance(b.get("raw"), bool):
+            rep.err(where, "food.raw must be a bool")
+        for k in ("cooked_id", "needs_tool"):
+            if not isinstance(b.get(k), str):
+                rep.err(where, f"food.{k} must be a string")
+        if is_num(b.get("hunger")) and not -100 <= b["hunger"] <= 100:
+            rep.err(where, "food.hunger outside 0-100 scale")
+        if is_num(b.get("spoil_hours")) and is_num(b.get("rot_hours")):
+            if b["spoil_hours"] < 0 or b["rot_hours"] < b["spoil_hours"]:
+                rep.err(where, "food.rot_hours must be >= spoil_hours >= 0")
+        if is_int(b.get("uses")) is False or b.get("uses", 0) < 1:
+            rep.err(where, "food.uses must be an int >= 1")
+        if is_num(b.get("poison_when_rotten")) and not 0 <= b["poison_when_rotten"] <= 1:
+            rep.err(where, "food.poison_when_rotten must be 0-1")
+        if b.get("needs_tool") and b["needs_tool"] not in TAGS:
+            rep.err(where, f"food.needs_tool {b['needs_tool']!r} is not a tag")
+    elif cat == "drink":
+        in_range(rep, where, b, "thirst", -100, 100)
+        in_range(rep, where, b, "uses", 1, 100, integer=True)
+        in_range(rep, where, b, "calories", 0, 3000)
+        in_range(rep, where, b, "boredom", -100, 100)
+        if not isinstance(b.get("tainted"), bool):
+            rep.err(where, "drink.tainted must be a bool")
+    elif cat == "medical":
+        if b.get("action") not in MEDICAL_ACTIONS:
+            rep.err(where, f"medical.action {b.get('action')!r} not allowed")
+        in_range(rep, where, b, "power", 0.01, 3.0)
+        in_range(rep, where, b, "uses", 1, 1000, integer=True)
+        if b.get("action") == "bandage" and "sterile" not in it.get("tags", []) and \
+                it["id"].startswith("sterile"):
+            rep.err(where, "sterile bandage lacks the 'sterile' tag")
+    elif cat == "melee":
+        in_range(rep, where, b, "damage", 0.1, 5.0)
+        in_range(rep, where, b, "range", 0.3, 3.0)
+        in_range(rep, where, b, "arc", 5, 180)
+        in_range(rep, where, b, "speed", 0.1, 3.0)
+        in_range(rep, where, b, "stamina", 0, 30)
+        in_range(rep, where, b, "noise", 0, 30)
+        in_range(rep, where, b, "durability", 1, 10000, integer=True)
+        in_range(rep, where, b, "crit", 0, 1)
+        in_range(rep, where, b, "knockback", 0, 1)
+        in_range(rep, where, b, "max_hits", 1, 5, integer=True)
+        for k in ("two_handed", "blade"):
+            if not isinstance(b.get(k), bool):
+                rep.err(where, f"melee.{k} must be a bool")
+        if b.get("visual") not in WEAPON_VISUALS:
+            rep.err(where, f"melee.visual {b.get('visual')!r} is not a weapon sprite")
+    elif cat == "firearm":
+        in_range(rep, where, b, "damage", 0.1, 10.0)
+        in_range(rep, where, b, "range", 1, 100)
+        in_range(rep, where, b, "spread", 0, 45)
+        in_range(rep, where, b, "rate", 0.05, 5)
+        in_range(rep, where, b, "noise", 35, 70)
+        in_range(rep, where, b, "mag", 1, 100, integer=True)
+        in_range(rep, where, b, "reload", 0.1, 10)
+        in_range(rep, where, b, "pellets", 1, 20, integer=True)
+        in_range(rep, where, b, "durability", 1, 10000, integer=True)
+        in_range(rep, where, b, "knockback", 0, 1)
+        if not isinstance(b.get("two_handed"), bool):
+            rep.err(where, "firearm.two_handed must be a bool")
+        if b.get("visual") not in WEAPON_VISUALS:
+            rep.err(where, f"firearm.visual {b.get('visual')!r} is not a weapon sprite")
+        if not isinstance(b.get("ammo"), str):
+            rep.err(where, "firearm.ammo must be an item id")
+    elif cat == "ammo":
+        if not isinstance(b.get("caliber"), str) or not b.get("caliber"):
+            rep.err(where, "ammo.caliber must be a non-empty string")
+        in_range(rep, where, b, "per_box", 1, 500, integer=True)
+    elif cat == "clothing":
+        if b.get("slot") not in CLOTHING_SLOTS:
+            rep.err(where, f"clothing.slot {b.get('slot')!r} not allowed")
+        if b.get("visual") not in CLOTHING_VISUALS:
+            rep.err(where, f"clothing.visual {b.get('visual')!r} not allowed")
+        for k in ("insulation", "wind", "bite", "scratch"):
+            in_range(rep, where, b, k, 0, 1)
+        if not isinstance(b.get("tint"), str) or not HEX_RE.match(b.get("tint", "")):
+            rep.err(where, "clothing.tint must be #rrggbb")
+    elif cat == "bag":
+        in_range(rep, where, b, "capacity", 0.5, 60)
+        in_range(rep, where, b, "reduction", 0, 0.9)
+        if b.get("slot") not in BAG_SLOTS:
+            rep.err(where, f"bag.slot {b.get('slot')!r} not allowed")
+    elif cat == "book":
+        sk = b.get("skill")
+        if sk != "" and sk not in SKILLS:
+            rep.err(where, f"book.skill {sk!r} is not a skill id")
+        in_range(rep, where, b, "mult", 1.0, 10.0)
+        in_range(rep, where, b, "max_level", 0, 10, integer=True)
+        in_range(rep, where, b, "read_hours", 0.1, 48)
+        in_range(rep, where, b, "boredom", -100, 100)
+        in_range(rep, where, b, "stress", -100, 100)
+        if sk and b.get("max_level", 0) < 1:
+            rep.err(where, "skill book needs max_level >= 1")
+    elif cat == "seed":
+        if b.get("crop") not in CROPS:
+            rep.err(where, f"seed.crop {b.get('crop')!r} is not a crop id")
+        in_range(rep, where, b, "plants", 1, 50, integer=True)
+    elif cat == "fuel":
+        in_range(rep, where, b, "liters", 0.1, 100)
+    elif cat == "fluid_container":
+        in_range(rep, where, b, "capacity", 0.1, 200)
+        if b.get("default") not in FLUID_DEFAULTS:
+            rep.err(where, f"fluid_container.default {b.get('default')!r} not allowed")
+    elif cat == "tool":
+        in_range(rep, where, b, "durability", 1, 100000, integer=True)
+    elif cat == "electronics":
+        in_range(rep, where, b, "battery_hours", 0, 100000)
+
+
+def check_item_refs(rep: Report, items: dict) -> None:
+    for iid, it in items.items():
+        where = f"items.json:{iid}"
+        cat = it.get("category")
+        blk = it.get(cat, {}) if isinstance(it.get(cat), dict) else {}
+        if cat == "food":
+            cid = blk.get("cooked_id", "")
+            if cid:
+                if cid not in items:
+                    rep.err(where, f"cooked_id '{cid}' does not exist")
+                elif items[cid].get("category") != "food":
+                    rep.err(where, f"cooked_id '{cid}' is not a food item")
+                elif cid == iid:
+                    rep.err(where, "cooked_id points to itself")
+        elif cat == "firearm":
+            aid = blk.get("ammo")
+            if aid not in items:
+                rep.err(where, f"ammo '{aid}' does not exist")
+            elif items[aid].get("category") != "ammo":
+                rep.err(where, f"ammo '{aid}' is not an ammo item")
+        elif cat == "seed":
+            crop = blk.get("crop")
+            if crop in CROPS and crop not in items:
+                rep.err(where, f"crop '{crop}' has no harvest item with that id")
+    used_ammo = {it["firearm"]["ammo"] for it in items.values()
+                 if it.get("category") == "firearm" and isinstance(it.get("firearm"), dict)}
+    for iid, it in items.items():
+        if it.get("category") == "ammo" and iid not in used_ammo:
+            rep.warn(f"items.json:{iid}", "ammo not used by any firearm")
+
+
+# --------------------------------------------------------------------------- loot
+def check_loot(rep: Report, tables: dict, items: dict) -> set:
+    spawned: set[str] = set()
+    for tid in REQUIRED_TABLES:
+        if tid not in tables:
+            rep.err("loot.json", f"required table '{tid}' missing")
+    for tid, tb in tables.items():
+        where = f"loot.json:{tid}"
+        if not ID_RE.match(tid):
+            rep.err(where, "table id must be snake_case")
+        if tid not in REQUIRED_TABLES:
+            rep.warn(where, "table id is not in the schema's required list")
+        rolls = tb.get("rolls")
+        if not (isinstance(rolls, list) and len(rolls) == 2 and all(is_int(r) for r in rolls)
+                and 0 <= rolls[0] <= rolls[1]):
+            rep.err(where, f"rolls must be [min, max] ints, 0 <= min <= max (got {rolls!r})")
+        entries = tb.get("entries")
+        if not isinstance(entries, list) or not entries:
+            rep.err(where, "entries must be a non-empty list")
+            continue
+        seen = Counter()
+        for e in entries:
+            eid = e.get("id")
+            seen[eid] += 1
+            if eid not in items:
+                rep.err(where, f"entry id '{eid}' does not exist")
+                continue
+            spawned.add(eid)
+            if items[eid].get("category") == "memory":
+                rep.err(where, f"'{eid}' is a memory; memories are placed by code")
+            if not is_num(e.get("w")) or e["w"] <= 0:
+                rep.err(where, f"'{eid}' weight w must be > 0")
+            mn, mx = e.get("min"), e.get("max")
+            if not (is_int(mn) and is_int(mx) and 1 <= mn <= mx):
+                rep.err(where, f"'{eid}' needs ints 1 <= min <= max")
+            if items[eid].get("category") == "firearm" and tid not in FIREARM_TABLES:
+                rep.warn(where, f"firearm '{eid}' outside police/farm/gun-cabinet tables")
+        for eid, n in seen.items():
+            if n > 1:
+                rep.err(where, f"entry '{eid}' listed {n} times")
+    return spawned
+
+
+# --------------------------------------------------------------------------- recipes
+def check_recipes(rep: Report, recipes: list, items: dict) -> tuple[set, set, set]:
+    tag_index: dict[str, set] = {}
+    for iid, it in items.items():
+        for t in it.get("tags", []):
+            tag_index.setdefault(t, set()).add(iid)
+    outputs: set[str] = set()
+    input_ids: set[str] = set()
+    input_tags: set[str] = set()
+    ids = Counter(r.get("id") for r in recipes)
+    for r in recipes:
+        rid = r.get("id")
+        where = f"recipes.json:{rid}"
+        if not isinstance(rid, str) or not ID_RE.match(rid):
+            rep.err(where, "bad recipe id")
+        if ids[rid] > 1:
+            rep.err(where, "duplicate recipe id")
+        check_i18n(rep, where, r.get("name"), "name")
+        cat = r.get("category")
+        if cat not in RECIPE_CATEGORIES:
+            rep.err(where, f"category {cat!r} not allowed")
+        station = r.get("station")
+        if station not in STATIONS:
+            rep.err(where, f"station {station!r} not allowed")
+        if cat == "cooking" and station not in ("fire", "stove"):
+            rep.err(where, "cooking recipes must use station 'fire' or 'stove'")
+        if not is_num(r.get("minutes")) or r["minutes"] <= 0:
+            rep.err(where, "minutes must be > 0")
+        for side in ("inputs", "outputs"):
+            lst = r.get(side)
+            if not isinstance(lst, list) or not lst:
+                rep.err(where, f"{side} must be a non-empty list")
+                continue
+            for e in lst:
+                n = e.get("count")
+                if not is_int(n) or n < 1:
+                    rep.err(where, f"{side} count must be an int >= 1")
+                has_id, has_tag = "id" in e, "tag" in e
+                if side == "outputs" and not has_id:
+                    rep.err(where, "outputs must reference item ids")
+                    continue
+                if has_id == has_tag:
+                    rep.err(where, f"each {side[:-1]} needs exactly one of id/tag")
+                    continue
+                if has_id:
+                    if e["id"] not in items:
+                        rep.err(where, f"{side[:-1]} id '{e['id']}' does not exist")
+                        continue
+                    if items[e["id"]].get("category") == "memory":
+                        rep.err(where, f"'{e['id']}' is a memory item")
+                    (outputs if side == "outputs" else input_ids).add(e["id"])
+                else:
+                    t = e["tag"]
+                    input_tags.add(t)
+                    if t not in TAGS:
+                        rep.err(where, f"input tag '{t}' not in the allowed tag list")
+                    elif t not in tag_index:
+                        rep.err(where, f"input tag '{t}' is on no item")
+        tools = r.get("tools")
+        if not isinstance(tools, list):
+            rep.err(where, "tools must be a list of tags")
+        else:
+            for t in tools:
+                if t not in TAGS:
+                    rep.err(where, f"tool tag '{t}' not in the allowed tag list")
+                elif t not in tag_index:
+                    rep.err(where, f"tool tag '{t}' is on no item")
+                input_tags.add(t)
+        for field in ("skills", "xp"):
+            d = r.get(field)
+            if not isinstance(d, dict):
+                rep.err(where, f"{field} must be an object")
+                continue
+            for sk, v in d.items():
+                if sk not in SKILLS:
+                    rep.err(where, f"{field} skill '{sk}' is not a skill id")
+                if not is_num(v) or v < 0 or (field == "skills" and (not is_int(v) or v > 10)):
+                    rep.err(where, f"{field}.{sk}={v!r} invalid")
+        ins = {e.get("id") for e in r.get("inputs", []) if "id" in e}
+        outs = {e.get("id") for e in r.get("outputs", [])}
+        if ins & outs:
+            rep.warn(where, f"outputs {sorted(ins & outs)} also consumed as inputs")
+    if len(recipes) < TARGET_RECIPES:
+        rep.err("recipes.json", f"{len(recipes)} recipes, target is {TARGET_RECIPES}+")
+    # food needs_tool tags must be satisfiable
+    for iid, it in items.items():
+        nt = it.get("food", {}).get("needs_tool", "") if it.get("category") == "food" else ""
+        if nt and nt not in tag_index:
+            rep.err(f"items.json:{iid}", f"needs_tool tag '{nt}' is on no item")
+    return outputs, input_ids, input_tags
+
+
+# --------------------------------------------------------------------------- professions
+def check_professions(rep: Report, profs: list, items: dict, trait_ids: set) -> set:
+    given: set[str] = set()
+    ids = [p.get("id") for p in profs]
+    if set(ids) != PROFESSION_IDS or len(ids) != len(PROFESSION_IDS):
+        rep.err("professions.json",
+                f"profession ids must be exactly {sorted(PROFESSION_IDS)} (got {ids})")
+    for p in profs:
+        where = f"professions.json:{p.get('id')}"
+        check_i18n(rep, where, p.get("name"), "name")
+        check_i18n(rep, where, p.get("desc"), "desc")
+        for sk, lv in (p.get("skills") or {}).items():
+            if sk not in SKILLS:
+                rep.err(where, f"skill '{sk}' is not a skill id")
+            if not is_int(lv) or not 0 <= lv <= 10:
+                rep.err(where, f"skills.{sk} must be an int 0-10")
+        for sk, m in (p.get("xp_mult") or {}).items():
+            if sk not in SKILLS:
+                rep.err(where, f"xp_mult skill '{sk}' is not a skill id")
+            if not is_num(m) or m <= 0:
+                rep.err(where, f"xp_mult.{sk} must be > 0")
+        for iid in p.get("items", []):
+            if iid not in items:
+                rep.err(where, f"starting item '{iid}' does not exist")
+            given.add(iid)
+        for tid in p.get("traits", []):
+            if tid not in trait_ids:
+                rep.err(where, f"granted trait '{tid}' does not exist")
+        if not is_int(p.get("points")):
+            rep.err(where, "points must be an int")
+        cl = p.get("clothing", {})
+        for k in ("top", "bottom"):
+            if not isinstance(cl.get(k), str) or not HEX_RE.match(cl.get(k, "")):
+                rep.err(where, f"clothing.{k} must be #rrggbb")
+    pts = {p.get("id"): p.get("points") for p in profs}
+    if is_int(pts.get("unemployed")) and any(
+            is_int(v) and v > pts["unemployed"] for k, v in pts.items() if k != "unemployed"):
+        rep.err("professions.json", "unemployed should grant the most trait points")
+    return given
+
+
+# --------------------------------------------------------------------------- traits
+def check_traits(rep: Report, traits: list) -> set:
+    by_id = {}
+    for t in traits:
+        tid = t.get("id")
+        where = f"traits.json:{tid}"
+        if not isinstance(tid, str) or not ID_RE.match(tid):
+            rep.err(where, "bad trait id")
+            continue
+        if tid in by_id:
+            rep.err(where, "duplicate trait id")
+        by_id[tid] = t
+        check_i18n(rep, where, t.get("name"), "name")
+        check_i18n(rep, where, t.get("desc"), "desc")
+        if not is_int(t.get("cost")) or t["cost"] == 0:
+            rep.err(where, "cost must be a non-zero int")
+        eff = t.get("effects")
+        if not isinstance(eff, dict) or not eff:
+            rep.err(where, "effects must be a non-empty object")
+            continue
+        for k, v in eff.items():
+            if k not in TRAIT_EFFECTS:
+                rep.err(where, f"effect key '{k}' not allowed")
+            if not is_num(v):
+                rep.err(where, f"effect {k} must be a number")
+            elif k not in ADDITIVE_EFFECTS and v <= 0:
+                rep.err(where, f"multiplier {k}={v} must be > 0")
+            elif k not in ADDITIVE_EFFECTS and v == 1.0:
+                rep.warn(where, f"multiplier {k}=1.0 has no effect")
+    for tid, t in by_id.items():
+        where = f"traits.json:{tid}"
+        for x in t.get("exclusive", []):
+            if x == tid:
+                rep.err(where, "trait excludes itself")
+            elif x not in by_id:
+                rep.err(where, f"exclusive '{x}' does not exist")
+            elif tid not in by_id[x].get("exclusive", []):
+                rep.err(where, f"exclusivity with '{x}' is not symmetric")
+    names_en = Counter(t["name"]["en"] for t in by_id.values() if isinstance(t.get("name"), dict))
+    for n, c in names_en.items():
+        if c > 1:
+            rep.err("traits.json", f"trait name '{n}' used {c} times")
+    pos = sum(1 for t in by_id.values() if is_int(t.get("cost")) and t["cost"] > 0)
+    neg = sum(1 for t in by_id.values() if is_int(t.get("cost")) and t["cost"] < 0)
+    if pos < TARGET_TRAITS_EACH or neg < TARGET_TRAITS_EACH:
+        rep.err("traits.json", f"{pos} positive / {neg} negative; need {TARGET_TRAITS_EACH}+ each")
+    return set(by_id)
+
+
+# --------------------------------------------------------------------------- cross-file
+def check_cross(rep: Report, items: dict, spawned: set, outputs: set, given: set,
+                input_ids: set, input_tags: set, recipes: list) -> None:
+    cooked_targets = {it["food"]["cooked_id"] for it in items.values()
+                      if it.get("category") == "food" and it.get("food", {}).get("cooked_id")}
+    obtainable = spawned | outputs | given | cooked_targets | CODE_PLACED
+    for iid in items:
+        if iid not in obtainable:
+            rep.err(f"items.json:{iid}",
+                    "unobtainable: in no loot table, recipe output or starting kit")
+    cooking_inputs = {e["id"] for r in recipes if r.get("station") in ("fire", "stove")
+                      for e in r.get("inputs", []) if "id" in e}
+    for iid, it in items.items():
+        f = it.get("food") if it.get("category") == "food" else None
+        if f and f.get("raw") and not f.get("cooked_id") and iid not in cooking_inputs:
+            rep.err(f"items.json:{iid}",
+                    "raw food with no cooked_id is not an input of any fire/stove recipe")
+    # Materials and misc items have no use of their own: they must feed a recipe,
+    # carry a capability tag, or be one of the ids the game code handles directly.
+    code_handled = {
+        "car_battery", "tire", "spark_plug", "generator_parts", "cigarettes", "town_map",
+        "cassette_blank", "soap", "molotov", "trap_kit", "campfire_kit", "rain_barrel_kit",
+        "tin_can_alarm", "metal_sheet", "nails", "screws", "plank", "log", "rope",
+        "sheet_rope", "purification_tablets",
+    }
+    for iid, it in items.items():
+        if it.get("category") in ("material", "misc"):
+            tagged_use = set(it.get("tags", [])) & (input_tags | {
+                "light_source", "fuel_source", "bait", "pen", "firestarter"})
+            if iid not in input_ids and not tagged_use and iid not in code_handled:
+                rep.warn(f"items.json:{iid}", "material/misc with no recipe use or capability")
+
+
+# --------------------------------------------------------------------------- main
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--data", default=str(Path(__file__).resolve().parents[2] / "assets" / "data"),
+                    help="directory holding the JSON files (default: assets/data)")
+    ap.add_argument("--quiet", action="store_true", help="hide warnings")
+    args = ap.parse_args()
+    data = Path(args.data)
+    rep = Report()
+
+    items_l = load(rep, data / "items.json", "items", list)
+    loot = load(rep, data / "loot.json", "tables", dict)
+    recipes = load(rep, data / "recipes.json", "recipes", list)
+    profs = load(rep, data / "professions.json", "professions", list)
+    traits = load(rep, data / "traits.json", "traits", list)
+
+    items = check_items(rep, items_l) if items_l is not None else {}
+    if items:
+        check_item_refs(rep, items)
+        if len(items) < TARGET_ITEMS:
+            rep.err("items.json", f"{len(items)} items, target is {TARGET_ITEMS}+")
+    spawned = check_loot(rep, loot, items) if loot is not None else set()
+    outputs, input_ids, input_tags = (check_recipes(rep, recipes, items)
+                                      if recipes is not None else (set(), set(), set()))
+    trait_ids = check_traits(rep, traits) if traits is not None else set()
+    given = check_professions(rep, profs, items, trait_ids) if profs is not None else set()
+    if items and None not in (loot, recipes, profs):
+        check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
+
+    # ---- summary
+    print("DEAD CITY data validation —", data)
+    if items:
+        cats = Counter(it.get("category") for it in items.values())
+        print(f"  items:       {len(items)}  (" +
+              ", ".join(f"{c} {n}" for c, n in sorted(cats.items())) + ")")
+    if loot is not None:
+        n_entries = sum(len(t.get("entries", [])) for t in loot.values())
+        print(f"  loot tables: {len(loot)}  ({n_entries} entries)")
+    if recipes is not None:
+        rc = Counter(r.get("category") for r in recipes)
+        print(f"  recipes:     {len(recipes)}  (" +
+              ", ".join(f"{c} {n}" for c, n in sorted(rc.items())) + ")")
+    if profs is not None:
+        print(f"  professions: {len(profs)}")
+    if traits is not None:
+        pos = sum(1 for t in traits if is_int(t.get("cost")) and t["cost"] > 0)
+        neg = sum(1 for t in traits if is_int(t.get("cost")) and t["cost"] < 0)
+        print(f"  traits:      {len(traits)}  ({pos} positive, {neg} negative)")
+
+    if rep.warnings and not args.quiet:
+        print(f"\nWARNINGS ({len(rep.warnings)}):")
+        for w in rep.warnings:
+            print("  -", w)
+    if rep.errors:
+        print(f"\nERRORS ({len(rep.errors)}):")
+        for e in rep.errors:
+            print("  -", e)
+        print(f"\nFAIL: {len(rep.errors)} error(s), {len(rep.warnings)} warning(s)")
+        return 1
+    print(f"\nOK: 0 errors, {len(rep.warnings)} warning(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

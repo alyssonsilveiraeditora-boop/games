@@ -1,0 +1,11 @@
+extends SceneTree
+## Renders the game and saves screenshots (needs a display, e.g. xvfb-run).
+##   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 \
+##       -s res://tests/tools/shot_game.gd -- --out=production/qa/evidence --hour=10
+## Options: --out=<dir>  --hour=<0-24 start hour>  --windows=inventory,health,...
+
+
+func _initialize() -> void:
+	await process_frame
+	var runner: Node = (load("res://tests/tools/shot_runner.gd") as GDScript).new()
+	root.add_child(runner)

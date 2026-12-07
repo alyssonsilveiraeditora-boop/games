@@ -1,0 +1,233 @@
+{
+  "sfx": {
+    "footstep_grass": [
+      "sfx/footstep_grass_1.wav",
+      "sfx/footstep_grass_2.wav",
+      "sfx/footstep_grass_3.wav"
+    ],
+    "footstep_hard": [
+      "sfx/footstep_hard_1.wav",
+      "sfx/footstep_hard_2.wav",
+      "sfx/footstep_hard_3.wav"
+    ],
+    "footstep_wood": [
+      "sfx/footstep_wood_1.wav",
+      "sfx/footstep_wood_2.wav",
+      "sfx/footstep_wood_3.wav"
+    ],
+    "zombie_groan": [
+      "sfx/zombie_groan_1.wav",
+      "sfx/zombie_groan_2.wav",
+      "sfx/zombie_groan_3.wav",
+      "sfx/zombie_groan_4.wav",
+      "sfx/zombie_groan_5.wav",
+      "sfx/zombie_groan_6.wav"
+    ],
+    "zombie_alert": [
+      "sfx/zombie_alert_1.wav",
+      "sfx/zombie_alert_2.wav"
+    ],
+    "zombie_attack": [
+      "sfx/zombie_attack_1.wav",
+      "sfx/zombie_attack_2.wav",
+      "sfx/zombie_attack_3.wav"
+    ],
+    "zombie_death": [
+      "sfx/zombie_death_1.wav",
+      "sfx/zombie_death_2.wav"
+    ],
+    "zombie_bash": [
+      "sfx/zombie_bash_1.wav",
+      "sfx/zombie_bash_2.wav",
+      "sfx/zombie_bash_3.wav"
+    ],
+    "zombie_eat": [
+      "sfx/zombie_eat_1.wav"
+    ],
+    "swing": [
+      "sfx/swing_1.wav",
+      "sfx/swing_2.wav"
+    ],
+    "hit_blunt": [
+      "sfx/hit_blunt_1.wav",
+      "sfx/hit_blunt_2.wav",
+      "sfx/hit_blunt_3.wav"
+    ],
+    "hit_blade": [
+      "sfx/hit_blade_1.wav",
+      "sfx/hit_blade_2.wav"
+    ],
+    "push": [
+      "sfx/push_1.wav"
+    ],
+    "gun_pistol": [
+      "sfx/gun_pistol.wav"
+    ],
+    "gun_revolver": [
+      "sfx/gun_revolver.wav"
+    ],
+    "gun_shotgun": [
+      "sfx/gun_shotgun.wav"
+    ],
+    "gun_rifle": [
+      "sfx/gun_rifle.wav"
+    ],
+    "gun_empty": [
+      "sfx/gun_empty.wav"
+    ],
+    "reload_pistol": [
+      "sfx/reload_pistol.wav"
+    ],
+    "reload_shotgun": [
+      "sfx/reload_shotgun.wav"
+    ],
+    "shell_drop": [
+      "sfx/shell_drop.wav"
+    ],
+    "weapon_break": [
+      "sfx/weapon_break.wav"
+    ],
+    "door_open": [
+      "sfx/door_open.wav"
+    ],
+    "door_close": [
+      "sfx/door_close.wav"
+    ],
+    "door_locked": [
+      "sfx/door_locked.wav"
+    ],
+    "door_break": [
+      "sfx/door_break.wav"
+    ],
+    "window_open": [
+      "sfx/window_open.wav"
+    ],
+    "glass_break": [
+      "sfx/glass_break.wav"
+    ],
+    "barricade_hammer": [
+      "sfx/barricade_hammer_1.wav",
+      "sfx/barricade_hammer_2.wav"
+    ],
+    "saw_wood": [
+      "sfx/saw_wood.wav"
+    ],
+    "dig": [
+      "sfx/dig_1.wav"
+    ],
+    "pickup": [
+      "sfx/pickup_1.wav",
+      "sfx/pickup_2.wav"
+    ],
+    "drop": [
+      "sfx/drop_1.wav"
+    ],
+    "eat": [
+      "sfx/eat_1.wav",
+      "sfx/eat_2.wav"
+    ],
+    "drink": [
+      "sfx/drink_1.wav",
+      "sfx/drink_2.wav"
+    ],
+    "bandage": [
+      "sfx/bandage_1.wav"
+    ],
+    "zipper": [
+      "sfx/zipper_1.wav"
+    ],
+    "book_page": [
+      "sfx/book_page_1.wav"
+    ],
+    "fishing_cast": [
+      "sfx/fishing_cast.wav"
+    ],
+    "fishing_splash": [
+      "sfx/fishing_splash.wav"
+    ],
+    "fire_ignite": [
+      "sfx/fire_ignite.wav"
+    ],
+    "car_door": [
+      "sfx/car_door.wav"
+    ],
+    "car_start": [
+      "sfx/car_start.wav"
+    ],
+    "car_start_fail": [
+      "sfx/car_start_fail.wav"
+    ],
+    "car_crash": [
+      "sfx/car_crash.wav"
+    ],
+    "car_horn": [
+      "sfx/car_horn.wav"
+    ],
+    "player_hurt": [
+      "sfx/player_hurt_1.wav",
+      "sfx/player_hurt_2.wav",
+      "sfx/player_hurt_3.wav"
+    ],
+    "player_death": [
+      "sfx/player_death.wav"
+    ],
+    "ui_click": [
+      "sfx/ui_click.wav"
+    ],
+    "ui_hover": [
+      "sfx/ui_hover.wav"
+    ],
+    "ui_confirm": [
+      "sfx/ui_confirm.wav"
+    ],
+    "ui_back": [
+      "sfx/ui_back.wav"
+    ],
+    "ui_error": [
+      "sfx/ui_error.wav"
+    ],
+    "notify": [
+      "sfx/notify.wav"
+    ],
+    "thunder": [
+      "sfx/thunder_1.wav",
+      "sfx/thunder_2.wav",
+      "sfx/thunder_3.wav"
+    ],
+    "distant_gunshots": [
+      "sfx/distant_gunshots_1.wav",
+      "sfx/distant_gunshots_2.wav"
+    ],
+    "distant_scream": [
+      "sfx/distant_scream_1.wav"
+    ],
+    "helicopter_far": [
+      "sfx/helicopter_far.wav"
+    ],
+    "dog_bark_far": [
+      "sfx/dog_bark_far.wav"
+    ]
+  },
+  "ambient": {
+    "rain": "ambient/rain_loop.wav",
+    "heavy_rain": "ambient/heavy_rain_loop.wav",
+    "wind": "ambient/wind_loop.wav",
+    "night": "ambient/night_loop.wav",
+    "day": "ambient/day_loop.wav",
+    "indoor": "ambient/indoor_loop.wav",
+    "fire": "ambient/fire_loop.wav",
+    "car_engine": "ambient/car_engine_loop.wav",
+    "generator": "ambient/generator_loop.wav",
+    "house_alarm": "ambient/house_alarm_loop.wav",
+    "car_alarm": "ambient/car_alarm_loop.wav",
+    "breath_tired": "ambient/breath_tired_loop.wav",
+    "heartbeat": "ambient/heartbeat_loop.wav"
+  },
+  "music": {
+    "menu_theme": "music/menu_theme.wav",
+    "explore_day": "music/explore_day.wav",
+    "explore_night": "music/explore_night.wav",
+    "tension_loop": "music/tension_loop.wav",
+    "death_sting": "music/death_sting.wav"
+  }
+}

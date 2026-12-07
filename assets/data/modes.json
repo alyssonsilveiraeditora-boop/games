@@ -1,0 +1,123 @@
+{
+  "_doc": "Game modes. 'options' are the world rules; sandbox exposes every option to the player. Option keys are documented in docs/game/data-schema.md#modes.",
+  "order": ["survivor", "apocalypse", "builder", "sandbox"],
+  "modes": {
+    "survivor": {
+      "name": {"en": "Survivor", "pt_BR": "Sobrevivente"},
+      "desc": {"en": "The intended experience. Dangerous dead, scarce supplies, utilities fail within the first weeks.", "pt_BR": "A experiência pensada para o jogo. Mortos perigosos, suprimentos escassos e serviços que falham nas primeiras semanas."},
+      "options": {
+        "zombie_density": 1.0,
+        "zombie_speed": "mixed",
+        "zombie_strength": 1.0,
+        "zombie_respawn_hours": 96,
+        "bite_infection": 0.9,
+        "scratch_infection": 0.08,
+        "laceration_infection": 0.25,
+        "loot_mult": 1.0,
+        "power_off_days": [7, 21],
+        "water_off_days": [7, 21],
+        "day_length_minutes": 60,
+        "needs_mult": 1.0,
+        "xp_mult": 1.0,
+        "build_cost_mult": 1.0,
+        "horde_events": 1.0,
+        "weather_extremes": 1.0,
+        "start_kit": "basic",
+        "start_month": 3
+      }
+    },
+    "apocalypse": {
+      "name": {"en": "Apocalypse", "pt_BR": "Apocalipse"},
+      "desc": {"en": "Brutal. More dead, faster dead, every bite infects, the lights go out almost at once.", "pt_BR": "Brutal. Mais mortos, mais rápidos, toda mordida infecta e as luzes se apagam quase de imediato."},
+      "options": {
+        "zombie_density": 1.6,
+        "zombie_speed": "fast",
+        "zombie_strength": 1.25,
+        "zombie_respawn_hours": 48,
+        "bite_infection": 1.0,
+        "scratch_infection": 0.15,
+        "laceration_infection": 0.4,
+        "loot_mult": 0.6,
+        "power_off_days": [1, 4],
+        "water_off_days": [1, 4],
+        "day_length_minutes": 60,
+        "needs_mult": 1.2,
+        "xp_mult": 0.9,
+        "build_cost_mult": 1.0,
+        "horde_events": 1.8,
+        "weather_extremes": 1.4,
+        "start_kit": "none",
+        "start_month": 6
+      }
+    },
+    "builder": {
+      "name": {"en": "Builder", "pt_BR": "Construtor"},
+      "desc": {"en": "Fewer, slower dead and generous supplies. Focused on building a base and lasting for months.", "pt_BR": "Menos mortos, mais lentos, e suprimentos generosos. Focado em erguer uma base e durar meses."},
+      "options": {
+        "zombie_density": 0.5,
+        "zombie_speed": "shamblers",
+        "zombie_strength": 0.8,
+        "zombie_respawn_hours": 240,
+        "bite_infection": 0.5,
+        "scratch_infection": 0.03,
+        "laceration_infection": 0.1,
+        "loot_mult": 1.6,
+        "power_off_days": [30, 60],
+        "water_off_days": [30, 60],
+        "day_length_minutes": 90,
+        "needs_mult": 0.8,
+        "xp_mult": 1.5,
+        "build_cost_mult": 0.6,
+        "horde_events": 0.4,
+        "weather_extremes": 0.7,
+        "start_kit": "builder",
+        "start_month": 3
+      }
+    },
+    "sandbox": {
+      "name": {"en": "Sandbox", "pt_BR": "Sandbox"},
+      "desc": {"en": "Set every rule of the world yourself.", "pt_BR": "Defina você mesmo cada regra do mundo."},
+      "custom": true,
+      "options": {
+        "zombie_density": 1.0,
+        "zombie_speed": "mixed",
+        "zombie_strength": 1.0,
+        "zombie_respawn_hours": 96,
+        "bite_infection": 0.9,
+        "scratch_infection": 0.08,
+        "laceration_infection": 0.25,
+        "loot_mult": 1.0,
+        "power_off_days": [7, 21],
+        "water_off_days": [7, 21],
+        "day_length_minutes": 60,
+        "needs_mult": 1.0,
+        "xp_mult": 1.0,
+        "build_cost_mult": 1.0,
+        "horde_events": 1.0,
+        "weather_extremes": 1.0,
+        "start_kit": "basic",
+        "start_month": 3
+      }
+    }
+  },
+  "sandbox_options": [
+    {"key": "zombie_density", "type": "float", "min": 0.0, "max": 3.0, "step": 0.1, "label": {"en": "Zombie density", "pt_BR": "Densidade de zumbis"}},
+    {"key": "zombie_speed", "type": "choice", "choices": ["shamblers", "mixed", "fast"], "choice_labels": {"shamblers": {"en": "Shamblers", "pt_BR": "Lentos"}, "mixed": {"en": "Mixed", "pt_BR": "Misto"}, "fast": {"en": "Fast", "pt_BR": "Rápidos"}}, "label": {"en": "Zombie speed", "pt_BR": "Velocidade dos zumbis"}},
+    {"key": "zombie_strength", "type": "float", "min": 0.5, "max": 2.0, "step": 0.05, "label": {"en": "Zombie strength", "pt_BR": "Força dos zumbis"}},
+    {"key": "zombie_respawn_hours", "type": "int", "min": 0, "max": 720, "step": 12, "label": {"en": "Zombie respawn (hours, 0 = never)", "pt_BR": "Reaparecimento (horas, 0 = nunca)"}},
+    {"key": "bite_infection", "type": "float", "min": 0.0, "max": 1.0, "step": 0.05, "label": {"en": "Bite infection chance", "pt_BR": "Chance de infecção por mordida"}},
+    {"key": "scratch_infection", "type": "float", "min": 0.0, "max": 1.0, "step": 0.01, "label": {"en": "Scratch infection chance", "pt_BR": "Chance de infecção por arranhão"}},
+    {"key": "laceration_infection", "type": "float", "min": 0.0, "max": 1.0, "step": 0.01, "label": {"en": "Laceration infection chance", "pt_BR": "Chance de infecção por laceração"}},
+    {"key": "loot_mult", "type": "float", "min": 0.2, "max": 3.0, "step": 0.1, "label": {"en": "Loot abundance", "pt_BR": "Abundância de itens"}},
+    {"key": "power_off_days", "type": "range", "min": 0, "max": 120, "label": {"en": "Power shutoff (days)", "pt_BR": "Corte de energia (dias)"}},
+    {"key": "water_off_days", "type": "range", "min": 0, "max": 120, "label": {"en": "Water shutoff (days)", "pt_BR": "Corte de água (dias)"}},
+    {"key": "day_length_minutes", "type": "int", "min": 15, "max": 240, "step": 15, "label": {"en": "Day length (real minutes)", "pt_BR": "Duração do dia (minutos reais)"}},
+    {"key": "needs_mult", "type": "float", "min": 0.25, "max": 2.0, "step": 0.05, "label": {"en": "Needs speed", "pt_BR": "Velocidade das necessidades"}},
+    {"key": "xp_mult", "type": "float", "min": 0.25, "max": 5.0, "step": 0.25, "label": {"en": "Skill XP", "pt_BR": "XP de habilidades"}},
+    {"key": "build_cost_mult", "type": "float", "min": 0.25, "max": 2.0, "step": 0.05, "label": {"en": "Building cost", "pt_BR": "Custo de construção"}},
+    {"key": "horde_events", "type": "float", "min": 0.0, "max": 3.0, "step": 0.1, "label": {"en": "Horde events", "pt_BR": "Eventos de horda"}},
+    {"key": "weather_extremes", "type": "float", "min": 0.0, "max": 2.0, "step": 0.1, "label": {"en": "Extreme weather", "pt_BR": "Clima extremo"}},
+    {"key": "start_kit", "type": "choice", "choices": ["none", "basic", "builder"], "choice_labels": {"none": {"en": "Nothing", "pt_BR": "Nada"}, "basic": {"en": "Basic", "pt_BR": "Básico"}, "builder": {"en": "Builder", "pt_BR": "Construtor"}}, "label": {"en": "Starting kit", "pt_BR": "Kit inicial"}},
+    {"key": "start_month", "type": "int", "min": 1, "max": 12, "step": 1, "label": {"en": "Starting month", "pt_BR": "Mês inicial"}}
+  ]
+}

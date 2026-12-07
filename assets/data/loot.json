@@ -1,0 +1,5856 @@
+{
+  "tables": {
+    "res_fridge": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "milk",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cheese",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "egg",
+          "w": 8,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "raw_meat",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raw_chicken",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "apple",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "orange",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "banana",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "tomato",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "carrot",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "onion",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cabbage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "strawberry",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "beer",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "juice_box",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coconut_water",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "jar_preserves",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raw_fish",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_freezer": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "raw_meat",
+          "w": 10,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "raw_chicken",
+          "w": 10,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "raw_fish",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_kitchen_cabinet": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_soup",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_tuna",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_sardines",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_corn",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_peaches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_meat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "condensed_milk",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rice",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pasta",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "dried_beans",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassava_flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "milk_powder",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crackers",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "instant_noodles",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "honey",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guava_paste",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cooking_pot",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "frying_pan",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "can_opener",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_jar",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "kitchen_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_counter": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "kitchen_knife",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bread",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "banana",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "apple",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "can_opener",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "frying_pan",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "meat_cleaver",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_bottle",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_bag",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "onion",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "candle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_pantry": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_soup",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_tuna",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_sardines",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_corn",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_peaches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_meat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "condensed_milk",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rice",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pasta",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "dried_beans",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassava_flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "milk_powder",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "potato",
+          "w": 4,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "onion",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "dog_food",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toilet_paper",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "candle",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_jar",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "jar_preserves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soap",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_bathroom": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "painkillers",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "disinfectant",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cold_meds",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "vitamins",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sleeping_pills",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antidepressants",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tweezers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gauze_pads",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "charcoal_pills",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soap",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toilet_paper",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "towel",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_wardrobe": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "tshirt",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "longsleeve_shirt",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hoodie",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_sweater",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flannel_shirt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "jeans",
+          "w": 9,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cargo_pants",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sweatpants",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shorts",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "leather_jacket",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "denim_jacket",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "windbreaker",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "winter_coat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raincoat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "beanie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_cap",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_gloves",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sneakers",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hiking_boots",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_boots",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flip_flops",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "backpack_school",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duffel_bag",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "towel",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "firefighter_jacket",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "motorcycle_helmet",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_dresser": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "tshirt",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "longsleeve_shirt",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hoodie",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shorts",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sweatpants",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_sweater",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "beanie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "towel",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "sewing_kit",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "thread",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sewing_needle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "candle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_nightstand": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "sleeping_pills",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antidepressants",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "novel_paperback",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alarm_clock",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "revolver_38",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_38",
+          "w": 0.6,
+          "min": 4,
+          "max": 12
+        }
+      ]
+    },
+    "res_bookshelf": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "novel_paperback",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_carpentry_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_mechanics_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_medicine_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_farming_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_cooking_1",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_electrical_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_fishing_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_survival_1",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_construction_1",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_aiming_1",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_carpentry_2",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_mechanics_2",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_medicine_2",
+          "w": 0.25,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_farming_2",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_cooking_2",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_electrical_2",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_desk": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pen",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alarm_clock",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_electrical_1",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_garage": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "hammer",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screwdriver",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wrench",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "nails",
+          "w": 6,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "screws",
+          "w": 5,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "duct_tape",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gasoline_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "plank",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "metal_pipe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_jack",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lug_wrench",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "spark_plug",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "tire",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_battery",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bucket",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_jug",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shovel",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "garden_hoe",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hatchet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "axe",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sledgehammer",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "charcoal",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "toolbox",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_bat",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "golf_club",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "seeds_tomato",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "watering_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can_empty",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fishing_rod",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "copper_wire",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "motorcycle_helmet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ferro_rod",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle_tainted",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "res_living": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "newspaper",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "novel_paperback",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "cassette_blank",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "beer",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cachaca",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "peanuts",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_bat",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "golf_club",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "market_shelf_food": {
+      "rolls": [
+        1,
+        6
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_soup",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_tuna",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_sardines",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_corn",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_peaches",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_meat",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "condensed_milk",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "rice",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pasta",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "dried_beans",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassava_flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "milk_powder",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crackers",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "peanuts",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "instant_noodles",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "honey",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guava_paste",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bread",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "dog_food",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "market_shelf_drinks": {
+      "rolls": [
+        1,
+        6
+      ],
+      "entries": [
+        {
+          "id": "soda",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "juice_box",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "beer",
+          "w": 8,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "cachaca",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coconut_water",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    "market_shelf_hygiene": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "soap",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "toilet_paper",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "alcohol_70",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "gauze_pads",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "matches",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "lighter",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "charcoal",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_bag",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "duct_tape",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "towel",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "purification_tablets",
+          "w": 1,
+          "min": 2,
+          "max": 6
+        }
+      ]
+    },
+    "market_fridge": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "milk",
+          "w": 10,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cheese",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "egg",
+          "w": 6,
+          "min": 4,
+          "max": 12
+        },
+        {
+          "id": "soda",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "beer",
+          "w": 6,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "juice_box",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coconut_water",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "market_freezer": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "raw_meat",
+          "w": 8,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "raw_chicken",
+          "w": 10,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "raw_fish",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "market_counter": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "cigarettes",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "lighter",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cereal_bar",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "battery",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "chips",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_bag",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "pen",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "market_storage": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "rice",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "dried_beans",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "sugar",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "flour",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "salt",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_beans",
+          "w": 5,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "canned_soup",
+          "w": 4,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "water_bottle",
+          "w": 6,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "soda",
+          "w": 4,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "toilet_paper",
+          "w": 4,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "pocket_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plank",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "charcoal",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "condensed_milk",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "milk_powder",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "empty_bottle",
+          "w": 2,
+          "min": 2,
+          "max": 4
+        }
+      ]
+    },
+    "police_locker": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "police_shirt",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "police_pants",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "police_vest",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_boots",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "police_baton",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "riot_helmet",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 2,
+          "min": 5,
+          "max": 15
+        },
+        {
+          "id": "leather_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tactical_backpack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gas_mask",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "police_armory": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pistol_9mm",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_308",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 10,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "shells_12",
+          "w": 7,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "ammo_308",
+          "w": 3,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "ammo_38",
+          "w": 3,
+          "min": 6,
+          "max": 18
+        },
+        {
+          "id": "revolver_38",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "police_vest",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "riot_helmet",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gas_mask",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tactical_backpack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "police_desk": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pen",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 5,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "newspaper",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 1,
+          "min": 3,
+          "max": 10
+        },
+        {
+          "id": "police_baton",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "police_evidence": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "revolver_38",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_38",
+          "w": 5,
+          "min": 4,
+          "max": 12
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "double_barrel_shotgun",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shells_12",
+          "w": 2,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "hunting_knife",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "machete",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pocket_knife",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cachaca",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "metal_pipe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_bat",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "hospital_cabinet": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "bandage",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "gauze_pads",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "disinfectant",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "suture_kit",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tweezers",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "splint",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cold_meds",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "charcoal_pills",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sleeping_pills",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antidepressants",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "vitamins",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "hospital_storage": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "bandage",
+          "w": 8,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 8,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "gauze_pads",
+          "w": 6,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "disinfectant",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "alcohol_70",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "painkillers",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "suture_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "splint",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrubs_top",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrubs_pants",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "towel",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "gas_mask",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tweezers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fire_axe",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "hospital_desk": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "pen",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "book_medicine_1",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_medicine_2",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antidepressants",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sleeping_pills",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "pharmacy_shelf": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "painkillers",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cold_meds",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "vitamins",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "gauze_pads",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "alcohol_70",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "charcoal_pills",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tweezers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soap",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "purification_tablets",
+          "w": 2,
+          "min": 2,
+          "max": 8
+        }
+      ]
+    },
+    "pharmacy_storage": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "antibiotics",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sleeping_pills",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antidepressants",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "suture_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "purification_tablets",
+          "w": 2,
+          "min": 4,
+          "max": 10
+        },
+        {
+          "id": "vitamins",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "gas_counter": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "cigarettes",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "lighter",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "peanuts",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "town_map",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "gas_shelf": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "soda",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "beer",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "juice_box",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "chips",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "chocolate",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crackers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "instant_noodles",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "charcoal",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can_empty",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 3,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "spark_plug",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coconut_water",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "restaurant_fridge": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "milk",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cheese",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "egg",
+          "w": 8,
+          "min": 2,
+          "max": 8
+        },
+        {
+          "id": "tomato",
+          "w": 8,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "onion",
+          "w": 6,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "carrot",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "cabbage",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raw_meat",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raw_chicken",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 6,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "beer",
+          "w": 6,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "juice_box",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coconut_water",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "restaurant_kitchen": {
+      "rolls": [
+        1,
+        5
+      ],
+      "entries": [
+        {
+          "id": "cooking_pot",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "frying_pan",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "kitchen_knife",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "meat_cleaver",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "can_opener",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rice",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "dried_beans",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cassava_flour",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flour",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "potato",
+          "w": 5,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "onion",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "empty_jar",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "towel",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_corn",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "restaurant_freezer": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "raw_meat",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "raw_chicken",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "raw_fish",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "sausage",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "mechanic_toolbox": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "wrench",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screwdriver",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lug_wrench",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_jack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "copper_wire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screws",
+          "w": 5,
+          "min": 5,
+          "max": 30
+        },
+        {
+          "id": "nails",
+          "w": 2,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "crowbar",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "electronic_scrap",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toolbox",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "mechanic_shelf": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "tire",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "spark_plug",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "car_battery",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "generator_parts",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can_empty",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 6,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "metal_sheet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "metal_pipe",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_jug",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_jack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lug_wrench",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "gasoline_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "warehouse_crate": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 4,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "canned_soup",
+          "w": 3,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "rice",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle",
+          "w": 4,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "plank",
+          "w": 6,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "nails",
+          "w": 6,
+          "min": 20,
+          "max": 60
+        },
+        {
+          "id": "screws",
+          "w": 4,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "metal_sheet",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "scrap_metal",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "generator",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "generator_parts",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toilet_paper",
+          "w": 3,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "charcoal",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_jug",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bucket",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hard_hat",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cargo_pants",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "firefighter_jacket",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "firefighter_helmet",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "warehouse_shelf": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "hammer",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screwdriver",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wrench",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sledgehammer",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "metal_pipe",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hard_hat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "duct_tape",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "nails",
+          "w": 4,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "screws",
+          "w": 4,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "plank",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "metal_sheet",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "copper_wire",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bucket",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toolbox",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "camping_lantern",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fire_axe",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ferro_rod",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "school_desk": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "pen",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "juice_box",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "school_locker": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "backpack_school",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hoodie",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tshirt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sneakers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "juice_box",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_cap",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sweatpants",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shorts",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "school_shelf": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "book_cooking_1",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_farming_1",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_electrical_1",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_medicine_1",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_carpentry_1",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_survival_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_construction_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_fishing_1",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "novel_paperback",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "office_desk": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pen",
+          "w": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "flashlight",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alarm_clock",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "satchel",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "farm_shed": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "garden_hoe",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shovel",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pitchfork",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sickle",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hatchet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "axe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "watering_can",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bucket",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "seeds_tomato",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_potato",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "seeds_cabbage",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_carrot",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_corn",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_strawberry",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "twine",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "burlap_sack",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rubber_boots",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plank",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "nails",
+          "w": 3,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "book_farming_1",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle_tainted",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "farm_barn": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "seeds_tomato",
+          "w": 2.0,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_potato",
+          "w": 2.0,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_cabbage",
+          "w": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_carrot",
+          "w": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_corn",
+          "w": 1.5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "seeds_strawberry",
+          "w": 1.0,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "burlap_sack",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plank",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "log",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "firewood",
+          "w": 4,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "hatchet",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "axe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pitchfork",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shovel",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sickle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "double_barrel_shotgun",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_22",
+          "w": 1.2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_rifle_308",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shells_12",
+          "w": 2,
+          "min": 4,
+          "max": 10
+        },
+        {
+          "id": "ammo_22",
+          "w": 2.5,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "ammo_308",
+          "w": 0.8,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "generator",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "potato",
+          "w": 3,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "id": "corn",
+          "w": 3,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "onion",
+          "w": 2,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "egg",
+          "w": 2,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "rubber_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flannel_shirt",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "camping_lantern",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cachaca",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_battery",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "trap_kit",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fishing_rod",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "trash": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "empty_can",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "empty_bottle",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag_dirty",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_bag",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "electronic_scrap",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toilet_paper",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "dumpster": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "empty_can",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "empty_bottle",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "newspaper",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag_dirty",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "plastic_bag",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "electronic_scrap",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "plank",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "metal_pipe",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tire",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "copper_wire",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_jar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "car_trunk": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "car_jack",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lug_wrench",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tire",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can_empty",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "empty_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duffel_bag",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "backpack_hiking",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plastic_bag",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_bat",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toolbox",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fishing_rod",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "beer",
+          "w": 1,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "work_gloves",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gasoline_bottle",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "charcoal",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canteen",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ferro_rod",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "car_glovebox": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "town_map",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "cigarettes",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pocket_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "revolver_38",
+          "w": 0.3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_38",
+          "w": 0.5,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "zombie_pockets": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "cigarettes",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pocket_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag_dirty",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "zombie_police": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "ammo_9mm",
+          "w": 3,
+          "min": 3,
+          "max": 12
+        },
+        {
+          "id": "police_baton",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "zombie_doctor": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "bandage",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gauze_pads",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "suture_kit",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tweezers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "alcohol_70",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scissors",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "crate_generic": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "nails",
+          "w": 3,
+          "min": 5,
+          "max": 25
+        },
+        {
+          "id": "plank",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "rope",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toilet_paper",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "matches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_jar",
+          "w": 1,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle_tainted",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "forage_forest": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "berries",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "mushroom_edible",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "mushroom_poison",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "branch",
+          "w": 10,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "stone",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "wild_herbs",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "worm",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    "forage_field": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "berries",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "wild_herbs",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "worm",
+          "w": 8,
+          "min": 1,
+          "max": 5
+        },
+        {
+          "id": "stone",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "branch",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "mushroom_edible",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "mushroom_poison",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "corn",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "potato",
+          "w": 1,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "carrot",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "fishing": {
+      "rolls": [
+        1,
+        1
+      ],
+      "entries": [
+        {
+          "id": "small_fish",
+          "w": 55,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "raw_fish",
+          "w": 40,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_can",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    }
+  }
+}

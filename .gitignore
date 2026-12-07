@@ -26,6 +26,8 @@ production/session-state/
 
 
 # === Local sandboxes and scratch work ===
+# Leftover UI test sandbox (has a .gdignore so Godot skips it).
+.uitest_tmp/
 examples/
 sandbox/
 sandboxes/
@@ -67,6 +69,9 @@ dist/
 !**/.godot/global_script_class_cache.cfg
 *.translation
 export_presets.cfg
+# DEAD CITY keeps its Windows preset in git (no secrets: Godot stores the
+# encryption key in .godot/export_credentials.cfg, which stays ignored).
+!/export_presets.cfg
 # Uncomment if using Godot:
 # *.import
 
@@ -173,3 +178,8 @@ $RECYCLE.BIN/
 # the project root. Anchored so a reports/ folder elsewhere stays tracked.
 /reports/
 /test-results/
+
+# === DEAD CITY ===
+# The Unity [Bb]uild/ rule above also matches tools/build/, which holds the
+# Windows export script. Re-include it.
+!/tools/build/

@@ -1,0 +1,457 @@
+class_name HUD
+extends CanvasLayer
+## In-game heads-up display: status (moodle) icons, clock/date/weather,
+## utilities, hotbar with equipped weapon and ammo, endurance/health bars,
+## message log, timed-action progress, interaction hint, tutorial hints.
+## Pure view: reads [GameSession] state every frame.
+
+const LOG_MAX := 7
+const LEVEL_COLORS := [Color("d8d4c8"), Color("c9b46a"), Color("c98a4a"), Color("c0553f"), Color("9e2a22")]
+const KIND_COLORS := {"info": Color("d8d4c8"), "warn": Color("d0a85a"), "danger": Color("d25a4a"),
+	"dim": Color("8e8a7f"), "good": Color("9cb889")}
+
+var game: GameSession
+var root: Control
+var status_box: VBoxContainer
+var clock_label: Label
+var date_label: Label
+var weather_label: Label
+var weather_icon: TextureRect
+var util_box: HBoxContainer
+var hotbar: HBoxContainer
+var hot_slots: Array = []
+var weapon_label: Label
+var endurance_bar: ProgressBar
+var health_bar: ProgressBar
+var log_box: VBoxContainer
+var action_box: VBoxContainer
+var action_label: Label
+var action_bar: ProgressBar
+var hint_label: Label
+var sleep_label: Label
+var tutorial_panel: PanelContainer
+var tutorial_label: Label
+var _status_key := ""
+var _hint_t := 0.0
+var _tut_steps: Array = []
+var _tut_i := 0
+var _log_entries: Array = []   # [label, time_left]
+
+
+func setup(g: GameSession) -> void:
+	game = g
+	layer = 5
+	root = Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UITheme.build()
+	add_child(root)
+	_build_status()
+	_build_clock()
+	_build_bottom()
+	_build_log()
+	_build_action()
+	_build_misc()
+
+
+func _panel(alpha: float = 0.72) -> PanelContainer:
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.03, 0.03, 0.035, alpha)
+	sb.border_color = Color("2c2b28")
+	sb.set_border_width_all(1)
+	sb.set_content_margin_all(6)
+	p.add_theme_stylebox_override("panel", sb)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return p
+
+
+func _build_status() -> void:
+	status_box = VBoxContainer.new()
+	status_box.position = Vector2(12, 12)
+	status_box.add_theme_constant_override("separation", 4)
+	root.add_child(status_box)
+
+
+func _build_clock() -> void:
+	var p := _panel()
+	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	p.offset_left = -230
+	p.offset_right = -12
+	p.offset_top = 12
+	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	root.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	p.add_child(v)
+	var h := HBoxContainer.new()
+	v.add_child(h)
+	clock_label = Label.new()
+	clock_label.add_theme_font_size_override("font_size", 26)
+	h.add_child(clock_label)
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(sp)
+	weather_icon = TextureRect.new()
+	weather_icon.custom_minimum_size = Vector2(24, 24)
+	weather_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	h.add_child(weather_icon)
+	date_label = Label.new()
+	date_label.add_theme_font_size_override("font_size", 13)
+	date_label.modulate = Color("a8a499")
+	v.add_child(date_label)
+	weather_label = Label.new()
+	weather_label.add_theme_font_size_override("font_size", 13)
+	weather_label.modulate = Color("a8a499")
+	v.add_child(weather_label)
+	util_box = HBoxContainer.new()
+	v.add_child(util_box)
+
+
+func _build_bottom() -> void:
+	var bottom := VBoxContainer.new()
+	bottom.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	bottom.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	bottom.offset_bottom = -10
+	bottom.alignment = BoxContainer.ALIGNMENT_END
+	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(bottom)
+	weapon_label = Label.new()
+	weapon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	weapon_label.add_theme_font_size_override("font_size", 13)
+	bottom.add_child(weapon_label)
+	hotbar = HBoxContainer.new()
+	hotbar.add_theme_constant_override("separation", 4)
+	hotbar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bottom.add_child(hotbar)
+	for i in 9:
+		var slot := _panel(0.65)
+		slot.custom_minimum_size = Vector2(46, 46)
+		var stack := Control.new()
+		slot.add_child(stack)
+		var icon := TextureRect.new()
+		icon.set_anchors_preset(Control.PRESET_FULL_RECT)
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		stack.add_child(icon)
+		var num := Label.new()
+		num.text = str(i + 1)
+		num.add_theme_font_size_override("font_size", 11)
+		num.modulate = Color("8e8a7f")
+		num.position = Vector2(-2, -6)
+		stack.add_child(num)
+		var cnt := Label.new()
+		cnt.add_theme_font_size_override("font_size", 11)
+		cnt.position = Vector2(22, 18)
+		stack.add_child(cnt)
+		hotbar.add_child(slot)
+		hot_slots.append([slot, icon, cnt])
+	# Bars (bottom-left)
+	var bars := VBoxContainer.new()
+	bars.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	bars.offset_left = 12
+	bars.offset_bottom = -12
+	bars.offset_top = -60
+	bars.offset_right = 212
+	bars.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	root.add_child(bars)
+	health_bar = _bar(Color("8a2b22"))
+	endurance_bar = _bar(Color("8fa37a"))
+	bars.add_child(_labeled(Data.t("hud_health"), health_bar))
+	bars.add_child(_labeled(Data.t("hud_endurance"), endurance_bar))
+
+
+func _bar(c: Color) -> ProgressBar:
+	var b := ProgressBar.new()
+	b.custom_minimum_size = Vector2(140, 8)
+	b.show_percentage = false
+	b.max_value = 100
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = c
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.05, 0.05, 0.05, 0.8)
+	bg.border_color = Color("2c2b28")
+	bg.set_border_width_all(1)
+	b.add_theme_stylebox_override("fill", fg)
+	b.add_theme_stylebox_override("background", bg)
+	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return b
+
+
+func _labeled(text: String, c: Control) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	var l := Label.new()
+	l.text = text
+	l.custom_minimum_size = Vector2(80, 0)
+	l.add_theme_font_size_override("font_size", 12)
+	l.modulate = Color("a8a499")
+	h.add_child(l)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	h.add_child(c)
+	return h
+
+
+func _build_log() -> void:
+	log_box = VBoxContainer.new()
+	log_box.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	log_box.offset_left = 12
+	log_box.offset_bottom = -76
+	log_box.offset_top = -260
+	log_box.offset_right = 520
+	log_box.alignment = BoxContainer.ALIGNMENT_END
+	log_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	log_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(log_box)
+
+
+func _build_action() -> void:
+	action_box = VBoxContainer.new()
+	action_box.set_anchors_preset(Control.PRESET_CENTER)
+	action_box.offset_top = 70
+	action_box.offset_left = -110
+	action_box.offset_right = 110
+	action_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	action_box.visible = false
+	root.add_child(action_box)
+	action_label = Label.new()
+	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action_label.add_theme_font_size_override("font_size", 13)
+	action_box.add_child(action_label)
+	action_bar = _bar(Color("c9c4b4"))
+	action_bar.custom_minimum_size = Vector2(220, 6)
+	action_box.add_child(action_bar)
+
+
+func _build_misc() -> void:
+	hint_label = Label.new()
+	hint_label.set_anchors_preset(Control.PRESET_CENTER)
+	hint_label.offset_top = 40
+	hint_label.offset_left = -200
+	hint_label.offset_right = 200
+	hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint_label.add_theme_font_size_override("font_size", 13)
+	hint_label.modulate = Color(0.85, 0.83, 0.78, 0.85)
+	root.add_child(hint_label)
+	sleep_label = Label.new()
+	sleep_label.set_anchors_preset(Control.PRESET_CENTER)
+	sleep_label.offset_left = -200
+	sleep_label.offset_right = 200
+	sleep_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sleep_label.add_theme_font_size_override("font_size", 22)
+	sleep_label.visible = false
+	root.add_child(sleep_label)
+	tutorial_panel = _panel(0.85)
+	tutorial_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	tutorial_panel.offset_top = 14
+	tutorial_panel.offset_left = -260
+	tutorial_panel.offset_right = 260
+	tutorial_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	tutorial_panel.visible = false
+	root.add_child(tutorial_panel)
+	tutorial_label = Label.new()
+	tutorial_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	tutorial_label.custom_minimum_size = Vector2(500, 0)
+	tutorial_label.add_theme_font_size_override("font_size", 14)
+	tutorial_panel.add_child(tutorial_label)
+
+
+# --- Updates ---------------------------------------------------------------
+
+func update_hud(delta: float) -> void:
+	var s := game.survivor
+	_update_status(s)
+	var c := game.clock
+	clock_label.text = c.time_string()
+	var d: Array = c.date()
+	date_label.text = Data.t("hud_date", [int(d[2]), Data.t("month_%d" % int(d[1])), c.days_survived_int() + 1, Data.t("season_" + c.season())])
+	var temp := game.weather.temperature(c)
+	weather_label.text = "%s  %d°C" % [Data.t("weather_" + game.weather.kind), int(round(temp))]
+	weather_icon.texture = Data.status_icon(game.weather.icon() if c.daylight() > 0.3 or game.weather.kind != "clear" else "moon")
+	_update_utils()
+	_update_hotbar(s)
+	health_bar.value = s.body.health
+	endurance_bar.value = s.survival.endurance
+	_update_log(delta)
+	var prog := game.player.action_progress()
+	action_box.visible = prog >= 0.0
+	if prog >= 0.0:
+		action_label.text = str(game.player.action.get("label", ""))
+		action_bar.value = prog * 100.0
+	_hint_t -= delta
+	if _hint_t <= 0.0:
+		_hint_t = 0.2
+		_update_hint()
+	if sleep_label.visible:
+		sleep_label.text = Data.t("hud_sleeping", [c.time_string()])
+	_update_tutorial()
+
+
+func _update_status(s: Survivor) -> void:
+	var st: Array = s.survival.statuses(s.body)
+	if s.encumbrance() > 1.0:
+		st.append(["encumbered", clampi(int((s.encumbrance() - 1.0) * 4.0) + 1, 1, 4)])
+	if s.body.wound_count() > 0:
+		st.append(["injured", clampi(s.body.wound_count(), 1, 4)])
+	var key := str(st)
+	if key == _status_key:
+		return
+	_status_key = key
+	for ch in status_box.get_children():
+		ch.queue_free()
+	for e in st:
+		var id := str(e[0])
+		var lvl := int(e[1])
+		var row := HBoxContainer.new()
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		var p := _panel(0.6)
+		p.mouse_filter = Control.MOUSE_FILTER_STOP
+		p.tooltip_text = Data.t("status_" + id) + "\n" + Data.t("status_" + id + "_desc")
+		var icon := TextureRect.new()
+		icon.custom_minimum_size = Vector2(24, 24)
+		icon.texture = Data.status_icon(id)
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.modulate = LEVEL_COLORS[clampi(lvl, 0, 4)]
+		p.add_child(icon)
+		row.add_child(p)
+		if icon.texture == null:
+			var l := Label.new()
+			l.text = Data.t("status_" + id)
+			l.add_theme_font_size_override("font_size", 11)
+			l.modulate = LEVEL_COLORS[clampi(lvl, 0, 4)]
+			p.remove_child(icon)
+			p.add_child(l)
+		status_box.add_child(row)
+
+
+func _update_utils() -> void:
+	if util_box.get_child_count() == 0:
+		for id in ["power", "water"]:
+			var t := TextureRect.new()
+			t.custom_minimum_size = Vector2(20, 20)
+			t.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+			t.name = id
+			util_box.add_child(t)
+	var pw: TextureRect = util_box.get_child(0)
+	var wt: TextureRect = util_box.get_child(1)
+	pw.texture = Data.status_icon("power_on" if game.power_on else "power_off")
+	wt.texture = Data.status_icon("water_on" if game.water_on else "water_off")
+	pw.modulate = Color("d8d4c8") if game.power_on else Color("8a2b22")
+	wt.modulate = Color("d8d4c8") if game.water_on else Color("8a2b22")
+	pw.tooltip_text = Data.t("hud_power_on" if game.power_on else "hud_power_off")
+	wt.tooltip_text = Data.t("hud_water_on" if game.water_on else "hud_water_off")
+
+
+func _update_hotbar(s: Survivor) -> void:
+	for i in 9:
+		var id := str(s.hotbar[i]) if i < s.hotbar.size() else ""
+		var e: Array = hot_slots[i]
+		var icon: TextureRect = e[1]
+		var cnt: Label = e[2]
+		icon.texture = Data.item_icon(id) if id != "" else null
+		var n := s.count_item(id) if id != "" else 0
+		var eq: Dictionary = s.equip["primary"]
+		if id != "" and not eq.is_empty() and str(eq["id"]) == id:
+			n += 1
+			(e[0] as PanelContainer).modulate = Color(1.15, 1.05, 0.95)
+		else:
+			(e[0] as PanelContainer).modulate = Color(1, 1, 1)
+		cnt.text = str(n) if n > 1 else ""
+		icon.modulate.a = 1.0 if n > 0 or id == "" else 0.35
+	var w: Dictionary = s.equip["primary"]
+	if w.is_empty():
+		weapon_label.text = Data.t("hud_bare_hands")
+	else:
+		var t := Data.item_name(str(w["id"]))
+		var def := Data.item(str(w["id"]))
+		if def.has("firearm"):
+			t += "  %d/%d  (+%d)" % [int(w.get("ammo", 0)), int(def["firearm"].get("mag", 0)), s.count_item(str(def["firearm"].get("ammo", "")))]
+		if w.has("c") and (def.has("melee") or def.has("firearm")):
+			t += "  ·  %d%%" % int(float(w["c"]) * 100.0)
+		weapon_label.text = t
+
+
+## Adds a line to the message log.
+func log_message(text: String, kind: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 14)
+	l.add_theme_color_override("font_color", KIND_COLORS.get(kind, KIND_COLORS["info"]))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("shadow_offset_x", 1)
+	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	log_box.add_child(l)
+	_log_entries.append([l, 9.0])
+	while _log_entries.size() > LOG_MAX:
+		var old: Array = _log_entries.pop_front()
+		(old[0] as Node).queue_free()
+	if kind == "danger":
+		Audio.play_ui("notify", -12.0)
+
+
+func _update_log(delta: float) -> void:
+	var keep: Array = []
+	for e in _log_entries:
+		e[1] = float(e[1]) - delta
+		var l: Label = e[0]
+		if float(e[1]) <= 0.0:
+			l.queue_free()
+			continue
+		l.modulate.a = clampf(float(e[1]) / 2.0, 0.0, 1.0)
+		keep.append(e)
+	_log_entries = keep
+
+
+func refresh_action() -> void:
+	action_box.visible = game.player.action_progress() >= 0.0
+
+
+func set_sleeping(on: bool) -> void:
+	sleep_label.visible = on
+
+
+func _update_hint() -> void:
+	if game.player.state != "normal" or game.windows.blocks_input():
+		hint_label.text = ""
+		return
+	var mouse := Iso.to_world(game.get_global_mouse_position())
+	var focus := mouse if mouse.distance_to(game.player.world_pos) < 3.0 else game.player.world_pos + game.player.facing
+	var ts := game.interactions.targets(focus)
+	if ts.is_empty():
+		hint_label.text = ""
+		return
+	var opts := game.interactions.options_for(ts[0])
+	if opts.is_empty():
+		hint_label.text = ""
+		return
+	var key := Settings.binding_label("interact")
+	hint_label.text = "[%s] %s" % [key, str(opts[0]["label"])] + ("  …" if opts.size() > 1 else "")
+
+
+# --- Tutorial --------------------------------------------------------------
+
+func show_tutorial() -> void:
+	_tut_steps = ["tut_move", "tut_interact", "tut_inventory", "tut_combat", "tut_needs", "tut_stealth", "tut_build", "tut_end"]
+	_tut_i = 0
+	tutorial_panel.visible = true
+	_tut_timer = 0.0
+
+
+var _tut_timer := 0.0
+
+
+func _update_tutorial() -> void:
+	if not tutorial_panel.visible:
+		return
+	_tut_timer += get_process_delta_time()
+	if _tut_i >= _tut_steps.size():
+		tutorial_panel.visible = false
+		Settings.set_value("game", "tutorial", false)
+		return
+	tutorial_label.text = Data.t(str(_tut_steps[_tut_i]), [Settings.binding_label("move_up") + Settings.binding_label("move_left") + Settings.binding_label("move_down") + Settings.binding_label("move_right"),
+		Settings.binding_label("interact"), Settings.binding_label("inventory"), Settings.binding_label("push"), Settings.binding_label("health"), Settings.binding_label("sneak"), Settings.binding_label("build")])
+	if _tut_timer > 11.0:
+		_tut_timer = 0.0
+		_tut_i += 1
