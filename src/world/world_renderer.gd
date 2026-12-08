@@ -16,7 +16,8 @@ extends Node2D
 const ENV := "res://assets/sprites/env/"
 const TALL_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "street_lamp", "wardrobe",
 	"bookshelf", "fridge", "cupboard", "metal_locker", "shelf_store", "shelf_metal", "fridge_display",
-	"gun_rack", "toolbox_cabinet", "gas_pump", "bus_stop", "car_lift"]
+	"gun_rack", "toolbox_cabinet", "gas_pump", "bus_stop", "car_lift", "watchtower", "flag_pole", "radio_mast",
+	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall"]
 const SWAY_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "bush", "hedge",
 	"grass_tuft_0", "grass_tuft_1", "grass_tuft_2", "flowers"]
 

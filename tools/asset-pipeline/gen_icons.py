@@ -1305,6 +1305,10 @@ def sh_bat(ic, it):
     U, V = F.loc(ic.X, ic.Y)
     st = ic.filled & (U > 6) & (ic.hashn(13) > 0.82)
     ic.fill(st, BLOOD, tone=3, seam="none")
+    if it.id == "spiked_bat":
+        for u in (3, 7, 11, 15):
+            for v in (-3.6, 3.6):
+                ic.seg(*F.pt(u, v * 0.55), *F.pt(u, v), 0.5, STEEL, mat="metal")
 
 
 @shape("golf_club")
@@ -1548,6 +1552,17 @@ def _stock(ic, x0, x1, top0, top1, bot0, bot1, col, grain=True):
 @shape("shotgun")
 def sh_shotgun(ic, it):
     c0, c1 = it.c(0), it.c(1)
+    if it.id == "pipe_shotgun":
+        metal, wood = c0, c1
+        ic.poly([(1, 14), (12, 13), (12, 17.5), (2, 20.5), (1, 20)], wood, mat="wood", grain=(Fr(0, 0, 5), 0.4))
+        ic.rect(11, 12, 15, 17, metal, mat="metal", dt=1)
+        ic.rect(14, 12.5, 31, 15.5, metal, mat="metal", sh="cyly")
+        for x in (17, 25):
+            ic.rect(x, 11.5, x + 2, 16.5, DARK, mat="rubber", sh="cyly")
+        ic.seg(13, 17, 12.5, 20, 0.7, metal, mat="metal")
+        U = ic.X
+        ic.fill(ic.filled & (U > 20) & (U < 24) & (ic.hashn(7) > 0.7), "#6c3c24", tone=2, seam="none")
+        return
     if it.id == "double_barrel_shotgun":
         wood, metal = c0, c1
         ic.poly([(1, 14), (9, 12.5), (12, 13), (12, 16), (9, 17), (2, 20.5), (1, 20)], wood, mat="wood",
@@ -1579,6 +1594,20 @@ def sh_shotgun(ic, it):
 def sh_rifle(ic, it):
     c0, c1 = it.c(0), it.c(1)
     i = it.id
+    if i == "assault_rifle":
+        dark, furn = c0, c1
+        ic.poly([(1, 13), (9, 12), (9, 17), (2, 19), (1, 19)], furn, mat="plastic")
+        ic.fill(ic.m_rect(1, 13, 2, 20), DARK, tone=3)
+        ic.rect(8, 11, 19, 16, dark, mat="metal")
+        ic.poly([(9, 16), (12, 16), (11, 21), (8, 21)], dark, mat="rubber")
+        ic.poly([(13, 16), (17, 16), (20, 24), (16, 25.5)], dark, mat="metal")
+        ic.rect(18, 11, 26, 15, furn, mat="plastic", sh="cyly")
+        for x in (19, 21, 23):
+            ic.fill(ic.m_rect(x, 12, x + 1, 14), furn, tone=4, seam="none")
+        ic.rect(25, 12, 31, 13.5, dark, mat="metal", sh="cyly")
+        ic.rect(9, 8, 18, 10, dark, mat="metal")
+        ic.pxs([(30, 10), (30, 11)], dark, tone=2, seam="none")
+        return
     if i == "rifle_308":
         dark, furn = c0, c1
         ic.poly([(1, 13), (9, 12), (9, 17), (2, 19), (1, 19)], furn, mat="plastic")
@@ -1632,6 +1661,42 @@ def sh_magazine_gun(ic, it):
     ic.fill(ic.m_rect(-1, -8, 1, 8, fr=F), c0, tone=4, seam="none")
 
 
+@shape("smg")
+def sh_smg(ic, it):
+    c0, c1 = it.c(0, GUNMETAL), it.c(1, DARK)
+    ic.rect(2, 10, 5, 18, c0, mat="metal")
+    ic.rect(4, 11, 10, 12.5, c0, mat="metal", sh="cyly")
+    ic.rect(9, 9, 22, 14, c0, mat="metal", sh="cyly")
+    ic.rect(21, 10.5, 30, 12.5, c0, mat="metal", sh="cyly")
+    ic.rect(12, 14, 15.5, 26, c1, mat="metal", dt=1)
+    ic.poly([(17, 14), (21, 14), (20.5, 21), (16.5, 21)], c1, mat="rubber")
+    ic.pxs([(20, 8), (10, 8), (29, 9)], c0, tone=2, seam="none")
+    ic.fill(ic.m_rect(10, 10, 20, 11) & ((np.floor(ic.X) % 2) == 0), c0, tone=4, seam="none")
+
+
+@shape("crossbow")
+def sh_crossbow(ic, it):
+    wood, metal = it.c(0), it.c(1, STEEL)
+    ic.line(21, 4, 12, 15, "#c8bc9a", tone=1)
+    ic.line(21, 28, 12, 17, "#c8bc9a", tone=1)
+    ic.poly([(1, 15), (9, 14), (26, 14.5), (26, 17.5), (9, 18), (3, 22), (1, 22)], wood, mat="wood",
+            grain=(Fr(0, 0, 5), 0.35))
+    ic.seg(24, 16, 21, 4, 1.2, metal, r1=0.8, mat="metal")
+    ic.seg(24, 16, 21, 28, 1.2, metal, r1=0.8, mat="metal")
+    ic.rect(11, 18, 13, 22, DARK, mat="metal")
+    ic.seg(13, 13.5, 29, 13.5, 0.55, STEEL_L, mat="metal")
+    ic.pxs([(30, 13)], STEEL_L, tone=1, seam="none")
+
+
+@shape("bolts")
+def sh_bolts(ic, it):
+    shaft, fl = it.c(0, "#8a7a5a"), it.c(1, "#7a3a2e")
+    for k, (y, x0) in enumerate(((11, 4), (16, 2), (21, 5))):
+        ic.seg(x0, y, x0 + 23, y - 3, 0.75, shaft, mat="wood")
+        ic.poly([(x0 + 22, y - 4.6), (x0 + 27, y - 3.6), (x0 + 22, y - 1.4)], STEEL, mat="metal")
+        ic.poly([(x0, y - 2), (x0 + 5, y - 1.6), (x0 + 5, y + 0.4), (x0, y + 1.5)], fl, mat="cloth")
+
+
 # ------------------------------------------------------------------ ammo
 def _cartridge(ic, x, ybase, h, w, tip_col, kind="pistol"):
     """standing cartridge, x = left px, ybase = bottom row (exclusive)."""
@@ -1663,7 +1728,8 @@ def sh_ammo_box(ic, it):
     ic.fill(ic.m_rect(5, 21, 13, 22), c1, tone=0, seam="none")
     # cartridges standing in front-right
     tips = {"ammo_9mm": (COPPER, "pistol", 7, 3), "ammo_38": ("#8a8c8a", "round", 7, 3),
-            "ammo_308": (COPPER, "rifle", 9, 3), "ammo_22": ("#8a8c8a", "round", 6, 2)}
+            "ammo_308": (COPPER, "rifle", 9, 3), "ammo_22": ("#8a8c8a", "round", 6, 2),
+            "ammo_556": ("#7a7c74", "rifle", 8, 2)}
     tip, kind, h, w = tips.get(i, (COPPER, "pistol", 7, 3))
     xs = (16, 20, 24) if w == 3 else (17, 20, 23, 26)
     for k, x in enumerate(xs):

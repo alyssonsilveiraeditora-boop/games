@@ -233,6 +233,9 @@ MODELS = {
     "van_white": lambda: van((170, 168, 158), 17),
     "police": lambda: sedan((36, 36, 40), 18, police=True),
     "wreck_burnt": lambda: wreck(19),
+    # v0.3 military bases and safe zones
+    "army_jeep": lambda: pickup((76, 82, 56), 20),
+    "army_truck": lambda: van((70, 76, 54), 21),
 }
 
 

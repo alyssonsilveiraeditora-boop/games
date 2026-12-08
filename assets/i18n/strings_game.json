@@ -844,8 +844,8 @@
     "pt_BR": "Inventário · {0} kg"
   },
   "win_map_help": {
-    "en": "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown",
-    "pt_BR": "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu"
+    "en": "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown (safe zones always are)",
+    "pt_BR": "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu (as zonas seguras sempre aparecem)"
   },
   "win_melee_stats": {
     "en": "Damage {0} · Reach {1} · Speed {2}",
@@ -1091,9 +1091,17 @@
     "en": "That's all. Last as long as you can.",
     "pt_BR": "Isso é tudo. Dure o quanto puder."
   },
+  "prop_ammo_crate": {
+    "en": "Ammo crate",
+    "pt_BR": "Caixa de munição"
+  },
   "prop_armchair": {
     "en": "Armchair",
     "pt_BR": "Poltrona"
+  },
+  "prop_barricade_wood": {
+    "en": "Wooden barricade",
+    "pt_BR": "Barricada de madeira"
   },
   "prop_bathroom_sink": {
     "en": "Bathroom sink",
@@ -1119,9 +1127,21 @@
     "en": "Bench",
     "pt_BR": "Banco"
   },
+  "prop_body_bag": {
+    "en": "Body bag",
+    "pt_BR": "Saco de cadáver"
+  },
   "prop_bookshelf": {
     "en": "Bookshelf",
     "pt_BR": "Estante"
+  },
+  "prop_brick_pile": {
+    "en": "Brick pile",
+    "pt_BR": "Pilha de tijolos"
+  },
+  "prop_burn_barrel": {
+    "en": "Burn barrel",
+    "pt_BR": "Tambor de fogueira"
   },
   "prop_bus_stop": {
     "en": "Bus stop",
@@ -1151,6 +1171,10 @@
     "en": "Cash register",
     "pt_BR": "Caixa registradora"
   },
+  "prop_cement_mixer": {
+    "en": "Cement mixer",
+    "pt_BR": "Betoneira"
+  },
   "prop_chair": {
     "en": "Chair",
     "pt_BR": "Cadeira"
@@ -1166,6 +1190,14 @@
   "prop_coat_rack": {
     "en": "Coat rack",
     "pt_BR": "Cabideiro"
+  },
+  "prop_concrete_barrier": {
+    "en": "Concrete barrier",
+    "pt_BR": "Barreira de concreto"
+  },
+  "prop_cot": {
+    "en": "Cot",
+    "pt_BR": "Catre"
   },
   "prop_crate_built": {
     "en": "Makeshift crate",
@@ -1299,6 +1331,10 @@
     "en": "Fire hydrant",
     "pt_BR": "Hidrante"
   },
+  "prop_flag_pole": {
+    "en": "Flag pole",
+    "pt_BR": "Mastro com bandeira"
+  },
   "prop_flowers": {
     "en": "Flowers",
     "pt_BR": "Flores"
@@ -1347,6 +1383,10 @@
     "en": "Hedge",
     "pt_BR": "Cerca viva"
   },
+  "prop_hesco": {
+    "en": "Blast wall",
+    "pt_BR": "Gabião de defesa"
+  },
   "prop_hospital_bed": {
     "en": "Hospital bed",
     "pt_BR": "Leito hospitalar"
@@ -1375,6 +1415,10 @@
     "en": "Mailbox",
     "pt_BR": "Caixa de correio"
   },
+  "prop_market_stall": {
+    "en": "Market stall",
+    "pt_BR": "Barraca de feira"
+  },
   "prop_medical_cabinet": {
     "en": "Medicine cabinet",
     "pt_BR": "Armário de remédios"
@@ -1382,6 +1426,14 @@
   "prop_metal_locker": {
     "en": "Metal locker",
     "pt_BR": "Armário de metal"
+  },
+  "prop_military_crate": {
+    "en": "Military crate",
+    "pt_BR": "Caixote militar"
+  },
+  "prop_newsstand": {
+    "en": "Newsstand",
+    "pt_BR": "Banca de jornal"
   },
   "prop_nightstand": {
     "en": "Nightstand",
@@ -1403,17 +1455,45 @@
     "en": "Picnic table",
     "pt_BR": "Mesa de piquenique"
   },
+  "prop_pipe_stack": {
+    "en": "Pipe stack",
+    "pt_BR": "Pilha de canos"
+  },
   "prop_plant_pot": {
     "en": "Plant pot",
     "pt_BR": "Vaso de planta"
+  },
+  "prop_portable_toilet": {
+    "en": "Portable toilet",
+    "pt_BR": "Banheiro químico"
+  },
+  "prop_radio_mast": {
+    "en": "Radio mast",
+    "pt_BR": "Antena de rádio"
   },
   "prop_rain_collector": {
     "en": "Rain collector",
     "pt_BR": "Coletor de chuva"
   },
+  "prop_razor_wire": {
+    "en": "Razor wire",
+    "pt_BR": "Arame farpado"
+  },
   "prop_rock": {
     "en": "Rock",
     "pt_BR": "Pedra"
+  },
+  "prop_rubble": {
+    "en": "Rubble",
+    "pt_BR": "Entulho"
+  },
+  "prop_sandbags": {
+    "en": "Sandbags",
+    "pt_BR": "Sacos de areia"
+  },
+  "prop_scaffold": {
+    "en": "Scaffold",
+    "pt_BR": "Andaime"
   },
   "prop_school_desk": {
     "en": "School desk",
@@ -1431,6 +1511,10 @@
     "en": "Empty store shelf",
     "pt_BR": "Gôndola vazia"
   },
+  "prop_shopping_cart": {
+    "en": "Shopping cart",
+    "pt_BR": "Carrinho de compras"
+  },
   "prop_sofa": {
     "en": "Sofa",
     "pt_BR": "Sofá"
@@ -1443,6 +1527,10 @@
     "en": "Street lamp",
     "pt_BR": "Poste de luz"
   },
+  "prop_supply_crate": {
+    "en": "Supply crate",
+    "pt_BR": "Caixa de suprimentos"
+  },
   "prop_table_built": {
     "en": "Makeshift table",
     "pt_BR": "Mesa improvisada"
@@ -1451,9 +1539,21 @@
     "en": "Wooden table",
     "pt_BR": "Mesa de madeira"
   },
+  "prop_tank_trap": {
+    "en": "Tank trap",
+    "pt_BR": "Ouriço antitanque"
+  },
   "prop_teacher_desk": {
     "en": "Teacher's desk",
     "pt_BR": "Mesa do professor"
+  },
+  "prop_tent_army": {
+    "en": "Army tent",
+    "pt_BR": "Barraca militar"
+  },
+  "prop_tent_camp": {
+    "en": "Camping tent",
+    "pt_BR": "Barraca de acampamento"
   },
   "prop_tire_stack": {
     "en": "Tire stack",
@@ -1510,6 +1610,14 @@
   "prop_washing_machine": {
     "en": "Washing machine",
     "pt_BR": "Máquina de lavar"
+  },
+  "prop_watchtower": {
+    "en": "Watchtower",
+    "pt_BR": "Torre de vigia"
+  },
+  "prop_water_tank": {
+    "en": "Water tank",
+    "pt_BR": "Caixa-d'água"
   },
   "prop_well": {
     "en": "Well",
@@ -2155,6 +2263,14 @@
     "en": "Burnt-out wreck",
     "pt_BR": "Carcaça queimada"
   },
+  "vehicle_army_jeep": {
+    "en": "Army jeep",
+    "pt_BR": "Jipe militar"
+  },
+  "vehicle_army_truck": {
+    "en": "Army truck",
+    "pt_BR": "Caminhão militar"
+  },
   "fluid.water": {
     "en": "Water",
     "pt_BR": "Água"
@@ -2310,5 +2426,53 @@
   "bt_warehouse": {
     "en": "Warehouse",
     "pt_BR": "Galpão"
+  },
+  "bt_gun_store": {
+    "en": "Gun store",
+    "pt_BR": "Loja de armas"
+  },
+  "bt_barracks": {
+    "en": "Barracks",
+    "pt_BR": "Alojamento militar"
+  },
+  "bt_armory": {
+    "en": "Military armory",
+    "pt_BR": "Arsenal militar"
+  },
+  "bt_command": {
+    "en": "Command post",
+    "pt_BR": "Posto de comando"
+  },
+  "bt_safehouse": {
+    "en": "Safe-zone shelter",
+    "pt_BR": "Abrigo da zona segura"
+  },
+  "bt_depot": {
+    "en": "Supply depot",
+    "pt_BR": "Depósito de suprimentos"
+  },
+  "msg_enter_safezone": {
+    "en": "Safe zone. Walls, a gate and the best supplies — no dead rise in here.",
+    "pt_BR": "Zona segura. Muros, portão e os melhores suprimentos — nenhum morto nasce aqui dentro."
+  },
+  "msg_leave_safezone": {
+    "en": "You left the safe zone.",
+    "pt_BR": "Você saiu da zona segura."
+  },
+  "msg_enter_military": {
+    "en": "Abandoned military base. Careful: infected soldiers.",
+    "pt_BR": "Base militar abandonada. Cuidado: soldados infectados."
+  },
+  "map_safe_zone": {
+    "en": "Safe zone",
+    "pt_BR": "Zona segura"
+  },
+  "map_military": {
+    "en": "Military base",
+    "pt_BR": "Base militar"
+  },
+  "map_distance": {
+    "en": "{0} · {1} km",
+    "pt_BR": "{0} · {1} km"
   }
 }

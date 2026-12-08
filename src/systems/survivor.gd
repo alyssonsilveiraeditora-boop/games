@@ -265,6 +265,12 @@ func is_firearm_equipped() -> bool:
 	return weapon_def().has("firearm")
 
 
+## True when the equipped firearm fires while the trigger is held
+## (items.json firearm.auto).
+func is_automatic_equipped() -> bool:
+	return bool(weapon_def().get("firearm", {}).get("auto", false))
+
+
 ## Total insulation 0-1 from clothing.
 func insulation() -> float:
 	var t := 0.0

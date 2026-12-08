@@ -286,7 +286,7 @@ W = [
     ("win_inputs", "Materiais:", "Materials:"),
     ("win_inv_help", "Clique direito: opções · Clique duplo: mover · Arraste entre as listas", "Right-click: options · Double-click: move · Drag between lists"),
     ("win_main_inv", "Inventário · {0} kg", "Inventory · {0} kg"),
-    ("win_map_help", "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu", "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown"),
+    ("win_map_help", "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu (as zonas seguras sempre aparecem)", "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown (safe zones always are)"),
     ("win_melee_stats", "Dano {0} · Alcance {1} · Velocidade {2}", "Damage {0} · Reach {1} · Speed {2}"),
     ("win_memories_count", "Memórias encontradas: {0} / {1}", "Memories found: {0} / {1}"),
     ("win_memories_intro", "Bilhetes, cartas, fotos e gravações espalhados pela cidade contam o que houve aqui. O que você encontrar fica neste caderno.",
@@ -455,6 +455,34 @@ P = {
     "well": ("Poço", "Well"),
     "workbench": ("Bancada de trabalho", "Workbench"),
     "workbench_built": ("Bancada improvisada", "Makeshift workbench"),
+    # v0.3 street, military and safe-zone props
+    "ammo_crate": ("Caixa de munição", "Ammo crate"),
+    "barricade_wood": ("Barricada de madeira", "Wooden barricade"),
+    "body_bag": ("Saco de cadáver", "Body bag"),
+    "brick_pile": ("Pilha de tijolos", "Brick pile"),
+    "burn_barrel": ("Tambor de fogueira", "Burn barrel"),
+    "cement_mixer": ("Betoneira", "Cement mixer"),
+    "concrete_barrier": ("Barreira de concreto", "Concrete barrier"),
+    "cot": ("Catre", "Cot"),
+    "flag_pole": ("Mastro com bandeira", "Flag pole"),
+    "hesco": ("Gabião de defesa", "Blast wall"),
+    "market_stall": ("Barraca de feira", "Market stall"),
+    "military_crate": ("Caixote militar", "Military crate"),
+    "newsstand": ("Banca de jornal", "Newsstand"),
+    "pipe_stack": ("Pilha de canos", "Pipe stack"),
+    "portable_toilet": ("Banheiro químico", "Portable toilet"),
+    "radio_mast": ("Antena de rádio", "Radio mast"),
+    "razor_wire": ("Arame farpado", "Razor wire"),
+    "rubble": ("Entulho", "Rubble"),
+    "sandbags": ("Sacos de areia", "Sandbags"),
+    "scaffold": ("Andaime", "Scaffold"),
+    "shopping_cart": ("Carrinho de compras", "Shopping cart"),
+    "supply_crate": ("Caixa de suprimentos", "Supply crate"),
+    "tank_trap": ("Ouriço antitanque", "Tank trap"),
+    "tent_army": ("Barraca militar", "Army tent"),
+    "tent_camp": ("Barraca de acampamento", "Camping tent"),
+    "watchtower": ("Torre de vigia", "Watchtower"),
+    "water_tank": ("Caixa-d'água", "Water tank"),
 }
 props = sorted(json.load(open(sys.argv[2]))["props"].keys())
 for p in props:
@@ -587,7 +615,8 @@ for k, pt, en in [("sedan_red", "Sedã vermelho", "Red sedan"), ("sedan_blue", "
                   ("sedan_white", "Sedã branco", "White sedan"), ("sedan_black", "Sedã preto", "Black sedan"),
                   ("pickup_green", "Picape verde", "Green pickup"), ("pickup_gray", "Picape cinza", "Gray pickup"),
                   ("van_white", "Van branca", "White van"), ("police", "Viatura da polícia", "Police car"),
-                  ("wreck_burnt", "Carcaça queimada", "Burnt-out wreck")]:
+                  ("wreck_burnt", "Carcaça queimada", "Burnt-out wreck"),
+                  ("army_jeep", "Jipe militar", "Army jeep"), ("army_truck", "Caminhão militar", "Army truck")]:
     add("vehicle_", "vehicle_" + k, pt, en)
 
 for k, pt, en in [("water", "Água", "Water"), ("tainted_water", "Água contaminada", "Tainted water"),
@@ -637,8 +666,28 @@ for k, pt, en in [
     ("school", "Escola", "School"),
     ("supermarket", "Supermercado", "Supermarket"),
     ("warehouse", "Galpão", "Warehouse"),
+    # v0.3
+    ("gun_store", "Loja de armas", "Gun store"),
+    ("barracks", "Alojamento militar", "Barracks"),
+    ("armory", "Arsenal militar", "Military armory"),
+    ("command", "Posto de comando", "Command post"),
+    ("safehouse", "Abrigo da zona segura", "Safe-zone shelter"),
+    ("depot", "Depósito de suprimentos", "Supply depot"),
 ]:
     add("bt_", "bt_" + k, pt, en)
+
+# v0.3: safe zones, military bases and the map markers.
+for k, pt, en in [
+    ("msg_enter_safezone", "Zona segura. Muros, portão e os melhores suprimentos — nenhum morto nasce aqui dentro.",
+     "Safe zone. Walls, a gate and the best supplies — no dead rise in here."),
+    ("msg_leave_safezone", "Você saiu da zona segura.", "You left the safe zone."),
+    ("msg_enter_military", "Base militar abandonada. Cuidado: soldados infectados.",
+     "Abandoned military base. Careful: infected soldiers."),
+    ("map_safe_zone", "Zona segura", "Safe zone"),
+    ("map_military", "Base militar", "Military base"),
+    ("map_distance", "{0} · {1} km", "{0} · {1} km"),
+]:
+    add("extra (new code)", k, pt, en)
 
 json.dump(S, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 open(OUT, "a").write("\n")

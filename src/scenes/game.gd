@@ -66,6 +66,8 @@ var _start_cd := 0.0
 var _trap_t := 0.0
 ## Building the player last walked into (its name is shown once per visit).
 var _last_bid := 0
+## Special region the player was last in: "", "safezone" or "military".
+var _last_region := ""
 var _music_t := 0.0
 
 
@@ -264,6 +266,7 @@ func _process(delta: float) -> void:
 		_trap_t = 0.5
 		var et := player.tile()
 		world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
+		_announce_region()
 		BuildSystem.tick_traps(self)
 	_update_survival(delta, dh)
 	weather.update(dh, clock)
@@ -301,7 +304,9 @@ func _gather_input() -> Dictionary:
 	var mouse := Iso.to_world(get_global_mouse_position())
 	var attack := false
 	if not ui_block:
-		attack = _attack_click or (_attack_held and not survivor.is_firearm_equipped())
+		# Melee weapons and automatic firearms keep attacking while the button
+		# is held; other firearms fire once per click.
+		attack = _attack_click or (_attack_held and (not survivor.is_firearm_equipped() or survivor.is_automatic_equipped()))
 	return {
 		"move": mv,
 		"run": Input.is_action_pressed("run"),
@@ -422,6 +427,23 @@ func _toggle_pause() -> void:
 func _on_resume() -> void:
 	pause_menu.visible = false
 	get_tree().paused = false
+
+
+## Logs entering or leaving a safe zone, and entering a military base.
+func _announce_region() -> void:
+	var k := WorldData.sector_key(int(player.world_pos.x), int(player.world_pos.y))
+	var region := ""
+	if SectorGen.safe_zone_index(k) >= 0:
+		region = "safezone"
+	elif SectorGen.is_military(k, world_seed):
+		region = "military"
+	if region == _last_region:
+		return
+	if region != "":
+		message(Data.t("msg_enter_" + region), "good" if region == "safezone" else "warn")
+	elif _last_region == "safezone":
+		message(Data.t("msg_leave_safezone"), "warn")
+	_last_region = region
 
 
 ## Logs the name of the building the player has just walked into.
@@ -764,6 +786,8 @@ func on_zombie_killed(z: Zombie, weapon_id: String) -> void:
 		table = "zombie_police"
 	elif z.outfit in ["doctor", "nurse"]:
 		table = "zombie_doctor"
+	elif z.outfit == "soldier":
+		table = "zombie_soldier"
 	var items := loot.roll_table(table, z.zid * 7919, clock.hours)
 	world.corpses.append({"x": z.pos.x, "y": z.pos.y, "seed": z.seed, "outfit": z.outfit, "gore": z.gore,
 		"dir": Iso.dir8_from_world(z.facing), "t": clock.hours, "cont": {"loot": "", "gen": true, "items": items, "cap": 10.0, "cold": false}})

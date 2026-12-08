@@ -84,6 +84,7 @@ def build_walls():
 
 def build_props():
     import env_props
+    import env_props_v3  # noqa: F401  registers the v0.3 props after the originals
     from env_kit import pack
     items, meta = env_props.build_props()
     placement, pages = pack(items, 2048, 1)

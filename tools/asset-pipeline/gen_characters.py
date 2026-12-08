@@ -1395,11 +1395,86 @@ def wpn_flashlight():
     return s.finish(), (3, 4)
 
 
+def wpn_smg():
+    s = Spr(26, 11)
+    s.rect(1, 3, 5, 4, GUN)                     # folded stock
+    s.px(1, 5, GUN[1]); s.px(1, 6, GUN[0])
+    s.rect(6, 2, 17, 5, GUN)                    # receiver
+    s.rect(9, 6, 10, 10, GUN)                   # magazine
+    s.rect(13, 6, 14, 8, GUN)                   # grip
+    s.bar(18, 24, 3.5, 0.6, GUN)                # barrel
+    s.px(16, 1, GUN[2]); s.px(7, 1, GUN[2])     # sights
+    s.grime(21, 0.12)
+    return s.finish(), (13, 6)
+
+
+def wpn_assault_rifle():
+    s = Spr(46, 13)
+    for x in range(1, 10):
+        for y in range(4, 9 if x < 4 else 8):
+            s.px(x, y, OLIVE[3] if y == 4 else OLIVE[2] if y < 7 else OLIVE[1])
+    s.rect(10, 3, 22, 6, GUN)                   # receiver
+    s.rect(11, 1, 21, 2, GUN)                   # carry rail
+    for x in (15, 16, 17):                      # curved magazine
+        s.rect(x, 7, x, 9 + (x - 15), GUN)
+    s.px(18, 11, GUN[0])
+    s.rect(12, 7, 13, 9, GUN)                   # grip
+    s.rect(23, 3, 31, 6, OLIVE)                 # handguard
+    for x in range(24, 31, 2):
+        s.px(x, 4, OLIVE[0])
+    s.bar(32, 43, 4.5, 0.6, GUN)
+    s.px(41, 3, GUN[2]); s.px(43, 4, GUN[3])
+    s.grime(22, 0.14)
+    return s.finish(), (12, 7)
+
+
+def wpn_crossbow():
+    s = Spr(30, 17)
+    for x in range(1, 10):                      # wooden stock
+        for y in range(7, 11 if x < 4 else 10):
+            s.px(x, y, WOOD[3] if y == 7 else WOOD[2] if y < 9 else WOOD[1])
+    s.rect(10, 7, 24, 8, WOOD)                  # rail
+    s.rect(12, 9, 13, 11, WOOD_DARK)            # trigger grip
+    for k in range(7):                          # limbs (bow) at the front
+        s.px(23 - k // 2, 7 - k, STEEL[2]); s.px(23 - k // 2, 8 + k, STEEL[1])
+    for k in range(7):                          # string
+        s.px(16, 1 + k, (170, 160, 130)); s.px(16, 14 - k, (150, 140, 112))
+    s.bar(14, 26, 6.5, 0.5, STEEL)              # bolt
+    s.px(27, 6, STEEL[3])
+    s.grime(23, 0.14)
+    return s.finish(), (12, 9)
+
+
+def wpn_pipe_shotgun():
+    s = Spr(40, 10)
+    for x in range(1, 12):                      # plank stock
+        for y in range(3, 7):
+            s.px(x, y, WOOD_DARK[3] if y == 3 else WOOD_DARK[2] if y < 6 else WOOD_DARK[1])
+    s.rect(12, 3, 15, 6, IRON)
+    s.bar(16, 37, 4.0, 1.2, STEEL)              # pipe barrel
+    for x in (19, 20, 27, 28):                  # tape wraps
+        s.bar(x, x, 4.0, 1.6, TAPE)
+    s.rect(13, 7, 14, 8, IRON)
+    s.grime(24, 0.22, [(30, 4, 1.4, RUST)])
+    return s.finish(), (12, 5)
+
+
+def wpn_spiked_bat():
+    arr, grip = wpn_bat()
+    s = Spr(arr.shape[1], arr.shape[0])
+    s.a[:] = arr
+    for x in (25, 29, 33, 37):
+        s.px(x, 1, STEEL[3]); s.px(x + 1, 6, STEEL[2])
+    return s.a, grip
+
+
 WEAPONS = {"bat": wpn_bat, "axe": wpn_axe, "hammer": wpn_hammer, "crowbar": wpn_crowbar, "knife": wpn_knife,
            "machete": wpn_machete, "shovel": wpn_shovel, "pipe": wpn_pipe, "spear": wpn_spear,
            "plank_nails": wpn_plank_nails, "frying_pan": wpn_frying_pan, "golf_club": wpn_golf_club,
            "wrench": wpn_wrench, "pistol": wpn_pistol, "revolver": wpn_revolver, "shotgun": wpn_shotgun,
-           "rifle": wpn_rifle, "hunting_rifle": wpn_hunting_rifle, "flashlight": wpn_flashlight}
+           "rifle": wpn_rifle, "hunting_rifle": wpn_hunting_rifle, "flashlight": wpn_flashlight,
+           "smg": wpn_smg, "assault_rifle": wpn_assault_rifle, "crossbow": wpn_crossbow,
+           "pipe_shotgun": wpn_pipe_shotgun, "spiked_bat": wpn_spiked_bat}
 
 
 def build_weapons():

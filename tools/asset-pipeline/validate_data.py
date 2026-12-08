@@ -57,7 +57,7 @@ plank log branch nails screws metal_sheet rope duct_tape glue fuel_can water_bot
 seed_packet watering_can fishing_rod key watch map tarp car_battery tire spark_plug
 generator_part cigarettes coffee_tin sack salt_shaker oil_bottle sewing_kit needle thread
 first_aid_kit gas_mask walkie_talkie toolbox bucket sheet_cloth stone berries mushroom worm
-trap glass_jar_water
+trap glass_jar_water smg crossbow bolts
 """.split())
 
 TAGS = set("""
@@ -80,8 +80,10 @@ BAG_SLOTS = {"back", "hand"}
 WEAPON_VISUALS = {  # asset-contract.md section 3.4
     "bat", "axe", "hammer", "crowbar", "knife", "machete", "shovel", "pipe", "spear",
     "plank_nails", "frying_pan", "golf_club", "wrench", "pistol", "revolver", "shotgun",
-    "rifle", "hunting_rifle", "flashlight",
+    "rifle", "hunting_rifle", "flashlight", "smg", "assault_rifle", "crossbow", "pipe_shotgun",
+    "spiked_bat",
 }
+QUIET_RANGED_VISUALS = {"crossbow"}
 FLUID_DEFAULTS = {"empty", "water", "tainted_water", "gasoline"}
 CROPS = {"tomato", "potato", "cabbage", "carrot", "corn", "strawberry"}
 SKILLS = {
@@ -138,6 +140,11 @@ hardware_tools hardware_shelf hardware_counter hardware_storage clothing_rack cl
 clothing_counter bar_counter bar_fridge bar_shelf bar_storage church_shelf fire_gear
 fire_equipment fire_locker office_shelf motel_drawer surgery_cabinet morgue_drawer lab_cabinet
 lab_fridge cafeteria_fridge cafeteria_counter
+gun_store_rack gun_store_ammo gun_store_counter gun_store_storage army_locker army_desk army_food
+army_electronics military_armory military_ammo military_crate military_medical zombie_soldier
+safezone_armory safezone_ammo safezone_medical safezone_food safezone_gear safezone_tools
+safezone_materials weapon_cache camp_supplies market_stall newsstand construction_site body_bag
+supply_drop
 """.split()
 PROFESSION_IDS = {
     "doctor", "police", "firefighter", "mechanic", "carpenter", "farmer", "cook",
@@ -149,6 +156,9 @@ CODE_PLACED = {"car_key"}
 FIREARM_TABLES = {
     "police_armory", "police_evidence", "police_locker", "zombie_police", "farm_barn",
     "res_nightstand", "car_glovebox",
+    # v0.3: gun stores, military bases, safe zones and hidden caches
+    "gun_store_rack", "gun_store_counter", "gun_store_storage", "army_desk", "military_armory",
+    "military_crate", "zombie_soldier", "safezone_armory", "weapon_cache", "body_bag",
 }
 
 TARGET_ITEMS = 160
@@ -379,8 +389,14 @@ def check_block(rep: Report, where: str, cat: str, b: dict, it: dict) -> None:
         in_range(rep, where, b, "range", 1, 100)
         in_range(rep, where, b, "spread", 0, 45)
         in_range(rep, where, b, "rate", 0.05, 5)
-        in_range(rep, where, b, "noise", 35, 70)
+        # Bows and crossbows (ammo caliber "bolt") are the one quiet ranged weapon.
+        quiet = b.get("visual") in QUIET_RANGED_VISUALS
+        in_range(rep, where, b, "noise", 2 if quiet else 35, 15 if quiet else 70)
         in_range(rep, where, b, "mag", 1, 100, integer=True)
+        if "auto" in b and not isinstance(b.get("auto"), bool):
+            rep.err(where, "firearm.auto must be a bool")
+        if "sound" in b and not (isinstance(b.get("sound"), str) and ID_RE.match(b.get("sound"))):
+            rep.err(where, "firearm.sound must be a sound id suffix (gun_<sound>)")
         in_range(rep, where, b, "reload", 0.1, 10)
         in_range(rep, where, b, "pellets", 1, 20, integer=True)
         in_range(rep, where, b, "durability", 1, 10000, integer=True)

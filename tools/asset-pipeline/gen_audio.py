@@ -1188,6 +1188,13 @@ GUNS = {
     "rifle": dict(dur=2.9, boom=(140, 46, 0.07), tau=0.01, tau2=0.07, lpf=6000, crack=0.00025, rt=2.6,
                   echoes=[(0.2, 0.45), (0.46, 0.3), (0.8, 0.2), (1.2, 0.1)], mech=[(0.09, 0.2)],
                   ring=None, wet=0.6, low=1.2, supersonic=True),
+    # v0.3 automatics: short, punchy single shots (the game repeats them per round fired)
+    "smg": dict(dur=1.2, boom=(170, 56, 0.04), tau=0.009, tau2=0.035, lpf=5000, crack=0.0003, rt=1.2,
+                echoes=[(0.1, 0.35), (0.22, 0.2), (0.36, 0.1)], mech=[(0.025, 0.3)],
+                ring=None, wet=0.45, low=0.9),
+    "assault": dict(dur=2.2, boom=(150, 50, 0.055), tau=0.009, tau2=0.05, lpf=6500, crack=0.0002, rt=2.0,
+                    echoes=[(0.16, 0.4), (0.38, 0.25), (0.66, 0.15)], mech=[(0.04, 0.25)],
+                    ring=None, wet=0.55, low=1.1, supersonic=True),
 }
 
 
@@ -1250,6 +1257,28 @@ def gun(kind):
 
 for _k in GUNS:
     reg_fn(f"sfx/gun_{_k}.wav", gun(_k))
+
+
+@reg("sfx/gun_crossbow.wav")
+def gun_crossbow(rng):
+    """Crossbow release: trigger click, string twang (damped low modes) and a short whoosh."""
+    sr = SR
+    out = np.zeros(ns(0.7))
+    add(out, 0, 0.5 * metal_click(rng, sr, (2100, 3600, 5400), 0.008, 0.05, 0.0003, 0.4))
+    m = ns(0.45)
+    t = tv(m)
+    f0 = rng.uniform(118, 126)
+    tw = sum(a * np.sin(TAU * f0 * k * t * (1 + 0.004 * k)) * np.exp(-t / (0.11 / k ** 0.5))
+             for k, a in ((1, 1.0), (2, 0.55), (3, 0.35), (4, 0.2), (5, 0.12)))
+    tw = tw * (1 - np.exp(-t / 0.0015))
+    add(out, ns(0.004), 0.8 * norm(tw))
+    w = bp(rng.standard_normal(ns(0.18)), 1800, 0.7) * env_ad(ns(0.18), sr, 0.01, 0.08)
+    add(out, ns(0.01), 0.3 * norm(w))
+    m2 = ns(0.12)
+    thump = np.sin(TAU * 80 * tv(m2)) * env_ad(m2, sr, 0.001, 0.03)
+    add(out, ns(0.003), 0.4 * thump)
+    ir = make_ir(sr, 0.5, rng, pre=0.004, damp=0.6, er=4)
+    return reverb(out, ir, 0.08)
 
 
 @reg("sfx/gun_empty.wav")

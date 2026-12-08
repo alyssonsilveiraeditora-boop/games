@@ -7703,6 +7703,1896 @@
           "max": 2
         }
       ]
+    },
+    "gun_store_rack": {
+      "rolls": [
+        1,
+        2
+      ],
+      "entries": [
+        {
+          "id": "pistol_9mm",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "revolver_38",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "double_barrel_shotgun",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_rifle_308",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_22",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_308",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "smg_9mm",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crossbow",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "gun_store_ammo": {
+      "rolls": [
+        2,
+        4
+      ],
+      "entries": [
+        {
+          "id": "ammo_9mm",
+          "w": 8,
+          "min": 15,
+          "max": 30
+        },
+        {
+          "id": "ammo_38",
+          "w": 5,
+          "min": 6,
+          "max": 18
+        },
+        {
+          "id": "shells_12",
+          "w": 6,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "ammo_308",
+          "w": 4,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "ammo_22",
+          "w": 5,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "ammo_556",
+          "w": 1,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "crossbow_bolt",
+          "w": 2,
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    "gun_store_counter": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "ammo_9mm",
+          "w": 4,
+          "min": 5,
+          "max": 15
+        },
+        {
+          "id": "shells_12",
+          "w": 3,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "hunting_knife",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "pocket_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "leather_gloves",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "gun_store_storage": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "ammo_9mm",
+          "w": 5,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "shells_12",
+          "w": 4,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "ammo_22",
+          "w": 4,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "ammo_308",
+          "w": 3,
+          "min": 5,
+          "max": 15
+        },
+        {
+          "id": "tactical_backpack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "police_vest",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_vest",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_rifle_308",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gas_mask",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "army_locker": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "military_helmet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_vest",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_boots",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "mre",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_556",
+          "w": 3,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 2,
+          "min": 5,
+          "max": 15
+        },
+        {
+          "id": "canteen",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cargo_pants",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "army_desk": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "walkie_talkie",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 1,
+          "min": 5,
+          "max": 15
+        }
+      ]
+    },
+    "army_food": {
+      "rolls": [
+        2,
+        4
+      ],
+      "entries": [
+        {
+          "id": "mre",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_meat",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "canned_beans",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "coffee",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crackers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_peaches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "army_electronics": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "radio_portable",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "electronic_scrap",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "copper_wire",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "generator_parts",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "camping_lantern",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "military_armory": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "assault_rifle",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "smg_9mm",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_308",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_556",
+          "w": 10,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 6,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "shells_12",
+          "w": 4,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "ammo_308",
+          "w": 3,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "military_vest",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_helmet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "military_ammo": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "ammo_556",
+          "w": 10,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 6,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "shells_12",
+          "w": 4,
+          "min": 5,
+          "max": 10
+        },
+        {
+          "id": "ammo_308",
+          "w": 4,
+          "min": 5,
+          "max": 20
+        }
+      ]
+    },
+    "military_crate": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "mre",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "military_backpack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_vest",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_helmet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "trauma_kit",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_556",
+          "w": 4,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "tarp",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canteen",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "assault_rifle",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "military_medical": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "trauma_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "antibiotics",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "painkillers",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "suture_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "splint",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "zombie_soldier": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "ammo_556",
+          "w": 5,
+          "min": 3,
+          "max": 12
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 3,
+          "min": 3,
+          "max": 10
+        },
+        {
+          "id": "mre",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_helmet",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canteen",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 0.5,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_armory": {
+      "rolls": [
+        2,
+        3
+      ],
+      "entries": [
+        {
+          "id": "assault_rifle",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "smg_9mm",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_308",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_rifle_308",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crossbow",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_vest",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_ammo": {
+      "rolls": [
+        2,
+        4
+      ],
+      "entries": [
+        {
+          "id": "ammo_556",
+          "w": 10,
+          "min": 20,
+          "max": 30
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 8,
+          "min": 20,
+          "max": 30
+        },
+        {
+          "id": "shells_12",
+          "w": 6,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "id": "ammo_308",
+          "w": 6,
+          "min": 10,
+          "max": 20
+        },
+        {
+          "id": "crossbow_bolt",
+          "w": 2,
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    "safezone_medical": {
+      "rolls": [
+        2,
+        4
+      ],
+      "entries": [
+        {
+          "id": "trauma_kit",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 6,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "sterile_bandage",
+          "w": 6,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "suture_kit",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "vitamins",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "splint",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "disinfectant",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_food": {
+      "rolls": [
+        3,
+        5
+      ],
+      "entries": [
+        {
+          "id": "mre",
+          "w": 10,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "canned_meat",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_beans",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "canned_tuna",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle",
+          "w": 8,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "rice",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "dried_beans",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "honey",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "vitamins",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_gear": {
+      "rolls": [
+        2,
+        3
+      ],
+      "entries": [
+        {
+          "id": "military_backpack",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_vest",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "military_helmet",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_boots",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "gas_mask",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "winter_coat",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hiking_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "leather_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 5,
+          "min": 2,
+          "max": 4
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "camping_lantern",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_tools": {
+      "rolls": [
+        2,
+        3
+      ],
+      "entries": [
+        {
+          "id": "saw",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screwdriver",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fire_axe",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sledgehammer",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "toolbox",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "car_jack",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lug_wrench",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sewing_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "generator_parts",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "fuel_can",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "safezone_materials": {
+      "rolls": [
+        2,
+        4
+      ],
+      "entries": [
+        {
+          "id": "plank",
+          "w": 6,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "id": "nails",
+          "w": 6,
+          "min": 20,
+          "max": 60
+        },
+        {
+          "id": "screws",
+          "w": 5,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "metal_sheet",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "duct_tape",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "tarp",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "scrap_metal",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        }
+      ]
+    },
+    "weapon_cache": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pistol_9mm",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "revolver_38",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shotgun_12",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "double_barrel_shotgun",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rifle_22",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_rifle_308",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 6,
+          "min": 5,
+          "max": 20
+        },
+        {
+          "id": "ammo_38",
+          "w": 5,
+          "min": 6,
+          "max": 18
+        },
+        {
+          "id": "shells_12",
+          "w": 5,
+          "min": 3,
+          "max": 8
+        },
+        {
+          "id": "ammo_22",
+          "w": 4,
+          "min": 10,
+          "max": 25
+        },
+        {
+          "id": "machete",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_knife",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "combat_knife",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_bat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "axe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "camp_supplies": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "canned_beans",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "canned_soup",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cooking_pot",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "firewood",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "crossbow_bolt",
+          "w": 1,
+          "min": 2,
+          "max": 6
+        }
+      ]
+    },
+    "market_stall": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "apple",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "banana",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "orange",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "potato",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "onion",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "carrot",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cabbage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "salt",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "coffee",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "honey",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guava_paste",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "newsstand": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "newspaper",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chips",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cereal_bar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "construction_site": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "plank",
+          "w": 6,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "nails",
+          "w": 6,
+          "min": 10,
+          "max": 40
+        },
+        {
+          "id": "screws",
+          "w": 4,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "metal_sheet",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scrap_metal",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "duct_tape",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wire",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hard_hat",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_boots",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sledgehammer",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crowbar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "metal_pipe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "body_bag": {
+      "rolls": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hunting_knife",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 2,
+          "min": 3,
+          "max": 10
+        },
+        {
+          "id": "pistol_9mm",
+          "w": 0.4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "supply_drop": {
+      "rolls": [
+        2,
+        3
+      ],
+      "entries": [
+        {
+          "id": "mre",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "water_bottle",
+          "w": 6,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "antibiotics",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "ammo_556",
+          "w": 2,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "ammo_9mm",
+          "w": 3,
+          "min": 10,
+          "max": 30
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "purification_tablets",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
     }
   }
 }

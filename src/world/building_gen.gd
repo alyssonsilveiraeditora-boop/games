@@ -15,6 +15,10 @@ const PROP_FOOT := {
 	"sofa": [2, 1], "bed_single": [1, 2], "bed_double": [2, 2], "bathtub": [1, 2],
 	"hospital_bed": [1, 2], "dumpster": [2, 1], "bus_stop": [2, 1], "picnic_table": [2, 1],
 	"car_lift": [2, 3], "bed_built": [1, 2],
+	# v0.3 street, military and safe-zone props
+	"concrete_barrier": [2, 1], "military_crate": [2, 1], "tent_army": [2, 2], "tent_camp": [2, 2], "cot": [1, 2],
+	"watchtower": [2, 2], "water_tank": [2, 2], "scaffold": [2, 1], "pipe_stack": [2, 1], "market_stall": [2, 1],
+	"newsstand": [2, 1], "body_bag": [1, 2], "hesco": [2, 1],
 }
 
 ## Container capacity (kg) and flags per prop type.
@@ -31,6 +35,9 @@ const CONTAINERS := {
 	"teacher_desk": {"cap": 6.0}, "gun_rack": {"cap": 12.0}, "workbench": {"cap": 10.0},
 	"toolbox_cabinet": {"cap": 15.0}, "shelf_metal": {"cap": 30.0}, "trash_can": {"cap": 6.0},
 	"dumpster": {"cap": 30.0}, "mailbox": {"cap": 1.0}, "pallet": {"cap": 20.0},
+	"ammo_crate": {"cap": 15.0}, "military_crate": {"cap": 40.0}, "supply_crate": {"cap": 30.0},
+	"market_stall": {"cap": 15.0}, "newsstand": {"cap": 8.0}, "body_bag": {"cap": 10.0},
+	"tent_army": {"cap": 20.0}, "tent_camp": {"cap": 15.0}, "shopping_cart": {"cap": 10.0},
 }
 
 ## Props the player can draw water from (while the network works or always for wells).
@@ -129,6 +136,35 @@ const ROOMS := {
 		["fridge", "lab_fridge", true], ["office_desk", "hospital_desk", false]]},
 	"cafeteria": {"floor": ["linoleum", 1], "wall": [["fridge_display", "cafeteria_fridge", true], ["kitchen_counter", "cafeteria_counter", true],
 		["stove", "", false], ["kitchen_counter", "cafeteria_counter", false]], "grid": ["table_wood", "chair"]},
+	# v0.3 gun store, military bases and safe zones
+	"gun_storage": {"floor": ["concrete", 2], "wall": [["gun_rack", "gun_store_storage", true], ["shelf_metal", "gun_store_ammo", true],
+		["ammo_crate", "gun_store_ammo", false], ["crate_wood", "gun_store_storage", false]]},
+	"army_dorm": {"floor": ["linoleum", 1], "wall": [["cot", "", true], ["cot", "", true], ["metal_locker", "army_locker", true],
+		["cot", "", false], ["metal_locker", "army_locker", false], ["ammo_crate", "military_ammo", false]]},
+	"army_lockers": {"floor": ["concrete", 2], "wall": [["metal_locker", "army_locker", true], ["metal_locker", "army_locker", true],
+		["metal_locker", "army_locker", true], ["bench", "", false]]},
+	"mess": {"floor": ["linoleum", 1], "wall": [["fridge", "army_food", true], ["kitchen_counter", "army_food", true], ["stove", "", true],
+		["shelf_metal", "army_food", false], ["kitchen_sink", "army_food", false]], "grid": ["table_wood", "chair"]},
+	"army_office": {"floor": ["linoleum", 1], "wall": [["office_desk", "army_desk", true], ["filing_cabinet", "army_desk", true],
+		["metal_locker", "army_locker", false]]},
+	"comms": {"floor": ["linoleum", 1], "wall": [["office_desk", "army_electronics", true], ["shelf_metal", "army_electronics", true],
+		["desk", "army_desk", false]]},
+	"armory_mil": {"floor": ["concrete", 2], "wall": [["gun_rack", "military_armory", true], ["gun_rack", "military_armory", true],
+		["ammo_crate", "military_ammo", true], ["military_crate", "military_crate", false], ["shelf_metal", "military_ammo", false]]},
+	"ammo_store": {"floor": ["concrete", 2], "wall": [["ammo_crate", "military_ammo", true], ["ammo_crate", "military_ammo", true],
+		["military_crate", "military_crate", true], ["shelf_metal", "military_ammo", false]]},
+	"army_med": {"floor": ["tile_hospital", 1], "wall": [["medical_cabinet", "military_medical", true], ["cot", "", true],
+		["medical_cabinet", "military_medical", false], ["cot", "", false]]},
+	"safe_armory": {"floor": ["concrete", 2], "wall": [["gun_rack", "safezone_armory", true], ["gun_rack", "safezone_armory", true],
+		["ammo_crate", "safezone_ammo", true], ["ammo_crate", "safezone_ammo", true], ["military_crate", "safezone_gear", false]]},
+	"safe_medical": {"floor": ["tile_hospital", 1], "wall": [["medical_cabinet", "safezone_medical", true],
+		["medical_cabinet", "safezone_medical", true], ["hospital_bed", "", true], ["shelf_metal", "safezone_medical", false]]},
+	"safe_pantry": {"floor": ["tile_kitchen", 1], "wall": [["shelf_metal", "safezone_food", true], ["shelf_metal", "safezone_food", true],
+		["supply_crate", "safezone_food", true], ["kitchen_counter", "safezone_food", false], ["stove", "", false]]},
+	"safe_dorm": {"floor": ["carpet_blue", 1, "wood_floor", 3], "wall": [["bed_single", "", true], ["bed_single", "", true],
+		["metal_locker", "safezone_gear", true], ["nightstand", "safezone_gear", false], ["cot", "", false]]},
+	"safe_workshop": {"floor": ["concrete", 2], "wall": [["workbench", "safezone_tools", true], ["toolbox_cabinet", "safezone_tools", true],
+		["shelf_metal", "safezone_materials", true], ["pallet", "safezone_materials", false]]},
 }
 
 ## Building styles. layout: bsp | hall | apartments.
@@ -187,12 +223,30 @@ const TYPES := {
 		"office", "exam", "ward", "med_storage", "ward", "exam", "restroom", "restroom"], "depth": 5,
 		"min_room": 4, "max_area": 44, "door": ["white", "glass"], "locked": 0.15, "zone": 4, "abandoned": true,
 		"locked_rooms": ["med_storage"]},
+	# v0.3
+	"gun_store": {"ext": ["brick_gray", "concrete", "metal_shop"], "int": ["plaster_white", "concrete"],
+		"roof": ["roof_flat_concrete", "roof_metal"], "layout": "hall", "hall_kind": "gun_store", "back": ["gun_storage", "office"],
+		"door": ["metal", "glass"], "locked": 0.55, "zone": 2},
+	"barracks": {"ext": ["concrete", "brick_gray"], "int": ["plaster_green", "plaster_white"], "roof": ["roof_metal", "roof_flat_concrete"],
+		"layout": "bsp", "rooms": ["army_dorm", "army_dorm", "army_lockers", "mess", "army_dorm", "restroom", "army_office"],
+		"min_room": 4, "max_area": 40, "door": ["metal", "white"], "locked": 0.2, "zone": 4},
+	"armory": {"ext": ["concrete"], "int": ["concrete"], "roof": ["roof_flat_concrete"],
+		"layout": "bsp", "rooms": ["armory_mil", "ammo_store", "army_office", "armory_mil"],
+		"min_room": 4, "max_area": 36, "door": ["metal"], "locked": 0.6, "zone": 4, "locked_rooms": ["armory_mil", "ammo_store"]},
+	"command": {"ext": ["concrete", "brick_gray"], "int": ["plaster_white", "plaster_green"], "roof": ["roof_flat_concrete"],
+		"layout": "bsp", "rooms": ["army_office", "comms", "army_med", "meeting", "restroom", "army_office"],
+		"min_room": 4, "max_area": 34, "door": ["metal", "glass"], "locked": 0.4, "zone": 4},
+	"safehouse": {"ext": ["concrete", "brick_gray"], "int": ["plaster_white", "plaster_beige"], "roof": ["roof_flat_concrete"],
+		"layout": "bsp", "rooms": ["lobby", "safe_armory", "safe_medical", "safe_pantry", "safe_dorm", "safe_workshop", "safe_dorm",
+		"restroom", "safe_pantry"], "min_room": 4, "max_area": 40, "door": ["metal", "white"], "locked": 0.0, "zone": 4},
+	"depot": {"ext": ["metal_shop", "concrete"], "int": ["concrete"], "roof": ["roof_metal"],
+		"layout": "hall", "hall_kind": "depot", "back": ["safe_armory", "safe_medical"], "door": ["metal"], "locked": 0.0, "zone": 3},
 }
 
 ## Building types placed by [SectorGen] beyond the starting town.
 const SECTOR_TYPES := ["house", "apartments", "supermarket", "pharmacy", "restaurant", "gas_station", "police", "clinic",
 	"school", "mechanic", "warehouse", "barn", "bakery", "hardware", "clothing", "bar", "church", "fire_station", "office",
-	"motel", "hospital"]
+	"motel", "hospital", "gun_store", "barracks", "armory", "command", "safehouse", "depot"]
 
 var world: MapCanvas
 var rng: RandomNumberGenerator
@@ -751,6 +805,30 @@ func _furnish_hall(hall: Rect2i, kind: String, door_side: String) -> void:
 			for y in range(hall.position.y + 2, hall.end.y - 2):
 				if (y - hall.position.y) % 2 == 0:
 					place_prop("shelf_store", hall.end.x - 2, y, 3, "bakery_shelf")
+		"gun_store":
+			world.fill_floor(hall, "tile_store_0")
+			# Gun racks on the back wall, a counter of ammo and knives, shelves of ammo boxes.
+			var back_g := hall.position.y if door_side == "s" else hall.end.y - 1
+			for x in range(hall.position.x + 1, hall.end.x - 1):
+				if (x - hall.position.x) % 3 != 0:
+					place_prop("gun_rack", x, back_g, 0 if door_side == "s" else 2, "gun_store_rack")
+			var cy_g := hall.position.y + hall.size.y / 2
+			for x in range(hall.position.x + 2, hall.end.x - 3):
+				place_prop("checkout_counter", x, cy_g, 0, "gun_store_counter" if x % 2 == 0 else "gun_store_ammo")
+			for y in range(hall.position.y + 2, hall.end.y - 2):
+				if (y - hall.position.y) % 2 == 0:
+					place_prop("shelf_metal", hall.end.x - 2, y, 3, "gun_store_ammo")
+		"depot":
+			world.fill_floor(hall, "concrete_0")
+			# Safe-zone supply depot: rows of shelves and crates with the best supplies.
+			var tables := ["safezone_food", "safezone_materials", "safezone_gear", "safezone_tools", "safezone_food", "safezone_medical"]
+			var row_d := 0
+			for y in range(hall.position.y + 2, hall.end.y - 2, 3):
+				for x in range(hall.position.x + 2, hall.end.x - 2):
+					if (x - hall.position.x) % 6 == 0 or rng.randf() > 0.6:
+						continue
+					place_prop("shelf_metal" if rng.randf() < 0.6 else "supply_crate", x, y, 0, tables[row_d % tables.size()])
+				row_d += 1
 		"hardware":
 			world.fill_floor(hall, "concrete_0")
 			var row_h := 0

@@ -125,8 +125,9 @@ static func player_shoot(game: GameSession, p: Player, aimed: bool) -> void:
 	var pellets := int(f.get("pellets", 1))
 	var noise := float(f.get("noise", 40.0))
 	game.emit_noise(p.world_pos, noise, "gunshot")
-	Audio.play_at("gun_" + str(f.get("visual", "pistol")), p.world_pos, 0.0, 0.05)
-	game.muzzle_flash(p.world_pos + p.facing * 0.5)
+	Audio.play_at("gun_" + str(f.get("sound", f.get("visual", "pistol"))), p.world_pos, 0.0, 0.05)
+	if noise >= 20.0:
+		game.muzzle_flash(p.world_pos + p.facing * 0.5)
 	s.stats["shots"] = int(s.stats.get("shots", 0)) + 1
 	s.skills.add_xp("aiming", _b("xp_aim_shot", 0.5))
 	s.survival.panic = maxf(s.survival.panic - 2.0, 0.0)

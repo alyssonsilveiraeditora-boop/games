@@ -21,6 +21,8 @@ const OUTFITS := {
 	"cook": {"top": Color("dcd8cc"), "top_style": "tshirt", "bottom": Color("2a2a2a")},
 	"cashier": {"top": Color("7a2f2a"), "top_style": "tshirt", "bottom": Color("2a2d33")},
 	"student": {"top": Color("2f4a6e"), "top_style": "tshirt", "bottom": Color("3a4a5e"), "backpack": true, "backpack_color": Color("6e3b2a")},
+	"soldier": {"top": Color("4f553e"), "top_style": "jacket", "bottom": Color("454a36"), "cap": true, "cap_color": Color("3a3e30"),
+		"backpack": true, "backpack_color": Color("3e4232")},
 }
 
 

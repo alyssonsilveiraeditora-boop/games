@@ -2414,6 +2414,204 @@
         "mechanics": 8,
         "electrical": 4
       }
+    },
+    {
+      "id": "pipe_shotgun",
+      "name": {
+        "en": "Build a Pipe Shotgun",
+        "pt_BR": "Montar Espingarda de Cano"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "metal_pipe",
+          "count": 1
+        },
+        {
+          "id": "plank",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 2
+        },
+        {
+          "id": "screws",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "hammer",
+        "saw"
+      ],
+      "skills": {
+        "mechanics": 2
+      },
+      "station": "workbench",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "pipe_shotgun",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 6
+      }
+    },
+    {
+      "id": "crossbow",
+      "name": {
+        "en": "Build a Crossbow",
+        "pt_BR": "Montar uma Besta"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "plank",
+          "count": 2
+        },
+        {
+          "id": "metal_sheet",
+          "count": 1
+        },
+        {
+          "id": "wire",
+          "count": 1
+        },
+        {
+          "id": "screws",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "saw",
+        "screwdriver"
+      ],
+      "skills": {
+        "carpentry": 2
+      },
+      "station": "workbench",
+      "minutes": 90,
+      "outputs": [
+        {
+          "id": "crossbow",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 8
+      }
+    },
+    {
+      "id": "crossbow_bolts",
+      "name": {
+        "en": "Carve Crossbow Bolts",
+        "pt_BR": "Talhar Virotes"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        },
+        {
+          "id": "nails",
+          "count": 3
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "crossbow_bolt",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "carpentry": 2
+      }
+    },
+    {
+      "id": "spiked_bat",
+      "name": {
+        "en": "Nail a Bat",
+        "pt_BR": "Cravejar um Taco"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "baseball_bat",
+          "count": 1
+        },
+        {
+          "id": "nails",
+          "count": 8
+        }
+      ],
+      "tools": [
+        "hammer"
+      ],
+      "skills": {
+        "carpentry": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "spiked_bat",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "carpentry": 2
+      }
+    },
+    {
+      "id": "scrap_machete",
+      "name": {
+        "en": "Grind a Scrap Machete",
+        "pt_BR": "Fazer Facão de Sucata"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "metal_sheet",
+          "count": 1
+        },
+        {
+          "id": "plank",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "hammer",
+        "saw"
+      ],
+      "skills": {
+        "mechanics": 1
+      },
+      "station": "workbench",
+      "minutes": 45,
+      "outputs": [
+        {
+          "id": "scrap_machete",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 4
+      }
     }
   ]
 }

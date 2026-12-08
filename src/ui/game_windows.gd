@@ -19,7 +19,11 @@ extends CanvasLayer
 
 const NAMES := ["inventory", "health", "skills", "map", "build", "crafting", "journal"]
 ## Windows that stop the character from walking while open.
-const MOVE_BLOCKING := ["map"]
+## Windows that stop the character from walking while open (none: the map
+## follows the player like a GPS while you walk).
+const MOVE_BLOCKING: Array[String] = []
+## Seconds between map texture refreshes while the map is open.
+const MAP_TILE_REFRESH_S := 1.0
 const ROW_H := 30.0
 const ICON_PX := 26.0
 const SLOT_PX := 42.0
@@ -37,6 +41,8 @@ const MAP_BUILDING := Color("6b5a48")
 const MAP_WALL := Color("231f1b")
 const MAP_UNKNOWN := Color("0d0d0e")
 const MAP_PLAYER := Color("d84a3a")
+const MAP_SAFE := Color("62c47e")
+const MAP_MILITARY := Color("d2a640")
 ## Colours by [enum WorldData.MapClass].
 const MAP_CLASS_COLORS := [Color("34452c"), Color("3b3b3d"), Color("6a6862"), Color("6b5a48"), Color("231f1b"),
 	Color("27384a"), Color("1f2e1d"), Color("4d4030"), Color("4a3826"), Color("5d5c58"), Color("7a6e52")]
@@ -75,9 +81,15 @@ var _journal_sel := ""
 var _journal_tab := "memories"
 var _map_zoom := 1.0
 var _map_center := Vector2.ZERO
+## True while the map keeps the player centred (until the map is dragged).
+var _map_follow := true
+var _map_tiles_t := 0.0
 ## Vector2i sector -> [ImageTexture, explored signature]
 var _map_tiles: Dictionary = {}
 var _map_canvas: Control
+## Military base sectors of this world (listed once per seed).
+var _map_military: Array[Vector2i] = []
+var _map_military_seed := -1
 
 
 ## Builds the window layer for [param g]. Call once after the HUD exists.
@@ -177,6 +189,7 @@ func update_windows(delta: float) -> void:
 	if _has_container and game.player.world_pos.distance_to(_loot_origin) > LOOT_REACH:
 		_clear_loot()
 		_sig.erase("inventory")
+	_update_map_view(delta)
 	_refresh_t += delta
 	if _refresh_t < REFRESH_S:
 		return
@@ -187,8 +200,20 @@ func update_windows(delta: float) -> void:
 		var sig := _signature(n)
 		if sig != int(_sig.get(n, -1)):
 			_rebuild(n)
-	if _map_canvas and (_wins["map"] as Control).visible:
-		_map_canvas.queue_redraw()
+
+
+## Keeps an open map following the player and up to date with what they
+## explore while walking.
+func _update_map_view(delta: float) -> void:
+	if _map_canvas == null or not (_wins["map"] as Control).visible:
+		return
+	if _map_follow:
+		_map_center = game.player.world_pos
+	_map_tiles_t += delta
+	if _map_tiles_t >= MAP_TILE_REFRESH_S:
+		_map_tiles_t = 0.0
+		_refresh_map_tiles(false, 3)
+	_map_canvas.queue_redraw()
 
 
 ## Popup at the mouse with [param opts] = [{label, fn, disabled?}].
@@ -1518,6 +1543,7 @@ func _build_build(body: Control) -> void:
 # --- Map -------------------------------------------------------------------
 
 func _build_map(body: Control) -> void:
+	_map_follow = true
 	_map_center = game.player.world_pos
 	_refresh_map_tiles()
 	_map_canvas = Control.new()
@@ -1533,10 +1559,12 @@ func _build_map(body: Control) -> void:
 			elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				_map_zoom = maxf(_map_zoom / 1.25, MAP_ZOOM_MIN)
 			elif mb.button_index == MOUSE_BUTTON_RIGHT or mb.double_click:
+				_map_follow = true
 				_map_center = game.player.world_pos
 			_map_canvas.queue_redraw()
 			_map_canvas.accept_event()
 		elif e is InputEventMouseMotion and ((e as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			_map_follow = false
 			_map_center -= (e as InputEventMouseMotion).relative / _map_zoom
 			_map_canvas.queue_redraw()
 			_map_canvas.accept_event())
@@ -1546,18 +1574,25 @@ func _build_map(body: Control) -> void:
 
 ## Rebuilds the 64 x 64 textures of explored sectors that changed since the
 ## map was last opened (each pixel is one tile).
-func _refresh_map_tiles() -> void:
+## With [param full] (when the map opens) loaded sectors are redrawn even if
+## their fog did not change, to pick up world changes; while the map stays
+## open only sectors with new fog are redrawn, at most [param budget] of them.
+func _refresh_map_tiles(full: bool = true, budget: int = 1 << 30) -> void:
 	var w := game.world
 	var colors := PackedByteArray()
 	for c: Color in MAP_CLASS_COLORS:
 		colors.append_array(PackedByteArray([c.r8, c.g8, c.b8]))
 	var unknown := PackedByteArray([MAP_UNKNOWN.r8, MAP_UNKNOWN.g8, MAP_UNKNOWN.b8])
 	for k: Vector2i in w.explored.keys():
+		if budget <= 0:
+			break
 		var ex: PackedByteArray = w.explored[k]
 		var sig := hash(ex)
-		if _map_tiles.has(k) and int(_map_tiles[k][1]) == sig and not w.is_sector_loaded(k):
+		var loaded := w.is_sector_loaded(k)
+		if _map_tiles.has(k) and int(_map_tiles[k][1]) == sig and not (full and loaded):
 			continue
-		if w.is_sector_loaded(k):
+		budget -= 1
+		if loaded:
 			w._update_map_pixels(w.sectors[k])
 		var px: PackedByteArray = w.map_pixels.get(k, PackedByteArray())
 		if px.size() != WorldData.SECTOR_TILES:
@@ -1596,18 +1631,71 @@ func _draw_map() -> void:
 		var vp := Vector2(float(v.get("x", 0.0)), float(v.get("y", 0.0)))
 		if w.is_explored(int(vp.x), int(vp.y)):
 			_map_canvas.draw_rect(Rect2(origin + vp * sc - Vector2(2, 2), Vector2(4, 4)), Color("8a8f96"))
+	var font := _root.get_theme_default_font()
+	_draw_map_markers(origin, sc, cs, font)
 	var pp := game.player.world_pos
 	var ppx := origin + pp * sc
 	var fwd: Vector2 = game.player.facing.normalized()
 	_map_canvas.draw_circle(ppx, maxf(sc * 1.2, 4.0), MAP_PLAYER)
 	_map_canvas.draw_line(ppx, ppx + fwd * maxf(sc * 3.0, 10.0), MAP_PLAYER, 2.0)
-	var font := _root.get_theme_default_font()
 	# Scale bar: 100 m.
 	var bar := 100.0 * sc
 	_map_canvas.draw_line(Vector2(16.0, cs.y - 14.0), Vector2(16.0 + bar, cs.y - 14.0), UITheme.COL_TEXT, 2.0)
 	_map_canvas.draw_string(font, Vector2(16.0, cs.y - 20.0), "100 m", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.COL_TEXT)
 	_map_canvas.draw_string(font, Vector2(cs.x - 28.0, 22.0), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.COL_TEXT)
 	_map_canvas.draw_line(Vector2(cs.x - 23.0, 28.0), Vector2(cs.x - 23.0, 44.0), UITheme.COL_TEXT, 1.0)
+
+
+## Safe zones (always known) and military bases (the one near town, and any
+## other once the player has been there): a marker when on screen, an arrow
+## on the border with the distance otherwise.
+func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> void:
+	var pp := game.player.world_pos
+	for i in SectorGen.SAFE_ZONE_BLOCKS.size():
+		var b: Vector2i = SectorGen.SAFE_ZONE_BLOCKS[i]
+		var block := Rect2(origin + Vector2(b * WorldData.SECTOR) * sc, Vector2(WorldData.SECTOR, WorldData.SECTOR) * 2.0 * sc)
+		_map_canvas.draw_rect(block, MAP_SAFE, false, 2.0)
+		_draw_map_marker(SectorGen.safe_zone_center(i), Data.t("map_safe_zone"), MAP_SAFE, origin, sc, cs, font, pp)
+	if _map_military_seed != game.world_seed:
+		_map_military = SectorGen.military_sites(game.world_seed)
+		_map_military_seed = game.world_seed
+	for k: Vector2i in _map_military:
+		if k != SectorGen.MILITARY_NEAR_TOWN and not game.world.explored.has(k):
+			continue
+		var c := Vector2(k * WorldData.SECTOR) + Vector2(WorldData.SECTOR, WorldData.SECTOR) * 0.5
+		_draw_map_marker(c, Data.t("map_military"), MAP_MILITARY, origin, sc, cs, font, pp)
+
+
+func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc: float, cs: Vector2, font: Font, from: Vector2) -> void:
+	var text := Data.t("map_distance", [label, "%.1f" % (from.distance_to(p) / 1000.0)])
+	var sp := origin + p * sc
+	var inner := Rect2(Vector2(16.0, 16.0), cs - Vector2(32.0, 32.0))
+	if inner.has_point(sp):
+		var box := Rect2(sp - Vector2(6.0, 6.0), Vector2(12.0, 12.0))
+		_map_canvas.draw_rect(box, col)
+		_map_canvas.draw_rect(box, Color(0.0, 0.0, 0.0, 0.8), false, 1.5)
+		_map_canvas.draw_string_outline(font, sp + Vector2(10.0, 5.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0.0, 0.0, 0.0, 0.85))
+		_map_canvas.draw_string(font, sp + Vector2(10.0, 5.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
+		return
+	# Off screen: an arrow on the border pointing at it.
+	var c := cs * 0.5
+	var d := sp - c
+	var t := INF
+	if absf(d.x) > 0.001:
+		t = minf(t, inner.size.x * 0.5 / absf(d.x))
+	if absf(d.y) > 0.001:
+		t = minf(t, inner.size.y * 0.5 / absf(d.y))
+	var tip := c + d * t
+	var dir := d.normalized()
+	var base := tip - dir * 14.0
+	var side := Vector2(-dir.y, dir.x) * 7.0
+	_map_canvas.draw_colored_polygon(PackedVector2Array([tip, base + side, base - side]), col)
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	var lp := tip - dir * 24.0 - Vector2(tw * 0.5, -4.0)
+	lp.x = clampf(lp.x, 4.0, cs.x - tw - 4.0)
+	lp.y = clampf(lp.y, 14.0, cs.y - 6.0)
+	_map_canvas.draw_string_outline(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.0, 0.0, 0.0, 0.85))
+	_map_canvas.draw_string(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
 
 
 # --- Journal ---------------------------------------------------------------

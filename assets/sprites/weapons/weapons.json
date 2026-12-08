@@ -112,5 +112,35 @@
    3,
    4
   ]
+ },
+ "smg": {
+  "grip": [
+   13,
+   6
+  ]
+ },
+ "assault_rifle": {
+  "grip": [
+   12,
+   7
+  ]
+ },
+ "crossbow": {
+  "grip": [
+   12,
+   9
+  ]
+ },
+ "pipe_shotgun": {
+  "grip": [
+   12,
+   5
+  ]
+ },
+ "spiked_bat": {
+  "grip": [
+   6,
+   4
+  ]
  }
 }

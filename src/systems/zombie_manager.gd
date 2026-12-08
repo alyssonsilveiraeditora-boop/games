@@ -46,6 +46,9 @@ func _opt(key: String, def: Variant) -> Variant:
 ## population: a fixed number of attempts per sector, each accepted with the
 ## weight of the tile's zone, so cities are crowded and forests nearly empty.
 func populate_sector(k: Vector2i) -> int:
+	# Safe zones start (and stay) clear of the dead.
+	if SectorGen.safe_zone_index(k) >= 0:
+		return 0
 	var w := game.world
 	var density := float(_opt("zombie_density", 1.0))
 	var spawn := w.spawn_point
@@ -136,6 +139,10 @@ func _outfit_for(bid: int) -> String:
 			return "cashier" if rng.randf() < 0.4 else ""
 		"fire_station":
 			return "worker" if rng.randf() < 0.5 else ""
+		"barracks", "armory", "command":
+			return "soldier" if rng.randf() < 0.85 else ""
+		"gun_store":
+			return "worker" if rng.randf() < 0.3 else ""
 		"school":
 			return "student" if rng.randf() < 0.7 else ""
 		"mechanic", "warehouse":
@@ -593,7 +600,10 @@ func _respawn(dt: float) -> void:
 	var n := mini(missing, maxi(target / 16, 4))
 	for i in n:
 		for tries in 30:
-			var r := WorldData.sector_rect(keys[rng.randi() % keys.size()])
+			var sk: Vector2i = keys[rng.randi() % keys.size()]
+			if SectorGen.safe_zone_index(sk) >= 0:
+				continue
+			var r := WorldData.sector_rect(sk)
 			var x := rng.randi_range(r.position.x, r.end.x - 1)
 			var y := rng.randi_range(r.position.y, r.end.y - 1)
 			if not w.walkable(x, y):
@@ -602,7 +612,10 @@ func _respawn(dt: float) -> void:
 				continue
 			var z := spawn_zombie(Vector2(x + 0.5, y + 0.5))
 			z.state = "migrate"
-			var r2 := WorldData.sector_rect(keys[rng.randi() % keys.size()])
+			var tk: Vector2i = keys[rng.randi() % keys.size()]
+			if SectorGen.safe_zone_index(tk) >= 0:
+				tk = sk
+			var r2 := WorldData.sector_rect(tk)
 			z.target = Vector2(rng.randi_range(r2.position.x, r2.end.x - 1), rng.randi_range(r2.position.y, r2.end.y - 1))
 			break
 

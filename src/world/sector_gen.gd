@@ -28,6 +28,21 @@ const COAST := 3
 const SHORE := 110.0
 ## District kinds, from densest to wildest.
 const DISTRICTS := ["downtown", "urban", "suburb", "industrial", "country", "farm", "forest", "lake"]
+## Top-left sector of the two 2 x 2-sector safe zones, one at each end of the
+## map, both on the east-west highway that runs along the y = 128 boundary.
+const SAFE_ZONE_BLOCKS := [Vector2i(3, 127), Vector2i(251, 127)]
+## Side of each safe zone facing the rest of the map (its gate).
+const SAFE_ZONE_GATES := ["e", "w"]
+## A military base always stands here, a short drive north-east of town.
+const MILITARY_NEAR_TOWN := Vector2i(134, 123)
+## Other bases can only appear on sectors where x and y are both
+## [constant MILITARY_GRID] * n + [constant MILITARY_GRID] / 2: spaced out,
+## and cheap to list for the map.
+const MILITARY_GRID := 8
+## Chance that a rural grid sector holds a military base.
+const MILITARY_CHANCE := 0.3
+## Bases stay out of cities: highest [method urban_value] allowed.
+const MILITARY_MAX_URBAN := 0.5
 ## Building footprint ranges: [min_w, max_w, min_h, max_h].
 const BSIZE := {
 	"house": [9, 13, 8, 11], "apartments": [18, 26, 13, 16], "supermarket": [22, 28, 16, 20],
@@ -36,17 +51,20 @@ const BSIZE := {
 	"fire_station": [16, 20, 12, 15], "church": [11, 14, 15, 19], "school": [24, 28, 17, 20], "clinic": [18, 24, 13, 16],
 	"hospital": [36, 46, 26, 30], "motel": [24, 32, 8, 9], "gas_station": [12, 12, 9, 9], "mechanic": [16, 20, 12, 14],
 	"warehouse": [22, 28, 14, 17], "barn": [12, 14, 10, 12],
+	"gun_store": [11, 14, 9, 11], "barracks": [18, 24, 11, 13], "armory": [12, 15, 9, 11], "command": [14, 17, 10, 12],
+	"safehouse": [24, 30, 16, 20], "depot": [20, 26, 13, 16],
 }
 ## Weighted building picks per district ([type, weight, ...]).
 const PICKS := {
 	"downtown": ["supermarket", 6, "pharmacy", 4, "bakery", 4, "hardware", 3, "clothing", 4, "bar", 4, "restaurant", 4,
-		"office", 5, "police", 1, "fire_station", 1, "church", 1, "clinic", 2, "apartments", 4, "hospital", 1],
+		"office", 5, "police", 1, "fire_station", 1, "church", 1, "clinic", 2, "apartments", 4, "hospital", 1, "gun_store", 2],
 	"urban": ["apartments", 6, "pharmacy", 3, "bakery", 4, "bar", 3, "restaurant", 2, "clothing", 2, "hardware", 2,
-		"church", 2, "school", 3, "police", 1, "fire_station", 2, "clinic", 2, "office", 2, "supermarket", 5, "gas_station", 1],
+		"church", 2, "school", 3, "police", 1, "fire_station", 2, "clinic", 2, "office", 2, "supermarket", 5, "gas_station", 1,
+		"gun_store", 2],
 	"suburb_shop": ["bakery", 5, "pharmacy", 4, "bar", 4, "church", 3, "gas_station", 3, "clothing", 1, "hardware", 1,
-		"restaurant", 2, "supermarket", 3, "fire_station", 1, "school", 1],
+		"restaurant", 2, "supermarket", 3, "fire_station", 1, "school", 1, "gun_store", 1],
 	"industrial": ["warehouse", 6, "mechanic", 4, "hardware", 2, "fire_station", 1, "gas_station", 1],
-	"country": ["gas_station", 3, "motel", 3, "bar", 1, "church", 1, "mechanic", 1],
+	"country": ["gas_station", 3, "motel", 3, "bar", 1, "church", 1, "mechanic", 1, "gun_store", 1],
 }
 
 var district_name := ""
@@ -95,15 +113,68 @@ static func edge_ring(k: Vector2i) -> int:
 	return mini(mini(k.x, k.y), mini(WorldData.SECTORS - 1 - k.x, WorldData.SECTORS - 1 - k.y))
 
 
-## District kind of sector [param k] (one of [constant DISTRICTS], "town" or
-## "coast").
+## Index (0 west, 1 east) of the safe zone covering sector [param k], or -1.
+static func safe_zone_index(k: Vector2i) -> int:
+	for i in SAFE_ZONE_BLOCKS.size():
+		var b: Vector2i = SAFE_ZONE_BLOCKS[i]
+		if k.x >= b.x and k.x <= b.x + 1 and k.y >= b.y and k.y <= b.y + 1:
+			return i
+	return -1
+
+
+## World tile at the centre of safe zone [param i].
+static func safe_zone_center(i: int) -> Vector2:
+	var b: Vector2i = SAFE_ZONE_BLOCKS[i]
+	return Vector2((b.x + 1) * S, (b.y + 1) * S)
+
+
+## World tile on the highway just outside the gate of safe zone [param i].
+static func safe_zone_gate(i: int) -> Vector2:
+	var b: Vector2i = SAFE_ZONE_BLOCKS[i]
+	var x := (b.x + 2) * S + 1 if SAFE_ZONE_GATES[i] == "e" else b.x * S - 2
+	return Vector2(x, (b.y + 1) * S)
+
+
+## True when sector [param k] holds a military base.
+static func is_military(k: Vector2i, seed_v: int) -> bool:
+	if k == MILITARY_NEAR_TOWN:
+		return true
+	var half := MILITARY_GRID / 2
+	if posmod(k.x, MILITARY_GRID) != half or posmod(k.y, MILITARY_GRID) != half:
+		return false
+	if edge_ring(k) <= COAST or safe_zone_index(k) >= 0 or is_town(k):
+		return false
+	if _h01(k.x, k.y, seed_v + 13) >= MILITARY_CHANCE:
+		return false
+	return urban_value(k, seed_v) <= MILITARY_MAX_URBAN
+
+
+## Every military base sector of the map (only the sparse grid sectors are
+## checked, so this is cheap enough to call when the map opens).
+static func military_sites(seed_v: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = [MILITARY_NEAR_TOWN]
+	var half := MILITARY_GRID / 2
+	for y in range(half, WorldData.SECTORS, MILITARY_GRID):
+		for x in range(half, WorldData.SECTORS, MILITARY_GRID):
+			var k := Vector2i(x, y)
+			if k != MILITARY_NEAR_TOWN and is_military(k, seed_v):
+				out.append(k)
+	return out
+
+
+## District kind of sector [param k] (one of [constant DISTRICTS], "town",
+## "coast", "hospital", "military" or "safezone").
 static func district(k: Vector2i, seed_v: int) -> String:
 	if edge_ring(k) < COAST:
 		return "coast"
+	if safe_zone_index(k) >= 0:
+		return "safezone"
 	if is_town(k):
 		return "town"
 	if k == Vector2i(130, 128) or k == Vector2i(126, 129):
 		return "hospital"
+	if is_military(k, seed_v):
+		return "military"
 	var u := urban_value(k, seed_v)
 	var f := _vnoise(k.x / 4.0, k.y / 4.0, seed_v + 31)
 	if u > 0.66:
@@ -132,13 +203,20 @@ static func _urbanish(d: String) -> bool:
 static func road_between(a: Vector2i, b: Vector2i, seed_v: int) -> bool:
 	if edge_ring(a) < COAST or edge_ring(b) < COAST:
 		return false
+	# Ring road around each safe zone, none inside it.
+	var za := safe_zone_index(a)
+	var zb := safe_zone_index(b)
+	if za >= 0 or zb >= 0:
+		return za != zb
 	var ta := is_town(a)
 	var tb := is_town(b)
 	if ta and tb:
 		return false
 	if ta or tb:
 		return true
-	if _urbanish(district(a, seed_v)) or _urbanish(district(b, seed_v)):
+	var da := district(a, seed_v)
+	var db := district(b, seed_v)
+	if _urbanish(da) or _urbanish(db) or da == "military" or db == "military":
 		return true
 	var vertical := a.x != b.x
 	if vertical and maxi(a.x, b.x) % 4 == 0:
@@ -159,7 +237,7 @@ func generate_sector(k: Vector2i, seed_v: int) -> MapCanvas:
 	world.setup(S, S)
 	bgen = BuildingGen.new(world, rng)
 	district_name = district(k, seed_v)
-	urban_roads = _urbanish(district_name)
+	urban_roads = _urbanish(district_name) or district_name in ["military", "safezone"]
 	for side: String in ["n", "s", "w", "e"]:
 		var nb: Vector2i = k + {"n": Vector2i(0, -1), "s": Vector2i(0, 1), "w": Vector2i(-1, 0), "e": Vector2i(1, 0)}[side]
 		roads[side] = 0
@@ -184,6 +262,10 @@ func generate_sector(k: Vector2i, seed_v: int) -> MapCanvas:
 			_lake()
 		"coast":
 			_coast()
+		"military":
+			MilitaryBaseGen.new(self).build()
+		"safezone":
+			SafeZoneGen.new(self).build()
 		_:
 			_country()
 	_sector_roads()
@@ -366,6 +448,8 @@ func _shop_lot(lot: Rect2i, face: String, picks: Array, ground: String = "sidewa
 		_parking(apron, zone)
 	var bid := _add_building(btype, r, face)
 	_lot_extras(btype, r, lot, face, apron)
+	# The rest of the lot: extra shops and houses, yards, camps, caches...
+	LotFiller.new(self).fill_lot(lot, r, apron, face)
 	return bid
 
 
@@ -544,6 +628,8 @@ func _forest(density: float) -> void:
 		if world.solid[world.idx(fx, fy)] == 0:
 			bgen.place_prop("campfire", fx, fy, 0, "", false)
 			bgen.place_prop("crate_wood", fx + 2, fy, 0, "crate_generic")
+	if rng.randf() < 0.45:
+		LotFiller.new(self).wild_sites(inner)
 	_scatter_trees(inner, density)
 
 
@@ -687,4 +773,5 @@ func _country() -> void:
 					free = false
 		if free and f.size.y >= 6:
 			_crop_field(f)
+	LotFiller.new(self).wild_sites(inner)
 	_scatter_trees(inner, 0.035)

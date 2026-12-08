@@ -8827,6 +8827,497 @@
           "#8c4a42"
         ]
       }
+    },
+    {
+      "id": "smg_9mm",
+      "name": {
+        "en": "9mm Submachine Gun",
+        "pt_BR": "Submetralhadora 9mm"
+      },
+      "desc": {
+        "en": "Compact automatic. Hold the trigger to empty a 30-round magazine in seconds.",
+        "pt_BR": "Automática compacta. Segure o gatilho para esvaziar um carregador de 30 em segundos."
+      },
+      "category": "firearm",
+      "weight": 2.8,
+      "stack": 1,
+      "value": 5,
+      "tags": [],
+      "icon": {
+        "shape": "smg",
+        "colors": [
+          "#3a3c3e",
+          "#2e2e2c"
+        ]
+      },
+      "firearm": {
+        "damage": 1.7,
+        "range": 13,
+        "spread": 7.0,
+        "rate": 0.09,
+        "noise": 55,
+        "ammo": "ammo_9mm",
+        "mag": 30,
+        "reload": 2.4,
+        "pellets": 1,
+        "durability": 350,
+        "two_handed": true,
+        "knockback": 0.25,
+        "visual": "smg",
+        "auto": true,
+        "sound": "smg"
+      }
+    },
+    {
+      "id": "assault_rifle",
+      "name": {
+        "en": "Assault Rifle",
+        "pt_BR": "Fuzil de Assalto"
+      },
+      "desc": {
+        "en": "Military automatic rifle, 30-round magazine. The best gun you will find. Very loud.",
+        "pt_BR": "Fuzil automático militar, carregador de 30. A melhor arma que você vai achar. Muito barulhento."
+      },
+      "category": "firearm",
+      "weight": 3.6,
+      "stack": 1,
+      "value": 5,
+      "tags": [],
+      "icon": {
+        "shape": "rifle",
+        "colors": [
+          "#2e302c",
+          "#4f553e"
+        ]
+      },
+      "firearm": {
+        "damage": 3.0,
+        "range": 24,
+        "spread": 3.5,
+        "rate": 0.11,
+        "noise": 70,
+        "ammo": "ammo_556",
+        "mag": 30,
+        "reload": 2.6,
+        "pellets": 1,
+        "durability": 500,
+        "two_handed": true,
+        "knockback": 0.6,
+        "visual": "assault_rifle",
+        "auto": true,
+        "sound": "assault"
+      }
+    },
+    {
+      "id": "pipe_shotgun",
+      "name": {
+        "en": "Pipe Shotgun",
+        "pt_BR": "Espingarda de Cano"
+      },
+      "desc": {
+        "en": "Homemade single-shot: a pipe, a plank and a lot of tape. Breaks fast.",
+        "pt_BR": "Caseira, de um tiro: um cano, uma tábua e muita fita. Quebra rápido."
+      },
+      "category": "firearm",
+      "weight": 2.6,
+      "stack": 1,
+      "value": 3,
+      "tags": [],
+      "icon": {
+        "shape": "shotgun",
+        "colors": [
+          "#7d8288",
+          "#7a5a3a"
+        ]
+      },
+      "firearm": {
+        "damage": 0.85,
+        "range": 8,
+        "spread": 18.0,
+        "rate": 1.2,
+        "noise": 66,
+        "ammo": "shells_12",
+        "mag": 1,
+        "reload": 3.2,
+        "pellets": 6,
+        "durability": 40,
+        "two_handed": true,
+        "knockback": 0.9,
+        "visual": "pipe_shotgun",
+        "sound": "shotgun"
+      }
+    },
+    {
+      "id": "crossbow",
+      "name": {
+        "en": "Crossbow",
+        "pt_BR": "Besta"
+      },
+      "desc": {
+        "en": "Plank-and-steel crossbow. Hits hard and almost silently, but reloads slowly.",
+        "pt_BR": "Besta de tábua e aço. Acerta forte e quase em silêncio, mas recarrega devagar."
+      },
+      "category": "firearm",
+      "weight": 3.0,
+      "stack": 1,
+      "value": 4,
+      "tags": [],
+      "icon": {
+        "shape": "crossbow",
+        "colors": [
+          "#8a6a44",
+          "#8d9296"
+        ]
+      },
+      "firearm": {
+        "damage": 3.2,
+        "range": 18,
+        "spread": 2.0,
+        "rate": 1.0,
+        "noise": 6,
+        "ammo": "crossbow_bolt",
+        "mag": 1,
+        "reload": 2.2,
+        "pellets": 1,
+        "durability": 150,
+        "two_handed": true,
+        "knockback": 0.5,
+        "visual": "crossbow",
+        "sound": "crossbow"
+      }
+    },
+    {
+      "id": "ammo_556",
+      "name": {
+        "en": "5.56mm Round",
+        "pt_BR": "Cartucho 5.56"
+      },
+      "desc": {
+        "en": "Military rifle cartridge. A full box holds 30.",
+        "pt_BR": "Cartucho de fuzil militar. Uma caixa cheia tem 30."
+      },
+      "category": "ammo",
+      "weight": 0.012,
+      "stack": 30,
+      "value": 3,
+      "tags": [],
+      "icon": {
+        "shape": "ammo_box",
+        "colors": [
+          "#4f553e",
+          "#7a7c74"
+        ]
+      },
+      "ammo": {
+        "caliber": "5.56",
+        "per_box": 30
+      }
+    },
+    {
+      "id": "crossbow_bolt",
+      "name": {
+        "en": "Crossbow Bolt",
+        "pt_BR": "Virote de Besta"
+      },
+      "desc": {
+        "en": "Sharpened shaft with a nail tip. Lost once fired.",
+        "pt_BR": "Haste afiada com ponta de prego. Perdida depois do disparo."
+      },
+      "category": "ammo",
+      "weight": 0.05,
+      "stack": 20,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "bolts",
+        "colors": [
+          "#8a7a5a",
+          "#7a3a2e"
+        ]
+      },
+      "ammo": {
+        "caliber": "bolt",
+        "per_box": 10
+      }
+    },
+    {
+      "id": "combat_knife",
+      "name": {
+        "en": "Combat Knife",
+        "pt_BR": "Faca de Combate"
+      },
+      "desc": {
+        "en": "Military knife with a heavy blade. Fast, precise and nearly unbreakable.",
+        "pt_BR": "Faca militar de lâmina pesada. Rápida, precisa e quase indestrutível."
+      },
+      "category": "melee",
+      "weight": 0.35,
+      "stack": 1,
+      "value": 4,
+      "tags": [
+        "knife",
+        "sharp"
+      ],
+      "icon": {
+        "shape": "knife",
+        "colors": [
+          "#4a4c4a",
+          "#2e2e2c"
+        ]
+      },
+      "melee": {
+        "damage": 0.9,
+        "range": 0.8,
+        "arc": 50,
+        "speed": 1.7,
+        "stamina": 2.5,
+        "noise": 2,
+        "durability": 120,
+        "crit": 0.3,
+        "knockback": 0.1,
+        "max_hits": 1,
+        "two_handed": false,
+        "blade": true,
+        "visual": "knife"
+      }
+    },
+    {
+      "id": "spiked_bat",
+      "name": {
+        "en": "Spiked Bat",
+        "pt_BR": "Taco com Pregos"
+      },
+      "desc": {
+        "en": "Baseball bat studded with nails. Heavier hits, nastier wounds.",
+        "pt_BR": "Taco de beisebol cravejado de pregos. Golpes mais pesados, feridas piores."
+      },
+      "category": "melee",
+      "weight": 1.1,
+      "stack": 1,
+      "value": 3,
+      "tags": [
+        "blunt"
+      ],
+      "icon": {
+        "shape": "bat",
+        "colors": [
+          "#8a6a48",
+          "#5a4a3a"
+        ]
+      },
+      "melee": {
+        "damage": 1.35,
+        "range": 1.3,
+        "arc": 90,
+        "speed": 0.95,
+        "stamina": 5.5,
+        "noise": 6,
+        "durability": 70,
+        "crit": 0.12,
+        "knockback": 0.5,
+        "max_hits": 2,
+        "two_handed": true,
+        "blade": false,
+        "visual": "spiked_bat"
+      }
+    },
+    {
+      "id": "scrap_machete",
+      "name": {
+        "en": "Scrap Machete",
+        "pt_BR": "Facão de Sucata"
+      },
+      "desc": {
+        "en": "Sheet metal ground to an edge, with a taped wooden grip. Crude but sharp.",
+        "pt_BR": "Chapa de metal afiada com cabo de madeira e fita. Tosco, mas corta."
+      },
+      "category": "melee",
+      "weight": 0.8,
+      "stack": 1,
+      "value": 2,
+      "tags": [
+        "knife",
+        "sharp"
+      ],
+      "icon": {
+        "shape": "machete",
+        "colors": [
+          "#7a6a5a",
+          "#5a4a3a"
+        ]
+      },
+      "melee": {
+        "damage": 1.1,
+        "range": 1.05,
+        "arc": 85,
+        "speed": 1.05,
+        "stamina": 5,
+        "noise": 4,
+        "durability": 40,
+        "crit": 0.15,
+        "knockback": 0.3,
+        "max_hits": 2,
+        "two_handed": false,
+        "blade": true,
+        "visual": "machete"
+      }
+    },
+    {
+      "id": "military_helmet",
+      "name": {
+        "en": "Combat Helmet",
+        "pt_BR": "Capacete Militar"
+      },
+      "desc": {
+        "en": "Army kevlar helmet. Light for what it stops.",
+        "pt_BR": "Capacete de kevlar do exército. Leve para o que aguenta."
+      },
+      "category": "clothing",
+      "weight": 1.2,
+      "stack": 1,
+      "value": 4,
+      "tags": [],
+      "icon": {
+        "shape": "helmet",
+        "colors": [
+          "#4f553e",
+          "#3a3e30"
+        ]
+      },
+      "clothing": {
+        "slot": "head",
+        "insulation": 0.1,
+        "wind": 0.3,
+        "bite": 0.55,
+        "scratch": 0.65,
+        "visual": "helmet",
+        "tint": "#4f553e"
+      }
+    },
+    {
+      "id": "military_vest",
+      "name": {
+        "en": "Plate Carrier",
+        "pt_BR": "Colete Tático Militar"
+      },
+      "desc": {
+        "en": "Army vest with ceramic plates. The best torso protection there is; heavy.",
+        "pt_BR": "Colete do exército com placas cerâmicas. A melhor proteção de tronco que existe; pesado."
+      },
+      "category": "clothing",
+      "weight": 3.2,
+      "stack": 1,
+      "value": 5,
+      "tags": [],
+      "icon": {
+        "shape": "vest",
+        "colors": [
+          "#4f553e",
+          "#3a3e30"
+        ]
+      },
+      "clothing": {
+        "slot": "torso_outer",
+        "insulation": 0.1,
+        "wind": 0.25,
+        "bite": 0.5,
+        "scratch": 0.65,
+        "visual": "vest",
+        "tint": "#4f553e"
+      }
+    },
+    {
+      "id": "military_backpack",
+      "name": {
+        "en": "Military Rucksack",
+        "pt_BR": "Mochila Militar"
+      },
+      "desc": {
+        "en": "Large army rucksack with a frame. Carries a lot, spreads the weight well.",
+        "pt_BR": "Mochila grande do exército, com armação. Leva muito e distribui bem o peso."
+      },
+      "category": "bag",
+      "weight": 2.0,
+      "stack": 1,
+      "value": 5,
+      "tags": [],
+      "icon": {
+        "shape": "backpack",
+        "colors": [
+          "#4f553e",
+          "#3a3e30"
+        ]
+      },
+      "bag": {
+        "capacity": 20,
+        "reduction": 0.6,
+        "slot": "back"
+      }
+    },
+    {
+      "id": "mre",
+      "name": {
+        "en": "Field Ration (MRE)",
+        "pt_BR": "Ração Militar"
+      },
+      "desc": {
+        "en": "Sealed army meal with its own heater. A full day's food, no tools needed.",
+        "pt_BR": "Refeição militar lacrada, com aquecedor próprio. Comida para o dia todo, sem precisar de ferramentas."
+      },
+      "category": "food",
+      "weight": 0.6,
+      "stack": 5,
+      "value": 4,
+      "tags": [],
+      "icon": {
+        "shape": "box",
+        "colors": [
+          "#6b6a4a",
+          "#4f553e"
+        ]
+      },
+      "food": {
+        "calories": 1200,
+        "hunger": 60,
+        "thirst": -5,
+        "spoil_hours": 0,
+        "rot_hours": 0,
+        "boredom": 0,
+        "unhappiness": 0,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.0,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "trauma_kit",
+      "name": {
+        "en": "Trauma Kit",
+        "pt_BR": "Kit de Trauma"
+      },
+      "desc": {
+        "en": "Military trauma kit: tourniquet, hemostatic gauze, splints. Treats bad wounds fast.",
+        "pt_BR": "Kit de trauma militar: torniquete, gaze hemostática, talas. Trata feridas graves rápido."
+      },
+      "category": "medical",
+      "weight": 0.8,
+      "stack": 1,
+      "value": 5,
+      "tags": [],
+      "icon": {
+        "shape": "first_aid_kit",
+        "colors": [
+          "#4f553e",
+          "#d9d6cc"
+        ]
+      },
+      "medical": {
+        "action": "first_aid_kit",
+        "power": 1.6,
+        "uses": 6
+      }
     }
   ]
 }
