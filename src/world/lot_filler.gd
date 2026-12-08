@@ -107,7 +107,7 @@ func wild_sites(area: Rect2i) -> void:
 			rng.randi_range(area.position.y + 1, area.end.y - h - 1), w, h)
 		if not _rect_clear(r):
 			continue
-		match ["camp", "camp", "crash", "supply_drop", "hunting_stand", "checkpoint", "ruins"][rng.randi() % 7]:
+		match ["camp", "camp", "crash", "supply_drop", "hunting_stand", "checkpoint", "ruins", "quarry"][rng.randi() % 8]:
 			"camp":
 				camp(r)
 			"crash":
@@ -118,6 +118,8 @@ func wild_sites(area: Rect2i) -> void:
 				hunting_stand(r)
 			"checkpoint":
 				checkpoint(r)
+			"quarry":
+				quarry(r)
 			_:
 				ruins(r)
 		if rng.randf() < CACHE_CHANCE:
@@ -293,6 +295,18 @@ func hunting_stand(r: Rect2i) -> void:
 	_scatter(r, ["watchtower"], [""], 1)
 	_scatter(r, ["tent_camp"], ["camp_supplies"], 1)
 	_scatter(r, ["campfire", "log_pile", "crate_wood"], ["", "", "camp_supplies"], rng.randi_range(1, 3))
+
+
+## Abandoned stone quarry: a gravel pit with boulders to mine, loose rocks and
+## a tool crate that may hold a pickaxe (v0.4 gathering).
+func quarry(r: Rect2i) -> void:
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			if _free(x, y):
+				world.set_floor(x, y, gen._v("gravel", 2) if rng.randf() < 0.7 else gen._v("dirt", 2))
+	_scatter(r, ["boulder"], [""], rng.randi_range(3, 5))
+	_scatter(r, ["rock"], [""], rng.randi_range(4, 7))
+	_scatter(r, ["crate_wood", "pallet", "oil_barrel"], ["quarry_tools", "", ""], rng.randi_range(1, 3))
 
 
 ## Hidden weapon cache: a crate tucked in a corner of [param r].

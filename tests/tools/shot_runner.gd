@@ -61,6 +61,11 @@ func _ready() -> void:
 		game.player.sync()
 		game.streamer.ensure_around(game.player.world_pos)
 		game.zombies.despawn_within(game.player.world_pos, 10.0)
+	# --gather=tree|rock|boulder: walk up to the nearest one, show its menu,
+	# do the job with the equipped tool and capture before/during/after.
+	var gather := _arg("gather", "")
+	if gather != "":
+		await _gather(game, gather, out, prefix)
 	var explore := int(_arg("explore", "0"))
 	if explore > 0:
 		_explore(game, explore)
@@ -114,6 +119,83 @@ func _goto(game: GameSession, btype: String) -> bool:
 					print("shot: %s at %s" % [btype, spot])
 					return true
 	return false
+
+
+## Finds the nearest [param kind] (Gathering.kind_of) around the player, stands
+## next to it and runs the gathering job, saving screenshots along the way.
+func _gather(game: GameSession, kind: String, out: String, prefix: String) -> void:
+	var best := _find_kind(game, kind)
+	var ring := 0
+	var home := WorldData.sector_key(int(game.player.world_pos.x), int(game.player.world_pos.y))
+	while best < 0 and ring < 5:
+		ring += 1
+		for dy in range(-ring, ring + 1):
+			for dx in range(-ring, ring + 1):
+				if maxi(absi(dx), absi(dy)) == ring:
+					game.streamer.ensure_around(Vector2(WorldData.sector_rect(home + Vector2i(dx, dy)).get_center()))
+		best = _find_kind(game, kind)
+	if best < 0:
+		push_error("shot: no %s nearby" % kind)
+		return
+	await _do_gather(game, kind, best, out, prefix)
+
+
+## Nearest object of gathering [param kind] with open ground in front of it
+## (south side, outside buildings), or -1.
+func _find_kind(game: GameSession, kind: String) -> int:
+	var best := -1
+	var best_d := INF
+	var w := game.world
+	for oid: int in w.objects.keys():
+		var o: Dictionary = w.objects[oid]
+		if Gathering.kind_of(str(o["type"])) != kind:
+			continue
+		var x := int(o["x"])
+		var y := int(o["y"]) + int(o.get("fh", 1))
+		if not w.walkable(x, y) or not w.walkable(x + 1, y) or not w.walkable(x, y + 1) \
+				or w.building_at(x, y) != 0 or w.building_at(x, y + 1) != 0:
+			continue
+		var d := Vector2(x, y).distance_to(game.player.world_pos)
+		if d < best_d:
+			best_d = d
+			best = oid
+	return best
+
+
+func _do_gather(game: GameSession, kind: String, best: int, out: String, prefix: String) -> void:
+	var w := game.world
+	var o: Dictionary = w.objects[best]
+	game.player.world_pos = Vector2(float(o["x"]) + 0.5, float(o["y"]) + float(o.get("fh", 1)) + 0.45)
+	game.player.sync()
+	game.streamer.ensure_around(game.player.world_pos)
+	game.zombies.despawn_within(game.player.world_pos, 16.0)
+	print("shot: %s %s at %s,%s" % [kind, o["type"], o["x"], o["y"]])
+	await get_tree().create_timer(2.0).timeout
+	game.windows.show_context(game.interactions.options_for({"type": "object", "oid": best}))
+	await get_tree().create_timer(0.6).timeout
+	_save(out, prefix + "_menu")
+	game.windows.close_all()
+	match kind:
+		"tree":
+			Gathering.chop(game, best)
+		"stump":
+			Gathering.cut_stump(game, best)
+		"bush":
+			Gathering.gather_branches(game, best)
+		_:
+			Gathering.mine_action(game, best)
+	await get_tree().create_timer(0.9).timeout
+	_save(out, prefix + "_working")
+	var t := 0.0
+	while game.player.state == "action" and t < 30.0:
+		await get_tree().create_timer(0.25).timeout
+		t += 0.25
+	await get_tree().create_timer(0.8).timeout
+	_save(out, prefix + "_done")
+	game.windows.toggle("inventory")
+	await get_tree().create_timer(0.6).timeout
+	_save(out, prefix + "_inventory")
+	game.windows.close_all()
 
 
 ## A walkable tile near the centre of [param rect], or (-1, -1).

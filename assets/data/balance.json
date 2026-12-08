@@ -136,5 +136,81 @@
   },
   "map": {
     "explore_radius": 14
+  },
+  "gather": {
+    "_doc": "Gathering from nature (Gathering, src/systems/gathering.gd). Minutes are game minutes; real time = minutes / (game hours per second * craft.time_scale).",
+    "chop_minutes": 50.0,
+    "mine_minutes": 35.0,
+    "branch_minutes": 8.0,
+    "stone_minutes": 6.0,
+    "tree_logs": {
+      "tree_pine": [
+        2,
+        3
+      ],
+      "tree_oak": [
+        3,
+        4
+      ],
+      "tree_birch": [
+        2,
+        3
+      ],
+      "tree_dead": [
+        1,
+        2
+      ]
+    },
+    "tree_branches": [
+      2,
+      4
+    ],
+    "hand_branches": [
+      1,
+      2
+    ],
+    "hand_branch_cooldown_h": 24.0,
+    "rock_stones": [
+      3,
+      5
+    ],
+    "rock_hand_stones": [
+      1,
+      2
+    ],
+    "boulder_stones": [
+      4,
+      6
+    ],
+    "boulder_charges": 4,
+    "tool_wear_hits": 6.0,
+    "skill_speed": 0.05,
+    "stamina_chop": 18.0,
+    "stamina_mine": 16.0,
+    "noise_chop": 14.0,
+    "noise_mine": 12.0,
+    "xp_chop": {
+      "strength": 3.0,
+      "survival": 2.0
+    },
+    "xp_mine": {
+      "strength": 3.0,
+      "construction": 1.0
+    },
+    "xp_hand": {
+      "survival": 1.0
+    },
+    "stump_minutes": 20.0,
+    "stump_firewood": [
+      2,
+      3
+    ],
+    "tool_slow": {
+      "_doc": "Time multiplier for weaker tools (missing = 1.0).",
+      "stone_axe": 1.5,
+      "stone_pickaxe": 1.5,
+      "hatchet": 1.25
+    },
+    "noise_hand": 3.0
   }
 }

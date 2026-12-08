@@ -318,6 +318,8 @@ func _object_options(oid: int) -> Array:
 		out.append({"label": _t("act_watch_tv"), "fn": func() -> void: _watch_tv()})
 	if o.has("crop"):
 		out.append_array(Farming.options(game, oid))
+	if Gathering.kind_of(prop) != "":
+		out.append_array(Gathering.options(game, oid))
 	if prop == "generator_placed":
 		out.append_array(BuildSystem.generator_options(game, oid))
 	if o.get("data", {}) is Dictionary and bool((o.get("data", {}) as Dictionary).get("built", false)):

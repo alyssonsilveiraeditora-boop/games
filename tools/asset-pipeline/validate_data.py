@@ -57,13 +57,13 @@ plank log branch nails screws metal_sheet rope duct_tape glue fuel_can water_bot
 seed_packet watering_can fishing_rod key watch map tarp car_battery tire spark_plug
 generator_part cigarettes coffee_tin sack salt_shaker oil_bottle sewing_kit needle thread
 first_aid_kit gas_mask walkie_talkie toolbox bucket sheet_cloth stone berries mushroom worm
-trap glass_jar_water smg crossbow bolts
+trap glass_jar_water smg crossbow bolts pickaxe
 """.split())
 
 TAGS = set("""
 hammer saw screwdriver wrench can_opener lighter knife sharp blunt shovel axe fishing_rod
 sewing needle lug_wrench jack container_water cooking_pot cooking_pan light_source radio pen
-tinned cotton denim leather firestarter fuel_source bait sterile dirty
+tinned cotton denim leather firestarter fuel_source bait sterile dirty pickaxe
 """.split())
 
 MEDICAL_ACTIONS = {
@@ -81,7 +81,7 @@ WEAPON_VISUALS = {  # asset-contract.md section 3.4
     "bat", "axe", "hammer", "crowbar", "knife", "machete", "shovel", "pipe", "spear",
     "plank_nails", "frying_pan", "golf_club", "wrench", "pistol", "revolver", "shotgun",
     "rifle", "hunting_rifle", "flashlight", "smg", "assault_rifle", "crossbow", "pipe_shotgun",
-    "spiked_bat",
+    "spiked_bat", "pickaxe",
 }
 QUIET_RANGED_VISUALS = {"crossbow"}
 FLUID_DEFAULTS = {"empty", "water", "tainted_water", "gasoline"}
@@ -144,7 +144,7 @@ gun_store_rack gun_store_ammo gun_store_counter gun_store_storage army_locker ar
 army_electronics military_armory military_ammo military_crate military_medical zombie_soldier
 safezone_armory safezone_ammo safezone_medical safezone_food safezone_gear safezone_tools
 safezone_materials weapon_cache camp_supplies market_stall newsstand construction_site body_bag
-supply_drop
+supply_drop quarry_tools
 """.split()
 PROFESSION_IDS = {
     "doctor", "police", "firefighter", "mechanic", "carpenter", "farmer", "cook",

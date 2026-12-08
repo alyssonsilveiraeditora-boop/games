@@ -614,7 +614,7 @@ func _scatter_trees(r: Rect2i, chance: float, dead: bool = false) -> void:
 			elif roll < chance * 1.3:
 				bgen.place_prop("bush", x, y, 0)
 			elif roll < chance * 1.35:
-				bgen.place_prop("rock", x, y, 0)
+				bgen.place_rock(x, y)
 			elif roll < chance * 1.8:
 				bgen.place_prop(_v("grass_tuft", 3), x, y, 0, "", false)
 

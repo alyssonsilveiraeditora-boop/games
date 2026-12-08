@@ -449,6 +449,8 @@ P = {
     "tree_dead": ("Árvore morta", "Dead tree"),
     "tree_oak": ("Carvalho", "Oak tree"),
     "tree_pine": ("Pinheiro", "Pine tree"),
+    "tree_stump": ("Toco de árvore", "Tree stump"),
+    "boulder": ("Rocha", "Boulder"),
     "tv_stand": ("Rack da TV", "TV stand"),
     "wardrobe": ("Guarda-roupa", "Wardrobe"),
     "washing_machine": ("Máquina de lavar", "Washing machine"),
@@ -564,6 +566,7 @@ T = [
     ("jack", "Macaco", "Car jack"), ("knife", "Faca", "Knife"), ("leather", "Couro", "Leather"),
     ("light_source", "Fonte de luz", "Light source"), ("lighter", "Isqueiro", "Lighter"),
     ("lug_wrench", "Chave de roda", "Lug wrench"), ("needle", "Agulha", "Needle"), ("pen", "Caneta", "Pen"),
+    ("pickaxe", "Picareta", "Pickaxe"),
     ("radio", "Rádio", "Radio"), ("saw", "Serrote", "Saw"), ("screwdriver", "Chave de fenda", "Screwdriver"),
     ("sewing", "Material de costura", "Sewing supplies"), ("sharp", "Algo afiado", "Something sharp"),
     ("shovel", "Pá", "Shovel"), ("sterile", "Algo estéril", "Something sterile"),
@@ -688,6 +691,27 @@ for k, pt, en in [
     ("map_distance", "{0} · {1} km", "{0} · {1} km"),
 ]:
     add("extra (new code)", k, pt, en)
+
+# v0.4: gathering from nature (Gathering) and building your own base.
+for k, pt, en in [
+    ("act_chop_tree", "Cortar árvore", "Chop down tree"),
+    ("act_chop_tree_need", "Cortar árvore (precisa de machado)", "Chop down tree (needs an axe)"),
+    ("act_chopping", "Cortando árvore", "Chopping"),
+    ("act_clear_stump", "Remover toco", "Clear stump"),
+    ("act_mine_rock", "Quebrar pedra", "Break rock"),
+    ("act_mine_rock_need", "Quebrar pedra (precisa de picareta)", "Break rock (needs a pickaxe)"),
+    ("act_mining", "Quebrando pedra", "Breaking rock"),
+    ("act_pick_stones", "Pegar pedras", "Pick up stones"),
+    ("act_gather_branches", "Juntar galhos", "Gather branches"),
+    ("msg_tree_felled", "Árvore derrubada: {0} tora(s) e {1} galho(s).", "Tree felled: {0} log(s) and {1} branch(es)."),
+    ("msg_stump_cleared", "Toco removido: {0} lenha.", "Stump cleared: {0} firewood."),
+    ("msg_rock_mined", "+{0} pedra(s). Ainda há pedra nessa rocha.", "+{0} stone(s). There is more in this rock."),
+    ("msg_rock_depleted", "+{0} pedra(s).", "+{0} stone(s)."),
+    ("msg_branches_gathered", "+{0} galho(s).", "+{0} branch(es)."),
+    ("msg_no_branches", "Não sobrou galho bom aqui. Volte amanhã.", "No good branches left here. Come back tomorrow."),
+    ("msg_dropped_heavy", "Peso demais: o resto ficou no chão.", "Too heavy: the rest is on the ground."),
+]:
+    add("extra (v0.4)", k, pt, en)
 
 json.dump(S, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 open(OUT, "a").write("\n")

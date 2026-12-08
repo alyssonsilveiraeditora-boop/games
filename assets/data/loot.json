@@ -1599,6 +1599,12 @@
           "w": 1,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 0.6,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -4153,6 +4159,12 @@
           "w": 1,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -4703,6 +4715,12 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -4942,6 +4960,12 @@
         },
         {
           "id": "fishing_rod",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pickaxe",
           "w": 1,
           "min": 1,
           "max": 1
@@ -6251,6 +6275,12 @@
         {
           "id": "flashlight",
           "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 3,
           "min": 1,
           "max": 1
         }
@@ -8927,6 +8957,18 @@
           "w": 3,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "axe",
+          "w": 2,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -9215,6 +9257,12 @@
           "w": 0.8,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "stone_pickaxe",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -9485,6 +9533,12 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pickaxe",
+          "w": 2,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -9613,6 +9667,74 @@
         {
           "id": "purification_tablets",
           "w": 3,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "quarry_tools": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pickaxe",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "stone_pickaxe",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sledgehammer",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_gloves",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "duct_tape",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "stone",
+          "w": 4,
+          "min": 2,
+          "max": 5
+        },
+        {
+          "id": "crowbar",
+          "w": 1,
           "min": 1,
           "max": 1
         }

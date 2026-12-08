@@ -1185,6 +1185,27 @@ def wpn_axe():
     return s.finish(), (4, 7)
 
 
+def wpn_pickaxe():
+    """Pickaxe held like the axe: haft along x, crescent head across its end (v0.4)."""
+    s = Spr(36, 18)
+    s.bar(1, 30, 9.0, 1.0, WOOD)
+    s.bar(1, 8, 9.0, 1.0, WOOD_DARK)
+    for y in range(18):
+        d = (y + 0.5 - 9.0) / 8.0
+        if abs(d) > 1.0:
+            continue
+        xc = 31.5 - 3.4 * d * d
+        half = 1.7 * (1.0 - 0.6 * abs(d)) + 0.35
+        for x in range(24, 36):
+            if abs(x + 0.5 - xc) <= half:
+                s.px(x, y, IRON[3] if y < 6 else IRON[2] if y < 12 else IRON[1])
+    s.rect(29, 7, 33, 11, IRON)
+    for (x, y) in ((28, 1), (28, 16), (29, 2), (29, 15)):
+        s.px(x, y, STEEL[3])
+    s.grime(11, 0.2, [(31, 13, 1.2, RUST)])
+    return s.finish(), (4, 9)
+
+
 def wpn_hammer():
     s = Spr(19, 10)
     s.bar(1, 14, 5.0, 1.0, WOOD)
@@ -1474,7 +1495,8 @@ WEAPONS = {"bat": wpn_bat, "axe": wpn_axe, "hammer": wpn_hammer, "crowbar": wpn_
            "wrench": wpn_wrench, "pistol": wpn_pistol, "revolver": wpn_revolver, "shotgun": wpn_shotgun,
            "rifle": wpn_rifle, "hunting_rifle": wpn_hunting_rifle, "flashlight": wpn_flashlight,
            "smg": wpn_smg, "assault_rifle": wpn_assault_rifle, "crossbow": wpn_crossbow,
-           "pipe_shotgun": wpn_pipe_shotgun, "spiked_bat": wpn_spiked_bat}
+           "pipe_shotgun": wpn_pipe_shotgun, "spiked_bat": wpn_spiked_bat,
+           "pickaxe": wpn_pickaxe}
 
 
 def build_weapons():

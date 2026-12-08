@@ -3174,7 +3174,8 @@
       "value": 4,
       "tags": [
         "axe",
-        "sharp"
+        "sharp",
+        "pickaxe"
       ],
       "icon": {
         "shape": "axe",
@@ -3361,6 +3362,88 @@
         "two_handed": true,
         "blade": false,
         "visual": "hammer"
+      }
+    },
+    {
+      "id": "pickaxe",
+      "name": {
+        "en": "Pickaxe",
+        "pt_BR": "Picareta"
+      },
+      "desc": {
+        "en": "Steel pick on a hickory handle. Breaks rock into usable stone; heavy in a fight.",
+        "pt_BR": "Picareta de aço com cabo de madeira. Quebra rochas em pedras úteis; pesada numa briga."
+      },
+      "category": "melee",
+      "weight": 3.0,
+      "stack": 1,
+      "value": 3,
+      "tags": [
+        "pickaxe",
+        "blunt"
+      ],
+      "icon": {
+        "shape": "pickaxe",
+        "colors": [
+          "#7d8288",
+          "#8a6a44"
+        ]
+      },
+      "melee": {
+        "damage": 1.5,
+        "range": 1.3,
+        "arc": 60,
+        "speed": 0.6,
+        "stamina": 11,
+        "noise": 8,
+        "durability": 90,
+        "crit": 0.16,
+        "knockback": 0.6,
+        "max_hits": 1,
+        "two_handed": true,
+        "blade": false,
+        "visual": "pickaxe"
+      }
+    },
+    {
+      "id": "stone_pickaxe",
+      "name": {
+        "en": "Stone Pickaxe",
+        "pt_BR": "Picareta de Pedra"
+      },
+      "desc": {
+        "en": "A pointed stone lashed across a branch. Chips rock slowly and breaks soon.",
+        "pt_BR": "Uma pedra pontuda amarrada num galho. Lasca rocha devagar e quebra logo."
+      },
+      "category": "melee",
+      "weight": 1.4,
+      "stack": 1,
+      "value": 1,
+      "tags": [
+        "pickaxe",
+        "blunt"
+      ],
+      "icon": {
+        "shape": "pickaxe",
+        "colors": [
+          "#7a7a70",
+          "#6b5a3e"
+        ]
+      },
+      "melee": {
+        "damage": 0.8,
+        "range": 1.0,
+        "arc": 60,
+        "speed": 0.75,
+        "stamina": 8,
+        "noise": 6,
+        "durability": 18,
+        "crit": 0.06,
+        "knockback": 0.3,
+        "max_hits": 1,
+        "two_handed": false,
+        "blade": false,
+        "visual": "pickaxe"
       }
     },
     {

@@ -1135,6 +1135,10 @@
     "en": "Bookshelf",
     "pt_BR": "Estante"
   },
+  "prop_boulder": {
+    "en": "Boulder",
+    "pt_BR": "Rocha"
+  },
   "prop_brick_pile": {
     "en": "Brick pile",
     "pt_BR": "Pilha de tijolos"
@@ -1599,6 +1603,10 @@
     "en": "Pine tree",
     "pt_BR": "Pinheiro"
   },
+  "prop_tree_stump": {
+    "en": "Tree stump",
+    "pt_BR": "Toco de árvore"
+  },
   "prop_tv_stand": {
     "en": "TV stand",
     "pt_BR": "Rack da TV"
@@ -1974,6 +1982,10 @@
   "tag_pen": {
     "en": "Pen",
     "pt_BR": "Caneta"
+  },
+  "tag_pickaxe": {
+    "en": "Pickaxe",
+    "pt_BR": "Picareta"
   },
   "tag_radio": {
     "en": "Radio",
@@ -2474,5 +2486,69 @@
   "map_distance": {
     "en": "{0} · {1} km",
     "pt_BR": "{0} · {1} km"
+  },
+  "act_chop_tree": {
+    "en": "Chop down tree",
+    "pt_BR": "Cortar árvore"
+  },
+  "act_chop_tree_need": {
+    "en": "Chop down tree (needs an axe)",
+    "pt_BR": "Cortar árvore (precisa de machado)"
+  },
+  "act_chopping": {
+    "en": "Chopping",
+    "pt_BR": "Cortando árvore"
+  },
+  "act_clear_stump": {
+    "en": "Clear stump",
+    "pt_BR": "Remover toco"
+  },
+  "act_mine_rock": {
+    "en": "Break rock",
+    "pt_BR": "Quebrar pedra"
+  },
+  "act_mine_rock_need": {
+    "en": "Break rock (needs a pickaxe)",
+    "pt_BR": "Quebrar pedra (precisa de picareta)"
+  },
+  "act_mining": {
+    "en": "Breaking rock",
+    "pt_BR": "Quebrando pedra"
+  },
+  "act_pick_stones": {
+    "en": "Pick up stones",
+    "pt_BR": "Pegar pedras"
+  },
+  "act_gather_branches": {
+    "en": "Gather branches",
+    "pt_BR": "Juntar galhos"
+  },
+  "msg_tree_felled": {
+    "en": "Tree felled: {0} log(s) and {1} branch(es).",
+    "pt_BR": "Árvore derrubada: {0} tora(s) e {1} galho(s)."
+  },
+  "msg_stump_cleared": {
+    "en": "Stump cleared: {0} firewood.",
+    "pt_BR": "Toco removido: {0} lenha."
+  },
+  "msg_rock_mined": {
+    "en": "+{0} stone(s). There is more in this rock.",
+    "pt_BR": "+{0} pedra(s). Ainda há pedra nessa rocha."
+  },
+  "msg_rock_depleted": {
+    "en": "+{0} stone(s).",
+    "pt_BR": "+{0} pedra(s)."
+  },
+  "msg_branches_gathered": {
+    "en": "+{0} branch(es).",
+    "pt_BR": "+{0} galho(s)."
+  },
+  "msg_no_branches": {
+    "en": "No good branches left here. Come back tomorrow.",
+    "pt_BR": "Não sobrou galho bom aqui. Volte amanhã."
+  },
+  "msg_dropped_heavy": {
+    "en": "Too heavy: the rest is on the ground.",
+    "pt_BR": "Peso demais: o resto ficou no chão."
   }
 }

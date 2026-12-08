@@ -400,6 +400,87 @@
       }
     },
     {
+      "id": "stone_pickaxe",
+      "name": {
+        "en": "Make a Stone Pickaxe",
+        "pt_BR": "Fazer Picareta de Pedra"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "branch",
+          "count": 1
+        },
+        {
+          "id": "stone",
+          "count": 2
+        },
+        {
+          "id": "twine",
+          "count": 1
+        }
+      ],
+      "tools": [],
+      "skills": {
+        "survival": 1
+      },
+      "station": "",
+      "minutes": 30,
+      "outputs": [
+        {
+          "id": "stone_pickaxe",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 4
+      }
+    },
+    {
+      "id": "pickaxe",
+      "name": {
+        "en": "Forge a Scrap Pickaxe",
+        "pt_BR": "Montar Picareta de Sucata"
+      },
+      "category": "weapons",
+      "inputs": [
+        {
+          "id": "metal_sheet",
+          "count": 2
+        },
+        {
+          "id": "plank",
+          "count": 1
+        },
+        {
+          "id": "duct_tape",
+          "count": 1
+        },
+        {
+          "id": "screws",
+          "count": 4
+        }
+      ],
+      "tools": [
+        "hammer",
+        "saw"
+      ],
+      "skills": {
+        "mechanics": 1
+      },
+      "station": "workbench",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "pickaxe",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "mechanics": 5
+      }
+    },
+    {
       "id": "wooden_club",
       "name": {
         "en": "Whittle a Club",
@@ -2611,6 +2692,37 @@
       ],
       "xp": {
         "mechanics": 4
+      }
+    },
+    {
+      "id": "split_planks_axe",
+      "name": {
+        "en": "Hew Planks with an Axe",
+        "pt_BR": "Lavrar Tábuas no Machado"
+      },
+      "category": "materials",
+      "inputs": [
+        {
+          "id": "log",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "axe"
+      ],
+      "skills": {
+        "carpentry": 1
+      },
+      "station": "",
+      "minutes": 60,
+      "outputs": [
+        {
+          "id": "plank",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "carpentry": 3
       }
     }
   ]

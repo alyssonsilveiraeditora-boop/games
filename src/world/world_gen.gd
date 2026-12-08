@@ -396,7 +396,7 @@ func _forests_and_lake() -> void:
 			elif roll < 0.18:
 				bgen.place_prop("bush", x, y, 0)
 			elif roll < 0.185:
-				bgen.place_prop("rock", x, y, 0)
+				bgen.place_rock(x, y)
 			elif roll < 0.19:
 				bgen.place_prop("log_pile", x, y, 0)
 			elif roll < 0.26:

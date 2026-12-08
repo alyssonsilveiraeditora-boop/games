@@ -1257,6 +1257,29 @@ def sh_axe(ic, it):
     ic.fill(edge, STEEL_L if i != "fire_axe" else c1, tone=0, seam="none")
 
 
+@shape("pickaxe")
+def sh_pickaxe(ic, it):
+    """Pick on a long haft: a crescent head across the handle end (v0.4)."""
+    c0, c1 = it.c(0), it.c(1)
+    F = D45(16, 16)
+    stone = it.id == "stone_pickaxe"
+    _handle(ic, F, -18, 14 if not stone else 12, c1, r=1.4, r1=1.25)
+    if stone:
+        head = [(7.5, -9.5), (11, -6), (12.8, -1.8), (12.8, 2.2), (11, 6.5), (8, 9.5),
+                (7.2, 7.8), (9.2, 3.2), (9.6, 0), (9.2, -3.2), (6.8, -7.8)]
+        ic.poly(head, c0, fr=F, mat="stone", sh="sph")
+        _wraps(ic, F, 8.0, 12.5, ROPE, step=2.0, r=2.4, tone=2)
+        return
+    head = [(9.5, -13), (13, -8), (15.6, -2.6), (15.6, 2.6), (13, 8), (9.5, 13),
+            (8.6, 12), (10.6, 7.4), (12.2, 2.4), (12.2, -2.4), (10.6, -7.4), (8.6, -12)]
+    ic.poly(head, c0, fr=F, mat="metal")
+    ic.poly([(11.6, -2.8), (15.8, -2.8), (15.8, 2.8), (11.6, 2.8)], c0, fr=F, mat="metal", seam="none")
+    # bright worn tips
+    hm = ic.m_poly(head, F)
+    U, V = F.loc(ic.X, ic.Y)
+    ic.fill(hm & (np.abs(V) > 10.2), STEEL_L, tone=0, seam="none")
+
+
 @shape("hammer")
 def sh_hammer(ic, it):
     c0, c1 = it.c(0), it.c(1)

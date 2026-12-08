@@ -19,6 +19,8 @@ const PROP_FOOT := {
 	"concrete_barrier": [2, 1], "military_crate": [2, 1], "tent_army": [2, 2], "tent_camp": [2, 2], "cot": [1, 2],
 	"watchtower": [2, 2], "water_tank": [2, 2], "scaffold": [2, 1], "pipe_stack": [2, 1], "market_stall": [2, 1],
 	"newsstand": [2, 1], "body_bag": [1, 2], "hesco": [2, 1],
+	# v0.4 gathering
+	"boulder": [2, 2],
 }
 
 ## Container capacity (kg) and flags per prop type.
@@ -556,6 +558,29 @@ func place_prop(prop: String, x: int, y: int, rot: int, loot: String = "", solid
 	if prop in WATER_SOURCES:
 		def["water"] = 20.0 if prop == "toilet" else (200.0 if prop == "bathtub" else 0.0)
 	return world.add_object(def)
+
+
+## True when every tile of the [param w]x[param h] block at [param x],[param y]
+## is inside the world, outside buildings and roads, dry and empty.
+func area_free(x: int, y: int, w: int, h: int) -> bool:
+	for yy in range(y, y + h):
+		for xx in range(x, x + w):
+			if not world.in_bounds(xx, yy):
+				return false
+			var i := world.idx(xx, yy)
+			if world.building[i] != 0 or world.solid[i] != 0 or world.zone[i] == WorldData.Zone.ROAD \
+					or world.is_water(xx, yy) or not (world.obj_at.get(i, []) as Array).is_empty():
+				return false
+	return true
+
+
+## Places a natural rock at [param x],[param y]: a 2x2 boulder on about one tile
+## in three (picked by position, so no extra random draws) when there is room,
+## otherwise a small rock.
+func place_rock(x: int, y: int) -> int:
+	if posmod(x * 7 + y * 13, 3) == 0 and area_free(x, y, 2, 2):
+		return place_prop("boulder", x, y, 0)
+	return place_prop("rock", x, y, 0)
 
 
 func _cell_free(c: Vector2i, room: Rect2i, blocked: Dictionary) -> bool:

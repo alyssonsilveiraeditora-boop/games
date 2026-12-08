@@ -237,6 +237,10 @@ func _process(delta: float) -> void:
 	if _ended:
 		return
 	delta = minf(delta, 0.1)
+	# Timed jobs (crafting, building, gathering, fishing, reading) run game
+	# time faster while they last; their scale is stored on the action.
+	if player.state != "sleep":
+		clock.time_scale = float(player.action.get("ts", 1.0)) if player.state == "action" else 1.0
 	var dh := clock.advance_real(delta)
 	var inp := _gather_input()
 	if player.state == "drive":

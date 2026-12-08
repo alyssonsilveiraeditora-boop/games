@@ -8,7 +8,7 @@ const SEED := 424242
 ## filler, downtown sectors had empty squares of 18-31 tiles (median 26).
 const MAX_EMPTY_SQUARE := 20
 const FILLERS := ["parking", "park", "construction", "market", "camp", "checkpoint", "ruins", "junkyard",
-	"crash_site", "supply_drop", "hunting_stand", "weapon_cache"]
+	"crash_site", "supply_drop", "hunting_stand", "weapon_cache", "quarry"]
 
 
 ## A generator with a blank 64 x 64 canvas, as SectorGen has mid-generation.

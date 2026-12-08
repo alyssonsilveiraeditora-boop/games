@@ -179,6 +179,50 @@ func _run() -> void:
 		_check("casting trains fishing", xp_after > xp_before, "%.1f -> %.1f" % [xp_before, xp_after])
 		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
 
+	# Gathering (v0.4): fell a tree with an axe next to the player. Timed jobs
+	# run game time faster (craft.time_scale), so the clock must move by about
+	# the job's length (regression: the action time scale was never applied).
+	game.zombies.despawn_within(game.player.world_pos, 20.0)
+	var pt0 := game.player.tile()
+	var spot := Vector2i(-1, -1)
+	for r in range(1, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c := pt0 + Vector2i(dx, dy)
+				if spot.x < 0 and game.world.walkable(c.x, c.y) and game.world.walkable(c.x - 1, c.y) \
+						and (game.world.obj_at.get(game.world.idx(c.x, c.y), []) as Array).is_empty() \
+						and game.world.can_step(c.x - 1, c.y, 1, 0):
+					spot = c
+	_check("found a spot for a tree", spot.x >= 0)
+	if spot.x >= 0:
+		var tree := game.world.add_object({"type": "tree_pine", "x": spot.x, "y": spot.y})
+		game.player.world_pos = Vector2(spot.x - 0.5, spot.y + 0.5)
+		game.player.sync()
+		s.give(Items.make("axe", 1, game.clock.hours))
+		var opts: Array = game.interactions.options_for({"type": "object", "oid": tree})
+		var labels := []
+		for o: Dictionary in opts:
+			labels.append(str(o["label"]))
+		_check("tree offers chopping", Data.t("act_chop_tree") in labels, ", ".join(PackedStringArray(labels)))
+		game.clock.day_length_minutes = 15.0
+		var h0 := game.clock.hours
+		var logs0 := s.count_item("log") + _ground_count(spot, "log")
+		Gathering.chop(game, tree)
+		var waited := 0.0
+		while game.player.state == "action" and waited < 15.0:
+			await get_tree().create_timer(0.25).timeout
+			waited += 0.25
+		var job_h := Gathering.job_hours(float(Data.bal("gather.chop_minutes", 50.0)), "axe", s.skills.level("strength"))
+		var stump := false
+		for oid in game.world.obj_at.get(game.world.idx(spot.x, spot.y), []):
+			stump = stump or str(game.world.objects[oid]["type"]) == "tree_stump"
+		var logs1 := s.count_item("log") + _ground_count(game.player.tile(), "log")
+		_check("chopping fells the tree into a stump and logs", stump and not game.world.objects.has(tree) and logs1 > logs0,
+			"stump=%s logs %d -> %d" % [stump, logs0, logs1])
+		_check("timed jobs speed up game time", game.clock.hours - h0 >= job_h * 0.8,
+			"%.2f h passed for a %.2f h job (%.1f s real)" % [game.clock.hours - h0, job_h, waited])
+		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
+
 	# Survival keeps ticking without errors for a few seconds of game time.
 	await _frames(240)
 	_check("player alive after smoke run", game.player.state != "dead", game.player.state)
@@ -267,6 +311,17 @@ func _run() -> void:
 	_check("loaded session runs", game != null and game.player.state != "dead")
 	SaveManager.delete_slot(slot)
 	_finish()
+
+
+## Count of item [param id] lying on the ground at and around [param t].
+func _ground_count(t: Vector2i, id: String) -> int:
+	var n := 0
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			for it: Dictionary in game.world.ground_items(t.x + dx, t.y + dy):
+				if str(it["id"]) == id:
+					n += int(it.get("n", 1))
+	return n
 
 
 func _find_water() -> Vector2i:
