@@ -66,7 +66,7 @@ abates, causa da morte e recorde.
 - **Escrita:** brasileira, cotidiana, sem heróis: radialista, enfermeira,
   professora, farmacêutica, mecânico.
 
-## Escopo da versão 0.3.0
+## Escopo da versão 0.4.0
 
 - **Dentro:** a cidade inicial com 28 prédios no centro de um mundo de cerca
   de 16 km de lado, gerado por setores e grande o bastante para parecer sem
@@ -76,7 +76,11 @@ abates, causa da morte e recorde.
   construções e objetos aleatórios. Armas para achar (lojas de armas, bases,
   esconderijos) e para fabricar. Bases militares espalhadas pelo mapa, uma
   perto da cidade. Duas zonas seguras, uma em cada ponta do mapa, com os
-  melhores suprimentos. O mapa aberto não para o jogo. Todos os sistemas
+  melhores suprimentos. O mapa aberto não para o jogo. Chão próprio em cada
+  bairro. Coleta na natureza (toras de árvores com machado, pedras com
+  picareta) e uma base própria em qualquer lugar, com paredes de toras ou
+  pedra, porta, janela, piso e telhado que transforma o lugar em interior.
+  Todos os sistemas
   listados em [docs/game/README.md](../docs/game/README.md), 4 modos, 10
   profissões e 14 arcos de Memórias.
 - **Fora:** multiplayer, mods oficiais, gamepad, andares superiores e

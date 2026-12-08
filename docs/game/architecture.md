@@ -61,7 +61,26 @@ poder ser testado isoladamente.
 | `hud` / `windows` | `HUD` / `GameWindows` | HUD e janelas: inventário, saúde, habilidades, crafting, construção, mapa, diário |
 
 Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
-`Farming`, `Fishing`, `Combat`, `Items`.
+`Gathering`, `Farming`, `Fishing`, `Combat`, `Items`.
+
+- **`Gathering`** (`src/systems/gathering.gd`): corte de árvores, tocos,
+  pedras, pedregulhos e galhos. As funções que mudam o mundo
+  (`harvest_tree`, `clear_stump`, `mine`, `pick_branches`) são puras e
+  recebem o `WorldData` e o RNG, então os testes não precisam da cena. As
+  ações com tempo, barulho, desgaste e experiência ficam em `chop`,
+  `mine_action` e afins. Os números vêm de `balance.json` → `gather`.
+- **Base própria** (`BuildSystem`): `place_roof` põe o telhado no tile e o liga
+  a um prédio do tipo `player_base` (`BuildSystem.BASE_TYPE`), criado com
+  `WorldData.add_building`. Telhados vizinhos entram no mesmo prédio, e um
+  telhado que liga duas bases as funde. Como o tile passa a ter prédio e
+  telhado, o resto do jogo já o trata como interior: chuva, temperatura,
+  telhado escondido e mensagem de entrada. `ZombieManager` e `EventDirector`
+  ignoram esse tipo de prédio. `roof_supported` exige uma parede a até
+  `build.roof_span` tiles, seguindo telhados seus. Paredes construídas usam
+  materiais com o sufixo `_built` (`log_built`, `plank_built`…), que o
+  renderizador desenha com a arte do material sem o sufixo; portas e janelas
+  construídas guardam `built` e `bid`. É isso que permite desmontar só o que o
+  jogador fez (`is_built_edge`, `dismantle_edge`, `dismantle_roof`).
 
 ## Mapa
 
@@ -91,11 +110,16 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
     monta certo mesmo com setores gerados em momentos diferentes. Há rua em
     volta do bloco e nenhuma por dentro. `ZombieManager` não cria zumbis
     nesses setores, nem na população inicial nem na reposição.
+- **Chão por bairro** (`GroundStyle`): cada distrito tem uma paleta de pisos
+  para calçada, praça, quintal, acostamento e gramado. A escolha é feita por
+  setor e por lote, com o RNG do setor, então bairros vizinhos variam e o
+  setor continua determinístico.
 - **Preenchimento** (`LotFiller`): depois de cada prédio de lote, as sobras do
   lote recebem um prédio extra (quando cabe) ou um "pátio": estacionamento,
   praça, obra, feira, acampamento, barreira militar, ruínas ou ferro-velho,
   às vezes com um esconderijo de armas. No campo e na mata, `wild_sites`
-  espalha acampamentos, carros batidos, cargas lançadas e torres de caça.
+  espalha acampamentos, carros batidos, cargas lançadas, torres de caça e
+  pedreiras abandonadas (com pedregulhos para minerar).
   Usa o mesmo RNG do setor, então o setor continua determinístico.
 - **Streaming** (`SectorStreamer`): mantém 3×3 setores carregados em volta do
   jogador, gera os do anel seguinte em segundo plano e descarrega os que

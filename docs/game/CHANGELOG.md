@@ -3,6 +3,96 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.4.0] - 2026-12-08
+
+Chão diferente em cada bairro, coleta na natureza com machado e picareta, e
+uma base própria construída onde você quiser.
+
+### Adicionado
+
+- **Chão variado por área:** 53 pisos novos. Entre eles:
+  - concreto liso e manchado, e calçada escovada com juntas a cada 2 a 4 placas;
+  - bloquete cinza e vermelho, tijolo trançado e paralelepípedo de granito;
+  - mosaico de pedra em ondas e em xadrez, lajotas claras e escuras, sextavado e terracota;
+  - gramado aparado, barro vermelho e laje de pedra.
+
+  Cada bairro tem a sua paleta para calçada, praça, quintal, acostamento e
+  gramado: centro, área urbana, subúrbio, distrito industrial, hospital, base
+  militar, zona segura, cidade pequena e campo. A paleta é sorteada por setor e
+  por lote, então bairros vizinhos não ficam iguais. O concreto e a calçada
+  não desenham mais uma junta escura em cada tile, e não aparecem riscos
+  entre os tiles com zoom.
+- **Coleta na natureza:**
+  - **Árvores:** derrube com qualquer machado (machado, machado de bombeiro,
+    machadinha ou machado de pedra). Rende de 1 a 4 toras, conforme a árvore,
+    mais galhos, e deixa um toco que pode ser cortado em lenha.
+  - **Pedras:** quebre uma pedra com picareta (3 a 5 pedras) ou cate com a mão
+    (1 a 2). Os pedregulhos grandes, de 2×2, só saem com picareta e rendem
+    várias vezes antes de acabar.
+  - **Galhos:** quebre galhos de árvores e arbustos com a mão, uma vez por
+    dia em cada um.
+  - Cada trabalho leva tempo de jogo, e o relógio corre mais rápido enquanto
+    ele dura. Também cansa, faz barulho, gasta a ferramenta e dá experiência.
+    Ferramentas de pedra e a machadinha são mais lentas.
+  - **Itens e receitas novos:** picareta de sucata, e picareta de pedra feita à
+    mão com galho, pedras e barbante. O machado de bombeiro também serve de
+    picareta. Com machado dá para lavrar uma tora em 2 tábuas.
+  - **Onde achar:** pedregulhos e pedras nas matas e no campo, e pedreiras
+    abandonadas no campo e na mata, com um caixote de ferramentas.
+- **Base própria em qualquer lugar:**
+  - **Peças novas:**
+    - parede de toras (3 toras, machado) e parede de pedra (8 pedras, martelo);
+    - janela (tábuas, pregos e lona) e porta reforçada (tábuas, chapas de metal e parafusos);
+    - piso de pedra (3 pedras, em 3 variações);
+    - telhado de tábuas e telhado de zinco.
+  - Portas e janelas pegam o material da parede ao lado: uma porta numa
+    parede de pedra fica com batente de pedra.
+  - **Telhado:** cada peça cobre um quadrado. Ela precisa encostar numa
+    parede, porta, janela ou cerca, ou num telhado seu que esteja a até 3
+    quadrados de uma parede.
+  - **Debaixo do seu telhado é dentro de casa:**
+    - não molha, e a temperatura fica mais amena (entre o ar de fora e uns
+      16 °C, ou 19 °C com luz);
+    - à noite a ansiedade não sobe como lá fora, e cai quando não há zumbis
+      por perto;
+    - o telhado some quando você entra, e aparece "Você entrou: Sua base";
+    - telhados vizinhos viram uma base só;
+    - zumbis não nascem dentro dela, e alarmes e eventos de prédio não a escolhem.
+  - **Desmontar:** as paredes, portas, janelas e telhados que você construiu
+    saem pelo menu (E), com martelo ou pé de cabra, e devolvem metade do
+    material.
+- **Testes:** 37 testes automáticos novos (agora são 124) e 9 verificações
+  novas no teste de fumaça (agora são 44).
+
+### Alterado
+
+- **Saves da 0.3.0 abrem na 0.4.0.** Isso foi testado: um save criado pela
+  0.3.0 abriu na 0.4.0 com o mundo, a posição, as paredes e os baús
+  construídos, os itens no chão e o inventário. Depois disso, um telhado novo
+  foi posto ao lado da parede antiga, o jogo salvou e recarregou com ele. Os
+  pisos novos e os pedregulhos só aparecem nas áreas ainda não visitadas.
+- A janela de construção não mostra mais "Resistência: 0" para pisos e
+  telhados.
+
+### Corrigido
+
+- **Trabalhos demorados agora passam o tempo de jogo certo.** Fabricar,
+  construir, pescar, ler e coletar deveriam acelerar o relógio enquanto
+  duram, mas a aceleração nunca era aplicada. Por isso, um trabalho de 50
+  minutos avançava só 5 minutos no relógio.
+
+### Conhecido
+
+- Zumbis não quebram paredes, nem as suas; quebram só portas, janelas e
+  cercas.
+- A janela construída usa lona porque não há item de vidro.
+- O mapa (M) não tem um marcador para a sua base.
+- Um objeto encostado na parede pode ser usado do lado de fora, porque o
+  alcance de interação não considera paredes.
+- Paredes de tábuas e de toras pegam fogo; as de pedra, não.
+- Paredes que você construiu antes da 0.4.0 continuam de pé, mas não podem
+  ser desmontadas.
+
 ## [0.3.0] - 2026-12-08
 
 Terrenos preenchidos, armas novas, bases militares e duas zonas seguras.

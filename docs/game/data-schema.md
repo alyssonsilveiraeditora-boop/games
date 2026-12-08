@@ -198,7 +198,8 @@ army_electronics, military_armory, military_ammo, military_crate,
 military_medical, zombie_soldier, safezone_armory, safezone_ammo,
 safezone_medical, safezone_food, safezone_gear, safezone_tools,
 safezone_materials, weapon_cache, camp_supplies, market_stall, newsstand,
-construction_site, body_bag, supply_drop`.
+construction_site, body_bag, supply_drop`, and for v0.4 (abandoned
+quarries): `quarry_tools`.
 Coherence rules: hospitals → medical, police → weapons/ammo/vests,
 supermarket → food/drinks/hygiene, workshops → tools/parts, farms →
 seeds/tools, military → rifles/ammo/rations, safe zones → the best of
@@ -284,3 +285,35 @@ tapes (timestamps, static `[estática]`/`[static]`).
 Owned by the gameplay code team (see `src/` and docs/game/architecture.md).
 v0.3 adds `balance.zombie.military_soldier_chance` (0.75): share of the
 zombies spawned on a military base that wear the soldier outfit.
+
+v0.4 adds:
+
+- `balance.gather`: gathering from nature (`src/systems/gathering.gd`).
+  `chop_minutes`, `mine_minutes`, `branch_minutes`, `stone_minutes` and
+  `stump_minutes` are game minutes before tool and skill speed;
+  `tree_logs` maps each tree prop to a `[min, max]` log roll;
+  `tree_branches`, `hand_branches`, `rock_stones`, `rock_hand_stones`,
+  `boulder_stones` and `stump_firewood` are `[min, max]` rolls;
+  `boulder_charges` is how many times a boulder can be mined;
+  `hand_branch_cooldown_h` is the wait before a tree or bush gives branches
+  again; `tool_wear_hits` is the durability one job costs (in melee hits);
+  `skill_speed` is the time saved per skill level (clamped to 0.4–1);
+  `stamina_*`, `noise_*` and `xp_*` set effort, noise radius and XP;
+  `tool_slow` multiplies job time for weaker tools (missing = 1.0).
+- `balance.build`: `roof_span` (a roof must be within this many roofed tiles
+  of a wall), `dismantle_refund` (share of inputs given back) and
+  `dismantle_seconds` (real seconds to take a piece down).
+- `buildables.json` entries take a `kind`:
+  - `edge`: an `edge_kind` (`wall`, `door`, `window`, `fence`, `gate`) and a
+    wall `material`. Player-built walls use materials ending in `_built`
+    (`plank_built`, `log_built`, `stone_built`, `fence_wood_built`); the
+    renderer draws them with the art of the name without the suffix, and the
+    suffix is what marks them as dismantlable. Doors and windows take the
+    material of a built wall beside them.
+  - `floor`: a `floor` tile name; with `"variants": n` and a name ending in
+    `_0`, one of `name_0 .. name_(n-1)` is picked per tile.
+  - `roof`: a `roof` frame name from `roofs.json`.
+  - `object`: a `prop` from `props.json`.
+
+  `tools/asset-pipeline/validate_data.py` checks the kind, the inputs, tools
+  and skills, and that every buildable has art in the environment atlases.

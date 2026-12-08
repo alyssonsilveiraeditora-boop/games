@@ -72,6 +72,34 @@ cidade inicial já vem marcada.
 | Cancelar | Botão direito |
 | Girar | R |
 
+## Coleta na natureza
+
+Pare perto de uma árvore, pedra, pedregulho, toco ou arbusto e aperte **E**.
+O menu mostra o que dá para fazer com o que você carrega:
+
+| Alvo | Opção | Precisa de |
+|---|---|---|
+| Árvore | Derrubar (toras e galhos) | Um machado: machado, machado de bombeiro, machadinha ou machado de pedra |
+| Árvore ou arbusto | Quebrar galhos | Nada (uma vez por dia em cada um) |
+| Toco | Cortar em lenha | Um machado |
+| Pedra | Quebrar com a picareta, ou catar pedras | Picareta para quebrar; nada para catar |
+| Pedregulho | Quebrar com a picareta | Picareta: picareta, picareta de pedra ou machado de bombeiro |
+
+O trabalho corre sozinho e acelera o relógio enquanto dura. Para interromper,
+ande.
+
+## Base própria
+
+- Escolha uma peça na janela de **Construção (C)**, clique em
+  **Posicionar** e clique no lugar. Paredes, portas e janelas ficam no lado
+  do quadrado mais perto do cursor.
+- Um **telhado** cobre um quadrado. Ele precisa encostar numa parede, porta,
+  janela ou cerca, ou num telhado seu a até 3 quadrados de uma parede. Se não
+  der, a mensagem diz isso.
+- **Desmontar:** com martelo ou pé de cabra, aperte **E** numa parede,
+  porta, janela ou telhado que você construiu e escolha **Desmontar**. Metade
+  do material volta para o chão.
+
 ## Dentro de um veículo
 
 | Ação | Tecla |

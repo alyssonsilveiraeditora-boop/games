@@ -32,20 +32,25 @@ teste falhar ou uma suíte não compilar.
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Em 0.3.0: 14 suítes e 87 testes. Cobrem inventário, itens e validade,
+Em 0.4.0: 18 suítes e 124 testes. Cobrem inventário, itens e validade,
 habilidades, ferimentos, necessidades, calendário, loot (incluindo loot
 diferente em prédios repetidos), posição das memórias, save e descarga de
 setores, geração de setores (ruas, bairros, litoral, carros), a navegação
 montada aos poucos, o preenchimento dos terrenos (sem áreas vazias grandes
-nas cidades), bases militares, zonas seguras e as armas novas (tiro
-automático, onde achar, receitas).
+nas cidades), bases militares, zonas seguras, as armas novas (tiro
+automático, onde achar, receitas), os pisos por bairro, a coleta na natureza
+(árvores, tocos, pedras, pedregulhos, galhos, desgaste e lentidão das
+ferramentas) e a base própria (apoio do telhado, união de bases, interior,
+desmontar, portas e janelas no material da parede, save).
 
 ### 3. Teste de integração (smoke)
 
-Sobe o jogo de verdade, sem janela. Depois roda 35 verificações: movimento,
+Sobe o jogo de verdade, sem janela. Depois roda 44 verificações: movimento,
 relógio, inventário, saque de contêiner, comer, combate, fogo, pesca, viagem
-por vários setores (geração, descarga e item que persiste), salvar e
-carregar. Ao final apaga o save que criou.
+por vários setores (geração, descarga e item que persiste), derrubar uma
+árvore (e o relógio acelerado durante o trabalho), construir parede de toras e
+telhado, ficar dentro da base, salvar e carregar. Ao final apaga o save que
+criou.
 
 ```bash
 godot --headless --path . -s res://tests/integration/smoke_run.gd
@@ -62,7 +67,12 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3
 
 Outras opções do script: `--goto=hospital` (entra no prédio mais próximo
 desse tipo), `--at=x,y` (vai até o tile), `--zoom=0..4` e `--explore=N`
-(revela N setores em volta da cidade no mapa).
+(revela N setores em volta da cidade no mapa), `--give=item,item` (o
+primeiro vai para a mão), `--gather=tree|rock|boulder|stump|bush` (faz o
+trabalho no mais próximo e captura menu, trabalho e resultado) e
+`--base=log|stone` (constrói uma cabana com as peças da base própria e
+captura de fora, de dentro e a janela de construção). `--hour` conta horas
+depois do início, às 7h: `--hour=5` dá meio-dia.
 
 ## Export para Windows
 
@@ -80,7 +90,7 @@ Use `debug` no lugar de `release` para um build com console. A pasta `build/`
 não vai para o git.
 
 O preset fica em `export_presets.cfg` ("Windows Desktop", x86_64, ícone
-`assets/sprites/ui/icon.ico`, versão 0.3.0.0). O campo de empresa está vazio:
+`assets/sprites/ui/icon.ico`, versão 0.4.0.0). O campo de empresa está vazio:
 preencha antes de publicar.
 
 ### Verificar o pacote sem Windows
@@ -98,8 +108,8 @@ feito. Veja [roadmap-limitations.md](roadmap-limitations.md).
 ## Antes de publicar uma versão
 
 1. Rode os três conjuntos de testes. Todos devem passar.
-2. Mude a versão em `project.godot` (`config/version`) e em
-   `export_presets.cfg` (`file_version` e `product_version`).
+2. Mude a versão em `project.godot` (`config/version`), em `project.yaml`
+   e em `export_presets.cfg` (`file_version` e `product_version`).
 3. Atualize o [CHANGELOG.md](CHANGELOG.md).
 4. Exporte e **rode o `.exe` em um Windows real**: menu, novo jogo, salvar,
    carregar, morte e a troca de resolução e de tela cheia.

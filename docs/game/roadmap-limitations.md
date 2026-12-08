@@ -1,4 +1,4 @@
-# Limitações conhecidas e próximos passos (v0.3.0)
+# Limitações conhecidas e próximos passos (v0.4.0)
 
 Lista honesta do que **não** está pronto, do que foi feito de forma
 simplificada e do que não pôde ser testado.
@@ -43,6 +43,10 @@ simplificada e do que não pôde ser testado.
   - Os prédios novos reaproveitam os móveis e sprites existentes: não há arte
     nova para eles. A loja de armas, os prédios militares e os abrigos usam
     as mesmas paredes e móveis dos outros prédios.
+  - **Saves da 0.3.0:** abrem na 0.4.0 (testado com um save real da 0.3.0).
+    Os pisos novos e os pedregulhos só aparecem nas áreas ainda não
+    visitadas, e paredes construídas antes da 0.4.0 não podem ser
+    desmontadas.
   - **Saves da 0.2.0:** abrem na 0.3.0, mas o que você já explorou fica como
     estava. As novidades (terrenos preenchidos, bases, lojas de armas)
     aparecem só nas áreas ainda não visitadas. Se você já passou pelo local da
@@ -56,6 +60,21 @@ simplificada e do que não pôde ser testado.
   - Atravessar setores muito rápido de carro ainda dá travadas curtas (pior
     quadro de cerca de 48 ms num servidor sem placa de vídeo). Não foi medido
     em PC real.
+- **Base própria:**
+  - Zumbis não quebram paredes, nem as suas. Eles atacam só portas, janelas
+    e cercas, então uma base sem porta nem janela fica fechada para eles.
+  - A janela construída usa lona, porque não há item de vidro.
+  - O telhado é sempre plano (um quadrado por peça), e só há dois tipos:
+    tábuas e zinco.
+  - O mapa (M) não marca a sua base.
+  - Um objeto encostado numa parede pode ser usado do lado de fora, porque o
+    alcance de interação não considera paredes. Isso vale para casas da
+    cidade também.
+  - Paredes, portas e janelas construídas antes da 0.4.0 continuam de pé,
+    mas não aparecem como "construídas por você" e não podem ser
+    desmontadas.
+- **Coleta:** árvores derrubadas e pedras quebradas não voltam. Pedregulhos e
+  a pedreira aparecem só em áreas geradas a partir da 0.4.0.
 - **Inventário:** as transferências entre contêineres são instantâneas. Comer,
   ler, tratar ferimentos e construir levam tempo.
 - **Arte e som:**
@@ -88,3 +107,5 @@ simplificada e do que não pôde ser testado.
 7. Gravar setores frios em disco aos poucos, para saves de partidas muito
    longas.
 8. Sobreviventes (NPCs) nas zonas seguras, com troca de itens.
+9. Base própria: vidro para janelas, mais tipos de telhado, marcador no
+   mapa, e zumbis que forçam paredes fracas.

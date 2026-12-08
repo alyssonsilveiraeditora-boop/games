@@ -4,7 +4,7 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.3.0** (versão jogável de desenvolvimento, não é release
+Versão atual: **0.4.0** (versão jogável de desenvolvimento, não é release
 comercial).
 
 ## Como rodar
@@ -28,6 +28,9 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   por setores conforme você anda: centros, subúrbios, distritos industriais,
   hospitais, fazendas, matas, lagos e, na borda, o litoral. O mapa (tecla M)
   acompanha você enquanto anda.
+- **Chão de cada bairro:** centro, subúrbio, distrito industrial, hospital,
+  base militar, zona segura e campo têm calçadas, praças, quintais e
+  gramados próprios (53 pisos novos na 0.4.0), sorteados por setor e lote.
 - **Terrenos preenchidos:** em volta dos prédios há lojas e casas extras,
   estacionamentos, praças, obras, feiras, acampamentos, barreiras militares,
   ruínas, ferros-velhos e esconderijos de armas. No campo aparecem
@@ -69,11 +72,21 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Saúde:** dano por parte do corpo. Os ferimentos são arranhão, laceração,
   mordida, corte de vidro, queimadura e fratura. Há infecção, curativos,
   desinfetante, tala e remédios.
-- **Atividades:** construção, crafting (73 receitas), agricultura, pesca,
-  cozinha, gerador, coleta de chuva e armadilhas.
+- **Coleta na natureza:** derrubar árvores com machado (toras, galhos e
+  toco para lenha), quebrar pedras e pedregulhos com picareta ou catar
+  pedras com a mão, e quebrar galhos de árvores e arbustos. No campo e na
+  mata há pedreiras abandonadas com ferramentas.
+- **Base própria:** em qualquer lugar, com paredes de tábuas, toras ou
+  pedra, portas, porta reforçada, janelas, piso de tábuas ou de pedra e
+  telhado de tábuas ou de zinco. Debaixo do seu telhado é dentro de casa
+  (seco, temperatura amena, menos ansiedade), e nenhum zumbi nasce lá
+  dentro. O que você construiu pode ser desmontado e devolve metade do
+  material.
+- **Atividades:** construção (23 peças), crafting (76 receitas),
+  agricultura, pesca, cozinha, gerador, coleta de chuva e armadilhas.
 - **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
-- **Fogo:** espalha por paredes de madeira, é apagado por chuva e água, e
-  deixa cinzas.
+- **Fogo:** espalha por paredes de madeira e de toras, é apagado por chuva
+  e água, e deixa cinzas.
 - **Personagem:** 10 profissões e 48 traços. As habilidades sobem com a
   prática e com livros.
 - **Ambiente e eventos:**
