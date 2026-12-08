@@ -613,15 +613,16 @@ func map_class(floor_pal: int, bid: int, edges: int) -> int:
 		return MapClass.WATER
 	if n.begins_with("asphalt") or n.begins_with("parking"):
 		return MapClass.ROAD
-	if n.begins_with("sidewalk"):
+	if n.begins_with("sidewalk") or n.begins_with("pavers") or n.begins_with("basket") or n.begins_with("cobble") \
+			or n.begins_with("mosaic") or n.begins_with("slab") or n.begins_with("hex") or n.begins_with("terracotta"):
 		return MapClass.SIDEWALK
 	if n.begins_with("forest"):
 		return MapClass.FOREST
 	if n.begins_with("soil"):
 		return MapClass.FIELD
-	if n.begins_with("dirt") or n.begins_with("mud") or n.begins_with("gravel"):
+	if n.begins_with("dirt") or n.begins_with("mud") or n.begins_with("gravel") or n.begins_with("clay"):
 		return MapClass.DIRT
-	if n.begins_with("concrete") or n.begins_with("tile") or n.begins_with("linoleum"):
+	if n.begins_with("concrete") or n.begins_with("tile") or n.begins_with("linoleum") or n.begins_with("floor"):
 		return MapClass.PAVED
 	if n.begins_with("sand"):
 		return MapClass.SAND

@@ -19,7 +19,7 @@ extends Node
 const NEIGHBOURS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 ## Floor-name prefixes that burn, with their spread weight.
 const FLOOR_FUEL := {"wood_floor": 1.0, "floor_plank": 1.0, "carpet": 1.0, "linoleum": 0.5,
-	"grass_dry": 0.8, "grass": 0.35, "forest_floor": 0.7}
+	"grass_dry": 0.8, "grass": 0.35, "lawn": 0.3, "forest_floor": 0.7}
 ## Object types that never burn.
 const FIREPROOF := ["fridge", "stove", "toilet", "bathtub", "sink", "washing_machine", "street_lamp",
 	"gas_pump", "generator", "generator_placed", "metal_locker", "dumpster", "campfire", "campfire_lit",
@@ -74,7 +74,7 @@ func flammability(x: int, y: int) -> float:
 		if fname.begins_with(k):
 			f = float(FLOOR_FUEL[k])
 			break
-	if fname.begins_with("grass") and not fname.begins_with("grass_dry") and game.weather.rain > 0.05:
+	if (fname.begins_with("grass") or fname.begins_with("lawn")) and not fname.begins_with("grass_dry") and game.weather.rain > 0.05:
 		f = 0.0
 	for oid: int in w.obj_at.get(w.idx(x, y), []):
 		var o: Dictionary = w.objects.get(oid, {})

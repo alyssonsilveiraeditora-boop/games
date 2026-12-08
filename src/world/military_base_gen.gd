@@ -54,7 +54,7 @@ func build() -> void:
 	gen._add_building("armory", Rect2i(r.end.x - 3 - aw, r.end.y - 3 - ah, aw, ah), "n")
 	# Parade ground with the flag and a row of parked army vehicles.
 	var yard := Rect2i(ox + 13, oy + bh + 6, r.size.x - 26, r.size.y - bh - ch - 12)
-	gen._paved(yard, "concrete", 2, WorldData.Zone.CIVIC)
+	gen._paved_role(yard, "yard", WorldData.Zone.CIVIC)
 	filler._prop("flag_pole", yard.position.x + yard.size.x / 2, yard.position.y + 1, 0, "")
 	for i in rng.randi_range(2, 4):
 		var v := gen.add_vehicle(MILITARY_VEHICLES[rng.randi() % 2],

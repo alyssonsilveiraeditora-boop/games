@@ -22,6 +22,8 @@ var bgen: BuildingGen
 ## Building ids by type, for spawns and narrative placement.
 var buildings_by_type: Dictionary = {}
 var _next_vehicle := 1
+## Ground option per role for the area being generated (see [GroundStyle]).
+var ground_style: Dictionary = {}
 
 
 ## Generates and returns a complete world.
@@ -30,6 +32,7 @@ func generate(layout_seed: int) -> MapCanvas:
 	world = MapCanvas.new()
 	world.setup(SIZE, SIZE)
 	bgen = BuildingGen.new(world, rng)
+	ground_style = GroundStyle.for_area("town", layout_seed)
 	_base_terrain()
 	_roads()
 	_residential()
@@ -47,6 +50,25 @@ func generate(layout_seed: int) -> MapCanvas:
 
 func _v(base: String, count: int) -> String:
 	return "%s_%d" % [base, rng.randi() % count]
+
+
+## Floor for tile (x, y) of [param role] in the current area's ground style.
+func _gs(role: String, x: int, y: int) -> String:
+	var opt: Array = ground_style.get(role, GroundStyle.choose("rural", role, 0))
+	return GroundStyle.tile(opt, x, y, rng)
+
+
+## Paves [param r] with one ground option ([GroundStyle] [family, variants, joints]).
+func _paved_opt(r: Rect2i, opt: Array, zone: int) -> void:
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			world.set_floor(x, y, GroundStyle.tile(opt, x, y, rng))
+	world.fill_zone(r, zone)
+
+
+## Paves [param r] with the current area's style for [param role].
+func _paved_role(r: Rect2i, role: String, zone: int) -> void:
+	_paved_opt(r, ground_style.get(role, GroundStyle.choose("rural", role, 0)), zone)
 
 
 func _add_building(btype: String, r: Rect2i, side: String) -> int:
@@ -84,7 +106,7 @@ func _road_h(y0: int, x0: int, x1: int, sidewalks: bool = true) -> void:
 				world.zone[world.idx(x, y0 + dy)] = WorldData.Zone.ROAD
 		if sidewalks:
 			for dy in [-2, -1, 4, 5]:
-				world.set_floor(x, y0 + dy, _v("sidewalk", 2))
+				world.set_floor(x, y0 + dy, _gs("walk", x, y0 + dy))
 				if world.in_bounds(x, y0 + dy):
 					world.zone[world.idx(x, y0 + dy)] = WorldData.Zone.ROAD
 
@@ -104,7 +126,7 @@ func _road_v(x0: int, y0: int, y1: int, sidewalks: bool = true) -> void:
 			for dx in [-2, -1, 4, 5]:
 				if world.zone[world.idx(clampi(x0 + dx, 0, world.w - 1), clampi(y, 0, world.h - 1))] == WorldData.Zone.ROAD and world.floor_name_at(clampi(x0 + dx, 0, world.w - 1), clampi(y, 0, world.h - 1)).begins_with("asphalt"):
 					continue
-				world.set_floor(x0 + dx, y, _v("sidewalk", 2))
+				world.set_floor(x0 + dx, y, _gs("walk", x0 + dx, y))
 				if world.in_bounds(x0 + dx, y):
 					world.zone[world.idx(x0 + dx, y)] = WorldData.Zone.ROAD
 
@@ -137,6 +159,10 @@ func _roads() -> void:
 
 ## A fenced lot with a house; [param side] is the street side.
 func _lot_house(lot: Rect2i, side: String) -> void:
+	# Front and back yards: the area's lawn (its worn variant is the rare one).
+	for y in range(lot.position.y, lot.end.y):
+		for x in range(lot.position.x, lot.end.x):
+			world.set_floor(x, y, _gs("lawn", x, y))
 	world.fill_zone(lot, WorldData.Zone.RESIDENTIAL)
 	var hw := rng.randi_range(9, mini(13, lot.size.x - 4))
 	var hh := rng.randi_range(8, mini(11, lot.size.y - 7))
@@ -148,10 +174,10 @@ func _lot_house(lot: Rect2i, side: String) -> void:
 	var path_x := hx + hw / 2
 	if side == "s":
 		for y in range(house.end.y, lot.end.y):
-			world.set_floor(path_x, y, _v("concrete", 2))
+			world.set_floor(path_x, y, _gs("plaza", path_x, y))
 	else:
 		for y in range(lot.position.y, house.position.y):
-			world.set_floor(path_x, y, _v("concrete", 2))
+			world.set_floor(path_x, y, _gs("plaza", path_x, y))
 	# Picket fence along the street side with a gate on the path.
 	var fy := lot.end.y if side == "s" else lot.position.y
 	for x in range(lot.position.x, lot.end.x):
@@ -229,14 +255,14 @@ func _parking(r: Rect2i, zone: int) -> void:
 
 
 func _industrial() -> void:
-	_paved(Rect2i(106, 0, 42, 56), "concrete", 2, WorldData.Zone.INDUSTRIAL)
+	_paved_role(Rect2i(106, 0, 42, 56), "yard", WorldData.Zone.INDUSTRIAL)
 	_add_building("warehouse", Rect2i(110, 5, 30, 17), "s")
 	_add_building("mechanic", Rect2i(110, 36, 20, 14), "s")
 	_parking(Rect2i(132, 38, 13, 14), WorldData.Zone.INDUSTRIAL)
 	for i in 6:
 		bgen.place_prop("oil_barrel" if i % 2 == 0 else "pallet", 141 + (i % 3), 24 + i / 3, 0, "warehouse_crate" if i % 2 == 1 else "")
 	bgen.place_prop("dumpster", 112, 26, 0, "dumpster")
-	_paved(Rect2i(156, 0, 36, 56), "concrete", 2, WorldData.Zone.INDUSTRIAL)
+	_paved_role(Rect2i(156, 0, 36, 56), "yard", WorldData.Zone.INDUSTRIAL)
 	_add_building("warehouse", Rect2i(162, 5, 24, 16), "s")
 	# Gas station: shop + pump island.
 	_paved(Rect2i(160, 30, 30, 26), "asphalt", 3, WorldData.Zone.COMMERCIAL)
@@ -248,11 +274,14 @@ func _industrial() -> void:
 
 
 func _civic() -> void:
-	_paved(Rect2i(50, 64, 48, 56), "concrete", 2, WorldData.Zone.CIVIC)
-	for y in range(64, 120):
-		for x in range(50, 98):
-			if rng.randf() < 0.5:
-				world.set_floor(x, y, _v("grass", 4))
+	_paved_role(Rect2i(50, 64, 48, 56), "plaza", WorldData.Zone.CIVIC)
+	# Lawn islands (5 x 5 beds) instead of salt-and-pepper grass on the paving.
+	for by in range(64, 120, 7):
+		for bx in range(50, 98, 7):
+			if rng.randf() < 0.45:
+				for y in range(by + 1, mini(by + 6, 120)):
+					for x in range(bx + 1, mini(bx + 6, 98)):
+						world.set_floor(x, y, _gs("lawn", x, y))
 	_add_building("police", Rect2i(54, 68, 24, 15), "s")
 	_parking(Rect2i(54, 86, 24, 6), WorldData.Zone.CIVIC)
 	_add_building("clinic", Rect2i(56, 96, 26, 17), "s")
@@ -261,7 +290,7 @@ func _civic() -> void:
 
 
 func _commercial() -> void:
-	_paved(Rect2i(106, 64, 42, 56), "sidewalk", 2, WorldData.Zone.COMMERCIAL)
+	_paved_role(Rect2i(106, 64, 42, 56), "plaza", WorldData.Zone.COMMERCIAL)
 	_add_building("supermarket", Rect2i(108, 66, 28, 19), "s")
 	_parking(Rect2i(108, 88, 28, 8), WorldData.Zone.COMMERCIAL)
 	_add_building("pharmacy", Rect2i(110, 104, 12, 10), "s")
@@ -273,9 +302,9 @@ func _commercial() -> void:
 
 
 func _school_apartments() -> void:
-	_paved(Rect2i(156, 64, 36, 56), "grass", 4, WorldData.Zone.CIVIC)
+	_paved_role(Rect2i(156, 64, 36, 56), "lawn", WorldData.Zone.CIVIC)
 	_add_building("school", Rect2i(160, 67, 28, 20), "s")
-	_paved(Rect2i(160, 88, 28, 5), "concrete", 2, WorldData.Zone.CIVIC)
+	_paved_role(Rect2i(160, 88, 28, 5), "plaza", WorldData.Zone.CIVIC)
 	_add_building("apartments", Rect2i(162, 98, 24, 15), "s")
 	world.fill_zone(Rect2i(160, 96, 30, 20), WorldData.Zone.RESIDENTIAL)
 	for i in 8:

@@ -279,37 +279,314 @@ def asphalt_crack(t):
     return col
 
 
-def concrete(t, base=(124, 121, 114), joints=True, var_crack=True):
+def joint_lines(t, col, joint, dark=0.8):
+    """Saw-cut joints on the tile's north (y=0) and/or west (x=0) edge.
+
+    Paved families are drawn without per-tile joints; the generator places
+    the `_jn/_jw/_jnw` tiles on a slab grid (every 2-4 tiles) so joints mark
+    big slabs instead of a 1 m dashed grid."""
+    if not joint:
+        return col
+    m = np.zeros(t.N, bool)
+    lip = np.zeros(t.N, bool)
+    if "n" in joint:
+        m |= t.y < PX
+        lip |= (t.y >= PX) & (t.y < 2 * PX)
+    if "w" in joint:
+        m |= t.x < PX
+        lip |= (t.x >= PX) & (t.x < 2 * PX)
+    col = np.where((lip & ~m)[:, None], col * 1.05, col)
+    return np.where(m[:, None], col * dark, col)
+
+
+def concrete(t, base=(121, 118, 111), joint="", crack=False, stains=0):
+    """Poured concrete: soft mottling, aggregate specks, no tile grid."""
     rng = np.random.default_rng(t.seed * 10 + t.var)
     b = C(*base)
-    col = mix(b * 0.86, b * 1.06, smooth(t.n(3, 4, 1), 0.2, 0.8))
-    col = mix(col, b * 0.8, 0.5 * smooth(t.n(6, 2, 2), 0.62, 0.82))
-    col *= (0.95 + 0.1 * t.h(1))[:, None]
-    col = np.where((t.h(2) > 0.97)[:, None], col * 0.82, col)
-    if joints:
-        j = (t.x < PX) | (t.y < PX)
-        col = np.where(j[:, None], b * 0.6, col)
-    if t.var == 1 and var_crack:
-        segs = t.crack(rng, (0.3, 0.6), -0.4, 0.7, 1)
-        col = np.where(t.lines(segs)[:, None], b * 0.45, col)
+    # flat base: any low-frequency mottling repeats every tile and the
+    # palette quantiser turns it into camouflage blotches
+    col = t.fill(b)
+    agg = t.h(2)
+    col = np.where((agg > 0.97)[:, None], col * 0.9, col)
+    col = np.where((agg < 0.02)[:, None], col * 1.07, col)
+    for i in range(stains):
+        w = t.blobs(rng, 1, 0.08, 0.14, s=i * 7)
+        col = mix(col, col * 0.88, w * 0.6)
+    if crack:
+        segs = t.crack(rng, (0.3, 0.6), -0.4, 0.5, 1)
+        col = np.where(t.lines(segs)[:, None], col * 0.7, col)
+    return joint_lines(t, col, joint, 0.82)
+
+
+def sidewalk(t, joint=""):
+    """Light brushed concrete sidewalk; slab joints come from the joint tiles."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    col = concrete(t, (136, 132, 124), stains=1 if t.var == 1 else 0)
+    gum = (t.h(11) > 0.997) & t.interior(0.08)
+    col = np.where(gum[:, None], C(88, 86, 82), col)
+    if t.var == 2:   # the rare cracked slab
+        segs = t.crack(rng, (0.55, 0.25), 1.9, 0.4, 0)
+        col = np.where(t.lines(segs)[:, None], col * 0.8, col)
+    return joint_lines(t, col, joint, 0.8)
+
+
+def concrete_stained(t, joint=""):
+    """Industrial yard concrete: darker, oil stains and faint tyre tracks."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    col = concrete(t, (112, 110, 104), stains=1 if t.var == 1 else 0)
+    if t.var == 2:   # the rare oil stain
+        w = t.blobs(rng, 1, 0.12, 0.2)
+        col = mix(col, col * 0.66 + C(2, 2, 4), w * 0.8)
+    return joint_lines(t, col, joint, 0.78)
+
+
+def _stone_tone(t, cid, shared, pal, s=0):
+    """Palette colour for a stone/brick id; `shared` stones (those crossing
+    the tile edge) use the family seed only so every variant agrees."""
+    a = ihash(*cid, seed=t.seed + 40 + s)
+    b = ihash(*cid, seed=t.seed + 40 + s + 131 * (t.var + 1))
+    tone = np.where(shared, a, b)
+    pal = np.asarray(pal, np.float64)
+    k = (tone * len(pal)).astype(int) % len(pal)
+    shade = 0.92 + 0.14 * np.where(shared, ihash(*cid, seed=t.seed + 77 + s), ihash(*cid, seed=t.seed + 78 + s + 31 * t.var))
+    return pal[k] * shade[:, None]
+
+
+def _bevel(col, fu, fv, gu, gv, lo=0.82, hi=1.08):
+    """Light on the brick's near-top edge, shade on its far edge, gap at 0."""
+    col = np.where(((fu < 2 * gu) | (fv < 2 * gv))[:, None], col * hi, col)
+    col = np.where(((fu > 1 - gu) | (fv > 1 - gv))[:, None], col * lo, col)
     return col
 
 
-def sidewalk(t):
+def pavers(t, pal, gap_col, nx=2, ny=4, along="x"):
+    """Rectangular interlocking pavers in running bond."""
     rng = np.random.default_rng(t.seed * 10 + t.var)
-    col = concrete(t, (134, 130, 122), joints=True, var_crack=False)
-    # scored middle line (along y) and dirt in the joints
-    sc = ((t.x - 0.5) % 1.0) < PX
-    col = np.where(sc[:, None], col * 0.8, col)
-    gum = (t.h(11) > 0.993) & t.interior(0.06)
-    col = np.where(gum[:, None], C(70, 68, 66), col)
-    if t.var == 1:
-        segs = t.crack(rng, (0.55, 0.2), 1.9, 0.6, 2)
-        col = np.where(t.lines(segs)[:, None], C(60, 58, 56), col)
-        wj = ((t.x < 2 * PX) | (t.y < 2 * PX)) & (t.y > 0.3) & (t.y < 0.55) & (t.h(12) > 0.4)
-        col = np.where(wj[:, None], C(66, 84, 40), col)
-    w = t.blobs(rng, 1, 0.08, 0.16)
-    col = mix(col, col * 0.84, w * 0.6)
+    u, v = (t.x, t.y) if along == "x" else (t.y, t.x)
+    row = np.floor(v * ny).astype(int)
+    off = (row % 2) * 0.5
+    uu = u * nx + off
+    cx = np.floor(uu).astype(int)
+    fu, fv = uu - cx, v * ny - row
+    cid = (np.mod(cx, nx), np.mod(row, ny))
+    shared = (off > 0) & (cid[0] == 0)
+    col = _stone_tone(t, cid, shared, pal)
+    col *= (0.95 + 0.08 * t.n(6, 2, 3))[:, None]
+    col *= (0.96 + 0.07 * t.h(1))[:, None]
+    gu, gv = 0.9 * PX * nx, 0.9 * PX * ny
+    col = _bevel(col, fu, fv, gu, gv)
+    gap = (fu < gu) | (fv < gv)
+    moss = smooth(t.n(5, 2, 6), 0.62, 0.8)
+    gc = mix(C(*gap_col), C(58, 70, 40), moss * (t.var == 1))
+    col = np.where(gap[:, None], gc * (0.9 + 0.2 * t.h(2))[:, None], col)
+    w = t.blobs(rng, 1, 0.08, 0.14)
+    col = mix(col, col * 0.84, w * 0.5)
+    return col
+
+
+def basket(t, pal, gap_col, nb=2):
+    """Basket-weave brick paving: 2x2 blocks of paired bricks, alternating."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    bx = np.floor(t.x * nb).astype(int)
+    by = np.floor(t.y * nb).astype(int)
+    a = t.x * nb - bx
+    b = t.y * nb - by
+    horiz = (bx + by) % 2 == 0
+    k = np.where(horiz, np.floor(b * 2), np.floor(a * 2)).astype(int)
+    fu = np.where(horiz, a, (a * 2) % 1.0)
+    fv = np.where(horiz, (b * 2) % 1.0, b)
+    cid = (np.mod(bx, nb), np.mod(by, nb), k)
+    col = _stone_tone(t, cid, np.zeros(t.N, bool), pal)
+    col *= (0.96 + 0.07 * t.h(1))[:, None]
+    gu = np.where(horiz, 0.9 * PX * nb, 1.8 * PX * nb)
+    gv = np.where(horiz, 1.8 * PX * nb, 0.9 * PX * nb)
+    col = _bevel(col, fu, fv, gu, gv)
+    gap = (fu < gu) | (fv < gv)
+    col = np.where(gap[:, None], C(*gap_col) * (0.9 + 0.2 * t.h(2))[:, None], col)
+    w = t.blobs(rng, 1, 0.08, 0.15)
+    return mix(col, col * 0.82, w * 0.45)
+
+
+def cobble(t, pal, gap_col, nx=5, ny=6):
+    """Granite setts (paralelepipedo): rows with staggered, rounded blocks."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    row = np.floor(t.y * ny).astype(int)
+    off = ihash(np.mod(row, ny), seed=t.seed + 9)
+    uu = t.x * nx + off
+    cx = np.floor(uu).astype(int)
+    fu, fv = uu - cx, t.y * ny - row
+    cid = (np.mod(cx, nx), np.mod(row, ny))
+    shared = cid[0] == 0
+    col = _stone_tone(t, cid, shared, pal)
+    grain = t.h(1)
+    col = np.where((grain > 0.9)[:, None], col * 1.12, col)
+    col = np.where((grain < 0.08)[:, None], col * 0.84, col)
+    # rounded tops: darker towards each block's rim
+    e = np.minimum(np.minimum(fu, 1 - fu) / nx, np.minimum(fv, 1 - fv) / ny)
+    col *= (0.8 + 0.22 * smooth(e, 0.0, 0.03))[:, None]
+    col = np.where(((fu < 0.25) & (fv < 0.35))[:, None], col * 1.06, col)
+    gap = (fu < 1.2 * PX * nx) | (fv < 1.2 * PX * ny)
+    gc = mix(C(*gap_col), C(52, 64, 36), smooth(t.n(5, 2, 6), 0.6, 0.78) * (t.var == 2))
+    col = np.where(gap[:, None], gc * (0.85 + 0.25 * t.h(2))[:, None], col)
+    w = t.blobs(rng, 1, 0.1, 0.16)
+    return mix(col, col * 0.8, w * 0.35)
+
+
+def _voronoi_lattice(t, nx, ny, stagger=0.5, jitter=0.0, aspect=1.0, s=0, var_inner=False):
+    """Periodic Voronoi over a (staggered) lattice: (id_x, id_y, best, second)."""
+    gx = np.floor(t.x * nx).astype(int)
+    gy = np.floor(t.y * ny).astype(int)
+    best = np.full(t.N, 9.0)
+    second = np.full(t.N, 9.0)
+    ix = np.zeros(t.N, np.int64)
+    iy = np.zeros(t.N, np.int64)
+    for dj in (-1, 0, 1):
+        for di in (-1, 0, 1, 2):
+            j = gy + dj
+            i = gx + di
+            wj = np.mod(j, ny)
+            wi = np.mod(i, nx)
+            vs = 0
+            if var_inner:   # points away from the tile edge move per variant
+                vs = np.where((wi > 0) & (wi < nx - 1) & (wj > 0) & (wj < ny - 1), 100 * (t.var + 1), 0)
+            jx = ihash(wi, wj, seed=t.seed + 1 + s) - 0.5
+            jy = ihash(wi, wj, seed=t.seed + 2 + s) - 0.5
+            if var_inner:
+                jx = np.where(vs > 0, ihash(wi, wj, seed=t.seed + 101 + s + 100 * t.var) - 0.5, jx)
+                jy = np.where(vs > 0, ihash(wi, wj, seed=t.seed + 102 + s + 100 * t.var) - 0.5, jy)
+            px_ = (i + 0.25 + stagger * (np.mod(j, 2)) + jitter * jx) / nx
+            py_ = (j + 0.5 + jitter * jy) / ny
+            ddx = (t.x - px_) * nx
+            ddy = (t.y - py_) * ny * aspect
+            d = np.sqrt(ddx * ddx + ddy * ddy)
+            sec = d < best
+            second = np.where(sec, best, np.minimum(second, d))
+            ix = np.where(sec, wi, ix)
+            iy = np.where(sec, wj, iy)
+            best = np.where(sec, d, best)
+    return ix, iy, best, second
+
+
+def hexpave(t, pal, gap_col, n=4):
+    """Hexagonal concrete pavers (sextavado)."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    ix, iy, best, second = _voronoi_lattice(t, n, n, 0.5, 0.0, 0.866)
+    edge = (ix == 0) | (ix == n - 1) | (iy == 0) | (iy == n - 1)
+    col = _stone_tone(t, (ix, iy), edge, pal)
+    col *= (0.96 + 0.08 * t.h(1))[:, None]
+    col *= (0.86 + 0.16 * smooth(second - best, 0.0, 0.35))[:, None]
+    gap = (second - best) < 0.1
+    col = np.where(gap[:, None], C(*gap_col) * (0.9 + 0.2 * t.h(2))[:, None], col)
+    w = t.blobs(rng, 1, 0.08, 0.15)
+    return mix(col, col * 0.84, w * 0.4)
+
+
+def mosaic(t, light, dark, pattern="wave", n=12):
+    """Portuguese-style stone mosaic: small irregular setts, two colours."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    ix, iy, best, second = _voronoi_lattice(t, n, n, 0.5, 0.7, 1.0)
+    cx = (ix + 0.5) / n
+    cy = (iy + 0.5) / n
+    if pattern == "wave":
+        band = np.mod(cy + 0.16 * np.sin(2 * np.pi * cx), 0.5) / 0.5
+        dk = band < 0.42
+    else:   # checker squares (diamonds on screen)
+        dk = (np.floor(cx * 2) + np.floor(cy * 2)) % 2 == 0
+    tone = 0.88 + 0.2 * ihash(ix, iy, seed=t.seed + 5)
+    col = np.where(dk[:, None], C(*dark), C(*light)) * tone[:, None]
+    col *= (0.88 + 0.14 * smooth(second - best, 0.0, 0.4))[:, None]
+    gap = (second - best) < 0.14
+    col = np.where(gap[:, None], mix(C(*light), C(*dark), 0.55) * 0.82, col)
+    col = mix(col, col * 0.78, 0.5 * smooth(t.n(4, 3, 3), 0.6, 0.85))
+    if t.var == 2:   # a sunken patch where setts went missing
+        w = t.blobs(rng, 1, 0.07, 0.11)
+        col = mix(col, C(98, 86, 68) * (0.85 + 0.3 * t.h(4))[:, None], smooth(w, 0.4, 0.6))
+    return col
+
+
+def slabs(t, pal, gap_col, n=2):
+    """Large granite slabs with speckled grain."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    ix = np.floor(t.x * n).astype(int)
+    iy = np.floor(t.y * n).astype(int)
+    col = _stone_tone(t, (np.mod(ix, n), np.mod(iy, n)), np.zeros(t.N, bool), pal)
+    g = t.h(1)
+    col = np.where((g > 0.86)[:, None], col * 1.14, col)
+    col = np.where((g < 0.12)[:, None], col * 0.82, col)
+    col = np.where((t.h(5) > 0.985)[:, None], C(150, 120, 112), col)
+    fu = t.x * n - ix
+    fv = t.y * n - iy
+    col = _bevel(col, fu, fv, PX * n, PX * n, 0.86, 1.06)
+    gap = (fu < PX * n) | (fv < PX * n)
+    col = np.where(gap[:, None], C(*gap_col), col)
+    if t.var == 2:
+        segs = t.crack(rng, (0.2, 0.3), 0.7, 0.35, 0, 0.05, 0.45)
+        col = np.where(t.lines(segs)[:, None], col * 0.7, col)
+    return col
+
+
+def terracotta(t, n=3):
+    """Square terracotta patio tiles with pale grout."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    pal = [(140, 84, 60), (134, 80, 58), (146, 90, 64), (130, 78, 58)]
+    ix = np.floor(t.x * n).astype(int)
+    iy = np.floor(t.y * n).astype(int)
+    col = _stone_tone(t, (np.mod(ix, n), np.mod(iy, n)), np.zeros(t.N, bool), pal)
+    col *= (0.93 + 0.1 * t.n(5, 2, 2))[:, None]
+    col = np.where((t.h(1) > 0.97)[:, None], col * 0.8, col)
+    fu = t.x * n - ix
+    fv = t.y * n - iy
+    col = _bevel(col, fu, fv, PX * n, PX * n, 0.86, 1.06)
+    gap = (fu < PX * n) | (fv < PX * n)
+    col = np.where(gap[:, None], C(146, 140, 128) * (0.92 + 0.1 * t.h(2))[:, None], col)
+    w = t.blobs(rng, 1, 0.08, 0.14)
+    return mix(col, col * 0.86, w * 0.4)
+
+
+def flagstone(t):
+    """Irregular flat stones set in mortar (player-built stone floor)."""
+    ix, iy, best, second = _voronoi_lattice(t, 4, 4, 0.5, 0.75, 1.0, s=3, var_inner=True)
+    edge = (ix == 0) | (ix == 3) | (iy == 0) | (iy == 3)
+    pal = [(118, 114, 104), (104, 98, 88), (126, 118, 100), (96, 94, 90), (112, 104, 86)]
+    col = _stone_tone(t, (ix, iy), edge, pal)
+    col *= (0.94 + 0.1 * t.n(6, 2, 2))[:, None]
+    g = t.h(1)
+    col = np.where((g > 0.92)[:, None], col * 1.1, col)
+    col *= (0.9 + 0.12 * smooth(second - best, 0.0, 0.3))[:, None]
+    gap = (second - best) < 0.1
+    return np.where(gap[:, None], C(138, 132, 118) * (0.9 + 0.15 * t.h(2))[:, None], col)
+
+
+def lawn(t):
+    """Kept lawn: even green, fine blades, no tile-sized pattern."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    dark, mid, light = C(50, 70, 36), C(62, 84, 42), C(96, 116, 60)
+    # only fine blade noise: tile-periodic mottling would show as a grid
+    col = mix(dark, mid, 0.45 + 0.2 * t.h(5))
+    tip = t.h(1) > 0.82
+    root = t.h(1, 0, -1) > 0.82
+    col = np.where(tip[:, None], mix(col, light, 0.6), col)
+    col = np.where(root[:, None] & ~tip[:, None], col * 0.8, col)
+    col *= (0.95 + 0.1 * t.h(3))[:, None]
+    if t.var == 2:   # a yellowed dry patch
+        w = t.blobs(rng, 1, 0.1, 0.16)
+        col = mix(col, C(110, 104, 62) * (0.9 + 0.15 * t.h(4))[:, None], w * 0.6)
+    return col
+
+
+def clay(t):
+    """Red earth (terra roxa): packed reddish soil with grit."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    base, dk, lt = C(118, 64, 42), C(86, 46, 32), C(146, 88, 60)
+    col = mix(dk, base, smooth(t.n(4, 3, 1), 0.2, 0.75))
+    col = mix(col, lt, 0.35 * smooth(t.n(7, 2, 2), 0.6, 0.85))
+    peb = t.h(1) > 0.94
+    col = np.where(peb[:, None], C(150, 130, 110) * (0.85 + 0.3 * t.h(2))[:, None], col)
+    col = np.where((t.h(1, -1, -1) > 0.94)[:, None] & ~peb[:, None], col * 0.72, col)
+    col *= (0.93 + 0.14 * t.h(3))[:, None]
+    if t.var == 1:   # dried rut
+        segs = t.crack(rng, (0.3, 0.45), 0.2, 0.5, 1)
+        col = np.where(t.lines(segs)[:, None], col * 0.6, col)
     return col
 
 
@@ -546,14 +823,18 @@ _f("asphalt_line_x", 19, lambda t: asphalt_line(t, "x"), 5)
 _f("asphalt_line_y", 19, lambda t: asphalt_line(t, "y"), 6)
 for i in range(2):
     _f("asphalt_crack_%d" % i, 19, asphalt_crack, i + 3)
-for i in range(2):
+for i in range(3):
     _f("sidewalk_%d" % i, 20, sidewalk, i)
+for j in ("n", "w", "nw"):
+    _f("sidewalk_j" + j, 20, lambda t, j=j: sidewalk(t, j), 0)
 _f("parking_0", 21, parking)
 _f("parking_line_0", 21, lambda t: parking(t, True), 1)
 for i in range(2):
     _f("gravel_%d" % i, 22, gravel, i)
-for i in range(2):
-    _f("concrete_%d" % i, 23, lambda t: concrete(t), i)
+for i in range(4):
+    _f("concrete_%d" % i, 23, lambda t: concrete(t, stains=1 if t.var == 1 else 0, crack=t.var == 3), i)
+for j in ("n", "w", "nw"):
+    _f("concrete_j" + j, 23, lambda t, j=j: concrete(t, joint=j), 0)
 for i in range(3):
     _f("wood_floor_%d" % i, 24, lambda t: wood_floor(t), i)
 _f("tile_kitchen_0", 25, lambda t: tiles(t, 4, (172, 166, 146), (66, 68, 70), (110, 106, 96)))
@@ -567,6 +848,44 @@ _f("tile_store_0", 32, lambda t: tiles(t, 2, (170, 168, 158), (120, 120, 116), (
 for i in range(3):
     _f("water_%d" % i, 33, water, i)
 _f("floor_plank_0", 34, lambda t: wood_floor(t, "y", 4, (112, 100, 84), rough=True))
+
+# --- v0.4 ground variety: every district picks its own paving ------------
+GRAY_PAVER = [(128, 126, 120), (118, 116, 112), (136, 132, 124), (110, 108, 104)]
+RED_BRICK = [(128, 72, 54), (122, 68, 52), (134, 78, 58), (118, 66, 52), (126, 76, 60)]
+GRANITE = [(116, 112, 106), (106, 104, 100), (124, 118, 110), (98, 96, 94), (118, 110, 100)]
+SLAB_LIGHT = [(150, 146, 136), (140, 136, 128), (158, 152, 140), (132, 130, 124)]
+SLAB_DARK = [(94, 92, 90), (86, 85, 84), (100, 98, 96), (80, 80, 80)]
+HEX_GRAY = [(124, 122, 116), (116, 114, 110), (132, 128, 120)]
+for i in range(3):
+    _f("concrete_stained_%d" % i, 50, concrete_stained, i)
+for j in ("n", "w", "nw"):
+    _f("concrete_stained_j" + j, 50, lambda t, j=j: concrete_stained(t, j), 0)
+for i in range(3):
+    _f("pavers_gray_%d" % i, 51, lambda t: pavers(t, GRAY_PAVER, (78, 76, 70)), i)
+for i in range(3):
+    _f("pavers_red_%d" % i, 52, lambda t: pavers(t, RED_BRICK, (92, 84, 72), along="y"), i)
+for i in range(3):
+    _f("basket_brick_%d" % i, 53, lambda t: basket(t, RED_BRICK, (100, 92, 80)), i)
+for i in range(3):
+    _f("cobble_%d" % i, 54, lambda t: cobble(t, GRANITE, (70, 64, 56)), i)
+for i in range(3):
+    _f("mosaic_wave_%d" % i, 55, lambda t: mosaic(t, (168, 162, 148), (72, 70, 68), "wave"), i)
+for i in range(3):
+    _f("mosaic_diamond_%d" % i, 56, lambda t: mosaic(t, (164, 158, 144), (122, 72, 54), "diamond"), i)
+for i in range(3):
+    _f("slab_light_%d" % i, 57, lambda t: slabs(t, SLAB_LIGHT, (104, 100, 94)), i)
+for i in range(3):
+    _f("slab_dark_%d" % i, 58, lambda t: slabs(t, SLAB_DARK, (60, 60, 62)), i)
+for i in range(3):
+    _f("hex_pavers_%d" % i, 59, lambda t: hexpave(t, HEX_GRAY, (80, 78, 72)), i)
+for i in range(3):
+    _f("terracotta_%d" % i, 60, terracotta, i)
+for i in range(3):
+    _f("lawn_%d" % i, 61, lawn, i)
+for i in range(2):
+    _f("clay_%d" % i, 62, clay, i)
+for i in range(3):
+    _f("floor_stone_%d" % i, 63, flagstone, i)
 
 ROOFS = [
     ("roof_shingle_red", 40, lambda t: shingles(t, (112, 54, 44))),
@@ -593,8 +912,33 @@ def render_tile(seed, fn, var=0, rim=False):
     return finish(img, MASK)
 
 
+def bleed(rgba):
+    """Grow a diamond by one pixel, copying the colour of its edge pixels.
+
+    Neighbouring floor diamonds then overlap by a pixel, so at zoom levels
+    that are not whole numbers (1.5x by default) nearest sampling never
+    lands on a transparent texel of both tiles: no dotted seams between
+    tiles."""
+    out = rgba.copy()
+    a = rgba[..., 3] > 0
+    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        src = np.roll(rgba, (dy, dx), axis=(0, 1))
+        sa = np.roll(a, (dy, dx), axis=(0, 1))
+        if dy == 1:
+            sa[0, :] = False
+        if dy == -1:
+            sa[-1, :] = False
+        if dx == 1:
+            sa[:, 0] = False
+        if dx == -1:
+            sa[:, -1] = False
+        fill = sa & (out[..., 3] == 0)
+        out[fill] = src[fill]
+    return out
+
+
 def build_floors():
-    return [(n, render_tile(s, f, v)) for n, s, f, v in FLOORS]
+    return [(n, bleed(render_tile(s, f, v))) for n, s, f, v in FLOORS]
 
 
 def build_roofs():

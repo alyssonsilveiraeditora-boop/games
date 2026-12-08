@@ -144,7 +144,7 @@ func _avenue() -> void:
 	for y: int in rows.keys():
 		for x in range(gen.inner.position.x, gen.inner.end.x):
 			var kind: String = rows[y]
-			var name := gen._v("sidewalk", 2) if kind == "sidewalk" else \
+			var name := gen._gs("walk", x, y) if kind == "sidewalk" else \
 				("asphalt_line_x" if kind == "line" and x % 3 != 0 else gen._v("asphalt", 3))
 			world.set_floor(x, y, name)
 			world.zone[world.idx(x, y)] = WorldData.Zone.ROAD
@@ -167,7 +167,7 @@ func _building(btype: String, cx: int, max_w: int) -> Rect2i:
 	var bx := clampi(cx - bw / 2, area.position.x, area.end.x - bw)
 	var by := area.end.y - 4 - bh if is_north else area.position.y + 4
 	var r := Rect2i(bx, by, bw, bh)
-	gen._paved(Rect2i(r.position.x - 2, r.position.y - 2, r.size.x + 4, r.size.y + 4), "concrete", 2, WorldData.Zone.CIVIC)
+	gen._paved_role(Rect2i(r.position.x - 2, r.position.y - 2, r.size.x + 4, r.size.y + 4), "plaza", WorldData.Zone.CIVIC)
 	gen._add_building(btype, r, "s" if is_north else "n")
 	return r
 
@@ -184,7 +184,7 @@ func _headquarters() -> void:
 	filler._prop("generator", r.end.x + 3, r.position.y + 5, 0, "")
 	var pad := Rect2i(area.position.x + 1, area.position.y + 1, 9, 9)
 	if pad.end.y < r.position.y - 2 or pad.end.x < r.position.x - 2:
-		gen._paved(pad, "concrete", 1, WorldData.Zone.CIVIC)
+		gen._paved_opt(pad, ["concrete", 3], WorldData.Zone.CIVIC)
 		for i in 5:
 			world.set_floor(pad.position.x + 2 + i, pad.position.y + 4, "parking_line_0")
 			world.set_floor(pad.position.x + 2, pad.position.y + 2 + i, "parking_line_0")

@@ -95,7 +95,7 @@ static func update_ghost(game: GameSession, mouse_world: Vector2) -> Dictionary:
 					ok = false
 				if bool(b.get("needs_soil", false)):
 					var fl := w.floor_name_at(xx, yy)
-					if not (fl.begins_with("grass") or fl.begins_with("dirt") or fl.begins_with("soil") or fl.begins_with("forest") or fl.begins_with("mud")):
+					if not GroundStyle.is_soft(fl):
 						ok = false
 				var pt := game.player.tile()
 				if Vector2i(xx, yy) == pt and bool(b.get("solid", true)):

@@ -238,6 +238,7 @@ func generate_sector(k: Vector2i, seed_v: int) -> MapCanvas:
 	bgen = BuildingGen.new(world, rng)
 	district_name = district(k, seed_v)
 	urban_roads = _urbanish(district_name) or district_name in ["military", "safezone"]
+	ground_style = GroundStyle.for_area(district_name, hash(Vector3i(k.x, k.y, seed_v)))
 	for side: String in ["n", "s", "w", "e"]:
 		var nb: Vector2i = k + {"n": Vector2i(0, -1), "s": Vector2i(0, 1), "w": Vector2i(-1, 0), "e": Vector2i(1, 0)}[side]
 		roads[side] = 0
@@ -323,7 +324,7 @@ func _sector_roads() -> void:
 			elif v >= 2:
 				name = "asphalt_line_y" if v == 3 and y % 3 != 0 else _v("asphalt", 3)
 			else:
-				name = _v("sidewalk", 2) if urban_roads else _v("gravel", 2)
+				name = _gs("walk", x, y) if urban_roads else _gs("shoulder", x, y)
 			if name.begins_with("asphalt_") and not name.contains("line") and rng.randf() < 0.06:
 				name = _v("asphalt_crack", 2)
 			# Roads never run through buildings or water placed by the district.
@@ -441,7 +442,13 @@ func _shop_lot(lot: Rect2i, face: String, picks: Array, ground: String = "sidewa
 	var by := lot.position.y + front if face == "n" else lot.end.y - front - bh
 	var r := Rect2i(bx, by, bw, bh)
 	var zone := WorldData.Zone.COMMERCIAL
-	_paved(lot, ground, 2 if ground in ["sidewalk", "concrete"] else 1, zone)
+	# Half the lots keep the block's paving, the others get their own (a
+	# mosaic square next to a brick forecourt, a granite plaza...).
+	var role := "yard" if ground == "concrete" else "plaza"
+	var opt: Array = ground_style.get(role, GroundStyle.choose(district_name, role, 0))
+	if rng.randf() < 0.5:
+		opt = GroundStyle.choose(district_name, role, hash(Vector3i(key.x * S + lot.position.x, key.y * S + lot.position.y, _seed)))
+	_paved_opt(lot, opt, zone)
 	# Front apron: parking for big stores, sidewalk otherwise.
 	var apron := Rect2i(lot.position.x, lot.position.y, lot.size.x, front) if face == "n" else Rect2i(lot.position.x, r.end.y, lot.size.x, lot.end.y - r.end.y)
 	if btype in ["supermarket", "hardware", "warehouse", "mechanic", "motel", "clinic", "police", "fire_station", "school", "office"] and apron.size.y >= 3:
@@ -520,7 +527,7 @@ func _city(kind: String) -> void:
 
 
 func _hospital_block() -> void:
-	_paved(inner, "concrete", 2, WorldData.Zone.CIVIC)
+	_paved_role(inner, "plaza", WorldData.Zone.CIVIC)
 	var b: Array = BSIZE["hospital"]
 	var bw := mini(rng.randi_range(int(b[0]), int(b[1])), inner.size.x - 4)
 	var bh := mini(rng.randi_range(int(b[2]), int(b[3])), inner.size.y - 14)
@@ -567,7 +574,7 @@ func _suburb() -> void:
 
 
 func _industrial_park() -> void:
-	_paved(inner, "concrete", 2, WorldData.Zone.INDUSTRIAL)
+	_paved_role(inner, "yard", WorldData.Zone.INDUSTRIAL)
 	for row in _half_rows():
 		var strip: Rect2i = row[0]
 		var x0 := strip.position.x
@@ -597,7 +604,8 @@ func _scatter_trees(r: Rect2i, chance: float, dead: bool = false) -> void:
 			var i := world.idx(x, y)
 			if world.building[i] != 0 or world.solid[i] != 0 or world.is_water(x, y) or world.zone[i] == WorldData.Zone.ROAD:
 				continue
-			if world.floor_name_at(x, y).begins_with("soil") or world.floor_name_at(x, y).begins_with("concrete"):
+			var fl := world.floor_name_at(x, y)
+			if fl.begins_with("soil") or not (GroundStyle.is_soft(fl) or fl.begins_with("gravel") or fl.begins_with("sand")):
 				continue
 			var roll := rng.randf()
 			if roll < chance:

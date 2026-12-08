@@ -149,7 +149,7 @@ func park(r: Rect2i) -> void:
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
 			if _free(x, y):
-				world.set_floor(x, y, gen._v("grass", 4))
+				world.set_floor(x, y, gen._gs("lawn", x, y))
 	world.fill_zone(r, WorldData.Zone.PARK)
 	var area := r.size.x * r.size.y
 	for i in maxi(1, area / 16):
@@ -187,7 +187,7 @@ func market(r: Rect2i) -> void:
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
 			if _free(x, y):
-				world.set_floor(x, y, gen._v("sidewalk", 2))
+				world.set_floor(x, y, gen._gs("plaza", x, y))
 	world.fill_zone(r, WorldData.Zone.COMMERCIAL)
 	var placed := 0
 	for y in range(r.position.y + 1, r.end.y - 1, 3):
@@ -247,7 +247,7 @@ func ruins(r: Rect2i) -> void:
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
 			if _free(x, y) and rng.randf() < 0.5:
-				world.set_floor(x, y, gen._v("concrete", 2) if rng.randf() < 0.5 else gen._v("dirt", 2))
+				world.set_floor(x, y, gen._v("concrete", 3) if rng.randf() < 0.5 else gen._v("dirt", 2))
 	var area := r.size.x * r.size.y
 	_scatter(r, ["rubble", "rubble", "brick_pile", "pipe_stack"], ["", "", "", ""], maxi(2, area / 10))
 	if area >= 30 and rng.randf() < 0.5:

@@ -211,9 +211,9 @@ func _footsteps(delta: float, mv: Vector2) -> void:
 		var t := tile()
 		var fname := game.world.floor_name_at(t.x, t.y)
 		var surf := "hard"
-		if fname.begins_with("grass") or fname.begins_with("dirt") or fname.begins_with("mud") or fname.begins_with("field") or fname.begins_with("sand") or fname.begins_with("forest"):
+		if GroundStyle.is_soft(fname) or fname.begins_with("sand"):
 			surf = "grass"
-		elif fname.begins_with("wood") or fname.begins_with("carpet"):
+		elif fname.begins_with("wood") or fname.begins_with("carpet") or fname.begins_with("floor_plank"):
 			surf = "wood"
 		Audio.play_at("footstep_" + surf, world_pos, -14.0 if sneaking else (-6.0 if running else -10.0), 0.12)
 	_noise_t -= delta

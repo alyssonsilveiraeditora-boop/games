@@ -155,15 +155,26 @@ def floor_mask():
     return (x >= 0) & (x < 1) & (y >= 0) & (y < 1)
 
 
+def _grow(mask):
+    g = mask.copy()
+    g[:, 1:] |= mask[:, :-1]
+    g[:, :-1] |= mask[:, 1:]
+    g[1:, :] |= mask[:-1, :]
+    g[:-1, :] |= mask[1:, :]
+    return g
+
+
 def check_floors(R):
+    """Each floor covers the 64x32 diamond plus exactly its 1px bleed rim
+    (the rim overlaps the neighbours so zoomed views show no seams)."""
     d, img = check_grid(R, "floors.json", "floors.png", FLOOR_NAMES, 64, 32)
-    mask = floor_mask()
+    want = _grow(floor_mask())
     for n, i in d["frames"].items():
         r, c = divmod(i, 8)
         a = img[r * 32:(r + 1) * 32, c * 64:(c + 1) * 64, 3] > 0
-        if not np.array_equal(a, mask):
-            R.err("floor %s does not fill exactly the 64x32 diamond" % n)
-    R.note("floors: %d frames, diamond masks exact" % len(d["frames"]))
+        if not np.array_equal(a, want):
+            R.err("floor %s does not fill exactly the 64x32 diamond plus its 1px bleed" % n)
+    R.note("floors: %d frames, diamond + 1px bleed masks exact" % len(d["frames"]))
 
 
 def check_roofs(R):
