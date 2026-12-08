@@ -1,0 +1,29 @@
+{
+  "fonts": {
+    "black": "/usr/share/fonts/opentype/inter/InterDisplay-Black.otf",
+    "bold": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+    "regular": "/usr/share/fonts/opentype/inter/Inter-Regular.otf"
+  },
+  "mix": {"sfx": 0.55, "music": 1.0},
+  "music": {"bpm": 100},
+  "clips": [
+    {"shot": "dawn", "in": 0.5, "dur": 3.6, "fade_in": 0.8, "text": "SANTA AURORA · MARÇO DE 2004", "text_at": 0.6},
+    {"shot": "shamblers", "in": 0.5, "dur": 3.6, "cue": "build", "text": "A QUARENTENA FALHOU."},
+    {"shot": "alone", "in": 0.8, "dur": 3.6, "text": "NINGUÉM VIRÁ BUSCAR VOCÊ."},
+    {"shot": "explore", "in": 1.0, "dur": 2.4, "cue": "drop", "hit": true, "text": "EXPLORE", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "loot", "in": 1.0, "dur": 2.4, "hit": true, "text": "SAQUEIE", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "melee", "in": 1.5, "dur": 2.4, "hit": true, "text": "LUTE", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "guns", "in": 2.0, "dur": 2.4, "hit": true},
+    {"shot": "chop", "in": 12.3, "dur": 2.4, "hit": true, "text": "COLETE", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "build", "in": 1.2, "dur": 3.6, "speed": 2.0, "hit": true, "text": "CONSTRUA SUA BASE", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "storm", "in": 1.5, "dur": 2.4, "hit": true},
+    {"shot": "fire", "in": 1.5, "dur": 2.4, "hit": true},
+    {"shot": "drive", "in": 2.0, "dur": 2.4, "hit": true},
+    {"shot": "military", "in": 1.5, "dur": 2.4, "hit": true},
+    {"shot": "map", "in": 1.5, "dur": 2.4, "hit": true, "text": "16 KM DE MUNDO ABERTO", "style": "beat", "text_at": 0.05, "text_for": 1.1},
+    {"shot": "siege", "in": 1.2, "dur": 4.8, "hit": true, "text": "QUANTO TEMPO VOCÊ VAI DURAR?", "text_at": 1.2},
+    {"card": "black", "text": "", "dur": 0.6, "cue": "silence", "fade_in": 0.01, "fade_out": 0.01},
+    {"card": "title", "text": "DEAD CITY", "sub": "ÚLTIMO SOBREVIVENTE", "dur": 4.2, "cue": "title", "fade_in": 0.05, "fade_out": 0.6},
+    {"card": "end", "text": "EM DESENVOLVIMENTO · PC (WINDOWS)", "sub": "Imagens capturadas do jogo em desenvolvimento", "dur": 3.0, "fade_in": 0.4, "fade_out": 0.8}
+  ]
+}

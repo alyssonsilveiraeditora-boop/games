@@ -105,6 +105,27 @@ godot --headless --main-pack build/pck/DeadCity.pck --quit-after 300
 **Isto não substitui rodar o `.exe` no Windows.** Esse teste ainda não foi
 feito. Veja [roadmap-limitations.md](roadmap-limitations.md).
 
+## Trailer
+
+O trailer é montado com cenas reais do jogo, gravadas pelo Movie Maker do
+Godot. Cada cena é encenada por `tools/trailer/trailer_director.gd`. A
+ordem, a duração e os textos dos cortes ficam em `tools/trailer/edit.json`.
+A trilha é sintetizada por `tools/trailer/make_music.py`. Precisa de
+`xvfb-run`, `ffmpeg` e Python com `numpy` e `Pillow`. As fontes Inter têm
+caminho fixo em `edit.json`: em outra máquina, troque esses caminhos.
+
+```bash
+bash tools/trailer/record.sh /tmp/trailer-raw
+```
+
+```bash
+python3 tools/trailer/build_trailer.py --raw /tmp/trailer-raw --out build/trailer/DeadCity-trailer.mp4
+```
+
+A gravação roda a cerca de um quarto da velocidade real e leva vários
+minutos. A montagem leva menos de 2 minutos. Para regravar só algumas cenas,
+passe os nomes delas depois da pasta (por exemplo, `... /tmp/trailer-raw guns siege`).
+
 ## Antes de publicar uma versão
 
 1. Rode os três conjuntos de testes. Todos devem passar.
