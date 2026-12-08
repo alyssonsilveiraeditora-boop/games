@@ -96,8 +96,13 @@ Category blocks (include the block matching the category):
   drops 1/durability per hit), `crit` chance, `knockback` 0–1 chance to
   stagger. `visual` ∈ weapon sprite names in asset-contract §3.4.
 - Firearm `rate` = seconds between shots, `spread` = degrees at skill 0,
-  `range` metres, `noise` metres (gunshots should be 35–70 m),
-  `ammo` = ammo item id, `mag` capacity, `reload` seconds.
+  `range` metres, `noise` metres (gunshots should be 35–70 m; the crossbow,
+  the one quiet ranged weapon, 2–15 m), `ammo` = ammo item id, `mag`
+  capacity, `reload` seconds.
+- Optional firearm keys (v0.3): `auto` (bool, default false) = keeps firing
+  at `rate` while the attack button is held; `sound` = gunshot sound name,
+  played as `sfx/gun_<sound>.wav` (default: `visual`). Muzzle flash only for
+  `noise` ≥ 20.
 
 ```json
 "clothing": {"slot": "torso", "insulation": 0.3, "wind": 0.2, "bite": 0.0,
@@ -186,10 +191,21 @@ hardware_counter, hardware_storage, clothing_rack, clothing_storage,
 clothing_counter, bar_counter, bar_fridge, bar_shelf, bar_storage,
 church_shelf, fire_gear, fire_equipment, fire_locker, office_shelf,
 motel_drawer, surgery_cabinet, morgue_drawer, lab_cabinet, lab_fridge,
-cafeteria_fridge, cafeteria_counter`.
+cafeteria_fridge, cafeteria_counter`, and for v0.3 (gun stores, military
+bases, safe zones and lot fillers): `gun_store_rack, gun_store_ammo,
+gun_store_counter, gun_store_storage, army_locker, army_desk, army_food,
+army_electronics, military_armory, military_ammo, military_crate,
+military_medical, zombie_soldier, safezone_armory, safezone_ammo,
+safezone_medical, safezone_food, safezone_gear, safezone_tools,
+safezone_materials, weapon_cache, camp_supplies, market_stall, newsstand,
+construction_site, body_bag, supply_drop`.
 Coherence rules: hospitals → medical, police → weapons/ammo/vests,
 supermarket → food/drinks/hygiene, workshops → tools/parts, farms →
-seeds/tools, etc. Firearms rare outside police/farm/gun cabinets.
+seeds/tools, military → rifles/ammo/rations, safe zones → the best of
+every kind, etc. Firearms only in the tables listed in `FIREARM_TABLES`
+(`tools/asset-pipeline/validate_data.py`): police, farm and gun cabinets,
+gun stores, military, safe zones, hidden caches, body bags and survivor
+camps.
 
 ---
 
@@ -266,3 +282,5 @@ tapes (timestamps, static `[estática]`/`[static]`).
 
 ## modes.json, balance.json, buildables.json
 Owned by the gameplay code team (see `src/` and docs/game/architecture.md).
+v0.3 adds `balance.zombie.military_soldier_chance` (0.75): share of the
+zombies spawned on a military base that wear the soldier outfit.

@@ -159,6 +159,8 @@ FIREARM_TABLES = {
     # v0.3: gun stores, military bases, safe zones and hidden caches
     "gun_store_rack", "gun_store_counter", "gun_store_storage", "army_desk", "military_armory",
     "military_crate", "zombie_soldier", "safezone_armory", "weapon_cache", "body_bag",
+    # survivor camps keep the homemade pipe shotgun they built
+    "camp_supplies",
 }
 
 TARGET_ITEMS = 160

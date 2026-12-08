@@ -1669,7 +1669,8 @@ func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> v
 func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc: float, cs: Vector2, font: Font, from: Vector2) -> void:
 	var text := Data.t("map_distance", [label, "%.1f" % (from.distance_to(p) / 1000.0)])
 	var sp := origin + p * sc
-	var inner := Rect2(Vector2(16.0, 16.0), cs - Vector2(32.0, 32.0))
+	# Keep clear of the north arrow (top right) and the scale bar (bottom left).
+	var inner := Rect2(Vector2(16.0, 52.0), cs - Vector2(32.0, 88.0))
 	if inner.has_point(sp):
 		var box := Rect2(sp - Vector2(6.0, 6.0), Vector2(12.0, 12.0))
 		_map_canvas.draw_rect(box, col)
@@ -1678,7 +1679,7 @@ func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc
 		_map_canvas.draw_string(font, sp + Vector2(10.0, 5.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
 		return
 	# Off screen: an arrow on the border pointing at it.
-	var c := cs * 0.5
+	var c := inner.get_center()
 	var d := sp - c
 	var t := INF
 	if absf(d.x) > 0.001:
@@ -1691,7 +1692,9 @@ func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc
 	var side := Vector2(-dir.y, dir.x) * 7.0
 	_map_canvas.draw_colored_polygon(PackedVector2Array([tip, base + side, base - side]), col)
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	var lp := tip - dir * 24.0 - Vector2(tw * 0.5, -4.0)
+	# Label centred behind the arrow, far enough back not to touch it.
+	var lc := tip - dir * (22.0 + tw * 0.5 * absf(dir.x) + 8.0 * absf(dir.y))
+	var lp := lc - Vector2(tw * 0.5, -4.0)
 	lp.x = clampf(lp.x, 4.0, cs.x - tw - 4.0)
 	lp.y = clampf(lp.y, 14.0, cs.y - 6.0)
 	_map_canvas.draw_string_outline(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.0, 0.0, 0.0, 0.85))

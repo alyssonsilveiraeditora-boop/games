@@ -78,6 +78,7 @@
   "zombie": {
     "base_population": 520,
     "safe_spawn_radius": 14.0,
+    "military_soldier_chance": 0.75,
     "crawler_chance": 0.05,
     "speed_wander": 0.38,
     "speed_shambler": 0.62,

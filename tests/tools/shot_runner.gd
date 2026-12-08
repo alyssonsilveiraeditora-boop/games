@@ -36,6 +36,16 @@ func _ready() -> void:
 	var zoom := int(_arg("zoom", "-1"))
 	if zoom >= 0:
 		game._zoom_i = clampi(zoom, 0, GameSession.ZOOMS.size() - 1)
+	# --give=a,b,c: equip the first item, carry the rest.
+	var give := _arg("give", "")
+	for id in give.split(",", false):
+		var it := Items.make(id)
+		if (game.survivor.equip["primary"] as Dictionary).is_empty():
+			game.survivor.equip_item(it, "primary")
+		else:
+			game.survivor.main.add(it)
+	if give != "":
+		game.player.refresh_look()
 	var goto := _arg("goto", "")
 	if goto != "" and not _goto(game, goto):
 		push_error("shot: no %s found" % goto)

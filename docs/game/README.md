@@ -4,7 +4,7 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.2.0** (versão jogável de desenvolvimento, não é release
+Versão atual: **0.3.0** (versão jogável de desenvolvimento, não é release
 comercial).
 
 ## Como rodar
@@ -26,12 +26,25 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Mapa e exploração:** o mundo tem 16 384×16 384 tiles (cerca de 16 km de
   lado). A cidade inicial, Santa Aurora, fica no centro, e o resto é gerado
   por setores conforme você anda: centros, subúrbios, distritos industriais,
-  hospitais, fazendas, matas, lagos e, na borda, o litoral.
-- **Prédios:** 21 tipos. São casas, apartamentos, supermercado, farmácia,
-  padaria, restaurante, bar, loja de roupas, loja de ferragens, posto,
-  oficina, galpão, celeiro, escola, igreja, escritórios, motel, delegacia,
-  bombeiros, clínica e hospital abandonado. Prédios repetidos têm loot
-  diferente.
+  hospitais, fazendas, matas, lagos e, na borda, o litoral. O mapa (tecla M)
+  acompanha você enquanto anda.
+- **Terrenos preenchidos:** em volta dos prédios há lojas e casas extras,
+  estacionamentos, praças, obras, feiras, acampamentos, barreiras militares,
+  ruínas, ferros-velhos e esconderijos de armas. No campo aparecem
+  acampamentos, carros batidos, cargas lançadas, torres de caça e postos.
+- **Bases militares:** cercadas, com torres de vigia, alojamentos, posto de
+  comando, arsenal trancado, veículos militares e zumbis de farda. Uma fica
+  sempre a uns 500 m da cidade inicial; as outras se espalham pelo mapa.
+- **Duas zonas seguras,** uma em cada ponta do mapa, no fim da rodovia
+  principal: muradas, com portão, os melhores suprimentos do jogo, veículos
+  abastecidos com a chave na ignição, horta e poço. Nenhum zumbi nasce lá
+  dentro. O mapa sempre mostra as duas, com a distância.
+- **Prédios:** 27 tipos. São casas, apartamentos, supermercado, farmácia,
+  padaria, restaurante, bar, loja de roupas, loja de ferragens, loja de
+  armas, posto, oficina, galpão, celeiro, escola, igreja, escritórios, motel,
+  delegacia, bombeiros, clínica, hospital abandonado, alojamento militar,
+  posto de comando, arsenal militar, abrigo e depósito de suprimentos.
+  Prédios repetidos têm loot diferente.
 - **Interiores:** paredes ficam transparentes quando o jogador está atrás delas
   e o telhado some quando você entra.
 - **Zumbis:**
@@ -40,6 +53,10 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   - Batem em portas, alguns rastejam, e a velocidade depende do modo.
 - **Combate:**
   - Corpo a corpo e armas de fogo, com munição, recarga e ruído.
+  - Submetralhadora e fuzil de assalto automáticos (segure o botão), besta
+    silenciosa, espingarda de cano e taco com pregos. As armas aparecem em
+    lojas de armas, bases, zonas seguras e esconderijos; as improvisadas
+    também podem ser fabricadas.
   - Empurrão, esquiva e coquetel molotov.
 - **Inventário:**
   - Arrastar e soltar, com peso e contêineres.
@@ -52,7 +69,7 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Saúde:** dano por parte do corpo. Os ferimentos são arranhão, laceração,
   mordida, corte de vidro, queimadura e fratura. Há infecção, curativos,
   desinfetante, tala e remédios.
-- **Atividades:** construção, crafting (68 receitas), agricultura, pesca,
+- **Atividades:** construção, crafting (73 receitas), agricultura, pesca,
   cozinha, gerador, coleta de chuva e armadilhas.
 - **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
 - **Fogo:** espalha por paredes de madeira, é apagado por chuva e água, e

@@ -66,14 +66,19 @@ abates, causa da morte e recorde.
 - **Escrita:** brasileira, cotidiana, sem heróis: radialista, enfermeira,
   professora, farmacêutica, mecânico.
 
-## Escopo da versão 0.2.0
+## Escopo da versão 0.3.0
 
 - **Dentro:** a cidade inicial com 28 prédios no centro de um mundo de cerca
   de 16 km de lado, gerado por setores e grande o bastante para parecer sem
-  fim, com 21 tipos de prédio (hospital abandonado, farmácia, padaria,
-  supermercado e outros) e loot diferente em prédios repetidos. Todos os
-  sistemas listados em [docs/game/README.md](../docs/game/README.md), 4 modos,
-  10 profissões e 14 arcos de Memórias.
+  fim, com 27 tipos de prédio (hospital abandonado, farmácia, padaria,
+  supermercado, loja de armas e outros) e loot diferente em prédios
+  repetidos. Sem terreno vazio: as sobras dos lotes e o campo recebem
+  construções e objetos aleatórios. Armas para achar (lojas de armas, bases,
+  esconderijos) e para fabricar. Bases militares espalhadas pelo mapa, uma
+  perto da cidade. Duas zonas seguras, uma em cada ponta do mapa, com os
+  melhores suprimentos. O mapa aberto não para o jogo. Todos os sistemas
+  listados em [docs/game/README.md](../docs/game/README.md), 4 modos, 10
+  profissões e 14 arcos de Memórias.
 - **Fora:** multiplayer, mods oficiais, gamepad, andares superiores e
   integração Steam. Veja
   [docs/game/roadmap-limitations.md](../docs/game/roadmap-limitations.md).

@@ -13,7 +13,7 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 | Correr | Shift (segurar) | Gasta fôlego e faz barulho |
 | Agachar / furtividade | Ctrl | Mais lento e silencioso; os zumbis veem e ouvem menos |
 | Interagir | E | Age sobre o que está sob o cursor; abre um menu quando há mais de uma opção |
-| Atacar | Botão esquerdo do mouse | Na direção do cursor |
+| Atacar | Botão esquerdo do mouse | Na direção do cursor. Armas brancas atacam enquanto o botão fica pressionado; armas de fogo dão um tiro por clique, menos a submetralhadora e o fuzil de assalto, que disparam em sequência enquanto o botão fica pressionado |
 | Mirar | Botão direito do mouse (segurar) | Mostra o cone de mira das armas de fogo |
 | Empurrar | Espaço | Empurra zumbis e dá tempo para fugir |
 | Esquivar | Q | |
@@ -57,6 +57,12 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 | Zoom | Roda do mouse |
 | Mover o mapa | Arrastar com o botão esquerdo |
 | Centralizar em você | Botão direito ou clique duplo |
+
+O mapa acompanha você enquanto anda com ele aberto. Ao arrastar, ele para de
+acompanhar; o botão direito volta a centralizar e a acompanhar. As duas zonas
+seguras sempre aparecem (com seta e distância quando estão fora da tela), e
+as bases militares aparecem depois que você passa por elas. A base perto da
+cidade inicial já vem marcada.
 
 ## Modo de construção
 

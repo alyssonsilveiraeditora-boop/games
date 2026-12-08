@@ -54,6 +54,7 @@ func populate_sector(k: Vector2i) -> int:
 	var spawn := w.spawn_point
 	var r := WorldData.sector_rect(k)
 	var attempts := int(float(Data.bal("zombie.sector_attempts", 110)) * density)
+	var military := SectorGen.is_military(k, game.world_seed)
 	var made := 0
 	for t in attempts:
 		var x := rng.randi_range(r.position.x, r.end.x - 1)
@@ -88,7 +89,11 @@ func populate_sector(k: Vector2i) -> int:
 			continue
 		if Vector2(x, y).distance_to(game.player.world_pos if game.player and game.player.is_inside_tree() else spawn) < float(Data.bal("zombie.safe_spawn_radius", 14.0)):
 			continue
-		spawn_zombie(Vector2(x + 0.5, y + 0.5), _outfit_for(bid))
+		var outfit := _outfit_for(bid)
+		# Most of the dead on a military base were its garrison.
+		if military and rng.randf() < float(Data.bal("zombie.military_soldier_chance", 0.75)):
+			outfit = "soldier"
+		spawn_zombie(Vector2(x + 0.5, y + 0.5), outfit)
 		made += 1
 	return made
 

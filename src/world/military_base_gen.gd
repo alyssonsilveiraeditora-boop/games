@@ -63,6 +63,17 @@ func build() -> void:
 	if rng.randf() < 0.5:
 		gen.add_vehicle("wreck_burnt", Vector2(yard.end.x - 3.0, yard.position.y + yard.size.y * 0.5), rng.randf() * TAU, 0.0)
 	_body_bags(yard, rng.randi_range(3, 7))
+	# The last stand on the parade ground: sandbag nests, barriers, dropped
+	# supplies and spent ammo crates.
+	var ground := yard.grow(-3)
+	for i in rng.randi_range(2, 3):
+		var nx := rng.randi_range(ground.position.x, ground.end.x - 6)
+		var ny := rng.randi_range(ground.position.y + 3, ground.end.y - 6)
+		for d: Vector2i in [Vector2i(0, 0), Vector2i(2, 0), Vector2i(4, 0), Vector2i(0, 1), Vector2i(4, 1)]:
+			filler._prop("sandbags", nx + d.x, ny + d.y, 0, "")
+		filler._prop("ammo_crate", nx + 2, ny + 1, 0, "military_ammo")
+	filler._scatter(ground, ["concrete_barrier", "military_crate", "oil_barrel", "razor_wire", "tank_trap", "burn_barrel"],
+		["", "military_crate", "", "", "", ""], rng.randi_range(6, 10))
 	# Tent lines west of the yard, supply dump and water east of it.
 	var west := Rect2i(ox + 2, yard.position.y, yard.position.x - ox - 3, yard.size.y)
 	for y in range(west.position.y, west.end.y - 1, 4):

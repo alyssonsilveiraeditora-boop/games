@@ -3,6 +3,69 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.3.0] - 2026-12-08
+
+Terrenos preenchidos, armas novas, bases militares e duas zonas seguras.
+
+### Adicionado
+
+- **Mapa aberto não para o jogo:** dá para andar com o mapa (M) aberto, e ele
+  acompanha você. Arrastar desliga o acompanhamento; o botão direito religa.
+- **Sem terreno vazio nas cidades:** as sobras de cada lote recebem uma loja
+  ou casa extra quando cabe, ou um pátio: estacionamento, praça com árvores,
+  obra com andaime e betoneira, feira de rua, acampamento de sobreviventes,
+  barreira militar abandonada, ruínas ou ferro-velho. No centro, o maior
+  quadrado vazio caiu de 26×26 tiles (mediana) para 9×9.
+- **Pontos de interesse no campo e na mata:** acampamentos, carros batidos,
+  cargas lançadas de avião, torres de caça, postos de bloqueio e ruínas.
+- **Armas para achar e para fabricar:**
+  - Novas: submetralhadora 9 mm e fuzil de assalto 5,56 (automáticos:
+    segure o botão), besta silenciosa com virotes, espingarda de cano e taco
+    com pregos.
+  - Lojas de armas nas cidades (balcão com armas, prateleiras de munição,
+    depósito nos fundos).
+  - Esconderijos de armas escondidos em pátios e no campo.
+  - Espingarda de cano, besta, virotes e taco com pregos podem ser
+    fabricados.
+- **Bases militares:** cerca de arame com torres de vigia nos cantos e portão
+  com sacos de areia; dois alojamentos, posto de comando e arsenal com salas
+  trancadas; pátio de formatura com bandeira, ninhos de sacos de areia e
+  veículos militares (jipe e caminhão); barracas, depósito de caixotes e
+  caixa-d'água. A maioria dos zumbis usa farda. Uma base fica sempre a uns
+  500 m a nordeste da cidade inicial; as outras ficam espalhadas pelo mapa
+  (cerca de 140 por mundo).
+- **Duas zonas seguras,** uma em cada ponta do mapa (a cerca de 8 km da
+  cidade), no fim da rodovia principal. Cada uma tem 128×128 tiles cercados
+  por muro de concreto e um portão de metal de 6 tiles, além de:
+  - dois abrigos e um depósito de suprimentos com os melhores itens do jogo:
+    fuzis, munição, remédios, comida, equipamento, ferramentas e materiais;
+  - veículos de tanque cheio, destrancados e com a chave na ignição, e
+    bombas de combustível;
+  - barracas com catres, hortas, poço, caixa-d'água, banheiros químicos,
+    gerador, áreas de descanso, torres de vigia e postes acesos.
+  Nenhum zumbi nasce lá dentro. Ao entrar, aparece uma mensagem.
+- **Marcadores no mapa:** as zonas seguras sempre aparecem, com seta e
+  distância quando estão fora da tela. As bases militares aparecem depois que
+  você passa por elas (a base perto da cidade já vem marcada).
+- **27 objetos novos** (torre de vigia, mastro, antena de rádio, barracas,
+  catre, caixotes militares, gabiões, barreiras de concreto, banca de jornal,
+  barraca de feira, andaime e outros), **2 veículos** e **6 tipos de
+  prédio**: loja de armas, alojamento militar, posto de comando, arsenal,
+  abrigo e depósito de suprimentos.
+- **27 tabelas de loot novas** e 18 testes automáticos novos.
+
+### Alterado
+
+- **Saves da 0.2.0 abrem na 0.3.0.** O que já foi explorado fica como estava;
+  as novidades aparecem nas áreas ainda não visitadas.
+
+### Conhecido
+
+- Num save da 0.2.0 em que você já passou pelo local da base perto da
+  cidade, a base não existe, mas o mapa ainda marca o lugar.
+- As zonas seguras não têm sobreviventes nem comércio. Zumbis que vêm de fora
+  podem entrar se o portão ficar aberto.
+
 ## [0.2.0] - 2026-12-08
 
 Mapa sem fim aparente e muitos prédios novos.

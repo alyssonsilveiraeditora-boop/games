@@ -32,11 +32,13 @@ teste falhar ou uma suíte não compilar.
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Em 0.2.0: 11 suítes e 69 testes. Cobrem inventário, itens e validade,
+Em 0.3.0: 14 suítes e 87 testes. Cobrem inventário, itens e validade,
 habilidades, ferimentos, necessidades, calendário, loot (incluindo loot
 diferente em prédios repetidos), posição das memórias, save e descarga de
-setores, geração de setores (ruas, bairros, litoral, carros) e a navegação
-montada aos poucos.
+setores, geração de setores (ruas, bairros, litoral, carros), a navegação
+montada aos poucos, o preenchimento dos terrenos (sem áreas vazias grandes
+nas cidades), bases militares, zonas seguras e as armas novas (tiro
+automático, onde achar, receitas).
 
 ### 3. Teste de integração (smoke)
 
@@ -78,7 +80,7 @@ Use `debug` no lugar de `release` para um build com console. A pasta `build/`
 não vai para o git.
 
 O preset fica em `export_presets.cfg` ("Windows Desktop", x86_64, ícone
-`assets/sprites/ui/icon.ico`, versão 0.2.0.0). O campo de empresa está vazio:
+`assets/sprites/ui/icon.ico`, versão 0.3.0.0). O campo de empresa está vazio:
 preencha antes de publicar.
 
 ### Verificar o pacote sem Windows

@@ -9093,6 +9093,18 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "pipe_shotgun",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "spiked_bat",
+          "w": 2,
+          "min": 1,
+          "max": 1
         }
       ]
     },
@@ -9191,6 +9203,18 @@
           "w": 1,
           "min": 2,
           "max": 6
+        },
+        {
+          "id": "spiked_bat",
+          "w": 1.5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pipe_shotgun",
+          "w": 0.8,
+          "min": 1,
+          "max": 1
         }
       ]
     },

@@ -382,9 +382,13 @@ func _scatter(r: Rect2i, names: Array, loots: Array, count: int) -> void:
 	for i in count:
 		var k := rng.randi() % names.size()
 		var rot := rng.randi() % 4
+		# Keep the whole footprint inside r, not just its corner.
+		var f := bgen.foot(names[k], rot)
+		if f.x > r.size.x or f.y > r.size.y:
+			continue
 		for tries in 8:
-			var x := rng.randi_range(r.position.x, r.end.x - 1)
-			var y := rng.randi_range(r.position.y, r.end.y - 1)
+			var x := rng.randi_range(r.position.x, r.end.x - f.x)
+			var y := rng.randi_range(r.position.y, r.end.y - f.y)
 			if _prop(names[k], x, y, rot, loots[k], names[k] not in ["flowers", "campfire"]) > 0:
 				break
 

@@ -27,6 +27,10 @@ extends RefCounted
 const GATE_HP := 400.0
 ## Vehicles of the motor pool (always fuelled, unlocked, key in the ignition).
 const POOL_VEHICLES := ["army_truck", "army_jeep", "pickup_green", "van_white", "army_jeep"]
+## Size of one orderly area in a yard (see [method _yard]).
+const YARD_CELL := Vector2i(14, 10)
+## What a yard area can hold.
+const YARD_THEMES := ["tents", "tents", "utility", "garden", "stack", "defense", "rest", "rest"]
 
 var gen: SectorGen
 var world: MapCanvas
@@ -186,8 +190,9 @@ func _headquarters() -> void:
 			world.set_floor(pad.position.x + 2, pad.position.y + 2 + i, "parking_line_0")
 			world.set_floor(pad.position.x + 6, pad.position.y + 2 + i, "parking_line_0")
 	var yard := Rect2i(area.position.x, area.position.y, area.size.x, r.position.y - 3 - area.position.y)
-	filler._scatter(yard, ["supply_crate", "military_crate", "bench", "picnic_table"],
-		["safezone_gear", "safezone_ammo", "", ""], rng.randi_range(4, 7))
+	_yard(yard)
+	_yard(Rect2i(area.position.x, r.position.y, r.position.x - 2 - area.position.x, r.size.y))
+	_yard(Rect2i(r.end.x + 6, r.position.y, area.end.x - r.end.x - 6, r.size.y))
 
 
 ## Supply depot, the motor pool and the fuel island.
@@ -210,9 +215,8 @@ func _depot() -> void:
 				if oid > 0:
 					world.objects[oid]["fuel"] = rng.randf_range(600.0, 900.0)
 	# Crates stacked behind the depot.
-	var back := Rect2i(area.position.x, r.end.y + 2, r.end.x - area.position.x, area.end.y - r.end.y - 2)
-	filler._scatter(back, ["supply_crate", "military_crate", "pallet", "ammo_crate"],
-		["safezone_materials", "safezone_gear", "safezone_materials", "safezone_ammo"], rng.randi_range(5, 8))
+	_yard(Rect2i(area.position.x, r.end.y + 2, r.end.x - area.position.x, area.end.y - r.end.y - 2))
+	_yard(Rect2i(area.position.x, area.position.y, r.position.x - 2 - area.position.x, r.end.y - area.position.y))
 
 
 ## Tent camp with a crop field, a well and a water tank.
@@ -229,8 +233,8 @@ func _camp() -> void:
 	filler._prop("well", commons.position.x + 2, commons.position.y + 1, 0, "")
 	filler._prop("water_tank", commons.position.x + 6, commons.position.y + 1, 0, "")
 	filler._prop("campfire", commons.position.x + 4, commons.position.y + 5, 0, "", false)
-	filler._scatter(commons, ["picnic_table", "bench", "supply_crate", "crate_wood"],
-		["", "", "safezone_food", "safezone_tools"], rng.randi_range(4, 6))
+	_yard(Rect2i(commons.position.x + 9, commons.position.y, commons.size.x - 9, commons.size.y))
+	_yard(Rect2i(tents.position.x, tents.end.y + 1, tents.size.x, area.end.y - tents.end.y - 1))
 
 
 ## Second safehouse, a street market and the generator shed.
@@ -241,8 +245,91 @@ func _market() -> void:
 		for x in range(stalls.position.x, stalls.end.x - 2, 5):
 			filler._prop("market_stall", x, y, 0, ["safezone_food", "safezone_medical", "safezone_tools", "safezone_gear"][rng.randi() % 4])
 	filler._prop("generator", r.position.x - 3 if r.position.x - 3 > area.position.x else r.end.x + 2, r.position.y + 1, 0, "")
-	filler._scatter(Rect2i(area.position.x, r.end.y + 2, r.size.x, area.end.y - r.end.y - 2),
-		["bench", "oil_barrel", "crate_wood", "plant_pot"], ["", "", "safezone_materials", ""], rng.randi_range(3, 5))
+	_yard(Rect2i(area.position.x, r.end.y + 2, r.end.x - area.position.x, area.end.y - r.end.y - 2))
+
+
+# --- Yards -------------------------------------------------------------------------
+
+## Fills open ground [param r] with a grid of small, orderly areas (tent
+## rows, utilities, vegetable plots, supply stacks, rest areas, defences),
+## so no part of the compound is an empty lawn.
+func _yard(r: Rect2i) -> void:
+	if r.size.x < YARD_CELL.x / 2 or r.size.y < YARD_CELL.y / 2:
+		return
+	var cols := maxi(1, r.size.x / YARD_CELL.x)
+	var rows := maxi(1, r.size.y / YARD_CELL.y)
+	var cw := r.size.x / cols
+	var ch := r.size.y / rows
+	for j in rows:
+		for i in cols:
+			var cell := Rect2i(r.position.x + i * cw + 1, r.position.y + j * ch + 1, cw - 2, ch - 2)
+			if cell.size.x < 4 or cell.size.y < 4:
+				continue
+			match YARD_THEMES[rng.randi() % YARD_THEMES.size()]:
+				"tents":
+					_tent_rows(cell)
+				"utility":
+					_utility(cell)
+				"garden":
+					_garden(cell)
+				"stack":
+					_supply_stack(cell)
+				"defense":
+					_defense(cell)
+				_:
+					_rest_area(cell)
+
+
+func _tent_rows(r: Rect2i) -> void:
+	for y in range(r.position.y, r.end.y - 1, 4):
+		for x in range(r.position.x, r.end.x - 1, 5):
+			var tent := "tent_army" if rng.randf() < 0.6 else "tent_camp"
+			filler._prop(tent, x, y, 0, "safezone_gear" if rng.randf() < 0.4 else "safezone_food")
+			filler._prop("cot", x + 2, y, 0, "")
+
+
+func _utility(r: Rect2i) -> void:
+	var x := r.position.x
+	var y := r.position.y
+	for i in 3:
+		filler._prop("portable_toilet", x + i, y, 0, "")
+	filler._prop("water_tank", x + 4, y, 0, "")
+	filler._prop("rain_collector", x + 7, y, 0, "")
+	filler._prop("generator", x, y + 3, 0, "")
+	filler._scatter(Rect2i(x, y + 2, r.size.x, r.size.y - 2), ["oil_barrel", "rain_collector", "crate_wood"],
+		["", "", "safezone_tools"], rng.randi_range(2, 4))
+
+
+func _garden(r: Rect2i) -> void:
+	var plot := Rect2i(r.position.x + 1, r.position.y + 1, mini(r.size.x - 2, 12), mini(r.size.y - 2, 8))
+	if plot.size.x >= 5 and plot.size.y >= 4 and filler._rect_clear(plot.grow(1)):
+		gen._crop_field(plot)
+	else:
+		_rest_area(r)
+
+
+func _supply_stack(r: Rect2i) -> void:
+	var names := ["supply_crate", "military_crate", "pallet", "ammo_crate"]
+	var loots := ["safezone_materials", "safezone_gear", "safezone_materials", "safezone_ammo"]
+	for y in range(r.position.y, r.end.y - 1, 3):
+		for x in range(r.position.x, r.end.x - 1, 3):
+			if rng.randf() < 0.75:
+				var k := rng.randi() % names.size()
+				filler._prop(names[k], x, y, 0, loots[k])
+
+
+func _defense(r: Rect2i) -> void:
+	var y := r.position.y + r.size.y / 2
+	for x in range(r.position.x, r.end.x - 1, 2):
+		filler._prop("hesco" if rng.randf() < 0.5 else "sandbags", x, y, 0, "")
+	filler._scatter(r, ["concrete_barrier", "sandbags", "ammo_crate"], ["", "", "safezone_ammo"], rng.randi_range(2, 3))
+
+
+func _rest_area(r: Rect2i) -> void:
+	var c := Vector2i(r.position.x + r.size.x / 2, r.position.y + r.size.y / 2)
+	var fire := "campfire" if rng.randf() < 0.5 else "burn_barrel"
+	filler._prop(fire, c.x, c.y, 0, "", fire == "burn_barrel")
+	filler._scatter(r, ["picnic_table", "bench", "plant_pot", "tree_oak", "flowers"], ["", "", "", "", ""], rng.randi_range(4, 7))
 
 
 func _ready_to_drive(v: Dictionary) -> void:

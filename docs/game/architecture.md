@@ -79,6 +79,24 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
   ruído (centro, urbano, subúrbio, industrial, hospital, rural, fazenda, mata,
   lago) e as ruas ficam nas divisas, decididas por `road_between`, que dá o
   mesmo resultado dos dois lados. Os 3 anéis de setores da borda são litoral.
+- **Distritos especiais** (também funções puras de setor e semente):
+  - `military`: `SectorGen.is_military`. Um setor fixo perto da cidade
+    (`MILITARY_NEAR_TOWN`) e, nos setores de uma grade a cada 8
+    (`MILITARY_GRID`), uma chance de 30% fora das cidades. Gerado por
+    `MilitaryBaseGen`. `military_sites(semente)` lista todos para o mapa sem
+    gerar nada.
+  - `safezone`: dois blocos fixos de 2×2 setores (`SAFE_ZONE_BLOCKS`), um em
+    cada ponta, na rodovia da divisa y = 128. Cada setor gera o seu quarto do
+    bloco em `SafeZoneGen` (pela posição dentro do bloco), então o bloco se
+    monta certo mesmo com setores gerados em momentos diferentes. Há rua em
+    volta do bloco e nenhuma por dentro. `ZombieManager` não cria zumbis
+    nesses setores, nem na população inicial nem na reposição.
+- **Preenchimento** (`LotFiller`): depois de cada prédio de lote, as sobras do
+  lote recebem um prédio extra (quando cabe) ou um "pátio": estacionamento,
+  praça, obra, feira, acampamento, barreira militar, ruínas ou ferro-velho,
+  às vezes com um esconderijo de armas. No campo e na mata, `wild_sites`
+  espalha acampamentos, carros batidos, cargas lançadas e torres de caça.
+  Usa o mesmo RNG do setor, então o setor continua determinístico.
 - **Streaming** (`SectorStreamer`): mantém 3×3 setores carregados em volta do
   jogador, gera os do anel seguinte em segundo plano e descarrega os que
   ficaram longe por 10 s (no máximo 20 carregados). Cada quadro faz no máximo

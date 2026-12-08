@@ -1,4 +1,4 @@
-# Limitações conhecidas e próximos passos (v0.2.0)
+# Limitações conhecidas e próximos passos (v0.3.0)
 
 Lista honesta do que **não** está pronto, do que foi feito de forma
 simplificada e do que não pôde ser testado.
@@ -41,7 +41,18 @@ simplificada e do que não pôde ser testado.
     recuperam o tempo quando o setor volta.
   - Sem andares superiores nem porões. Ainda faltam shopping e prédios altos.
   - Os prédios novos reaproveitam os móveis e sprites existentes: não há arte
-    nova para eles.
+    nova para eles. A loja de armas, os prédios militares e os abrigos usam
+    as mesmas paredes e móveis dos outros prédios.
+  - **Saves da 0.2.0:** abrem na 0.3.0, mas o que você já explorou fica como
+    estava. As novidades (terrenos preenchidos, bases, lojas de armas)
+    aparecem só nas áreas ainda não visitadas. Se você já passou pelo local da
+    base perto da cidade, ela não aparece nesse save, mas o mapa ainda marca o
+    lugar. Num jogo novo está tudo lá.
+  - As zonas seguras não têm sobreviventes nem comércio: os "melhores itens"
+    estão nos contêineres, e o portão e os muros são a proteção. Zumbis que
+    vêm de fora podem entrar se o portão ficar aberto.
+  - Os veículos militares usam os mesmos modelos de picape e van, pintados de
+    verde-oliva, com a mesma dirigibilidade dos outros carros.
   - Atravessar setores muito rápido de carro ainda dá travadas curtas (pior
     quadro de cerca de 48 ms num servidor sem placa de vídeo). Não foi medido
     em PC real.
@@ -76,3 +87,4 @@ simplificada e do que não pôde ser testado.
    os prédios novos.
 7. Gravar setores frios em disco aos poucos, para saves de partidas muito
    longas.
+8. Sobreviventes (NPCs) nas zonas seguras, com troca de itens.
