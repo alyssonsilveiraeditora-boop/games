@@ -13,6 +13,8 @@ var world: WorldData
 var renderer: WorldRenderer
 var physics: GridPhysics
 var nav: NavGrid
+## Loads, unloads and generates the sectors of the endless world around the player.
+var streamer: SectorStreamer
 var clock: GameClock
 var weather: Weather
 var survivor: Survivor
@@ -62,6 +64,8 @@ var started_real_time := 0.0
 var _music_calm_t := 0.0
 var _start_cd := 0.0
 var _trap_t := 0.0
+## Building the player last walked into (its name is shown once per visit).
+var _last_bid := 0
 var _music_t := 0.0
 
 
@@ -99,8 +103,7 @@ func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
 	if world_seed == 0:
 		world_seed = rng.randi_range(1, 2147483646)
 	rng.seed = world_seed
-	var gen := WorldGen.new()
-	world = gen.generate(world_seed)
+	world = WorldData.new()
 	clock = GameClock.new(float(options.get("day_length_minutes", 60.0)))
 	clock.set_start_month(int(options.get("start_month", 3)))
 	weather = Weather.new(rng)
@@ -120,8 +123,10 @@ func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
 	loot = LootSystem.new(world_seed, float(options.get("loot_mult", 1.0)))
 	slot = SaveManager.new_slot_name()
 	_make_systems()
-	zombies.populate()
+	streamer = SectorStreamer.new(self, world, world_seed)
+	streamer.create_town()
 	player.setup(self, survivor, world.spawn_point)
+	streamer.ensure_around(world.spawn_point)
 
 
 func _start_kit(kit: String) -> void:
@@ -247,6 +252,7 @@ func _process(delta: float) -> void:
 	if player.state != "drive":
 		player.world_pos = vehicles.push_out(player.world_pos, Player.RADIUS)
 		player.sync()
+	streamer.update(player.world_pos, delta)
 	_attack_click = false
 	_queued.clear()
 	zombies.update(delta)
@@ -264,6 +270,7 @@ func _process(delta: float) -> void:
 	renderer.wind_strength = weather.wind
 	renderer.set_player(player.world_pos)
 	renderer.update_view(player.world_pos, delta)
+	_announce_building()
 	_update_camera(delta)
 	_update_listener()
 	corpse_view.update_view(delta)
@@ -417,6 +424,17 @@ func _on_resume() -> void:
 	get_tree().paused = false
 
 
+## Logs the name of the building the player has just walked into.
+func _announce_building() -> void:
+	var bid := renderer.player_building()
+	if bid == 0 or bid == _last_bid:
+		return
+	_last_bid = bid
+	var bt := str(world.building_info(bid).get("type", ""))
+	if Data.strings.has("bt_" + bt):
+		message(Data.t("msg_enter_building", [Data.t("bt_" + bt)]), "dim")
+
+
 func _set_zoom(i: int) -> void:
 	_zoom_i = clampi(i, 0, ZOOMS.size() - 1)
 	Settings.set_value("game", "zoom_index", _zoom_i)
@@ -451,7 +469,7 @@ func _update_survival(delta: float, dh: float) -> void:
 		return
 	var s := survivor
 	var pt := player.tile()
-	var indoors := world.building_at(pt.x, pt.y) != 0 and world.roof[world.idx(pt.x, pt.y)] != 0
+	var indoors := world.building_at(pt.x, pt.y) != 0 and world.roof_at(pt.x, pt.y) != 0
 	var air := weather.temperature(clock)
 	if indoors:
 		air = lerpf(air, 19.0 if power_on else 16.0, 0.55)
@@ -861,6 +879,8 @@ func _die(cause: String) -> void:
 func save() -> bool:
 	if _dead:
 		return false
+	if streamer != null:
+		streamer.flush_staged()
 	var state := {
 		"mode": mode_id, "options": options, "seed": world_seed,
 		"world": world.to_dict(), "clock": clock.to_dict(), "weather": weather.to_dict(),
@@ -889,6 +909,9 @@ func _load(slot_name: String) -> bool:
 	world_seed = int(st.get("seed", 1))
 	rng.seed = world_seed ^ int(Time.get_ticks_usec())
 	world = WorldData.from_dict(st.get("world", {}))
+	if world == null:
+		push_warning("GameSession: save %s uses the old fixed-map format" % slot_name)
+		return false
 	clock = GameClock.new(float(options.get("day_length_minutes", 60.0)))
 	clock.from_dict(st.get("clock", {}))
 	weather = Weather.new(rng)
@@ -904,9 +927,11 @@ func _load(slot_name: String) -> bool:
 	water_off_day = int(u.get("water_day", 14))
 	power_off_hours = float(u.get("power_off_hours", -1.0))
 	_make_systems()
+	streamer = SectorStreamer.new(self, world, world_seed)
 	zombies.from_save(st.get("zombies", {}))
 	var pd: Dictionary = st.get("player", {})
 	player.setup(self, survivor, Vector2(float(pd.get("x", world.spawn_point.x)), float(pd.get("y", world.spawn_point.y))))
+	streamer.ensure_around(player.world_pos)
 	player.facing = Vector2(float(pd.get("fx", 0.7)), float(pd.get("fy", 0.7))).normalized()
 	player.flashlight_on = bool(pd.get("flash", false))
 	director.from_save(st.get("events", {}))
@@ -914,6 +939,11 @@ func _load(slot_name: String) -> bool:
 	power_on = clock.days_survived_int() < power_off_day
 	water_on = clock.days_survived_int() < water_off_day
 	return true
+
+
+func _exit_tree() -> void:
+	if streamer != null:
+		streamer.shutdown()
 
 
 func _notification(what: int) -> void:

@@ -50,6 +50,14 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 - **Botão direito em um item** abre as ações: comer, beber, usar, ler,
   vestir, equipar, separar, largar e outras.
 
+## Mapa (M)
+
+| Ação | Botão |
+|---|---|
+| Zoom | Roda do mouse |
+| Mover o mapa | Arrastar com o botão esquerdo |
+| Centralizar em você | Botão direito ou clique duplo |
+
 ## Modo de construção
 
 | Ação | Botão |

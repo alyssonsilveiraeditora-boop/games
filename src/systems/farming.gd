@@ -107,6 +107,24 @@ static func clear(game: GameSession, oid: int) -> void:
 	game.renderer.refresh_tile(Vector2i(int(o["x"]), int(o["y"])))
 
 
+## Grows the crops in [param objs] for [param hours] spent in an unloaded
+## sector (average conditions: no drought damage, moderate growth).
+static func catch_up(objs: Array, hours: float) -> void:
+	if hours <= 0.0:
+		return
+	for o: Dictionary in objs:
+		if not o.has("crop"):
+			continue
+		var c: Dictionary = o["crop"]
+		if bool(c.get("wild", false)) and int(c.get("stage", 0)) >= 3:
+			continue
+		c["age"] = float(c.get("age", 0.0)) + hours * float(Data.bal("farming.catch_up_growth", 0.6))
+		c["water"] = 0.4
+		var stage := clampi(int(float(c["age"]) / (_grow_days(str(c["type"])) * 24.0) * 3.0), 0, 3)
+		c["stage"] = stage
+		o["type"] = "crop_%s_%d" % [str(c["type"]), stage]
+
+
 ## Advances every crop by one game hour.
 static func hourly(game: GameSession) -> void:
 	var rain := game.weather.rain

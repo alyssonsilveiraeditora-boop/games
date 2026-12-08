@@ -33,17 +33,15 @@ const HAND_SLOTS := ["primary", "secondary"]
 const BANDAGE_DIRTY_H := 20.0
 
 ## Map colours by floor-name prefix (first match wins).
-const MAP_COLORS := [
-	["water", Color("27384a")], ["asphalt", Color("3b3b3d")], ["parking", Color("444446")],
-	["sidewalk", Color("6a6862")], ["concrete", Color("5d5c58")], ["gravel", Color("5a554b")],
-	["forest", Color("1f2e1d")], ["grass_dry", Color("4f5233")], ["grass", Color("34452c")],
-	["soil", Color("4a3826")], ["dirt", Color("4d4030")], ["mud", Color("3e3426")],
-	["sand", Color("7a6e52")],
-]
 const MAP_BUILDING := Color("6b5a48")
 const MAP_WALL := Color("231f1b")
 const MAP_UNKNOWN := Color("0d0d0e")
 const MAP_PLAYER := Color("d84a3a")
+## Colours by [enum WorldData.MapClass].
+const MAP_CLASS_COLORS := [Color("34452c"), Color("3b3b3d"), Color("6a6862"), Color("6b5a48"), Color("231f1b"),
+	Color("27384a"), Color("1f2e1d"), Color("4d4030"), Color("4a3826"), Color("5d5c58"), Color("7a6e52")]
+const MAP_ZOOM_MIN := 0.25
+const MAP_ZOOM_MAX := 8.0
 
 var game: GameSession
 var _root: Control
@@ -76,7 +74,9 @@ var _health_part := ""
 var _journal_sel := ""
 var _journal_tab := "memories"
 var _map_zoom := 1.0
-var _map_tex: ImageTexture
+var _map_center := Vector2.ZERO
+## Vector2i sector -> [ImageTexture, explored signature]
+var _map_tiles: Dictionary = {}
 var _map_canvas: Control
 
 
@@ -1518,7 +1518,8 @@ func _build_build(body: Control) -> void:
 # --- Map -------------------------------------------------------------------
 
 func _build_map(body: Control) -> void:
-	_map_tex = ImageTexture.create_from_image(_render_map_image())
+	_map_center = game.player.world_pos
+	_refresh_map_tiles()
 	_map_canvas = Control.new()
 	_map_canvas.custom_minimum_size = Vector2(860.0, 520.0)
 	_map_canvas.clip_contents = true
@@ -1528,72 +1529,83 @@ func _build_map(body: Control) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
 			var mb := e as InputEventMouseButton
 			if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-				_map_zoom = minf(_map_zoom * 1.25, 6.0)
+				_map_zoom = minf(_map_zoom * 1.25, MAP_ZOOM_MAX)
 			elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-				_map_zoom = maxf(_map_zoom / 1.25, 1.0)
+				_map_zoom = maxf(_map_zoom / 1.25, MAP_ZOOM_MIN)
+			elif mb.button_index == MOUSE_BUTTON_RIGHT or mb.double_click:
+				_map_center = game.player.world_pos
+			_map_canvas.queue_redraw()
+			_map_canvas.accept_event()
+		elif e is InputEventMouseMotion and ((e as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			_map_center -= (e as InputEventMouseMotion).relative / _map_zoom
 			_map_canvas.queue_redraw()
 			_map_canvas.accept_event())
 	body.add_child(_map_canvas)
 	body.add_child(_label(Data.t("win_map_help"), &"SmallLabel"))
 
 
-func _render_map_image() -> Image:
+## Rebuilds the 64 x 64 textures of explored sectors that changed since the
+## map was last opened (each pixel is one tile).
+func _refresh_map_tiles() -> void:
 	var w := game.world
-	var img := Image.create(w.w, w.h, false, Image.FORMAT_RGB8)
-	var cache := {}
-	for y in w.h:
-		for x in w.w:
-			var i := w.idx(x, y)
-			if w.explored.size() > i and w.explored[i] == 0:
-				img.set_pixel(x, y, MAP_UNKNOWN)
-				continue
-			var c: Color
-			if w.building[i] > 0:
-				c = MAP_BUILDING
-				if w.edge_n[i] != 0 or w.edge_w[i] != 0:
-					c = MAP_WALL
+	var colors := PackedByteArray()
+	for c: Color in MAP_CLASS_COLORS:
+		colors.append_array(PackedByteArray([c.r8, c.g8, c.b8]))
+	var unknown := PackedByteArray([MAP_UNKNOWN.r8, MAP_UNKNOWN.g8, MAP_UNKNOWN.b8])
+	for k: Vector2i in w.explored.keys():
+		var ex: PackedByteArray = w.explored[k]
+		var sig := hash(ex)
+		if _map_tiles.has(k) and int(_map_tiles[k][1]) == sig and not w.is_sector_loaded(k):
+			continue
+		if w.is_sector_loaded(k):
+			w._update_map_pixels(w.sectors[k])
+		var px: PackedByteArray = w.map_pixels.get(k, PackedByteArray())
+		if px.size() != WorldData.SECTOR_TILES:
+			continue
+		var rgb := PackedByteArray()
+		rgb.resize(WorldData.SECTOR_TILES * 3)
+		for i in WorldData.SECTOR_TILES:
+			var o := i * 3
+			if ex[i] == 0:
+				rgb[o] = unknown[0]
+				rgb[o + 1] = unknown[1]
+				rgb[o + 2] = unknown[2]
 			else:
-				var fid := w.floor[i]
-				if cache.has(fid):
-					c = cache[fid]
-				else:
-					c = _floor_color(w.palette_floor[fid] if fid < w.palette_floor.size() else "")
-					cache[fid] = c
-			img.set_pixel(x, y, c)
-	return img
-
-
-func _floor_color(fname: String) -> Color:
-	for e: Array in MAP_COLORS:
-		if fname.begins_with(str(e[0])):
-			return e[1]
-	return Color("4a4640")
+				var ci := int(px[i]) * 3
+				rgb[o] = colors[ci]
+				rgb[o + 1] = colors[ci + 1]
+				rgb[o + 2] = colors[ci + 2]
+		var img := Image.create_from_data(WorldData.SECTOR, WorldData.SECTOR, false, Image.FORMAT_RGB8, rgb)
+		_map_tiles[k] = [ImageTexture.create_from_image(img), sig]
 
 
 func _draw_map() -> void:
-	if _map_tex == null:
-		return
 	var cs := _map_canvas.size
 	var w := game.world
-	var base := minf(cs.x / float(w.w), cs.y / float(w.h))
-	var sc := base * _map_zoom
-	var pp := game.player.world_pos
-	var origin := cs * 0.5 - pp * sc
-	if _map_zoom <= 1.001:
-		origin = (cs - Vector2(w.w, w.h) * sc) * 0.5
+	var sc := _map_zoom
+	var origin := cs * 0.5 - _map_center * sc
 	_map_canvas.draw_rect(Rect2(Vector2.ZERO, cs), MAP_UNKNOWN)
-	_map_canvas.draw_texture_rect(_map_tex, Rect2(origin, Vector2(w.w, w.h) * sc), false)
+	var view := Rect2(-origin / sc, cs / sc)
+	for k: Vector2i in _map_tiles.keys():
+		var r := Rect2(Vector2(k * WorldData.SECTOR), Vector2(WorldData.SECTOR, WorldData.SECTOR))
+		if not view.intersects(r):
+			continue
+		_map_canvas.draw_texture_rect(_map_tiles[k][0], Rect2(origin + r.position * sc, r.size * sc), false)
 	# Vehicles the player has seen (explored tiles only).
 	for v: Dictionary in w.vehicles:
 		var vp := Vector2(float(v.get("x", 0.0)), float(v.get("y", 0.0)))
-		var vi := w.idx(clampi(int(vp.x), 0, w.w - 1), clampi(int(vp.y), 0, w.h - 1))
-		if w.explored.size() > vi and w.explored[vi] != 0:
+		if w.is_explored(int(vp.x), int(vp.y)):
 			_map_canvas.draw_rect(Rect2(origin + vp * sc - Vector2(2, 2), Vector2(4, 4)), Color("8a8f96"))
+	var pp := game.player.world_pos
 	var ppx := origin + pp * sc
 	var fwd: Vector2 = game.player.facing.normalized()
 	_map_canvas.draw_circle(ppx, maxf(sc * 1.2, 4.0), MAP_PLAYER)
 	_map_canvas.draw_line(ppx, ppx + fwd * maxf(sc * 3.0, 10.0), MAP_PLAYER, 2.0)
 	var font := _root.get_theme_default_font()
+	# Scale bar: 100 m.
+	var bar := 100.0 * sc
+	_map_canvas.draw_line(Vector2(16.0, cs.y - 14.0), Vector2(16.0 + bar, cs.y - 14.0), UITheme.COL_TEXT, 2.0)
+	_map_canvas.draw_string(font, Vector2(16.0, cs.y - 20.0), "100 m", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, UITheme.COL_TEXT)
 	_map_canvas.draw_string(font, Vector2(cs.x - 28.0, 22.0), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.COL_TEXT)
 	_map_canvas.draw_line(Vector2(cs.x - 23.0, 28.0), Vector2(cs.x - 23.0, 44.0), UITheme.COL_TEXT, 1.0)
 

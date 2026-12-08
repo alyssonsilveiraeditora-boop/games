@@ -32,14 +32,17 @@ teste falhar ou uma suíte não compilar.
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Em 0.1.0: 9 suítes e 51 testes, cobrindo inventário, itens e validade,
-habilidades, ferimentos, necessidades, calendário, loot, posição das memórias
-e save do mapa.
+Em 0.2.0: 11 suítes e 69 testes. Cobrem inventário, itens e validade,
+habilidades, ferimentos, necessidades, calendário, loot (incluindo loot
+diferente em prédios repetidos), posição das memórias, save e descarga de
+setores, geração de setores (ruas, bairros, litoral, carros) e a navegação
+montada aos poucos.
 
 ### 3. Teste de integração (smoke)
 
-Sobe o jogo de verdade, sem janela. Depois roda 28 verificações: movimento,
-relógio, inventário, saque de contêiner, comer, combate, fogo, pesca, salvar e
+Sobe o jogo de verdade, sem janela. Depois roda 35 verificações: movimento,
+relógio, inventário, saque de contêiner, comer, combate, fogo, pesca, viagem
+por vários setores (geração, descarga e item que persiste), salvar e
 carregar. Ao final apaga o save que criou.
 
 ```bash
@@ -54,6 +57,10 @@ de evidência ficam em `production/qa/evidence/`.
 ```bash
 xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 -s res://tests/tools/shot_game.gd -- --out=/caminho/absoluto --hour=11 --windows=inventory,loot,health
 ```
+
+Outras opções do script: `--goto=hospital` (entra no prédio mais próximo
+desse tipo), `--at=x,y` (vai até o tile), `--zoom=0..4` e `--explore=N`
+(revela N setores em volta da cidade no mapa).
 
 ## Export para Windows
 
@@ -71,7 +78,7 @@ Use `debug` no lugar de `release` para um build com console. A pasta `build/`
 não vai para o git.
 
 O preset fica em `export_presets.cfg` ("Windows Desktop", x86_64, ícone
-`assets/sprites/ui/icon.ico`, versão 0.1.0.0). O campo de empresa está vazio:
+`assets/sprites/ui/icon.ico`, versão 0.2.0.0). O campo de empresa está vazio:
 preencha antes de publicar.
 
 ### Verificar o pacote sem Windows

@@ -1,6 +1,8 @@
 class_name WorldGen
 extends RefCounted
-## Generates the town of Santa Aurora into a [WorldData].
+## Generates the town of Santa Aurora into a [MapCanvas] (stamped into the
+## middle of the streamed [WorldData] by [method WorldData.stamp]). The
+## helpers (roads, lots, parking, vehicles) are shared with [SectorGen].
 ##
 ## The street plan and lot layout are fixed (players learn the town across
 ## runs); building interiors, materials, furniture, vehicles and decoration
@@ -9,12 +11,12 @@ extends RefCounted
 ##
 ## Usage:
 ## [codeblock]
-## var world := WorldGen.new().generate(12345)
+## var canvas := WorldGen.new().generate(12345)
 ## [/codeblock]
 
 const SIZE := 192
 
-var world: WorldData
+var world: MapCanvas
 var rng := RandomNumberGenerator.new()
 var bgen: BuildingGen
 ## Building ids by type, for spawns and narrative placement.
@@ -23,9 +25,9 @@ var _next_vehicle := 1
 
 
 ## Generates and returns a complete world.
-func generate(layout_seed: int) -> WorldData:
+func generate(layout_seed: int) -> MapCanvas:
 	rng.seed = layout_seed
-	world = WorldData.new()
+	world = MapCanvas.new()
 	world.setup(SIZE, SIZE)
 	bgen = BuildingGen.new(world, rng)
 	_base_terrain()
@@ -58,8 +60,8 @@ func _add_building(btype: String, r: Rect2i, side: String) -> int:
 # --- Terrain & roads -------------------------------------------------------
 
 func _base_terrain() -> void:
-	for y in SIZE:
-		for x in SIZE:
+	for y in world.h:
+		for x in world.w:
 			var r := rng.randf()
 			var name := _v("grass", 4)
 			if r < 0.08:
@@ -100,7 +102,7 @@ func _road_v(x0: int, y0: int, y1: int, sidewalks: bool = true) -> void:
 				world.zone[world.idx(x0 + dx, y)] = WorldData.Zone.ROAD
 		if sidewalks:
 			for dx in [-2, -1, 4, 5]:
-				if world.zone[world.idx(clampi(x0 + dx, 0, SIZE - 1), clampi(y, 0, SIZE - 1))] == WorldData.Zone.ROAD and world.floor_name_at(clampi(x0 + dx, 0, SIZE - 1), clampi(y, 0, SIZE - 1)).begins_with("asphalt"):
+				if world.zone[world.idx(clampi(x0 + dx, 0, world.w - 1), clampi(y, 0, world.h - 1))] == WorldData.Zone.ROAD and world.floor_name_at(clampi(x0 + dx, 0, world.w - 1), clampi(y, 0, world.h - 1)).begins_with("asphalt"):
 					continue
 				world.set_floor(x0 + dx, y, _v("sidewalk", 2))
 				if world.in_bounds(x0 + dx, y):

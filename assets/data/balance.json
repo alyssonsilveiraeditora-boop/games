@@ -130,7 +130,8 @@
     "night_darkness": 0.86
   },
   "world": {
-    "corpse_rot_hours": 240.0
+    "corpse_rot_hours": 240.0,
+    "nav_budget_usec": 4000
   },
   "map": {
     "explore_radius": 14

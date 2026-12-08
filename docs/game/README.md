@@ -4,7 +4,8 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.1.0** (primeira versão jogável, não é release comercial).
+Versão atual: **0.2.0** (versão jogável de desenvolvimento, não é release
+comercial).
 
 ## Como rodar
 
@@ -22,14 +23,19 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 
 ## O que está jogável
 
-- **Mapa e exploração:** mapa de 192×192 tiles com 28 prédios. Há casas,
-  supermercado, farmácia, clínica, delegacia, escola, oficina, posto,
-  restaurante, armazéns, prédio de apartamentos e celeiro. Em volta ficam
-  fazenda, mata, rio e lago.
+- **Mapa e exploração:** o mundo tem 16 384×16 384 tiles (cerca de 16 km de
+  lado). A cidade inicial, Santa Aurora, fica no centro, e o resto é gerado
+  por setores conforme você anda: centros, subúrbios, distritos industriais,
+  hospitais, fazendas, matas, lagos e, na borda, o litoral.
+- **Prédios:** 21 tipos. São casas, apartamentos, supermercado, farmácia,
+  padaria, restaurante, bar, loja de roupas, loja de ferragens, posto,
+  oficina, galpão, celeiro, escola, igreja, escritórios, motel, delegacia,
+  bombeiros, clínica e hospital abandonado. Prédios repetidos têm loot
+  diferente.
 - **Interiores:** paredes ficam transparentes quando o jogador está atrás delas
   e o telhado some quando você entra.
 - **Zumbis:**
-  - Cerca de 520 por partida.
+  - Criados por setor quando ele carrega, mais nas cidades e nos hospitais.
   - Usam visão e audição, andam em hordas e migram.
   - Batem em portas, alguns rastejam, e a velocidade depende do modo.
 - **Combate:**
@@ -59,7 +65,7 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Modos:** Sobrevivente, Apocalipse, Construtor e Sandbox, com morte
   permanente. A tela final mostra as estatísticas e o recorde.
 - **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
-  contêineres. A versão 0.1.0 traz 14 arcos, com 71 fragmentos.
+  contêineres. São 14 arcos, com 71 fragmentos.
 - **Interface e opções:**
   - Menus, configurações (vídeo, áudio, controles remapeáveis, idioma) e
     tutorial.

@@ -3,6 +3,58 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.2.0] - 2026-12-08
+
+Mapa sem fim aparente e muitos prédios novos.
+
+### Adicionado
+
+- **Mapa de 16 384 × 16 384 tiles** (cerca de 16 km de lado, 268 km²). A
+  cidade inicial continua no centro; em volta, o mundo é gerado por setores de
+  64 × 64 tiles conforme você anda. Do centro até a borda são uns 35 minutos
+  correndo sem parar.
+- **Bairros variados:** centro, área urbana, subúrbio, distrito industrial,
+  hospital, zona rural, fazendas, matas e lagos, ligados por ruas e estradas.
+- **Litoral na borda do mundo:** mar, praia e mato, no lugar de uma parede
+  invisível.
+- **9 tipos de prédio novos:** hospital abandonado (grande, com sangue,
+  corpos, portas abertas e almoxarifado trancado), padaria, loja de ferragens,
+  loja de roupas, bar, igreja, corpo de bombeiros, prédio de escritórios e
+  motel. São 21 tipos no total, incluindo supermercado, farmácia, clínica,
+  delegacia, escola, posto e oficina.
+- **Estruturas repetidas com loot diferente:** cada móvel recebe um id único
+  no mundo e o loot é sorteado por esse id. Dois supermercados iguais nunca
+  têm o mesmo conteúdo.
+- **29 tabelas de loot novas** para os prédios novos.
+- **Mensagem ao entrar num prédio** ("Você entrou: Padaria").
+- **Mapa (tecla M):** arrastar move, roda dá zoom de 0,25× a 8×, clique
+  direito centraliza em você, com escala de 100 m.
+
+### Alterado
+
+- **Saves da 0.1.0 não abrem na 0.2.0.** O formato do mundo mudou (versão 2).
+- Os zumbis são criados por setor quando ele carrega, em maior número nas
+  áreas urbanas e nos hospitais.
+- Setores longe do jogador são descarregados e guardados comprimidos (cerca de
+  8 KB cada). Ao voltar, tudo está como você deixou: itens no chão, portas,
+  corpos, carros e zumbis.
+- A navegação dos zumbis, a compressão e a remoção de setores são feitas aos
+  poucos, ao longo de vários quadros, para evitar travadas.
+
+### Corrigido
+
+- Carros gerados podiam nascer um dentro do outro. Há um teste de regressão.
+- Árvores podiam nascer na frente da porta de escolas, igrejas e bombeiros.
+- A decadência do mundo (`EventDirector._decay`) passava os argumentos de
+  `refresh_edge` na ordem errada.
+
+### Conhecido
+
+- Atravessar setores muito rápido de carro ainda causa travadas curtas. Medido
+  num servidor sem placa de vídeo: quadro típico de 7 ms, pior quadro de cerca
+  de 48 ms a 15 tiles/s.
+- O save cresce conforme você explora (cerca de 8 KB por setor visitado).
+
 ## [0.1.0] - 2026-12-07
 
 Primeira versão jogável.

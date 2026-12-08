@@ -10,6 +10,10 @@ extends Node
 
 const FAR_TICK := 1.5
 const CELL := 4
+## Only zombies this close to the player go into the spatial hash: every
+## [method query] is made around the player, and the loaded world holds far
+## more zombies than are ever queried.
+const HASH_RADIUS := 80.0
 
 var game: GameSession
 var zombies: Array[Zombie] = []
@@ -38,23 +42,23 @@ func _opt(key: String, def: Variant) -> Variant:
 
 # --- Spawning --------------------------------------------------------------
 
-## Fills the world with its initial population based on zones and density.
-func populate() -> void:
+## Fills sector [param k] (just generated and loaded) with its initial
+## population: a fixed number of attempts per sector, each accepted with the
+## weight of the tile's zone, so cities are crowded and forests nearly empty.
+func populate_sector(k: Vector2i) -> int:
 	var w := game.world
 	var density := float(_opt("zombie_density", 1.0))
 	var spawn := w.spawn_point
-	var tries := 0
-	var target := int(float(Data.bal("zombie.base_population", 520)) * density)
-	while zombies.size() < target and tries < target * 20:
-		tries += 1
-		var x := rng.randi_range(2, w.w - 3)
-		var y := rng.randi_range(2, w.h - 3)
-		var i := w.idx(x, y)
-		if w.solid[i] != 0 or w.is_water(x, y):
+	var r := WorldData.sector_rect(k)
+	var attempts := int(float(Data.bal("zombie.sector_attempts", 110)) * density)
+	var made := 0
+	for t in attempts:
+		var x := rng.randi_range(r.position.x, r.end.x - 1)
+		var y := rng.randi_range(r.position.y, r.end.y - 1)
+		if not w.walkable(x, y):
 			continue
-		var zone := int(w.zone[i])
 		var weight := 0.25
-		match zone:
+		match w.zone_at(x, y):
 			WorldData.Zone.RESIDENTIAL:
 				weight = 1.0
 			WorldData.Zone.COMMERCIAL, WorldData.Zone.CIVIC:
@@ -70,30 +74,68 @@ func populate() -> void:
 		var bid := w.building_at(x, y)
 		if bid != 0:
 			weight *= 0.8
-			var b: Dictionary = w.buildings[bid - 1] if bid - 1 < w.buildings.size() else {}
+			var b := w.building_info(bid)
 			if bool(b.get("start_house", false)):
 				continue
+			if str(b.get("type", "")) == "hospital":
+				weight *= 1.6
 		if rng.randf() > weight:
 			continue
 		if Vector2(x, y).distance_to(spawn) < float(Data.bal("zombie.safe_spawn_radius", 14.0)):
 			continue
-		var outfit := _outfit_for(bid)
-		spawn_zombie(Vector2(x + 0.5, y + 0.5), outfit)
+		if Vector2(x, y).distance_to(game.player.world_pos if game.player and game.player.is_inside_tree() else spawn) < float(Data.bal("zombie.safe_spawn_radius", 14.0)):
+			continue
+		spawn_zombie(Vector2(x + 0.5, y + 0.5), _outfit_for(bid))
+		made += 1
+	return made
+
+
+## Removes and returns (as save dictionaries) the living zombies inside
+## [param r] — the sector being unloaded.
+func extract_in_rect(r: Rect2i) -> Array:
+	var out: Array = []
+	var keep: Array[Zombie] = []
+	for z in zombies:
+		if r.has_point(Vector2i(int(floor(z.pos.x)), int(floor(z.pos.y)))):
+			if z.state != "dead":
+				out.append(z.to_save())
+			if z.node:
+				z.node.queue_free()
+				z.node = null
+		else:
+			keep.append(z)
+	zombies = keep
+	_rebuild_hash()
+	return out
+
+
+## Restores zombies saved with a sector record.
+func insert_saved(arr: Array) -> void:
+	for a in arr:
+		var z := Zombie.from_save(a)
+		if z.zid <= 0 or z.zid >= next_zid:
+			z.zid = next_zid
+			next_zid += 1
+		zombies.append(z)
 
 
 func _outfit_for(bid: int) -> String:
 	if bid == 0:
 		return ["", "", "", "worker", "student", "cashier"][rng.randi() % 6]
-	var b: Dictionary = game.world.buildings[bid - 1] if bid - 1 < game.world.buildings.size() else {}
+	var b := game.world.building_info(bid)
 	match str(b.get("type", "")):
 		"police":
 			return "police" if rng.randf() < 0.6 else ""
-		"clinic":
+		"clinic", "hospital":
 			return ["doctor", "nurse", "nurse"][rng.randi() % 3] if rng.randf() < 0.7 else ""
 		"supermarket", "pharmacy", "gas_station":
 			return "cashier" if rng.randf() < 0.5 else ""
-		"restaurant":
+		"restaurant", "bakery", "bar":
 			return "cook" if rng.randf() < 0.5 else ""
+		"hardware", "clothing", "office", "motel":
+			return "cashier" if rng.randf() < 0.4 else ""
+		"fire_station":
+			return "worker" if rng.randf() < 0.5 else ""
 		"school":
 			return "student" if rng.randf() < 0.7 else ""
 		"mechanic", "warehouse":
@@ -157,8 +199,13 @@ func update(delta: float) -> void:
 
 func _rebuild_hash() -> void:
 	_hash.clear()
+	var near := game != null and game.player != null
+	var pp := game.player.world_pos if near else Vector2.ZERO
+	var r2 := HASH_RADIUS * HASH_RADIUS
 	for z in zombies:
 		if z.state == "dead":
+			continue
+		if near and z.pos.distance_squared_to(pp) > r2:
 			continue
 		var k := Vector2i(int(z.pos.x) / CELL, int(z.pos.y) / CELL)
 		var arr: Array = _hash.get(k, [])
@@ -505,7 +552,7 @@ func _update_far(dt: float) -> void:
 				var stepv := to.normalized() * float(Data.bal("zombie.speed_wander", 0.38)) * dt
 				var np := z.pos + stepv
 				var t := Vector2i(int(np.x), int(np.y))
-				if g.world.in_bounds(t.x, t.y) and g.world.solid[g.world.idx(t.x, t.y)] == 0 and not g.world.is_water(t.x, t.y):
+				if g.world.walkable(t.x, t.y):
 					var cur := z.tile()
 					if t == cur or g.physics.walkable_line(z.pos, np):
 						z.pos = np
@@ -530,7 +577,11 @@ func _respawn(dt: float) -> void:
 	if _respawn_t < hours / 8.0:
 		return
 	_respawn_t = 0.0
-	var target := int(float(Data.bal("zombie.base_population", 520)) * float(_opt("zombie_density", 1.0)))
+	var w := game.world
+	var keys: Array = w.sectors.keys()
+	if keys.is_empty():
+		return
+	var target := int(float(Data.bal("zombie.respawn_per_sector", 40)) * keys.size() * float(_opt("zombie_density", 1.0)))
 	var alive := 0
 	for z in zombies:
 		if z.state != "dead":
@@ -538,21 +589,21 @@ func _respawn(dt: float) -> void:
 	var missing := target - alive
 	if missing <= 0:
 		return
-	# Respawn a share of the missing dead far from the player, at the map edges.
+	# Respawn a share of the missing dead in loaded sectors far from the player.
 	var n := mini(missing, maxi(target / 16, 4))
-	var w := game.world
 	for i in n:
 		for tries in 30:
-			var edge := rng.randi() % 4
-			var x := rng.randi_range(2, w.w - 3) if edge < 2 else (2 if edge == 2 else w.w - 3)
-			var y := rng.randi_range(2, w.h - 3) if edge >= 2 else (2 if edge == 0 else w.h - 3)
-			if w.solid[w.idx(x, y)] != 0 or w.is_water(x, y):
+			var r := WorldData.sector_rect(keys[rng.randi() % keys.size()])
+			var x := rng.randi_range(r.position.x, r.end.x - 1)
+			var y := rng.randi_range(r.position.y, r.end.y - 1)
+			if not w.walkable(x, y):
 				continue
 			if Vector2(x, y).distance_to(game.player.world_pos) < 50.0:
 				continue
 			var z := spawn_zombie(Vector2(x + 0.5, y + 0.5))
 			z.state = "migrate"
-			z.target = Vector2(rng.randi_range(30, w.w - 30), rng.randi_range(30, w.h - 30))
+			var r2 := WorldData.sector_rect(keys[rng.randi() % keys.size()])
+			z.target = Vector2(rng.randi_range(r2.position.x, r2.end.x - 1), rng.randi_range(r2.position.y, r2.end.y - 1))
 			break
 
 
@@ -676,6 +727,13 @@ func _update_nodes(delta: float) -> void:
 			z.node.queue_free()
 			z.node = null
 	# Drop dead zombies once their body has settled and moved to the corpse list.
+	var settled := false
+	for z in zombies:
+		if z.state == "dead":
+			z.state_t += delta
+			settled = settled or z.state_t > 2.0
+	if not settled:
+		return
 	var keep: Array[Zombie] = []
 	for z in zombies:
 		if z.state == "dead" and z.state_t > 2.0:
@@ -683,8 +741,6 @@ func _update_nodes(delta: float) -> void:
 				z.node.queue_free()
 				z.node = null
 			continue
-		if z.state == "dead":
-			z.state_t += delta
 		keep.append(z)
 	zombies = keep
 

@@ -179,7 +179,14 @@ restaurant_kitchen, restaurant_freezer, mechanic_toolbox, mechanic_shelf,
 warehouse_crate, warehouse_shelf, school_desk, school_locker, school_shelf,
 office_desk, farm_shed, farm_barn, trash, dumpster, car_trunk, car_glovebox,
 zombie_pockets, zombie_police, zombie_doctor, crate_generic, forage_forest,
-forage_field, fishing`.
+forage_field, fishing`, and for the building types added with the endless
+map (v0.2): `bakery_display, bakery_counter, bakery_shelf, bakery_kitchen,
+bakery_storage, bakery_fridge, hardware_tools, hardware_shelf,
+hardware_counter, hardware_storage, clothing_rack, clothing_storage,
+clothing_counter, bar_counter, bar_fridge, bar_shelf, bar_storage,
+church_shelf, fire_gear, fire_equipment, fire_locker, office_shelf,
+motel_drawer, surgery_cabinet, morgue_drawer, lab_cabinet, lab_fridge,
+cafeteria_fridge, cafeteria_counter`.
 Coherence rules: hospitals → medical, police → weapons/ammo/vests,
 supermarket → food/drinks/hygiene, workshops → tools/parts, farms →
 seeds/tools, etc. Firearms rare outside police/farm/gun cabinets.

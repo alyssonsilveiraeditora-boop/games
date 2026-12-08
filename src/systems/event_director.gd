@@ -49,9 +49,9 @@ func _far_point(min_d: float, max_d: float) -> Vector2:
 		var a := game.rng.randf() * TAU
 		var d := game.rng.randf_range(min_d, max_d)
 		var p := pp + Vector2.from_angle(a) * d
-		if p.x > 2 and p.y > 2 and p.x < w.w - 3 and p.y < w.h - 3:
+		if w.in_bounds(int(p.x), int(p.y)):
 			return p
-	return Vector2(w.w * 0.5, w.h * 0.5)
+	return pp
 
 
 ## Fires due events (called every game hour).
@@ -124,7 +124,7 @@ func _building_near(p: Vector2) -> int:
 			continue
 		var c := Vector2(float(r[0]) + float(r[2]) * 0.5, float(r[1]) + float(r[3]) * 0.5)
 		var d := c.distance_squared_to(p)
-		if d < best_d and c.distance_to(game.player.world_pos) > 20.0:
+		if d < best_d and c.distance_to(game.player.world_pos) > 20.0 and game.world.in_bounds(int(c.x), int(c.y)):
 			best_d = d
 			best = int(b.get("id", 0))
 	return best
@@ -141,17 +141,19 @@ func _decay(day: int) -> void:
 		var k: int = keys[rng.randi() % keys.size()]
 		var wi: Dictionary = w.windows[k]
 		var e := w.key_to_edge(k)
-		if Vector2(e.y, e.z).distance_to(game.player.world_pos) < 30.0:
+		if Vector2(e.x, e.y).distance_to(game.player.world_pos) < 30.0:
 			continue
 		if str(wi.get("state", "closed")) == "closed" and rng.randf() < 0.5:
 			wi["state"] = "broken"
-			game.refresh_edge(e.x, e.y, e.z)
+			game.refresh_edge(e.z, e.x, e.y)
 	# Vegetation: grass tufts appear on roads and sidewalks over time.
 	var grow := mini(day * 3, 40)
+	var secs: Array = w.sectors.keys()
 	for i in grow:
-		var x := rng.randi_range(2, w.w - 3)
-		var y := rng.randi_range(2, w.h - 3)
-		if int(w.zone[w.idx(x, y)]) != WorldData.Zone.ROAD or not w.obj_at.get(w.idx(x, y), []).is_empty():
+		var r := WorldData.sector_rect(secs[rng.randi() % secs.size()])
+		var x := rng.randi_range(r.position.x, r.end.x - 1)
+		var y := rng.randi_range(r.position.y, r.end.y - 1)
+		if w.zone_at(x, y) != WorldData.Zone.ROAD or not w.obj_at.get(w.idx(x, y), []).is_empty():
 			continue
 		if Vector2(x, y).distance_to(game.player.world_pos) < 25.0:
 			continue

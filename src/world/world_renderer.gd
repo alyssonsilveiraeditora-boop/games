@@ -33,6 +33,7 @@ var sway_material: ShaderMaterial
 var decal_textures: Dictionary = {}
 
 var _floor_rects: Dictionary = {}
+var _resolved_n := 0
 var _chunks: Dictionary = {}          # Vector2i -> {floor, node, occluders: Array, edges: Dictionary, objs: Dictionary}
 var _load_queue: Array[Vector2i] = []
 var _center := Vector2i(-999, -999)
@@ -82,9 +83,11 @@ func setup(w: WorldData) -> void:
 
 
 func _resolve_floor_rects() -> void:
-	_floor_rects.clear()
 	var frames: Dictionary = Data.floors_meta.get("frames", {})
+	_resolved_n = world.palette_floor.size()
 	for pi in world.palette_floor.size():
+		if _floor_rects.has(pi):
+			continue
 		var name := world.palette_floor[pi]
 		if name == "":
 			continue
@@ -109,6 +112,8 @@ func update_view(player_pos: Vector2, delta: float) -> void:
 			for cx in range(c.x - radius, c.x + radius + 1):
 				if cx < 0 or cy < 0 or cx >= world.chunks_x() or cy >= world.chunks_y():
 					continue
+				if not world.is_sector_loaded(Vector2i(cx >> 2, cy >> 2)):
+					continue
 				var key := Vector2i(cx, cy)
 				wanted[key] = true
 				if not _chunks.has(key) and not _load_queue.has(key):
@@ -121,7 +126,7 @@ func update_view(player_pos: Vector2, delta: float) -> void:
 	var budget := 2 if _chunks.size() > 0 else 999
 	while budget > 0 and not _load_queue.is_empty():
 		var k: Vector2i = _load_queue.pop_front()
-		if absi(k.x - c.x) <= radius and absi(k.y - c.y) <= radius:
+		if absi(k.x - c.x) <= radius and absi(k.y - c.y) <= radius and world.is_sector_loaded(Vector2i(k.x >> 2, k.y >> 2)):
 			_load(k)
 			budget -= 1
 	_fade_timer -= delta
@@ -130,6 +135,21 @@ func update_view(player_pos: Vector2, delta: float) -> void:
 		_update_fading()
 	if sway_material:
 		sway_material.set_shader_parameter("wind", wind_strength)
+
+
+## Called by [SectorStreamer] after sector [param k] was loaded: chunks
+## inside it are queued on the next [method update_view].
+func on_sector_loaded(_k: Vector2i) -> void:
+	_center = Vector2i(-999, -999)
+
+
+## Called by [SectorStreamer] after sector [param k] was unloaded: drops its chunks.
+func on_sector_unloaded(k: Vector2i) -> void:
+	for cy in range(k.y * 4, k.y * 4 + 4):
+		for cx in range(k.x * 4, k.x * 4 + 4):
+			var ck := Vector2i(cx, cy)
+			_unload(ck)
+			_load_queue.erase(ck)
 
 
 ## Wind (0-1) used by the vegetation sway shader; set by the weather system.
@@ -179,6 +199,8 @@ func _unload(key: Vector2i) -> void:
 
 
 func _load(key: Vector2i) -> void:
+	if world.palette_floor.size() != _resolved_n:
+		_resolve_floor_rects()
 	var fl := ChunkFloor.new()
 	fl.setup(world, key, floors_tex, _floor_rects, decal_textures)
 	floor_layer.add_child(fl)
@@ -195,7 +217,7 @@ func _load(key: Vector2i) -> void:
 			_build_edge(ch, WorldData.Side.N, x, y)
 			_build_edge(ch, WorldData.Side.W, x, y)
 			var i := world.idx(x, y)
-			if world.roof[i] != 0:
+			if world.roof_at(x, y) != 0:
 				_build_roof(ch, x, y)
 			for oid in world.obj_at.get(i, []):
 				var o: Dictionary = world.objects[oid]
@@ -310,7 +332,7 @@ func _build_edge(ch: Dictionary, side: int, x: int, y: int) -> void:
 func _build_roof(ch: Dictionary, x: int, y: int) -> void:
 	if roofs_tex == null:
 		return
-	var name := world.palette_roof[world.roof[world.idx(x, y)]]
+	var name := world.palette_roof[world.roof_at(x, y)]
 	var frames: Dictionary = Data.roofs_meta.get("frames", {})
 	if not frames.has(name):
 		return

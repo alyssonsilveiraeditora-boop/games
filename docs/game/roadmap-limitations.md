@@ -1,4 +1,4 @@
-# Limitações conhecidas e próximos passos (v0.1.0)
+# Limitações conhecidas e próximos passos (v0.2.0)
 
 Lista honesta do que **não** está pronto, do que foi feito de forma
 simplificada e do que não pôde ser testado.
@@ -29,16 +29,22 @@ simplificada e do que não pôde ser testado.
     dia e noite.
   - Paredes não projetam sombras.
 - **Mundo:**
-  - É um único mapa de 192×192 m, a cidade de Santa Aurora, com 28 prédios e
-    sem andares superiores.
-  - A **renderização** é por setor (pedaços de 16×16). A **simulação e o save
-    são do mundo inteiro**: não há carregamento de setor do disco, nem mapas
-    maiores.
-  - Faltam tipos de prédio como igreja, shopping, bombeiros e hospital grande.
-    A clínica faz o papel de hospital.
-  - A casa inicial fica a 6 tiles da borda oeste do mapa. Além da cerca, a
-    tela mostra preto, que é a área fora do mapa. Falta uma borda visual, como
-    mata densa.
+  - Não é infinito de verdade: são 16 384×16 384 tiles (cerca de 16 km de
+    lado), com litoral na borda. Do centro até o mar são uns 35 minutos
+    correndo em linha reta.
+  - O save cresce com a exploração: cerca de 8 KB por setor visitado. Visitar
+    mil setores dá uns 8 MB.
+  - Todos os setores visitados ficam na memória, comprimidos, enquanto a
+    partida está aberta. Não são gravados em disco aos poucos.
+  - A simulação acontece só nos setores carregados (3×3 em volta do jogador,
+    até 20). Longe dele, zumbis e plantações ficam parados; as plantações
+    recuperam o tempo quando o setor volta.
+  - Sem andares superiores nem porões. Ainda faltam shopping e prédios altos.
+  - Os prédios novos reaproveitam os móveis e sprites existentes: não há arte
+    nova para eles.
+  - Atravessar setores muito rápido de carro ainda dá travadas curtas (pior
+    quadro de cerca de 48 ms num servidor sem placa de vídeo). Não foi medido
+    em PC real.
 - **Inventário:** as transferências entre contêineres são instantâneas. Comer,
   ler, tratar ferimentos e construir levam tempo.
 - **Arte e som:**
@@ -66,5 +72,7 @@ simplificada e do que não pôde ser testado.
    [steam-integration.md](steam-integration.md).
 5. Arte e som finais, substituindo os gerados por script e mantendo os mesmos
    formatos (veja [asset-contract.md](asset-contract.md)).
-6. Andares superiores e porões; mais tipos de prédio; um segundo bairro.
-7. Carregamento de setor do disco, se o mapa crescer além de cerca de 256×256.
+6. Andares superiores e porões; shopping e prédios altos; arte própria para
+   os prédios novos.
+7. Gravar setores frios em disco aos poucos, para saves de partidas muito
+   longas.

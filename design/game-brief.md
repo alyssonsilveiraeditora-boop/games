@@ -66,13 +66,16 @@ abates, causa da morte e recorde.
 - **Escrita:** brasileira, cotidiana, sem heróis: radialista, enfermeira,
   professora, farmacêutica, mecânico.
 
-## Escopo da versão 0.1.0
+## Escopo da versão 0.2.0
 
-- **Dentro:** um bairro com 28 prédios, todos os sistemas listados em
-  [docs/game/README.md](../docs/game/README.md), 4 modos, 10 profissões e 14
-  arcos de Memórias.
-- **Fora:** multiplayer, mods oficiais, gamepad, andares superiores, mapa
-  maior que um bairro e integração Steam. Veja
+- **Dentro:** a cidade inicial com 28 prédios no centro de um mundo de cerca
+  de 16 km de lado, gerado por setores e grande o bastante para parecer sem
+  fim, com 21 tipos de prédio (hospital abandonado, farmácia, padaria,
+  supermercado e outros) e loot diferente em prédios repetidos. Todos os
+  sistemas listados em [docs/game/README.md](../docs/game/README.md), 4 modos,
+  10 profissões e 14 arcos de Memórias.
+- **Fora:** multiplayer, mods oficiais, gamepad, andares superiores e
+  integração Steam. Veja
   [docs/game/roadmap-limitations.md](../docs/game/roadmap-limitations.md).
 
 ## Onde estão os números

@@ -155,7 +155,7 @@ func update_world(dh: float) -> void:
 		var x := i % w.w
 		var y := i / w.w
 		var drain := dh
-		if rain > 0.05 and w.roof[i] == 0:
+		if rain > 0.05 and w.roof_at(x, y) == 0:
 			drain += dh * rain * _bal("rain_extinguish", 4.0)
 		f["t"] = float(f["t"]) - drain
 		if float(f["t"]) <= 0.0:

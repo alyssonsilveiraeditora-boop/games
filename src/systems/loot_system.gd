@@ -137,12 +137,16 @@ func maybe_memory(salt: int, where: String) -> Dictionary:
 ## Maps a building type to a memory location key.
 static func where_for_building(btype: String) -> String:
 	match btype:
-		"house", "apartments":
+		"house", "apartments", "motel":
 			return "residential"
-		"supermarket":
+		"supermarket", "clothing", "hardware":
 			return "market"
-		"clinic":
+		"clinic", "hospital":
 			return "hospital"
+		"bakery", "bar":
+			return "restaurant"
+		"office":
+			return "office"
 		"barn":
 			return "farm"
 		"gas_station", "police", "pharmacy", "school", "mechanic", "warehouse", "restaurant":

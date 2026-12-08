@@ -252,7 +252,7 @@ func _clear_glass(wi: Dictionary) -> void:
 
 func _climb(side: int, x: int, y: int, glass: bool) -> void:
 	var to := _cross_target(side, x, y)
-	if not game.physics.resolve(to, Player.RADIUS).is_equal_approx(to) and game.world.solid[game.world.idx(int(to.x), int(to.y))] != 0:
+	if not game.physics.resolve(to, Player.RADIUS).is_equal_approx(to) and game.world.solid_at(int(to.x), int(to.y)) != 0:
 		game.message(_t("msg_blocked"), "info")
 		return
 	game.player.climb(to)

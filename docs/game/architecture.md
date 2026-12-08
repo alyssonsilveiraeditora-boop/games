@@ -65,15 +65,34 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
 
 ## Mapa
 
-- Cada tile tem 1×1 m. O mapa tem 192×192 tiles (`WorldGen.SIZE`).
-- O traçado das ruas é fixo, para o jogador aprender a cidade de uma partida
-  para a outra. Interiores, móveis e veículos mudam com a semente.
+- Cada tile tem 1×1 m. O mundo tem 16 384×16 384 tiles (`WorldData.SIZE`),
+  dividido em 256×256 **setores** de 64×64 tiles.
+- **Setores carregados** ficam em `WorldData.sectors` (arrays por tile:
+  piso, paredes, telhado, prédio, zona, sólido). Um tile fora deles conta
+  como sólido. Os outros setores gerados ficam em `WorldData.cold`, cada um
+  como um registro comprimido com zstd (cerca de 8 KB).
+- **Cidade inicial:** os 3×3 setores do centro vêm de `WorldGen` (traçado
+  fixo, interiores conforme a semente) e são carimbados no mundo por
+  `WorldData.stamp`, que dá ids globais a móveis, prédios e carros.
+- **Resto do mundo:** `SectorGen.generate_sector(setor, semente)` é uma
+  função pura, então roda numa thread do `WorkerThreadPool`. O bairro vem de
+  ruído (centro, urbano, subúrbio, industrial, hospital, rural, fazenda, mata,
+  lago) e as ruas ficam nas divisas, decididas por `road_between`, que dá o
+  mesmo resultado dos dois lados. Os 3 anéis de setores da borda são litoral.
+- **Streaming** (`SectorStreamer`): mantém 3×3 setores carregados em volta do
+  jogador, gera os do anel seguinte em segundo plano e descarrega os que
+  ficaram longe por 10 s (no máximo 20 carregados). Cada quadro faz no máximo
+  uma etapa pesada: preparar um setor, inserir um setor, descarregar um setor
+  ou comprimir um registro. A navegação (`NavGrid`) liga e remove os tiles de
+  um setor aos poucos, com cerca de 4 ms por quadro
+  (`world.nav_budget_usec`).
+- Ao descarregar, os zumbis do setor vão junto no registro. Ao carregar de
+  novo, plantações avançam pelo tempo que passou (`Farming.catch_up`).
 - Paredes, portas e janelas ficam nas **bordas** dos tiles, não nos tiles.
   Por isso uma casa pode ter paredes finas e cômodos de 2 tiles.
-- O loot não existe até o contêiner ser aberto (`LootSystem.ensure`). Isso
-  mantém o save pequeno.
-- Mapa, zumbis e saves são do mundo inteiro. Só a renderização é feita por
-  setor. Veja as limitações.
+- O loot não existe até o contêiner ser aberto (`LootSystem.ensure`). Ele é
+  sorteado pelo id do móvel, então prédios de mesma planta têm loot
+  diferente, e o save fica pequeno.
 
 ## Dados e balanceamento
 
@@ -97,7 +116,9 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
 
 - Cada save fica em `user://saves/<slot>/`:
   - `meta.json` é pequeno e aparece no menu.
-  - `world.sav` é um Variant comprimido com zstd.
+  - `world.sav` é um Variant comprimido com zstd. Leva os dados globais, os
+    setores frios e uma cópia dos setores carregados (formato de mundo
+    versão 2; saves da 0.1.0 são recusados).
 - A escrita vai primeiro para um arquivo temporário. A versão anterior fica
   como `world.bak`.
 - Com morte permanente, o slot é apagado e a partida vai para

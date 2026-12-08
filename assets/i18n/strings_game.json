@@ -844,8 +844,8 @@
     "pt_BR": "Inventário · {0} kg"
   },
   "win_map_help": {
-    "en": "Mouse wheel: zoom · Only what you have seen is shown",
-    "pt_BR": "Roda do mouse: zoom · Só aparece o que você já viu"
+    "en": "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown",
+    "pt_BR": "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu"
   },
   "win_melee_stats": {
     "en": "Damage {0} · Reach {1} · Speed {2}",
@@ -2222,5 +2222,93 @@
   "msg_rod_broke": {
     "en": "The fishing rod snapped.",
     "pt_BR": "A vara de pesca quebrou."
+  },
+  "msg_enter_building": {
+    "en": "You entered: {0}",
+    "pt_BR": "Você entrou: {0}"
+  },
+  "bt_apartments": {
+    "en": "Apartment building",
+    "pt_BR": "Prédio de apartamentos"
+  },
+  "bt_bakery": {
+    "en": "Bakery",
+    "pt_BR": "Padaria"
+  },
+  "bt_bar": {
+    "en": "Bar",
+    "pt_BR": "Bar"
+  },
+  "bt_barn": {
+    "en": "Barn",
+    "pt_BR": "Celeiro"
+  },
+  "bt_church": {
+    "en": "Church",
+    "pt_BR": "Igreja"
+  },
+  "bt_clinic": {
+    "en": "Clinic",
+    "pt_BR": "Clínica"
+  },
+  "bt_clothing": {
+    "en": "Clothing store",
+    "pt_BR": "Loja de roupas"
+  },
+  "bt_fire_station": {
+    "en": "Fire station",
+    "pt_BR": "Corpo de bombeiros"
+  },
+  "bt_gas_station": {
+    "en": "Gas station",
+    "pt_BR": "Posto de gasolina"
+  },
+  "bt_hardware": {
+    "en": "Hardware store",
+    "pt_BR": "Loja de ferragens"
+  },
+  "bt_hospital": {
+    "en": "Abandoned hospital",
+    "pt_BR": "Hospital abandonado"
+  },
+  "bt_house": {
+    "en": "House",
+    "pt_BR": "Casa"
+  },
+  "bt_mechanic": {
+    "en": "Auto repair shop",
+    "pt_BR": "Oficina mecânica"
+  },
+  "bt_motel": {
+    "en": "Motel",
+    "pt_BR": "Motel"
+  },
+  "bt_office": {
+    "en": "Office building",
+    "pt_BR": "Prédio de escritórios"
+  },
+  "bt_pharmacy": {
+    "en": "Pharmacy",
+    "pt_BR": "Farmácia"
+  },
+  "bt_police": {
+    "en": "Police station",
+    "pt_BR": "Delegacia"
+  },
+  "bt_restaurant": {
+    "en": "Restaurant",
+    "pt_BR": "Restaurante"
+  },
+  "bt_school": {
+    "en": "School",
+    "pt_BR": "Escola"
+  },
+  "bt_supermarket": {
+    "en": "Supermarket",
+    "pt_BR": "Supermercado"
+  },
+  "bt_warehouse": {
+    "en": "Warehouse",
+    "pt_BR": "Galpão"
   }
 }

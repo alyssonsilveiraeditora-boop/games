@@ -30,7 +30,7 @@ func _draw() -> void:
 	# Draw in diagonal order so neighbouring diamonds overlap consistently.
 	for y in range(y0, y1):
 		for x in range(x0, x1):
-			var fid := world.floor[world.idx(x, y)]
+			var fid := world.floor_at(x, y)
 			var r: Variant = floor_rects.get(fid)
 			if r == null:
 				continue

@@ -40,6 +40,8 @@ func _run() -> void:
 	print("  world %dx%d, buildings %d, zombies %d, boot %d ms" % [game.world.w, game.world.h,
 		game.world.buildings.size(), game.zombies.zombies.size() if "zombies" in game.zombies else -1, Time.get_ticks_msec() - t0])
 	_check("world has buildings", game.world.buildings.size() >= 6, str(game.world.buildings.size()))
+	_check("world is sectored and huge", game.world.w == WorldData.SIZE and game.world.sectors.size() >= 9,
+		"%d tiles wide, %d sectors loaded" % [game.world.w, game.world.sectors.size()])
 	var start := game.player.world_pos
 	# Walk right for ~1.5 s.
 	Input.action_press("move_right")
@@ -155,14 +157,12 @@ func _run() -> void:
 	game.world.fires.clear()
 
 	# Fishing: stand next to water with a rod and cast.
-	var water := Vector2i(-1, -1)
-	for y in range(2, game.world.h - 2):
-		for x in range(2, game.world.w - 2):
-			if game.world.is_water(x, y) and not game.world.is_water(x, y + 1) and game.world.can_step(x, y + 2, 0, -1):
-				water = Vector2i(x, y)
-				break
-		if water.x >= 0:
-			break
+	# The town lake lies in the south-east sector of the town; load it first.
+	var lake := Vector2(WorldData.TOWN_SECTOR * WorldData.SECTOR) + Vector2(152, 150)
+	game.player.world_pos = lake
+	game.player.sync()
+	game.streamer.ensure_around(lake)
+	var water := _find_water()
 	_check("map has fishable water", water.x >= 0)
 	if water.x >= 0:
 		game.player.world_pos = Vector2(water.x + 0.5, water.y + 1.5)
@@ -183,6 +183,63 @@ func _run() -> void:
 	await _frames(240)
 	_check("player alive after smoke run", game.player.state != "dead", game.player.state)
 
+	# Endless map: walk (teleport in steps) six sectors east and back.
+	game.player.world_pos = start
+	game.player.sync()
+	game.streamer.ensure_around(start)
+	await _frames(3)
+	var gen_before := game.world.generated.size()
+	var home := start
+	var far_end := start + Vector2(6 * WorldData.SECTOR, 0)
+	var t_walk := Time.get_ticks_msec()
+	var worst_frame := 0.0
+	for i in 61:
+		var p := home.lerp(far_end, float(i) / 60.0)
+		game.player.world_pos = p
+		game.player.sync()
+		var tf := Time.get_ticks_usec()
+		await _frames(1)
+		worst_frame = maxf(worst_frame, (Time.get_ticks_usec() - tf) / 1000.0)
+	game.streamer.ensure_around(far_end)
+	await _frames(5)
+	var new_sectors := game.world.generated.size() - gen_before
+	_check("walking far generates new sectors", new_sectors >= 9, "%d new sectors, %d loaded, %d ms, worst frame %.0f ms, sync gens %d" % [
+		new_sectors, game.world.sectors.size(), Time.get_ticks_msec() - t_walk, worst_frame, int(game.streamer.stats["sync_generated"])])
+	var here := WorldData.sector_key(int(far_end.x), int(far_end.y))
+	_check("player stands on a loaded sector", game.world.is_sector_loaded(here) and game.world.in_bounds(int(far_end.x), int(far_end.y)))
+	var near_z := game.zombies.zombies.size()
+	_check("new sectors have zombies", near_z > 0, "%d zombies in memory" % near_z)
+	var types := {}
+	for bd: Dictionary in game.world.buildings:
+		types[str(bd["type"])] = true
+	_check("new building types exist", types.size() > 12, ", ".join(PackedStringArray(types.keys())))
+	# Persistence: an item dropped here survives the sector being unloaded.
+	var drop_t := Vector2i(int(far_end.x), int(far_end.y))
+	var marker := Items.make("nails", 7, game.clock.hours)
+	game.world.drop_item(drop_t.x, drop_t.y, marker)
+	game.player.world_pos = home
+	game.player.sync()
+	game.streamer.ensure_around(home)
+	for k: Vector2i in game.world.sectors.keys():
+		if maxi(absi(k.x - here.x), absi(k.y - here.y)) <= 1:
+			game.streamer.unload(k)
+	await _frames(3)
+	_check("far sector unloaded into cold storage", not game.world.is_sector_loaded(here) and game.world.is_cold(here),
+		"%d loaded, %d cold" % [game.world.sectors.size(), game.world.cold.size()])
+	game.player.world_pos = far_end
+	game.player.sync()
+	game.streamer.ensure_around(far_end)
+	var back: Array = game.world.ground_items(drop_t.x, drop_t.y)
+	var kept := false
+	for it: Dictionary in back:
+		if str(it.get("id", "")) == "nails" and int(it.get("n", it.get("count", 0))) == int(marker.get("n", marker.get("count", 0))):
+			kept = true
+	_check("dropped item persists across unload", kept, str(back))
+	game.player.world_pos = home
+	game.player.sync()
+	game.streamer.ensure_around(home)
+	await _frames(5)
+
 	# Save, then load into a fresh session.
 	var saved := game.save()
 	_check("save succeeds", saved, game.slot)
@@ -191,19 +248,35 @@ func _run() -> void:
 	var world_size := Vector2i(game.world.w, game.world.h)
 	var n_buildings := game.world.buildings.size()
 	var n_objects := game.world.objects.size()
+	var n_generated := game.world.generated.size()
 	Router.pending_load_slot = slot
 	get_tree().change_scene_to_file("res://src/scenes/game.tscn")
 	await _frames(5)
 	game = get_tree().current_scene as GameSession
 	_check("load restores session", game != null and absf(game.clock.hours - hours) < 0.5, "%.2f vs %.2f" % [game.clock.hours if game else -1.0, hours])
 	if game:
+		# The streamer may unload surplus sectors right after loading, so
+		# compare loaded + cold (every generated sector must still exist).
+		var cold_n := game.world.cold.size() + game.world.cold_raw.size() + game.streamer.staged_count()
+		var stored := game.world.sectors.size() + cold_n
 		_check("load restores world", Vector2i(game.world.w, game.world.h) == world_size
-			and game.world.buildings.size() == n_buildings and game.world.objects.size() == n_objects,
-			"%dx%d, %d buildings, %d objects" % [game.world.w, game.world.h, game.world.buildings.size(), game.world.objects.size()])
+			and game.world.buildings.size() == n_buildings and game.world.generated.size() == n_generated and stored == n_generated,
+			"%d/%d buildings, %d/%d generated, %d loaded + %d cold, objects %d (saved with %d)" % [game.world.buildings.size(), n_buildings,
+			game.world.generated.size(), n_generated, game.world.sectors.size(), cold_n, game.world.objects.size(), n_objects])
 	await _frames(60)
 	_check("loaded session runs", game != null and game.player.state != "dead")
 	SaveManager.delete_slot(slot)
 	_finish()
+
+
+func _find_water() -> Vector2i:
+	for k: Vector2i in game.world.sectors.keys():
+		var r := WorldData.sector_rect(k)
+		for y in range(r.position.y, r.end.y - 2):
+			for x in range(r.position.x, r.end.x):
+				if game.world.is_water(x, y) and not game.world.is_water(x, y + 1) and game.world.can_step(x, y + 2, 0, -1):
+					return Vector2i(x, y)
+	return Vector2i(-1, -1)
 
 
 func _finish() -> void:

@@ -286,7 +286,7 @@ W = [
     ("win_inputs", "Materiais:", "Materials:"),
     ("win_inv_help", "Clique direito: opções · Clique duplo: mover · Arraste entre as listas", "Right-click: options · Double-click: move · Drag between lists"),
     ("win_main_inv", "Inventário · {0} kg", "Inventory · {0} kg"),
-    ("win_map_help", "Roda do mouse: zoom · Só aparece o que você já viu", "Mouse wheel: zoom · Only what you have seen is shown"),
+    ("win_map_help", "Roda: zoom · Arrastar: mover · Clique direito: centralizar em você · Só aparece o que você já viu", "Wheel: zoom · Drag: pan · Right-click: centre on you · Only what you have seen is shown"),
     ("win_melee_stats", "Dano {0} · Alcance {1} · Velocidade {2}", "Damage {0} · Reach {1} · Speed {2}"),
     ("win_memories_count", "Memórias encontradas: {0} / {1}", "Memories found: {0} / {1}"),
     ("win_memories_intro", "Bilhetes, cartas, fotos e gravações espalhados pela cidade contam o que houve aqui. O que você encontrar fica neste caderno.",
@@ -612,6 +612,33 @@ for k, pt, en in [
     ("msg_rod_broke", "A vara de pesca quebrou.", "The fishing rod snapped."),
 ]:
     add("extra (new code)", k, pt, en)
+
+# Building types (v0.2 endless map): shown when the player walks into one.
+add("extra (new code)", "msg_enter_building", "Você entrou: {0}", "You entered: {0}")
+for k, pt, en in [
+    ("apartments", "Prédio de apartamentos", "Apartment building"),
+    ("bakery", "Padaria", "Bakery"),
+    ("bar", "Bar", "Bar"),
+    ("barn", "Celeiro", "Barn"),
+    ("church", "Igreja", "Church"),
+    ("clinic", "Clínica", "Clinic"),
+    ("clothing", "Loja de roupas", "Clothing store"),
+    ("fire_station", "Corpo de bombeiros", "Fire station"),
+    ("gas_station", "Posto de gasolina", "Gas station"),
+    ("hardware", "Loja de ferragens", "Hardware store"),
+    ("hospital", "Hospital abandonado", "Abandoned hospital"),
+    ("house", "Casa", "House"),
+    ("mechanic", "Oficina mecânica", "Auto repair shop"),
+    ("motel", "Motel", "Motel"),
+    ("office", "Prédio de escritórios", "Office building"),
+    ("pharmacy", "Farmácia", "Pharmacy"),
+    ("police", "Delegacia", "Police station"),
+    ("restaurant", "Restaurante", "Restaurant"),
+    ("school", "Escola", "School"),
+    ("supermarket", "Supermercado", "Supermarket"),
+    ("warehouse", "Galpão", "Warehouse"),
+]:
+    add("bt_", "bt_" + k, pt, en)
 
 json.dump(S, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 open(OUT, "a").write("\n")

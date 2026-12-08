@@ -31,7 +31,7 @@ func update_fx(delta: float) -> void:
 	_time += delta
 	var w := game.weather
 	var pt := game.player.tile()
-	var inside := game.world.building_at(pt.x, pt.y) != 0 and game.world.roof[game.world.idx(pt.x, pt.y)] != 0
+	var inside := game.world.building_at(pt.x, pt.y) != 0 and game.world.roof_at(pt.x, pt.y) != 0
 	var density := float(Settings.get_value("graphics", "rain_density"))
 	var target := w.rain * density * (0.0 if inside else 1.0)
 	_rain_vis = move_toward(_rain_vis, target, delta * 0.8)

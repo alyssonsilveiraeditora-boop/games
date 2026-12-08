@@ -1,6 +1,6 @@
 class_name BuildingGen
 extends RefCounted
-## Builds explorable buildings into a [WorldData]: shell (walls, windows,
+## Builds explorable buildings into a [MapCanvas]: shell (walls, windows,
 ## doors, roof), interior room partitions (BSP or hall layouts), furniture
 ## placed against walls, and containers tagged with loot tables.
 ##
@@ -96,6 +96,39 @@ const ROOMS := {
 		["shelf_metal", "farm_shed", false], ["hay_bale", "", false], ["oil_barrel", "", false]]},
 	"gas_shop": {"floor": ["tile_store", 1], "wall": [["fridge_display", "market_fridge", true], ["shelf_store", "gas_shelf", true],
 		["shelf_store", "gas_shelf", false]]},
+	"bakery_kitchen": {"floor": ["tile_kitchen", 1], "wall": [["stove", "", true], ["kitchen_counter", "bakery_kitchen", true],
+		["shelf_metal", "bakery_storage", true], ["fridge", "bakery_fridge", true], ["stove", "", false],
+		["kitchen_sink", "bakery_kitchen", false], ["cardboard_box", "bakery_storage", false]]},
+	"hardware_storage": {"floor": ["concrete", 2], "wall": [["shelf_metal", "hardware_storage", true], ["crate_wood", "hardware_storage", true],
+		["pallet", "hardware_storage", false], ["cardboard_box", "hardware_storage", false]]},
+	"clothes_storage": {"floor": ["concrete", 2], "wall": [["cardboard_box", "clothing_storage", true], ["shelf_metal", "clothing_storage", true],
+		["wardrobe", "clothing_rack", false]]},
+	"bar_storage": {"floor": ["concrete", 2], "wall": [["crate_wood", "bar_storage", true], ["shelf_metal", "bar_storage", true],
+		["freezer_chest", "bar_fridge", false], ["cardboard_box", "bar_storage", false]]},
+	"sacristy": {"floor": ["wood_floor", 3], "wall": [["wardrobe", "church_shelf", true], ["bookshelf", "church_shelf", true],
+		["desk", "church_shelf", false]]},
+	"fire_bay": {"floor": ["concrete", 2], "wall": [["metal_locker", "fire_gear", true], ["metal_locker", "fire_gear", true],
+		["shelf_metal", "fire_equipment", true], ["toolbox_cabinet", "fire_equipment", true], ["workbench", "mechanic_toolbox", false],
+		["oil_barrel", "", false]]},
+	"fire_lockers": {"floor": ["concrete", 2], "wall": [["metal_locker", "fire_gear", true], ["metal_locker", "fire_locker", true],
+		["metal_locker", "fire_locker", true], ["bench", "", false]]},
+	"dorm": {"floor": ["linoleum", 1], "wall": [["bed_single", "", true], ["bed_single", "", true], ["metal_locker", "fire_locker", true],
+		["bed_single", "", false], ["nightstand", "res_nightstand", false]]},
+	"office_open": {"floor": ["carpet_brown", 1, "carpet_blue", 1], "wall": [["filing_cabinet", "office_desk", true],
+		["bookshelf", "office_shelf", false], ["plant_pot", "", false], ["filing_cabinet", "office_desk", false]],
+		"grid": ["office_desk", "chair", "office_desk"]},
+	"meeting": {"floor": ["carpet_blue", 1], "wall": [["bookshelf", "office_shelf", false], ["plant_pot", "", false],
+		["tv_stand", "office_desk", false]], "center": ["table_wood", "chair"]},
+	"motel_room": {"floor": ["carpet_red", 1, "carpet_brown", 1], "wall": [["bed_double", "", true], ["nightstand", "motel_drawer", true],
+		["dresser", "motel_drawer", true], ["tv_stand", "motel_drawer", false], ["armchair", "", false]]},
+	"surgery": {"floor": ["tile_hospital", 1], "wall": [["hospital_bed", "", true], ["medical_cabinet", "surgery_cabinet", true],
+		["medical_cabinet", "surgery_cabinet", true], ["bathroom_sink", "hospital_cabinet", false], ["shelf_metal", "hospital_storage", false]]},
+	"morgue": {"floor": ["tile_hospital", 1], "wall": [["metal_locker", "morgue_drawer", true], ["metal_locker", "morgue_drawer", true],
+		["hospital_bed", "", true], ["metal_locker", "morgue_drawer", false]]},
+	"lab": {"floor": ["tile_hospital", 1], "wall": [["kitchen_counter", "lab_cabinet", true], ["medical_cabinet", "lab_cabinet", true],
+		["fridge", "lab_fridge", true], ["office_desk", "hospital_desk", false]]},
+	"cafeteria": {"floor": ["linoleum", 1], "wall": [["fridge_display", "cafeteria_fridge", true], ["kitchen_counter", "cafeteria_counter", true],
+		["stove", "", false], ["kitchen_counter", "cafeteria_counter", false]], "grid": ["table_wood", "chair"]},
 }
 
 ## Building styles. layout: bsp | hall | apartments.
@@ -129,14 +162,44 @@ const TYPES := {
 		"layout": "hall", "hall_kind": "warehouse", "back": ["office", "storage"], "door": ["metal"], "locked": 0.5, "zone": 3},
 	"barn": {"ext": ["plank"], "int": ["plank"], "roof": ["roof_metal"],
 		"layout": "hall", "hall_kind": "barn", "back": [], "door": ["plank"], "locked": 0.0, "zone": 5},
+	"bakery": {"ext": ["plaster_beige", "brick_red", "plaster_white"], "int": ["plaster_white", "plaster_beige"],
+		"roof": ["roof_tar", "roof_flat_concrete"], "layout": "hall", "hall_kind": "bakery", "back": ["bakery_kitchen", "restroom"],
+		"door": ["glass", "wood"], "locked": 0.3, "zone": 2},
+	"hardware": {"ext": ["metal_shop", "brick_gray"], "int": ["plaster_white", "concrete"], "roof": ["roof_metal", "roof_flat_concrete"],
+		"layout": "hall", "hall_kind": "hardware", "back": ["hardware_storage", "office"], "door": ["glass", "metal"], "locked": 0.35, "zone": 2},
+	"clothing": {"ext": ["plaster_white", "brick_red", "siding_white"], "int": ["plaster_white", "plaster_beige"],
+		"roof": ["roof_tar", "roof_flat_concrete"], "layout": "hall", "hall_kind": "clothing", "back": ["clothes_storage", "restroom"],
+		"door": ["glass"], "locked": 0.3, "zone": 2},
+	"bar": {"ext": ["brick_red", "plank", "plaster_green"], "int": ["plaster_beige", "plank"], "roof": ["roof_tar", "roof_shingle_brown"],
+		"layout": "hall", "hall_kind": "bar", "back": ["bar_storage", "restroom"], "door": ["wood", "glass"], "locked": 0.35, "zone": 2},
+	"church": {"ext": ["plaster_white", "brick_gray"], "int": ["plaster_white", "plaster_beige"], "roof": ["roof_shingle_gray", "roof_shingle_red"],
+		"layout": "hall", "hall_kind": "church", "back": ["sacristy", "storage"], "door": ["wood"], "locked": 0.15, "zone": 4},
+	"fire_station": {"ext": ["brick_red", "concrete"], "int": ["plaster_white", "concrete"], "roof": ["roof_flat_concrete", "roof_metal"],
+		"layout": "bsp", "rooms": ["fire_bay", "fire_lockers", "dorm", "kitchen", "office", "restroom", "storage"],
+		"min_room": 4, "max_area": 40, "door": ["metal", "white"], "locked": 0.3, "zone": 4},
+	"office": {"ext": ["concrete", "brick_gray", "plaster_white"], "int": ["plaster_white"], "roof": ["roof_flat_concrete", "roof_tar"],
+		"layout": "bsp", "rooms": ["office_open", "lobby", "office", "meeting", "office_open", "office", "restroom", "storage"],
+		"min_room": 4, "max_area": 36, "door": ["glass", "white"], "locked": 0.4, "zone": 2},
+	"motel": {"ext": ["plaster_beige", "siding_white", "brick_red"], "int": ["plaster_beige", "plaster_white"],
+		"roof": ["roof_shingle_brown", "roof_tar"], "layout": "motel", "door": ["wood", "white"], "locked": 0.5, "zone": 2},
+	"hospital": {"ext": ["plaster_white", "concrete"], "int": ["plaster_white", "plaster_green"], "roof": ["roof_flat_concrete"],
+		"layout": "bsp", "rooms": ["lobby", "ward", "ward", "surgery", "cafeteria", "exam", "med_storage", "ward", "morgue", "lab",
+		"office", "exam", "ward", "med_storage", "ward", "exam", "restroom", "restroom"], "depth": 5,
+		"min_room": 4, "max_area": 44, "door": ["white", "glass"], "locked": 0.15, "zone": 4, "abandoned": true,
+		"locked_rooms": ["med_storage"]},
 }
 
-var world: WorldData
+## Building types placed by [SectorGen] beyond the starting town.
+const SECTOR_TYPES := ["house", "apartments", "supermarket", "pharmacy", "restaurant", "gas_station", "police", "clinic",
+	"school", "mechanic", "warehouse", "barn", "bakery", "hardware", "clothing", "bar", "church", "fire_station", "office",
+	"motel", "hospital"]
+
+var world: MapCanvas
 var rng: RandomNumberGenerator
 var _next_bid := 1
 
 
-func _init(w: WorldData, r: RandomNumberGenerator) -> void:
+func _init(w: MapCanvas, r: RandomNumberGenerator) -> void:
 	world = w
 	rng = r
 	_next_bid = w.buildings.size() + 1
@@ -183,6 +246,10 @@ func build(btype: String, r: Rect2i, door_side: String) -> int:
 			_layout_hall(bid, r, t, inn, ext, door_side, door_style)
 		"apartments":
 			_layout_apartments(bid, r, t, inn, ext, door_side, door_style)
+		"motel":
+			_layout_motel(bid, r, t, inn, ext, door_side, door_style)
+	if bool(t.get("abandoned", false)):
+		_abandon(r)
 	return bid
 
 
@@ -318,7 +385,7 @@ func _door_spot_clear(side: int, at: int, t: int) -> bool:
 func _layout_bsp(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, door_side: String, door_style: String) -> void:
 	var rooms: Array = []
 	var splits: Array = []
-	_bsp(r, int(t.get("min_room", 3)), int(t.get("max_area", 26)), 4, rooms, splits)
+	_bsp(r, int(t.get("min_room", 3)), int(t.get("max_area", 26)), int(t.get("depth", 4)), rooms, splits)
 	_apply_splits(splits, inn, door_style)
 	# Room types by area: largest first; smallest gets the last type if it is a bathroom/restroom.
 	rooms.sort_custom(func(a: Rect2i, b: Rect2i): return a.get_area() > b.get_area())
@@ -523,7 +590,7 @@ func _furnish_grid(room: Rect2i, grid: Array, blocked: Dictionary, door_cells: A
 			var c := Vector2i(x, y)
 			if not _cell_free(c, room, blocked):
 				continue
-			var loot := "school_desk" if grid[0] == "school_desk" else ""
+			var loot: String = str(grid[2]) if grid.size() > 2 else ("school_desk" if grid[0] == "school_desk" else "")
 			var oid := place_prop(grid[0], x, y, 0, loot)
 			if not _room_connected(room, door_cells):
 				world.remove_object(oid)
@@ -619,7 +686,7 @@ func _layout_hall(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, 
 	if big_door:
 		# Wide opening (double door) next to the main door.
 		_exterior_door(r, door_side, 0.5 + 1.0 / r.size.x, ext, inn, door_style, false)
-	_windows(r, ext, inn, 2 if str(t.get("hall_kind", "")) in ["market", "pharmacy", "dining", "gas"] else 4)
+	_windows(r, ext, inn, 2 if str(t.get("hall_kind", "")) in ["market", "pharmacy", "dining", "gas", "bakery", "clothing", "bar"] else 4)
 	_furnish_hall(hall, str(t.get("hall_kind", "")), door_side)
 
 
@@ -672,6 +739,136 @@ func _furnish_hall(hall: Rect2i, kind: String, door_side: String) -> void:
 						place_prop("shelf_metal" if rng.randf() < 0.6 else "crate_wood", x, y, 0, "warehouse_shelf" if rng.randf() < 0.6 else "warehouse_crate")
 		"barn":
 			_furnish(hall, "barn")
+		"bakery":
+			world.fill_floor(hall, "tile_store_0")
+			var back_b := hall.position.y if door_side == "s" else hall.end.y - 1
+			for x in range(hall.position.x + 1, hall.end.x - 1):
+				if (x - hall.position.x) % 3 != 0:
+					place_prop("fridge_display", x, back_b, 0 if door_side == "s" else 2, "bakery_display")
+			var cy := hall.position.y + hall.size.y / 2
+			for x in range(hall.position.x + 2, hall.end.x - 3):
+				place_prop("checkout_counter", x, cy, 0, "bakery_counter" if x % 2 == 0 else "bakery_shelf")
+			for y in range(hall.position.y + 2, hall.end.y - 2):
+				if (y - hall.position.y) % 2 == 0:
+					place_prop("shelf_store", hall.end.x - 2, y, 3, "bakery_shelf")
+		"hardware":
+			world.fill_floor(hall, "concrete_0")
+			var row_h := 0
+			for y in range(hall.position.y + 2, hall.end.y - 3, 3):
+				for x in range(hall.position.x + 2, hall.end.x - 2):
+					if (x - hall.position.x) % 6 == 0:
+						continue
+					place_prop("shelf_metal", x, y, 0, "hardware_tools" if row_h % 2 == 0 else "hardware_shelf")
+				row_h += 1
+			place_prop("checkout_counter", hall.position.x + 1, front_y - (1 if door_side == "s" else -1), 1, "hardware_counter")
+		"clothing":
+			world.fill_floor(hall, "wood_floor_%d" % (rng.randi() % 3))
+			for y in range(hall.position.y + 2, hall.end.y - 3, 3):
+				for x in range(hall.position.x + 2, hall.end.x - 2):
+					if (x - hall.position.x) % 5 == 0:
+						continue
+					place_prop("shelf_store", x, y, 0, "clothing_rack")
+			var back_c := hall.position.y if door_side == "s" else hall.end.y - 1
+			for x in range(hall.position.x + 1, hall.end.x - 1, 3):
+				place_prop("wardrobe", x, back_c, 0 if door_side == "s" else 2, "clothing_rack")
+			place_prop("checkout_counter", hall.end.x - 2, front_y - (1 if door_side == "s" else -1), 3, "clothing_counter")
+		"bar":
+			world.fill_floor(hall, "wood_floor_%d" % (rng.randi() % 3))
+			var back_r := hall.position.y if door_side == "s" else hall.end.y - 1
+			var bar_y := back_r + (2 if door_side == "s" else -2)
+			for x in range(hall.position.x + 1, hall.end.x - 1):
+				if (x - hall.position.x) % 4 == 1:
+					place_prop("fridge_display", x, back_r, 0 if door_side == "s" else 2, "bar_fridge")
+				elif (x - hall.position.x) % 4 == 3:
+					place_prop("shelf_store", x, back_r, 0 if door_side == "s" else 2, "bar_shelf")
+			for x in range(hall.position.x + 1, hall.end.x - 2):
+				place_prop("checkout_counter", x, bar_y, 0, "bar_counter")
+			var tables := Rect2i(hall.position.x, mini(bar_y, hall.end.y - 1) + 1, hall.size.x, hall.end.y - bar_y - 1) if door_side == "s" else Rect2i(hall.position.x, hall.position.y, hall.size.x, bar_y - hall.position.y)
+			if tables.size.y >= 4:
+				_furnish_grid(tables, ["table_wood", "chair"], {}, _door_cells(tables))
+		"church":
+			world.fill_floor(hall, "wood_floor_%d" % (rng.randi() % 3))
+			var altar_y := hall.position.y + 1 if door_side == "s" else hall.end.y - 2
+			var mid := hall.position.x + hall.size.x / 2
+			place_prop("table_wood", mid, altar_y, 0)
+			place_prop("bookshelf", hall.position.x + 1, altar_y - (1 if door_side == "s" else -1), 0 if door_side == "s" else 2, "church_shelf")
+			place_prop("plant_pot", hall.end.x - 2, altar_y, 0)
+			var y_from := altar_y + 3 if door_side == "s" else hall.position.y + 1
+			var y_to := hall.end.y - 2 if door_side == "s" else altar_y - 2
+			for y in range(y_from, y_to, 2):
+				for x in range(hall.position.x + 1, hall.end.x - 1):
+					if absi(x - mid) <= 1:
+						continue
+					place_prop("bench", x, y, 0, "", true)
+
+
+## Damage and decay for abandoned buildings: broken windows, open doors,
+## blood stains and the bodies of staff and patients.
+func _abandon(r: Rect2i) -> void:
+	for k in world.windows.keys():
+		var e := world.key_to_edge(k)
+		if r.grow(1).has_point(Vector2i(e.x, e.y)) and rng.randf() < 0.45:
+			world.windows[k]["state"] = "broken"
+	for k in world.doors.keys():
+		var e2 := world.key_to_edge(k)
+		if r.grow(1).has_point(Vector2i(e2.x, e2.y)) and rng.randf() < 0.35:
+			world.doors[k]["open"] = true
+			world.doors[k]["locked"] = false
+	for i in r.get_area() / 30:
+		var x := rng.randi_range(r.position.x, r.end.x - 1)
+		var y := rng.randi_range(r.position.y, r.end.y - 1)
+		world.add_decal(x, y, "blood" if rng.randf() < 0.7 else "trail", rng.randi() % (6 if rng.randf() < 0.7 else 2))
+	for i in rng.randi_range(2, 3 + r.get_area() / 200):
+		var x2 := rng.randi_range(r.position.x + 1, r.end.x - 2)
+		var y2 := rng.randi_range(r.position.y + 1, r.end.y - 2)
+		if world.solid[world.idx(x2, y2)] != 0:
+			continue
+		world.corpses.append({"x": x2 + 0.5, "y": y2 + 0.5, "seed": rng.randi(), "outfit": ["doctor", "nurse", "", ""][rng.randi() % 4],
+			"gore": rng.randf_range(0.3, 0.9), "dir": rng.randi() % 8, "t": -float(rng.randi_range(24, 240)),
+			"cont": {"loot": "zombie_doctor" if rng.randf() < 0.4 else "zombie_pockets", "gen": false, "items": [], "cap": 10.0, "cold": false}})
+
+
+# --- Motel -----------------------------------------------------------------
+
+## A row of rooms, each with its own exterior door on [param door_side]
+## ("n" or "s") and a small bathroom at the back; the office is the first unit.
+func _layout_motel(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, door_side: String, door_style: String) -> void:
+	var front_s := door_side != "n"
+	var unit_w := 5 if r.size.x % 5 <= r.size.x % 6 else 6
+	var x0 := r.position.x
+	var n := 0
+	while x0 < r.end.x:
+		var uw := mini(unit_w, r.end.x - x0)
+		if r.end.x - (x0 + uw) < 4:
+			uw = r.end.x - x0
+		var unit := Rect2i(x0, r.position.y, uw, r.size.y)
+		if x0 > r.position.x:
+			for y in range(r.position.y, r.end.y):
+				world.set_edge(WorldData.Side.W, x0, y, inn)
+		var dx := x0 + uw / 2
+		if front_s:
+			world.add_door(WorldData.Side.N, dx, r.end.y, ext, door_style, n > 0 and rng.randf() < float(t.get("locked", 0.5)), 50.0)
+		else:
+			world.add_door(WorldData.Side.N, dx, r.position.y, inn, door_style, n > 0 and rng.randf() < float(t.get("locked", 0.5)), 50.0)
+		if n == 0:
+			_furnish(unit, "lobby")
+		else:
+			# Bathroom in the back-left corner.
+			var by := r.position.y if front_s else r.end.y - 3
+			var bath := Rect2i(x0, by, 3, 3)
+			var wall_y := by + 3 if front_s else by
+			for x in range(x0, x0 + 3):
+				world.set_edge(WorldData.Side.N, x, wall_y, inn)
+			for y in range(by, by + 3):
+				world.set_edge(WorldData.Side.W, x0 + 3, y, inn)
+			world.add_door(WorldData.Side.N, x0 + 1, wall_y, inn, "white", false, 30.0)
+			_furnish(bath, "bathroom")
+			var bed_r := Rect2i(x0, by + 3, uw, r.size.y - 3) if front_s else Rect2i(x0, r.position.y, uw, r.size.y - 3)
+			_furnish(bed_r, "motel_room")
+			world.fill_floor(Rect2i(x0 + 3, by, uw - 3, 3), world.floor_name_at(bed_r.position.x, bed_r.position.y))
+		x0 += uw
+		n += 1
+	_windows(r, ext, inn, 3)
 
 
 # --- Apartments ------------------------------------------------------------

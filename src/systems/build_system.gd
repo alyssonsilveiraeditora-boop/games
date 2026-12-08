@@ -88,7 +88,7 @@ static func update_ghost(game: GameSession, mouse_world: Vector2) -> Dictionary:
 		for yy in range(ty, ty + f.y):
 			for xx in range(tx, tx + f.x):
 				cells.append(Vector2i(xx, yy))
-				if not w.in_bounds(xx, yy) or w.solid[w.idx(xx, yy)] != 0 or w.is_water(xx, yy):
+				if not w.in_bounds(xx, yy) or w.solid_at(xx, yy) != 0 or w.is_water(xx, yy):
 					ok = false
 					continue
 				if kind == "object" and not w.obj_at.get(w.idx(xx, yy), []).is_empty():
@@ -314,12 +314,12 @@ static func hourly(game: GameSession) -> void:
 		var d: Dictionary = data
 		var t := str(o.get("type", ""))
 		if t == "rain_collector" and game.weather.rain > 0.05:
-			var roofed := w.roof[w.idx(int(o["x"]), int(o["y"]))] != 0
+			var roofed := w.roof_at(int(o["x"]), int(o["y"])) != 0
 			if not roofed:
 				o["water"] = minf(float(o.get("water", 0.0)) + game.weather.rain * 6.0, float(d.get("water_cap", 60.0)))
 		elif t == "campfire_lit":
 			d["fuel"] = float(d.get("fuel", 0.0)) - 1.0
-			if game.weather.rain > 0.6 and w.roof[w.idx(int(o["x"]), int(o["y"]))] == 0:
+			if game.weather.rain > 0.6 and w.roof_at(int(o["x"]), int(o["y"])) == 0:
 				d["fuel"] = float(d["fuel"]) - 1.0
 			if float(d["fuel"]) <= 0.0:
 				d["fuel"] = 0.0
@@ -334,7 +334,7 @@ static func hourly(game: GameSession) -> void:
 				if float(d["fuel"]) <= 0.0:
 					d["on"] = false
 		elif str(d.get("trap", "")) == "snare" and not bool(d.get("caught", false)):
-			var z := int(w.zone[w.idx(int(o["x"]), int(o["y"]))])
+			var z := int(w.zone_at(int(o["x"]), int(o["y"])))
 			var chance := 0.04 if z in [WorldData.Zone.FOREST, WorldData.Zone.FARM, WorldData.Zone.PARK] else 0.008
 			if game.clock.is_night():
 				chance *= 2.0
