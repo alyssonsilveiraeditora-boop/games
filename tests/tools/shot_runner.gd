@@ -66,6 +66,11 @@ func _ready() -> void:
 	var gather := _arg("gather", "")
 	if gather != "":
 		await _gather(game, gather, out, prefix)
+	# --base=log|stone: build a small cabin next to the player with the build
+	# system's own helpers and capture it from outside and inside.
+	var base := _arg("base", "")
+	if base != "":
+		await _base(game, base, out, prefix)
 	var explore := int(_arg("explore", "0"))
 	if explore > 0:
 		_explore(game, explore)
@@ -196,6 +201,109 @@ func _do_gather(game: GameSession, kind: String, best: int, out: String, prefix:
 	await get_tree().create_timer(0.6).timeout
 	_save(out, prefix + "_inventory")
 	game.windows.close_all()
+
+
+## Builds a 5x4 cabin of [param style] ("log" or "stone") on open ground near
+## the player: walls, a door and windows matched to the wall, a floor, a roof
+## and some furniture, through the same BuildSystem helpers the build menu
+## runs. Saves "_base_out" (roof on), "_base_in" (roof hidden) and "_base_menu"
+## (the build window).
+func _base(game: GameSession, style: String, out: String, prefix: String) -> void:
+	var w := game.world
+	var size := Vector2i(5, 4)
+	var lot := _clear_lot(game, size + Vector2i(6, 6))
+	if lot == Vector2i(-1, -1):
+		push_error("shot: no open ground for a base")
+		return
+	var p := lot + Vector2i(3, 3)
+	var wall: Dictionary = Data.buildables_by_id["wall_" + style]
+	var door: Dictionary = Data.buildables_by_id["door_metal" if style == "stone" else "door_plank"]
+	var win: Dictionary = Data.buildables_by_id["window_built"]
+	var flr: Dictionary = Data.buildables_by_id["floor_stone" if style == "log" else "floor_plank"]
+	var roof := "roof_metal" if style == "stone" else "roof_planks"
+	var roof_b := "roof_metal" if style == "stone" else "roof_wood"
+	var door_at := Vector2i(p.x + 2, p.y + size.y)
+	var wins := [Vector2i(p.x + size.x, p.y + 1), Vector2i(p.x + 1, p.y + size.y), Vector2i(p.x + 3, p.y)]
+	var edges: Array = []
+	for x in range(p.x, p.x + size.x):
+		edges.append([WorldData.Side.N, x, p.y])
+		edges.append([WorldData.Side.N, x, p.y + size.y])
+	for y in range(p.y, p.y + size.y):
+		edges.append([WorldData.Side.W, p.x, y])
+		edges.append([WorldData.Side.W, p.x + size.x, y])
+	for e: Array in edges:
+		var at := Vector2i(int(e[1]), int(e[2]))
+		if at == door_at or at in wins:
+			continue
+		BuildSystem.create_edge(w, wall, int(e[0]), at.x, at.y)
+		game.refresh_edge(int(e[0]), at.x, at.y)
+	BuildSystem.create_edge(w, door, WorldData.Side.N, door_at.x, door_at.y)
+	game.refresh_edge(WorldData.Side.N, door_at.x, door_at.y)
+	for i in wins.size():
+		var wt: Vector2i = wins[i]
+		var side := WorldData.Side.W if i == 0 else WorldData.Side.N
+		BuildSystem.create_edge(w, win, side, wt.x, wt.y)
+		game.refresh_edge(side, wt.x, wt.y)
+	for y in range(p.y, p.y + size.y):
+		for x in range(p.x, p.x + size.x):
+			w.set_floor(x, y, BuildSystem.floor_for(flr, x * 7 + y * 13))
+			BuildSystem.place_roof(w, x, y, roof)
+			game.renderer.refresh_tile(Vector2i(x, y))
+	var furniture := [["bed_built", p + Vector2i(0, 0), Vector2i(1, 2)], ["crate_built", p + Vector2i(4, 0), Vector2i(1, 1)],
+		["workbench_built", p + Vector2i(4, 3), Vector2i(1, 1)], ["table_built", p + Vector2i(2, 1), Vector2i(1, 1)],
+		["chair_built", p + Vector2i(1, 1), Vector2i(1, 1)]]
+	for f: Array in furniture:
+		var t: Vector2i = f[1]
+		var foot: Vector2i = f[2]
+		var cells: Array = []
+		for yy in range(t.y, t.y + foot.y):
+			for xx in range(t.x, t.x + foot.x):
+				cells.append(Vector2i(xx, yy))
+		BuildSystem._create(game, Data.buildables_by_id[str(f[0])], {"x": t.x, "y": t.y, "cells": cells, "f": foot})
+	var bid := w.building_at(p.x, p.y)
+	print("shot: %s cabin at %s, base id %d (%s)" % [style, p, bid, w.buildings.back().get("type", "")])
+	var front := Vector2(p) + Vector2(float(size.x) + 1.0, float(size.y) + 1.0)
+	game.player.world_pos = front
+	game.player.sync()
+	game.streamer.ensure_around(game.player.world_pos)
+	game.zombies.despawn_within(game.player.world_pos, 20.0)
+	await get_tree().create_timer(2.0).timeout
+	_save(out, prefix + "_base_out")
+	game.player.world_pos = Vector2(door_at) + Vector2(0.5, -0.6)
+	game.player.sync()
+	await get_tree().create_timer(1.5).timeout
+	_save(out, prefix + "_base_in")
+	game.player.world_pos = front
+	game.player.sync()
+	game.windows._build_sel = roof_b
+	game.windows.toggle("build")
+	await get_tree().create_timer(0.8).timeout
+	_save(out, prefix + "_base_menu")
+	game.windows.close_all()
+
+
+## Top-left of a [param size] block near the player that is walkable, outside
+## any building, without walls and objects, or (-1, -1).
+func _clear_lot(game: GameSession, size: Vector2i) -> Vector2i:
+	var w := game.world
+	var from := game.player.tile()
+	for rad in range(0, 48):
+		for dy in range(-rad, rad + 1):
+			for dx in range(-rad, rad + 1):
+				if maxi(absi(dx), absi(dy)) != rad:
+					continue
+				var c := from + Vector2i(dx, dy)
+				var ok := true
+				for yy in range(c.y, c.y + size.y):
+					for xx in range(c.x, c.x + size.x):
+						if not ok:
+							break
+						ok = w.walkable(xx, yy) and w.building_at(xx, yy) == 0 and w.roof_at(xx, yy) == 0 \
+							and not w.has_edge(WorldData.Side.N, xx, yy) and not w.has_edge(WorldData.Side.W, xx, yy) \
+							and w.obj_at.get(w.idx(xx, yy), []).is_empty() and not w.is_water(xx, yy)
+				if ok:
+					return c
+	return Vector2i(-1, -1)
 
 
 ## A walkable tile near the centre of [param rect], or (-1, -1).

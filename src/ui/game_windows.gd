@@ -1533,7 +1533,8 @@ func _build_build(body: Control) -> void:
 		det.add_child(_label(Data.t("win_build_pick"), &"DimLabel", true))
 		return
 	_requirements(det, b, mult, "")
-	det.add_child(_label(Data.t("win_build_hp", [int(b.get("hp", 0))]), &"DimLabel"))
+	if b.has("hp"):
+		det.add_child(_label(Data.t("win_build_hp", [int(b["hp"])]), &"DimLabel"))
 	var chk := Crafting.check(game, b, mult)
 	det.add_child(_button(Data.t("win_build_place"), func() -> void:
 		BuildSystem.begin_place(game, _build_sel), not bool(chk["ok"])))

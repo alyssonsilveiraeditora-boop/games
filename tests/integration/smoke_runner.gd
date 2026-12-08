@@ -223,6 +223,58 @@ func _run() -> void:
 			"%.2f h passed for a %.2f h job (%.1f s real)" % [game.clock.hours - h0, job_h, waited])
 		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
 
+	# Own base (v0.4): through the real placement flow, build a log wall and a
+	# plank roof against it, then stand under the roof: that tile must count
+	# as indoors (shelter) and be part of a player base.
+	var site := _open_site(game.player.tile(), 1)
+	_check("found open ground for a base", site.x >= 0)
+	if site.x >= 0:
+		game.player.world_pos = Vector2(site.x + 0.5, site.y + 1.5)
+		game.player.sync()
+		game.zombies.despawn_within(game.player.world_pos, 25.0)
+		s.skills.set_level("carpentry", 2)
+		for id: String in ["hammer", "axe"]:
+			if not s.has_tag(id):
+				s.main.add(Items.make(id, 1, game.clock.hours))
+		s.consume("log", s.count_item("log"))
+		# Added straight to the main inventory: carrying limits are not under test here.
+		for pair: Array in [["log", 3], ["plank", 2], ["nails", 4]]:
+			s.main.add(Items.make(str(pair[0]), int(pair[1]), game.clock.hours))
+		game.clock.day_length_minutes = 5.0
+		BuildSystem.begin_place(game, "wall_log")
+		# Mouse just inside the north edge of the site tile.
+		BuildSystem.confirm(game, Vector2(site.x + 0.5, site.y + 0.08))
+		var waited2 := 0.0
+		while game.player.state == "action" and waited2 < 10.0:
+			await get_tree().create_timer(0.25).timeout
+			waited2 += 0.25
+		var wall_ok := game.world.edge_material(WorldData.Side.N, site.x, site.y) == "log_built"
+		_check("log wall built through placement", wall_ok and s.count_item("log") == 0,
+			"edge=%s logs left=%d" % [game.world.edge_material(WorldData.Side.N, site.x, site.y), s.count_item("log")])
+		BuildSystem.begin_place(game, "roof_wood")
+		BuildSystem.confirm(game, Vector2(site.x + 0.5, site.y + 0.5))
+		waited2 = 0.0
+		while game.player.state == "action" and waited2 < 10.0:
+			await get_tree().create_timer(0.25).timeout
+			waited2 += 0.25
+		var bid := game.world.building_at(site.x, site.y)
+		_check("roof built and tile joined a player base", game.world.roof_at(site.x, site.y) != 0
+			and BuildSystem.is_player_building(game.world, bid), "roof=%d bid=%d" % [game.world.roof_at(site.x, site.y), bid])
+		game.player.world_pos = Vector2(site.x + 0.5, site.y + 0.5)
+		game.player.sync()
+		# The renderer re-checks which building the player is in every 0.1 s.
+		await get_tree().create_timer(0.5).timeout
+		var pt2 := game.player.tile()
+		_check("standing under your own roof counts as indoors",
+			game.world.building_at(pt2.x, pt2.y) != 0 and game.world.roof_at(pt2.x, pt2.y) != 0 and game.renderer.player_building() == bid,
+			"renderer bid %d" % game.renderer.player_building())
+		var t_opts: Array = game.interactions.options_for({"type": "edge", "side": WorldData.Side.N, "x": site.x, "y": site.y})
+		var has_dis := false
+		for o: Dictionary in t_opts:
+			has_dis = has_dis or (bool(o.get("menu", false)) and str(o["label"]) == Data.t("act_dismantle_wall"))
+		_check("built wall offers dismantling through the menu", has_dis)
+		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
+
 	# Survival keeps ticking without errors for a few seconds of game time.
 	await _frames(240)
 	_check("player alive after smoke run", game.player.state != "dead", game.player.state)
@@ -311,6 +363,28 @@ func _run() -> void:
 	_check("loaded session runs", game != null and game.player.state != "dead")
 	SaveManager.delete_slot(slot)
 	_finish()
+
+
+## A tile near [param from] with a free (2r+1)^2 block around it: walkable
+## (no solid objects), outdoors, no edges. (-1, -1) if none within 40 tiles.
+func _open_site(from: Vector2i, r: int) -> Vector2i:
+	var w := game.world
+	for rad in range(0, 40):
+		for dy in range(-rad, rad + 1):
+			for dx in range(-rad, rad + 1):
+				if maxi(absi(dx), absi(dy)) != rad:
+					continue
+				var c := from + Vector2i(dx, dy)
+				var ok := true
+				for yy in range(c.y - r, c.y + r + 1):
+					for xx in range(c.x - r, c.x + r + 1):
+						if not ok:
+							break
+						ok = w.walkable(xx, yy) and w.building_at(xx, yy) == 0 and w.roof_at(xx, yy) == 0 \
+							and not w.has_edge(WorldData.Side.N, xx, yy) and not w.has_edge(WorldData.Side.W, xx, yy)
+				if ok:
+					return c
+	return Vector2i(-1, -1)
 
 
 ## Count of item [param id] lying on the ground at and around [param t].

@@ -266,7 +266,9 @@ func edge_frames(side: int, x: int, y: int) -> Array:
 	var v := world.edge_value(side, x, y)
 	if (v & 0xFF) == 0:
 		return []
-	var mat := world.palette_wall[v & 0xFF]
+	# Player-built materials ("plank_built", "log_built"...) share the art of
+	# the plain material; the suffix only marks them as dismantlable.
+	var mat := world.palette_wall[v & 0xFF].trim_suffix("_built")
 	var kind := (v >> 8) & 0xF
 	var o := "n" if side == WorldData.Side.N else "w"
 	var k := world.edge_key(side, x, y)

@@ -176,6 +176,26 @@
   "crack_w_0": 164,
   "blood_wall_w_0": 165,
   "crack_w_1": 166,
-  "blood_wall_w_1": 167
+  "blood_wall_w_1": 167,
+  "log_n_plain": 168,
+  "log_n_window": 169,
+  "log_n_window_open": 170,
+  "log_n_window_broken": 171,
+  "log_n_door_frame": 172,
+  "log_w_plain": 173,
+  "log_w_window": 174,
+  "log_w_window_open": 175,
+  "log_w_window_broken": 176,
+  "log_w_door_frame": 177,
+  "stone_n_plain": 178,
+  "stone_n_window": 179,
+  "stone_n_window_open": 180,
+  "stone_n_window_broken": 181,
+  "stone_n_door_frame": 182,
+  "stone_w_plain": 183,
+  "stone_w_window": 184,
+  "stone_w_window_open": 185,
+  "stone_w_window_broken": 186,
+  "stone_w_door_frame": 187
  }
 }

@@ -676,6 +676,7 @@ for k, pt, en in [
     ("command", "Posto de comando", "Command post"),
     ("safehouse", "Abrigo da zona segura", "Safe-zone shelter"),
     ("depot", "Depósito de suprimentos", "Supply depot"),
+    ("player_base", "Sua base", "Your base"),
 ]:
     add("bt_", "bt_" + k, pt, en)
 
@@ -710,6 +711,10 @@ for k, pt, en in [
     ("msg_branches_gathered", "+{0} galho(s).", "+{0} branch(es)."),
     ("msg_no_branches", "Não sobrou galho bom aqui. Volte amanhã.", "No good branches left here. Come back tomorrow."),
     ("msg_dropped_heavy", "Peso demais: o resto ficou no chão.", "Too heavy: the rest is on the ground."),
+    ("act_dismantle_wall", "Desmontar parede", "Dismantle wall"),
+    ("act_dismantle_roof", "Desmontar telhado", "Dismantle roof"),
+    ("msg_roof_needs_support", "O telhado precisa encostar numa parede ou em outro telhado seu (até {0} quadrados de uma parede).",
+     "A roof must touch a wall or another roof of yours (up to {0} tiles from a wall)."),
 ]:
     add("extra (v0.4)", k, pt, en)
 

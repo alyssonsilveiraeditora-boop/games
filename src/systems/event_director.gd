@@ -120,7 +120,8 @@ func _building_near(p: Vector2) -> int:
 	var best_d := INF
 	for b: Dictionary in game.world.buildings:
 		var r: Array = b.get("rect", [])
-		if r.size() < 4:
+		# Events (fires, alarms...) never pick the player's own base.
+		if r.size() < 4 or str(b.get("type", "")) == BuildSystem.BASE_TYPE:
 			continue
 		var c := Vector2(float(r[0]) + float(r[2]) * 0.5, float(r[1]) + float(r[3]) * 0.5)
 		var d := c.distance_squared_to(p)

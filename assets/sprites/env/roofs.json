@@ -10,6 +10,7 @@
   "roof_shingle_brown": 2,
   "roof_flat_concrete": 3,
   "roof_metal": 4,
-  "roof_tar": 5
+  "roof_tar": 5,
+  "roof_planks": 6
  }
 }

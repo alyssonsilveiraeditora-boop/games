@@ -180,6 +180,60 @@ def tex_plank(seed):
     return col
 
 
+def tex_log(seed):
+    """Horizontal round logs with pale chinking between them (player-built, v0.4)."""
+    h = 6
+    r = V // h
+    w = V % h
+    f = (w + 0.5) / h
+    roundness = np.sin(np.pi * f)
+    col = C(98, 74, 52) * (0.8 + 0.28 * hsh(r, s=seed))[..., None]
+    col = col * (0.6 + 0.52 * roundness)[..., None]
+    grain = vnoise2a(UM, VM, 2, 60, seed + 2)
+    col = col * (0.86 + 0.22 * grain)[..., None]
+    col = col * (0.95 + 0.08 * hsh(U, V, s=seed + 3))[..., None]
+    chink = w == 0
+    col = np.where(chink[..., None], C(124, 116, 96) * (0.8 + 0.3 * hsh(U, V, s=seed + 4))[..., None], col)
+    knot = (hsh(U // 2, r, s=seed + 5) > 0.95) & (w >= 2) & (w <= 3)
+    col = np.where(knot[..., None], col * 0.55, col)
+    check = (hsh(r, s=seed + 6) > 0.55) & (w == 3) & (vnoise2a(UM, VM, 4, 1, seed + 7) > 0.62)
+    col = np.where(check[..., None], col * 0.6, col)
+    return col
+
+
+def tex_stone(seed):
+    """Dry-laid rubble stone in uneven courses with dark mortar (player-built, v0.4)."""
+    rng = np.random.default_rng(seed)
+    row = np.zeros(TV, int)
+    top = np.zeros(TV, int)
+    hgt = np.zeros(TV, int)
+    v0, i = 0, 0
+    while v0 < TV:
+        hh = int(rng.integers(7, 11))
+        for v in range(v0, min(v0 + hh, TV)):
+            row[v], top[v], hgt[v] = i, v - v0, hh
+        v0 += hh
+        i += 1
+    R, W, Hh = row[V], top[V], hgt[V]
+    n = 3 + (hsh(R, s=seed + 1) > 0.5).astype(int)
+    off = (hsh(R, s=seed + 2) * TU).astype(int)
+    pos = (U - off) % TU
+    seg = TU / n
+    k = np.floor(pos / seg).astype(int)
+    fu = pos - k * seg
+    tone = hsh(R, k, s=seed + 3)
+    col = C(128, 124, 116) * (0.72 + 0.36 * tone)[..., None]
+    warm = hsh(R, k, s=seed + 4) > 0.7
+    col = np.where(warm[..., None], col * C(1.06, 1.0, 0.9), col)
+    col = np.where((W == 1)[..., None], col * 1.12, col)
+    col = np.where((W == Hh - 1)[..., None], col * 0.78, col)
+    col = np.where((fu < 2)[..., None], col * 1.06, col)
+    col = col * (0.9 + 0.16 * hsh(U, V, s=seed + 5))[..., None]
+    mort = (W == 0) | (fu < 1)
+    col = np.where(mort[..., None], C(78, 74, 68) * (0.85 + 0.2 * hsh(U, V, s=seed + 6))[..., None], col)
+    return col
+
+
 MATERIALS = {
     # name: (facade fn, cap, trim, sill, curtain/blind style, exterior)
     "brick_red": (lambda s: tex_brick((122, 60, 46), (124, 118, 104), s), (84, 50, 42), (164, 158, 142), (136, 130, 118), ("curtain", (150, 138, 112)), True),
@@ -196,12 +250,19 @@ MATERIALS = {
     "plank": (lambda s: tex_plank(s), (70, 60, 48), (88, 72, 54), (98, 82, 62), ("plastic", (0, 0, 0)), True),
 }
 MAT_ORDER = list(MATERIALS)
+# v0.4 player-built wall materials. Kept out of MAT_ORDER and drawn after every
+# older frame (seeds 2000+) so the look of all existing walls stays unchanged.
+BUILT_MATERIALS = {
+    "log": (lambda s: tex_log(s), (64, 50, 38), (80, 62, 44), (92, 72, 52), ("plastic", (0, 0, 0)), True),
+    "stone": (lambda s: tex_stone(s), (96, 94, 88), (88, 70, 52), (122, 118, 110), ("curtain", (120, 100, 72)), True),
+}
+MATERIALS.update(BUILT_MATERIALS)
 
 
 def facade(mat, seed):
     fn, cap, trim, sill, curt, ext = MATERIALS[mat]
     T = fn(seed)
-    moss = mat.startswith("brick") or mat in ("concrete", "plank", "siding_green", "siding_white")
+    moss = mat.startswith("brick") or mat in ("concrete", "plank", "siding_green", "siding_white", "log", "stone")
     T = weather(T, seed + 50, ext=ext, moss=moss, streaks=True)
     return T
 
@@ -368,7 +429,8 @@ def add_door_frame(m, mat):
 def wall_piece(mat, piece, orient, seed):
     """Return (Model, tex dict) for a wall piece."""
     _, cap, trim, sill, (style, cc), ext = MATERIALS[mat]
-    mseed = MAT_ORDER.index(mat) * 1000 + 77
+    order = MAT_ORDER.index(mat) if mat in MAT_ORDER else 20 + list(BUILT_MATERIALS).index(mat)
+    mseed = order * 1000 + 77
     T = facade(mat, mseed)
     rng = np.random.default_rng(seed)
     m = base_wall(mat, seed)
@@ -723,4 +785,12 @@ def build_walls():
         for i in range(2):
             frames.append(("crack_%s_%d" % (o, i), frame_of(overlay("crack", o, i, 1500 + i))))
             frames.append(("blood_wall_%s_%d" % (o, i), frame_of(overlay("blood", o, i, 1600 + i))))
+    seed = 2000
+    for mat in BUILT_MATERIALS:
+        for o in ("n", "w"):
+            for piece in ("plain", "window", "window_open", "window_broken", "door_frame"):
+                seed += 1
+                m, tex = wall_piece(mat, piece, o, seed)
+                spr = render(m, tex=tex, outline="top", sky_t=3)
+                frames.append(("%s_%s_%s" % (mat, o, piece), frame_of(spr)))
     return frames

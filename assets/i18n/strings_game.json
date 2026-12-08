@@ -2463,6 +2463,10 @@
     "en": "Supply depot",
     "pt_BR": "Depósito de suprimentos"
   },
+  "bt_player_base": {
+    "en": "Your base",
+    "pt_BR": "Sua base"
+  },
   "msg_enter_safezone": {
     "en": "Safe zone. Walls, a gate and the best supplies — no dead rise in here.",
     "pt_BR": "Zona segura. Muros, portão e os melhores suprimentos — nenhum morto nasce aqui dentro."
@@ -2550,5 +2554,17 @@
   "msg_dropped_heavy": {
     "en": "Too heavy: the rest is on the ground.",
     "pt_BR": "Peso demais: o resto ficou no chão."
+  },
+  "act_dismantle_wall": {
+    "en": "Dismantle wall",
+    "pt_BR": "Desmontar parede"
+  },
+  "act_dismantle_roof": {
+    "en": "Dismantle roof",
+    "pt_BR": "Desmontar telhado"
+  },
+  "msg_roof_needs_support": {
+    "en": "A roof must touch a wall or another roof of yours (up to {0} tiles from a wall).",
+    "pt_BR": "O telhado precisa encostar numa parede ou em outro telhado seu (até {0} quadrados de uma parede)."
   }
 }

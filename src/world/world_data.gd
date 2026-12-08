@@ -242,6 +242,36 @@ func roof_at(x: int, y: int) -> int:
 	return s.roof[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)]
 
 
+## Sets the roof of a loaded tile by roof name ("" = open sky).
+func set_roof(x: int, y: int, name: String) -> void:
+	var s := sector_at(x, y)
+	if s != null:
+		s.roof[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)] = 0 if name == "" else roof_id(name)
+
+
+## Roof name at (x, y) ("" = open sky).
+func roof_name_at(x: int, y: int) -> String:
+	return palette_roof[roof_at(x, y)]
+
+
+## Sets the building id of a loaded tile (0 = outside).
+func set_building(x: int, y: int, bid: int) -> void:
+	var s := sector_at(x, y)
+	if s != null:
+		s.building[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)] = bid
+
+
+## Adds a building record (global list) and returns its 1-based id. Used for
+## structures made at runtime such as the player's own base.
+func add_building(type: String, rect: Rect2i, extra: Dictionary = {}) -> int:
+	var bid := buildings.size() + 1
+	var b := {"id": bid, "type": type, "rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y],
+		"alarm": false, "alarm_done": false}
+	b.merge(extra)
+	buildings.append(b)
+	return bid
+
+
 ## [enum Zone] at (x, y).
 func zone_at(x: int, y: int) -> int:
 	var s := sector_at(x, y)

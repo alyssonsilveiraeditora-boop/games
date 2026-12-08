@@ -170,7 +170,7 @@ func update_world(dh: float) -> void:
 			var e := WorldData.crossing_edge(x, y, d.x, d.y)
 			if not e.is_empty() and w.has_edge(int(e[0]), int(e[1]), int(e[2])):
 				var mat := w.edge_material(int(e[0]), int(e[1]), int(e[2]))
-				if not (mat.begins_with("plank") or mat.begins_with("siding") or mat.begins_with("wood")):
+				if not (mat.begins_with("plank") or mat.begins_with("siding") or mat.begins_with("wood") or mat.begins_with("log")):
 					continue
 			var fl := flammability(nx, ny)
 			if fl > 0.0 and game.rng.randf() < spread * fl * dh:

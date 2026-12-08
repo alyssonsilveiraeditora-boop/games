@@ -79,7 +79,7 @@ func populate_sector(k: Vector2i) -> int:
 		if bid != 0:
 			weight *= 0.8
 			var b := w.building_info(bid)
-			if bool(b.get("start_house", false)):
+			if bool(b.get("start_house", false)) or str(b.get("type", "")) == BuildSystem.BASE_TYPE:
 				continue
 			if str(b.get("type", "")) == "hospital":
 				weight *= 1.6

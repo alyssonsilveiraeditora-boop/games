@@ -34,7 +34,10 @@ func targets(focus: Vector2) -> Array:
 				continue
 			for side in [WorldData.Side.N, WorldData.Side.W]:
 				var kind := w.edge_kind(side, x, y)
-				if not w.has_edge(side, x, y) or kind in [WorldData.Kind.WALL, WorldData.Kind.DOORWAY]:
+				if not w.has_edge(side, x, y) or kind == WorldData.Kind.DOORWAY:
+					continue
+				# Plain walls are only targets when the player built them (dismantle).
+				if kind == WorldData.Kind.WALL and not BuildSystem.is_built_edge(w, side, x, y):
 					continue
 				var mid := Vector2(x + 0.5, y) if side == WorldData.Side.N else Vector2(x, y + 0.5)
 				if mid.distance_to(p) <= REACH:
@@ -78,6 +81,14 @@ func targets(focus: Vector2) -> Array:
 			out.append({"type": "vehicle", "vid": int(v["vid"]), "pos": vpos})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a["pos"] as Vector2).distance_squared_to(focus) < (b["pos"] as Vector2).distance_squared_to(focus))
+	# The roof over the focused tile of your own base comes last, and only
+	# while you carry something to take it down with.
+	var ft := Vector2i(int(floor(focus.x)), int(floor(focus.y)))
+	if w.in_bounds(ft.x, ft.y) and w.roof_at(ft.x, ft.y) != 0 \
+			and BuildSystem.is_player_building(w, w.building_at(ft.x, ft.y)) \
+			and Vector2(ft.x + 0.5, ft.y + 0.5).distance_to(p) <= REACH + 0.5 \
+			and (game.survivor.has_tag("hammer") or game.survivor.count_item("crowbar") > 0):
+		out.append({"type": "roof", "x": ft.x, "y": ft.y, "pos": Vector2(ft.x + 0.5, ft.y + 0.5)})
 	return out
 
 
@@ -101,7 +112,8 @@ func interact_at(mouse_world: Vector2) -> void:
 				opts.append_array(options_for(t))
 	if opts.is_empty():
 		return
-	if opts.size() == 1:
+	# Options flagged "menu" (dismantling) always ask through the menu first.
+	if opts.size() == 1 and not bool((opts[0] as Dictionary).get("menu", false)):
 		(opts[0]["fn"] as Callable).call()
 	else:
 		game.windows.show_context(opts)
@@ -127,6 +139,10 @@ func options_for(t: Dictionary) -> Array:
 			return game.fires.options(Vector2i(int(t["x"]), int(t["y"])))
 		"water":
 			return Fishing.options(game, Vector2i(int(t["x"]), int(t["y"])))
+		"roof":
+			var rx := int(t["x"])
+			var ry := int(t["y"])
+			return [{"label": _t("act_dismantle_roof"), "menu": true, "fn": func() -> void: BuildSystem.dismantle_roof(game, rx, ry)}]
 	return []
 
 
@@ -174,6 +190,9 @@ func _edge_options(side: int, x: int, y: int) -> Array:
 		_barricade_options(out, wi, side, x, y)
 	elif kind == WorldData.Kind.FENCE:
 		out.append({"label": _t("act_climb_fence"), "fn": func() -> void: _climb(side, x, y, false)})
+	if BuildSystem.is_built_edge(w, side, x, y):
+		var label := _t("act_dismantle_wall") if kind == WorldData.Kind.WALL else _t("act_dismantle")
+		out.append({"label": label, "menu": true, "fn": func() -> void: BuildSystem.dismantle_edge(game, side, x, y)})
 	return out
 
 
@@ -323,7 +342,7 @@ func _object_options(oid: int) -> Array:
 	if prop == "generator_placed":
 		out.append_array(BuildSystem.generator_options(game, oid))
 	if o.get("data", {}) is Dictionary and bool((o.get("data", {}) as Dictionary).get("built", false)):
-		out.append({"label": _t("act_dismantle"), "fn": func() -> void: BuildSystem.dismantle(game, oid)})
+		out.append({"label": _t("act_dismantle"), "menu": true, "fn": func() -> void: BuildSystem.dismantle(game, oid)})
 	return out
 
 

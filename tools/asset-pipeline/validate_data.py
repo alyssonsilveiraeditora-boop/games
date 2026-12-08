@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate DEAD CITY gameplay data against docs/game/data-schema.md (v1).
 
-Checks assets/data/{items,loot,recipes,professions,traits}.json:
+Checks assets/data/{items,loot,recipes,professions,traits,buildables}.json:
   * every file parses as JSON with the expected top-level shape;
   * required ids (items, loot tables, professions) are present, ids are
     unique snake_case ASCII;
@@ -13,6 +13,8 @@ Checks assets/data/{items,loot,recipes,professions,traits}.json:
     seed crops (to a crop id AND a harvest item), trait exclusives;
   * tags used by recipes (inputs and tools) and food needs_tool exist on at
     least one item;
+  * every buildable has a known kind, real inputs/tools/skills and art in
+    the environment atlases (wall material, floor, roof or prop);
   * every bilingual string has non-empty "en" and "pt_BR";
   * numeric ranges and cross-file rules (e.g. every item is obtainable,
     raw food without cooked_id is cooked by some recipe, counts targets).
@@ -711,6 +713,76 @@ def check_traits(rep: Report, traits: list) -> set:
 
 
 # --------------------------------------------------------------------------- cross-file
+# --------------------------------------------------------------------------- buildables
+BUILD_KINDS = {"edge", "floor", "roof", "object"}
+EDGE_KINDS = {"wall", "door", "window", "fence", "gate"}
+
+
+def check_buildables(rep: Report, builds: list, items: dict, env: Path) -> tuple[set, set]:
+    """Buildables: kinds, item/tag/skill references and atlas art. Returns the
+    item ids and tags they consume, which count as uses of a material."""
+    tag_index = {t for it in items.values() for t in it.get("tags", [])}
+    def frames(name: str, key: str) -> set:
+        try:
+            return set(json.loads((env / name).read_text(encoding="utf-8"))[key])
+        except (OSError, ValueError, KeyError):
+            rep.err(f"sprites/env/{name}", "missing or unreadable atlas metadata")
+            return set()
+    walls = {f.split("_n_")[0] for f in frames("walls.json", "frames") if "_n_" in f}
+    floors, roofs, props = frames("floors.json", "frames"), frames("roofs.json", "frames"), frames("props.json", "props")
+    used_ids: set[str] = set()
+    used_tags: set[str] = set()
+    ids = Counter(b.get("id") for b in builds)
+    for b in builds:
+        bid = b.get("id")
+        where = f"buildables.json:{bid}"
+        if not isinstance(bid, str) or not ID_RE.match(bid) or ids[bid] > 1:
+            rep.err(where, "bad or duplicate buildable id")
+        check_i18n(rep, where, b.get("name"), "name")
+        kind = b.get("kind")
+        if kind not in BUILD_KINDS:
+            rep.err(where, f"kind {kind!r} not allowed")
+        if not is_num(b.get("minutes")) or b["minutes"] <= 0:
+            rep.err(where, "minutes must be > 0")
+        if kind == "edge":
+            if b.get("edge_kind", "wall") not in EDGE_KINDS:
+                rep.err(where, f"edge_kind {b.get('edge_kind')!r} not allowed")
+            mat = str(b.get("material", ""))
+            if mat.removesuffix("_built") not in walls:
+                rep.err(where, f"wall material '{mat}' has no frames in walls.json")
+        elif kind == "floor":
+            name = str(b.get("floor", ""))
+            n = b.get("variants", 1)
+            names = [name] if not is_int(n) or n <= 1 else [name.removesuffix("_0") + f"_{i}" for i in range(n)]
+            for fl in names:
+                if fl not in floors:
+                    rep.err(where, f"floor '{fl}' is not in floors.json")
+        elif kind == "roof":
+            if b.get("roof") not in roofs:
+                rep.err(where, f"roof '{b.get('roof')}' is not in roofs.json")
+        elif kind == "object" and b.get("prop") not in props:
+            rep.err(where, f"prop '{b.get('prop')}' is not in props.json")
+        for e in b.get("inputs", []):
+            if "id" in e:
+                if e["id"] not in items:
+                    rep.err(where, f"input id '{e['id']}' does not exist")
+                used_ids.add(e["id"])
+            elif e.get("tag") not in tag_index:
+                rep.err(where, f"input tag '{e.get('tag')}' is on no item")
+            else:
+                used_tags.add(e["tag"])
+            if not is_int(e.get("count")) or e["count"] < 1:
+                rep.err(where, "input count must be an int >= 1")
+        for t in b.get("tools", []):
+            if t not in tag_index:
+                rep.err(where, f"tool tag '{t}' is on no item")
+            used_tags.add(t)
+        for sk, v in b.get("skills", {}).items():
+            if sk not in SKILLS or not is_int(v) or not 0 <= v <= 10:
+                rep.err(where, f"skills.{sk}={v!r} invalid")
+    return used_ids, used_tags
+
+
 def check_cross(rep: Report, items: dict, spawned: set, outputs: set, given: set,
                 input_ids: set, input_tags: set, recipes: list) -> None:
     cooked_targets = {it["food"]["cooked_id"] for it in items.values()
@@ -758,6 +830,7 @@ def main() -> int:
     recipes = load(rep, data / "recipes.json", "recipes", list)
     profs = load(rep, data / "professions.json", "professions", list)
     traits = load(rep, data / "traits.json", "traits", list)
+    builds = load(rep, data / "buildables.json", "buildables", list)
 
     items = check_items(rep, items_l) if items_l is not None else {}
     if items:
@@ -767,6 +840,10 @@ def main() -> int:
     spawned = check_loot(rep, loot, items) if loot is not None else set()
     outputs, input_ids, input_tags = (check_recipes(rep, recipes, items)
                                       if recipes is not None else (set(), set(), set()))
+    if builds is not None and items:
+        b_ids, b_tags = check_buildables(rep, builds, items, data.parent / "sprites" / "env")
+        input_ids |= b_ids
+        input_tags |= b_tags
     trait_ids = check_traits(rep, traits) if traits is not None else set()
     given = check_professions(rep, profs, items, trait_ids) if profs is not None else set()
     if items and None not in (loot, recipes, profs):
@@ -785,6 +862,10 @@ def main() -> int:
         rc = Counter(r.get("category") for r in recipes)
         print(f"  recipes:     {len(recipes)}  (" +
               ", ".join(f"{c} {n}" for c, n in sorted(rc.items())) + ")")
+    if builds is not None:
+        bk = Counter(b.get("kind") for b in builds)
+        print(f"  buildables:  {len(builds)}  (" +
+              ", ".join(f"{c} {n}" for c, n in sorted(bk.items())) + ")")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

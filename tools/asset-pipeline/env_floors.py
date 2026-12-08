@@ -785,6 +785,15 @@ def roof_metal(t):
     return col
 
 
+def roof_planks(t):
+    """Rough boards laid down the slope with tar-paper strips over the joints (v0.4)."""
+    col = wood_floor(t, "x", 5, (104, 84, 62), rough=True)
+    lap = ((t.x * 5) % 1.0) < 3 * PX
+    col = np.where(lap[:, None], mix(col, C(46, 44, 42), 0.75), col)
+    moss = smooth(t.n(4, 2, 5), 0.68, 0.84)
+    return mix(col, C(82, 92, 60), moss * 0.5)
+
+
 def roof_tar(t):
     col = mix(C(34, 34, 36), C(52, 50, 50), smooth(t.n(4, 3, 1), 0.2, 0.8))
     gr = t.h(1) > 0.85
@@ -894,6 +903,8 @@ ROOFS = [
     ("roof_flat_concrete", 43, lambda t: concrete(t, (118, 116, 110))),
     ("roof_metal", 44, roof_metal),
     ("roof_tar", 45, roof_tar),
+    # v0.4 player-built roofs (seeds after the originals keep their look unchanged)
+    ("roof_planks", 46, lambda t: roof_planks(t)),
 ]
 
 

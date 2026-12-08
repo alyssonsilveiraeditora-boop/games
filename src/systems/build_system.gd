@@ -8,6 +8,9 @@ extends RefCounted
 ## Placement state lives in [member GameSession.placing].
 
 const PLACEABLE_ITEMS := {"campfire_kit": "campfire", "rain_barrel_kit": "rain_collector", "trap_kit": "trap_snare", "generator": "generator_item"}
+## Building record type of the player's own base (roofed tiles they built).
+const BASE_TYPE := "player_base"
+const DIRS := [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
 
 
 static func is_placeable_item(id: String) -> bool:
@@ -54,7 +57,10 @@ static func update_ghost(game: GameSession, mouse_world: Vector2) -> Dictionary:
 	var cand := {"kind": kind, "x": tx, "y": ty, "cells": [], "ok": false}
 	var w := game.world
 	var near := mouse_world.distance_to(game.player.world_pos) < 4.5
-	if kind == "edge":
+	if kind == "roof":
+		cand["cells"] = [Vector2i(tx, ty)]
+		cand["ok"] = near and can_roof(w, tx, ty) and roof_supported(w, tx, ty, int(Data.bal("build.roof_span", 3)))
+	elif kind == "edge":
 		var fx := mouse_world.x - tx
 		var fy := mouse_world.y - ty
 		var d := {"n": fy, "s": 1.0 - fy, "w": fx, "e": 1.0 - fx}
@@ -111,7 +117,9 @@ static func update_ghost(game: GameSession, mouse_world: Vector2) -> Dictionary:
 static func confirm(game: GameSession, mouse_world: Vector2) -> void:
 	var cand := update_ghost(game, mouse_world)
 	if not bool(cand["ok"]):
-		game.message(Data.t("msg_cant_place"), "info")
+		var roof_hint := str(cand.get("kind", "")) == "roof" and game.world.in_bounds(int(cand["x"]), int(cand["y"])) \
+			and can_roof(game.world, int(cand["x"]), int(cand["y"]))
+		game.message(Data.t("msg_roof_needs_support", [int(Data.bal("build.roof_span", 3))]) if roof_hint else Data.t("msg_cant_place"), "info")
 		return
 	var pl := game.placing.duplicate()
 	var item: Dictionary = pl.get("item", {})
@@ -167,20 +175,13 @@ static func _create(game: GameSession, b: Dictionary, cand: Dictionary) -> void:
 	match str(b.get("kind", "object")):
 		"edge":
 			var side := int(cand["side"])
-			var mat := str(b.get("material", "plank"))
-			match str(b.get("edge_kind", "wall")):
-				"wall":
-					w.set_edge(side, x, y, mat, WorldData.Kind.WALL)
-				"door":
-					w.add_door(side, x, y, mat, str(b.get("style", "plank")), false, float(b.get("hp", 60)))
-				"fence":
-					w.set_edge(side, x, y, mat, WorldData.Kind.FENCE)
-				"gate":
-					w.add_door(side, x, y, mat, str(b.get("style", "wood")), false, float(b.get("hp", 30)))
-					w.set_edge(side, x, y, mat, WorldData.Kind.GATE)
+			create_edge(w, b, side, x, y)
 			game.refresh_edge(side, x, y)
 		"floor":
-			w.set_floor(x, y, str(b.get("floor", "floor_plank_0")))
+			w.set_floor(x, y, floor_for(b, game.rng.randi()))
+			game.renderer.refresh_tile(Vector2i(x, y))
+		"roof":
+			place_roof(w, x, y, str(b.get("roof", "roof_planks")))
 			game.renderer.refresh_tile(Vector2i(x, y))
 		_:
 			var prop := str(b.get("prop", ""))
@@ -200,6 +201,248 @@ static func _create(game: GameSession, b: Dictionary, cand: Dictionary) -> void:
 			for c in cand.get("cells", []):
 				game.nav.update_tile((c as Vector2i).x, (c as Vector2i).y)
 			game.renderer.refresh_tile(Vector2i(x, y))
+
+
+# --- Own base: walls, doors, windows, floors, roofs -------------------------
+
+## Builds edge buildable [param b] on edge ([param side], [param x], [param y]).
+## Doors and windows take the material of a built wall beside them, so a door
+## in a stone wall gets a stone frame. Doors, gates and windows remember the
+## buildable they came from ("bid") and that they were built.
+static func create_edge(w: WorldData, b: Dictionary, side: int, x: int, y: int) -> void:
+	var mat := str(b.get("material", "plank_built"))
+	var bid := str(b.get("id", ""))
+	match str(b.get("edge_kind", "wall")):
+		"wall":
+			w.set_edge(side, x, y, mat, WorldData.Kind.WALL)
+		"door":
+			w.add_door(side, x, y, adjacent_built_material(w, side, x, y, mat), str(b.get("style", "plank")), false, float(b.get("hp", 60)))
+			_mark_built(w.doors, w.edge_key(side, x, y), bid)
+		"window":
+			w.add_window(side, x, y, adjacent_built_material(w, side, x, y, mat), float(b.get("hp", 12)))
+			_mark_built(w.windows, w.edge_key(side, x, y), bid)
+		"fence":
+			w.set_edge(side, x, y, mat, WorldData.Kind.FENCE)
+		"gate":
+			w.add_door(side, x, y, mat, str(b.get("style", "wood")), false, float(b.get("hp", 30)))
+			w.set_edge(side, x, y, mat, WorldData.Kind.GATE)
+			_mark_built(w.doors, w.edge_key(side, x, y), bid)
+
+
+static func _mark_built(d: Dictionary, key: int, bid: String) -> void:
+	if d.has(key):
+		(d[key] as Dictionary)["built"] = true
+		(d[key] as Dictionary)["bid"] = bid
+
+
+## Material of a player-built wall next to the edge on the same line (so
+## doors and windows match it), or [param fallback].
+static func adjacent_built_material(w: WorldData, side: int, x: int, y: int, fallback: String) -> String:
+	var nbs := [Vector2i(x - 1, y), Vector2i(x + 1, y)] if side == WorldData.Side.N else [Vector2i(x, y - 1), Vector2i(x, y + 1)]
+	for n: Vector2i in nbs:
+		if w.has_edge(side, n.x, n.y) and w.edge_kind(side, n.x, n.y) == WorldData.Kind.WALL:
+			var m := w.edge_material(side, n.x, n.y)
+			if m.ends_with("_built"):
+				return m
+	return fallback
+
+
+## Floor tile name for floor buildable [param b]: "variants" > 1 picks one of
+## name_0 .. name_(n-1) with [param roll].
+static func floor_for(b: Dictionary, roll: int) -> String:
+	var name := str(b.get("floor", "floor_plank_0"))
+	var n := int(b.get("variants", 1))
+	if n > 1 and name.ends_with("_0"):
+		return name.trim_suffix("_0") + "_%d" % posmod(roll, n)
+	return name
+
+
+## True when the edge was built by the player, so it can be dismantled.
+static func is_built_edge(w: WorldData, side: int, x: int, y: int) -> bool:
+	if not w.has_edge(side, x, y):
+		return false
+	if w.edge_material(side, x, y).ends_with("_built"):
+		return true
+	var k := w.edge_key(side, x, y)
+	return bool((w.doors.get(k, {}) as Dictionary).get("built", false)) or bool((w.windows.get(k, {}) as Dictionary).get("built", false))
+
+
+## Buildable an edge came from (doors/windows remember it; walls and fences
+## are found by material and kind), or {}.
+static func edge_buildable(w: WorldData, side: int, x: int, y: int) -> Dictionary:
+	var k := w.edge_key(side, x, y)
+	for d: Dictionary in [w.doors.get(k, {}), w.windows.get(k, {})]:
+		if d.has("bid"):
+			return Data.buildables_by_id.get(str(d["bid"]), {})
+	var mat := w.edge_material(side, x, y)
+	var kind: String = {WorldData.Kind.WALL: "wall", WorldData.Kind.FENCE: "fence", WorldData.Kind.GATE: "gate",
+		WorldData.Kind.DOOR: "door", WorldData.Kind.WINDOW: "window"}.get(w.edge_kind(side, x, y), "")
+	for b: Dictionary in Data.buildables:
+		if str(b.get("kind", "")) == "edge" and str(b.get("material", "")) == mat and str(b.get("edge_kind", "")) == kind:
+			return b
+	return {}
+
+
+## True when building record [param bid] is part of the player's own base.
+static func is_player_building(w: WorldData, bid: int) -> bool:
+	return bid > 0 and str(w.building_info(bid).get("type", "")) == BASE_TYPE
+
+
+## True when any of the four edges around tile ([param x], [param y]) is set.
+static func tile_has_edge(w: WorldData, x: int, y: int) -> bool:
+	return w.has_edge(WorldData.Side.N, x, y) or w.has_edge(WorldData.Side.W, x, y) \
+		or w.has_edge(WorldData.Side.N, x, y + 1) or w.has_edge(WorldData.Side.W, x + 1, y)
+
+
+## True when a roof may go on the tile: loaded, dry, not roofed yet and not
+## inside a generated building.
+static func can_roof(w: WorldData, x: int, y: int) -> bool:
+	if not w.in_bounds(x, y) or w.is_water(x, y) or w.roof_at(x, y) != 0:
+		return false
+	var bid := w.building_at(x, y)
+	return bid == 0 or is_player_building(w, bid)
+
+
+## Roof support: the tile touches a wall/door/window/fence edge, or is joined
+## through built roof tiles to one that does at most [param span] tiles away.
+static func roof_supported(w: WorldData, x: int, y: int, span: int) -> bool:
+	if tile_has_edge(w, x, y):
+		return true
+	var seen := {Vector2i(x, y): 0}
+	var q: Array = [Vector2i(x, y)]
+	while not q.is_empty():
+		var c: Vector2i = q.pop_front()
+		var d := int(seen[c])
+		if d >= span:
+			continue
+		for dv: Vector2i in DIRS:
+			var n := c + dv
+			if seen.has(n) or w.roof_at(n.x, n.y) == 0 or not is_player_building(w, w.building_at(n.x, n.y)):
+				continue
+			seen[n] = d + 1
+			if tile_has_edge(w, n.x, n.y):
+				return true
+			q.append(n)
+	return false
+
+
+## Roofs the tile with [param roof_name] and makes it part of the player's
+## base: it joins the base of a roofed neighbour (merging two bases it
+## bridges) or starts a new one. Returns the base's building id.
+static func place_roof(w: WorldData, x: int, y: int, roof_name: String) -> int:
+	var bid := 0
+	var others: Array = []
+	for dv: Vector2i in DIRS:
+		var n := Vector2i(x, y) + dv
+		var nb := w.building_at(n.x, n.y)
+		if w.roof_at(n.x, n.y) == 0 or not is_player_building(w, nb):
+			continue
+		if bid == 0:
+			bid = nb
+		elif nb != bid and nb not in others:
+			others.append(nb)
+	if bid == 0:
+		bid = w.add_building(BASE_TYPE, Rect2i(x, y, 1, 1), {"player": true})
+	w.set_roof(x, y, roof_name)
+	w.set_building(x, y, bid)
+	_grow_base(w, bid, Rect2i(x, y, 1, 1))
+	for o: int in others:
+		var r: Array = w.building_info(o).get("rect", [])
+		if r.size() < 4:
+			continue
+		var rr := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
+		for yy in range(rr.position.y, rr.end.y):
+			for xx in range(rr.position.x, rr.end.x):
+				if w.building_at(xx, yy) == o:
+					w.set_building(xx, yy, bid)
+		_grow_base(w, bid, rr)
+		(w.building_info(o) as Dictionary)["rect"] = []
+		(w.building_info(o) as Dictionary)["merged_into"] = bid
+	return bid
+
+
+static func _grow_base(w: WorldData, bid: int, add: Rect2i) -> void:
+	var b := w.building_info(bid)
+	var r: Array = b.get("rect", [])
+	var cur := Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])) if r.size() >= 4 else add
+	cur = cur.merge(add)
+	b["rect"] = [cur.position.x, cur.position.y, cur.size.x, cur.size.y]
+
+
+## Takes the built roof off a tile: open sky again and no longer part of the
+## base. Returns the removed roof name ("" if there was no player roof).
+static func remove_roof(w: WorldData, x: int, y: int) -> String:
+	if w.roof_at(x, y) == 0 or not is_player_building(w, w.building_at(x, y)):
+		return ""
+	var name := w.roof_name_at(x, y)
+	w.set_roof(x, y, "")
+	w.set_building(x, y, 0)
+	return name
+
+
+## Buildable a roof name came from, or {}.
+static func roof_buildable(roof_name: String) -> Dictionary:
+	for b: Dictionary in Data.buildables:
+		if str(b.get("kind", "")) == "roof" and str(b.get("roof", "")) == roof_name:
+			return b
+	return {}
+
+
+## Items given back for dismantling buildable [param b]: a share of each input item.
+static func refund(b: Dictionary, share: float) -> Dictionary:
+	var out := {}
+	for e: Dictionary in b.get("inputs", []):
+		if e.has("id"):
+			var n := int(floor(float(e.get("count", 1)) * share))
+			if n > 0:
+				out[str(e["id"])] = n
+	return out
+
+
+static func _can_dismantle(game: GameSession) -> bool:
+	if game.survivor.has_tag("hammer") or game.survivor.count_item("crowbar") > 0:
+		return true
+	game.message(Data.t("msg_need_tool", [Data.t("tag_hammer")]), "info")
+	return false
+
+
+static func _drop_refund(game: GameSession, items: Dictionary) -> void:
+	var pt := game.player.tile()
+	for id in items.keys():
+		game.world.drop_item(pt.x, pt.y, Items.make(str(id), int(items[id]), game.clock.hours))
+	game.renderer.refresh_tile(pt)
+
+
+## Takes down a player-built wall, door, window, fence or gate.
+static func dismantle_edge(game: GameSession, side: int, x: int, y: int) -> void:
+	if not is_built_edge(game.world, side, x, y) or not _can_dismantle(game):
+		return
+	game.player.start_action(Data.t("act_dismantle"), float(Data.bal("build.dismantle_seconds", 3.0)), func() -> void:
+		var w := game.world
+		if not is_built_edge(w, side, x, y):
+			return
+		var b := edge_buildable(w, side, x, y)
+		w.set_edge(side, x, y, "")
+		_drop_refund(game, refund(b, float(Data.bal("build.dismantle_refund", 0.5))))
+		game.refresh_edge(side, x, y)
+		if side == WorldData.Side.W:
+			game.nav.update_tile(x - 1, y)
+		else:
+			game.nav.update_tile(x, y - 1)
+		game.emit_noise(game.player.world_pos, 7.0, "hammer"), "attack")
+
+
+## Takes the player-built roof off tile ([param x], [param y]).
+static func dismantle_roof(game: GameSession, x: int, y: int) -> void:
+	if not _can_dismantle(game):
+		return
+	game.player.start_action(Data.t("act_dismantle_roof"), float(Data.bal("build.dismantle_seconds", 3.0)), func() -> void:
+		var name := remove_roof(game.world, x, y)
+		if name == "":
+			return
+		_drop_refund(game, refund(roof_buildable(name), float(Data.bal("build.dismantle_refund", 0.5))))
+		game.renderer.refresh_tile(Vector2i(x, y))
+		game.emit_noise(game.player.world_pos, 7.0, "hammer"), "attack")
 
 
 ## Removes a player-built object, returning part of its materials.
