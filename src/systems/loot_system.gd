@@ -50,9 +50,14 @@ func roll_table(table: String, salt: int, now: float, scarcity: float = 1.0) -> 
 				if not Data.items.has(id):
 					break
 				var cnt := rng.randi_range(int(e.get("min", 1)), int(e.get("max", 1)))
-				var it := Items.make(id, cnt, 0.0)
-				_randomise(it)
-				_merge(out, it)
+				# Items that do not stack (bottles, devices) come as separate
+				# units, each with its own water level or charge.
+				var per := mini(cnt, Items.stack_max(id))
+				while cnt > 0:
+					var it := Items.make(id, mini(cnt, per), 0.0)
+					cnt -= int(it["n"])
+					_randomise(it)
+					_merge(out, it)
 				break
 	return out
 
@@ -65,7 +70,7 @@ func _randomise(it: Dictionary) -> void:
 		it["ammo"] = rng.randi_range(0, int(def["firearm"].get("mag", 1)))
 	if def.has("fluid_container") and it.has("fl") and float(it["fl"]) > 0.0:
 		it["fl"] = snappedf(float(it["fl"]) * rng.randf_range(0.3, 1.0), 0.01)
-	if def.has("electronics"):
+	if it.has("bat"):
 		it["bat"] = snappedf(float(it.get("bat", 8.0)) * rng.randf_range(0.0, 1.0), 0.1)
 	if it.has("u"):
 		it["u"] = rng.randi_range(1, int(it["u"]))

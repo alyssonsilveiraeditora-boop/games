@@ -282,10 +282,18 @@ func _clear_glass(wi: Dictionary) -> void:
 
 func _climb(side: int, x: int, y: int, glass: bool) -> void:
 	var to := _cross_target(side, x, y)
-	if not game.physics.resolve(to, Player.RADIUS).is_equal_approx(to) and game.world.solid_at(int(to.x), int(to.y)) != 0:
+	# Nowhere to land: a solid prop, water, or the void outside an upper floor.
+	if not game.world.walkable(int(floor(to.x)), int(floor(to.y))):
 		game.message(_t("msg_blocked"), "info")
 		return
 	game.player.climb(to)
+	var fall := float(Data.bal("player.climb_fall_chance", 0.06)) * game.survivor.fx("fall_chance")
+	if game.rng.randf() < fall:
+		var leg: String = ["leg_l", "leg_r"][game.rng.randi() % 2]
+		# A bad landing can break the leg (a splint holds it).
+		var kind := "fracture" if game.rng.randf() < float(Data.bal("player.climb_fracture_chance", 0.15)) else "scratch"
+		game.survivor.body.inflict(leg, kind, 0.4, float(Data.bal("player.climb_fall_damage", 6.0)))
+		game.message(_t("msg_fell_climbing"), "warn")
 	if glass and game.rng.randf() < 0.45 and (game.survivor.equip["hands"] as Dictionary).is_empty():
 		var part: String = ["hand_l", "hand_r", "arm_l", "arm_r", "leg_l", "leg_r"][game.rng.randi() % 6]
 		game.survivor.body.inflict(part, "glass", 0.5, 4.0)
@@ -333,13 +341,13 @@ func _object_options(oid: int) -> Array:
 		out.append({"label": _t("act_wash"), "fn": func() -> void: _wash(oid)})
 	if prop in ["bed_single", "bed_double", "bed_bunk", "hospital_bed", "sofa", "bedroll", "cot"]:
 		var q := 1.0 if prop.begins_with("bed") or prop == "hospital_bed" else 0.75
-		out.append({"label": _t("act_sleep"), "fn": func() -> void: game.start_sleep(q)})
+		out.append({"label": _t("act_sleep"), "fn": func() -> void: game.sleep_in_bed(oid, q)})
 	if prop in ["stove", "campfire_lit", "bbq"]:
 		out.append({"label": _t("act_cook"), "fn": func() -> void: game.windows.open_crafting("cooking", prop)})
 	if prop in ["campfire", "campfire_lit"]:
 		out.append_array(BuildSystem.campfire_options(game, oid))
 	if prop == "bed_built":
-		out.append({"label": _t("act_sleep"), "fn": func() -> void: game.start_sleep(0.85)})
+		out.append({"label": _t("act_sleep"), "fn": func() -> void: game.sleep_in_bed(oid, 0.85)})
 	if prop in ["workbench", "workbench_built"]:
 		out.append({"label": _t("act_craft"), "fn": func() -> void: game.windows.open_crafting("", prop)})
 	if prop == "gas_pump":
@@ -444,6 +452,8 @@ func _fill_from_source(oid: int) -> void:
 	game.player.start_action(_t("act_fill_containers"), 3.0, func() -> void:
 		var tainted := _source_tainted(o)
 		for inv in game.survivor.inventories():
+			(inv as Inventory).split_containers()
+		for inv in game.survivor.inventories():
 			for it in (inv as Inventory).items:
 				var def := Data.item(str(it["id"]))
 				if not def.has("fluid_container") or str(it.get("ft", "empty")) == "gasoline":
@@ -472,6 +482,14 @@ func _wash(oid: int) -> void:
 		var s := game.survivor
 		s.survival.hygiene = maxf(s.survival.hygiene - 60.0 * got / 2.0, 0.0)
 		s.survival.unhappiness = maxf(s.survival.unhappiness - 4.0, 0.0)
+		# Soap: cleaner, happier, and open wounds less likely to get infected.
+		if s.consume("soap", 1) > 0:
+			s.survival.hygiene = 0.0
+			s.survival.unhappiness = maxf(s.survival.unhappiness - float(Data.bal("item_uses.soap_unhappiness", 6.0)), 0.0)
+			for part: String in s.body.wounds.keys():
+				for w: Dictionary in s.body.wounds[part]:
+					w["infect"] = maxf(float(w.get("infect", 0.0)) - float(Data.bal("item_uses.soap_infection", 0.1)), 0.0)
+			game.message(_t("msg_washed_soap"), "info")
 		for slot in s.equip.keys():
 			var it: Dictionary = s.equip[slot]
 			if not it.is_empty():
@@ -599,7 +617,7 @@ func _throw_molotov(it: Dictionary) -> void:
 	var target := game.pointer_world("aim")
 	if target.distance_to(from) > 8.0:
 		target = from + (target - from).normalized() * 8.0
-	game.player.start_action(_t("act_throw"), 0.6, func() -> void:
+	_use_action(it, _t("act_throw"), 0.6, func() -> void:
 		_consume_one(it)
 		Audio.play_at("fire_ignite", from, -4.0)
 		game.fires.burst(target), "attack", false)
@@ -626,9 +644,11 @@ func eat(it: Dictionary, portion: float) -> void:
 		game.message(_t("msg_not_hungry"), "info")
 		return
 	Items.age_to(it, game.clock.hours, 0.0)
-	game.player.start_action(_t("act_eat", [Data.item_name(str(it["id"]))]), 2.5 * portion + 1.0, func() -> void:
+	_use_action(it, _t("act_eat", [Data.item_name(str(it["id"]))]), 2.5 * portion + 1.0, func() -> void:
 		var fr := Items.freshness(it)
-		var mult := portion
+		# A unit already half eaten has only half of its food left.
+		var left := 0.5 if bool(it.get("half", false)) else 1.0
+		var mult := minf(portion, left)
 		var hunger := float(f.get("hunger", 0)) * mult
 		var thirst := float(f.get("thirst", 0)) * mult
 		s.survival.hunger = clampf(s.survival.hunger - hunger, 0.0, 100.0)
@@ -651,14 +671,18 @@ func eat(it: Dictionary, portion: float) -> void:
 			game.message(_t("msg_food_poison"), "warn")
 		if str(it["id"]).begins_with("mushroom_poison"):
 			s.body.food_poison = minf(s.body.food_poison + 0.8, 1.0)
-		_consume_one(it)
+		if mult < left - 0.001:
+			# Ate half of a whole unit: the other half stays.
+			_detach_one(it)["half"] = true
+		else:
+			_consume_one(it)
 		Audio.play_at("eat", game.player.world_pos, -6.0), "idle", true)
 
 
 func drink_item(it: Dictionary) -> void:
 	var s := game.survivor
 	var def := Data.item(str(it["id"]))
-	game.player.start_action(_t("act_drink"), 1.8, func() -> void:
+	_use_action(it, _t("act_drink"), 1.8, func() -> void:
 		if def.has("drink"):
 			var dk: Dictionary = def["drink"]
 			s.survival.thirst = clampf(s.survival.thirst - float(dk.get("thirst", 20)), 0.0, 100.0)
@@ -680,19 +704,45 @@ func drink_item(it: Dictionary) -> void:
 		Audio.play_at("drink", game.player.world_pos, -6.0), "idle", true)
 
 
+## Starts a timed action that uses up [param it]. [param done] runs only if
+## the player still carries that item when the action ends, so dropping it
+## halfway does not give the effect for free.
+func _use_action(it: Dictionary, label: String, dur: float, done: Callable, anim: String = "idle", keep_moving: bool = false) -> void:
+	game.player.start_action(label, dur, func() -> void:
+		if not game.survivor.holds(it):
+			game.message(_t("msg_item_gone"), "info")
+			return
+		done.call(), anim, keep_moving)
+
+
+## Splits one unit off the stack [param it] (into the same inventory) and
+## returns it, so it can change without changing the rest of the stack. A
+## single unit is returned as it is.
+func _detach_one(it: Dictionary) -> Dictionary:
+	if int(it.get("n", 1)) <= 1:
+		return it
+	var one := it.duplicate(true)
+	one["n"] = 1
+	it["n"] = int(it["n"]) - 1
+	var inv := game.survivor.inventory_of(it)
+	if inv != null:
+		inv.items.append(one)
+	else:
+		game.survivor.main.items.append(one)
+	return one
+
+
 ## Removes one use/unit of an item from wherever it is.
 func _consume_one(it: Dictionary) -> void:
 	var s := game.survivor
 	if it.has("u") and int(it["u"]) > 1:
-		it["u"] = int(it["u"]) - 1
+		# One use of one unit: the rest of the stack stays unopened.
+		var one := _detach_one(it)
+		one["u"] = int(one["u"]) - 1
+		one.erase("half")
 		return
 	if int(it.get("n", 1)) > 1:
 		it["n"] = int(it["n"]) - 1
-		it.erase("u")
-		var def := Data.item(str(it["id"]))
-		for k in ["food", "drink", "medical"]:
-			if def.has(k) and int(def[k].get("uses", 1)) > 1:
-				it["u"] = int(def[k]["uses"])
 		return
 	s.remove_instance(it)
 	var empty := str(Data.item(str(it["id"])).get("empty_id", ""))
@@ -711,17 +761,17 @@ func use_medical(it: Dictionary, part: String) -> void:
 	var lvl := s.skills.level("medicine")
 	match action:
 		"painkiller":
-			game.player.start_action(_t("act_take_pills"), 1.2, func() -> void:
+			_use_action(it, _t("act_take_pills"), 1.2, func() -> void:
 				b.take_painkiller(float(m.get("power", 1.0)))
 				_consume_one(it), "idle", true)
 			return
 		"antibiotic":
-			game.player.start_action(_t("act_take_pills"), 1.2, func() -> void:
+			_use_action(it, _t("act_take_pills"), 1.2, func() -> void:
 				b.take_antibiotic(12.0)
 				_consume_one(it), "idle", true)
 			return
 		"vitamins", "cold_meds", "charcoal", "antidepressant", "sleeping_pill":
-			game.player.start_action(_t("act_take_pills"), 1.2, func() -> void:
+			_use_action(it, _t("act_take_pills"), 1.2, func() -> void:
 				match action:
 					"cold_meds":
 						b.sickness = maxf(b.sickness - 0.3, 0.0)
@@ -746,7 +796,7 @@ func use_medical(it: Dictionary, part: String) -> void:
 		game.message(_t("msg_no_wound_to_treat"), "info")
 		return
 	var dur := 3.0 * (1.0 - lvl * 0.06)
-	game.player.start_action(_t("act_treat", [Data.t("part_" + part)]), dur, func() -> void:
+	_use_action(it, _t("act_treat", [Data.t("part_" + part)]), dur, func() -> void:
 		var sterile := Data.item_has_tag(str(it["id"]), "sterile")
 		var ok := false
 		match action:
@@ -758,7 +808,7 @@ func use_medical(it: Dictionary, part: String) -> void:
 					var w: Dictionary = (b.wounds[part] as Array)[idx]
 					w["infect"] = float(w.get("infect", 0.0)) + 0.15
 			"disinfect":
-				ok = b.disinfect(part, idx)
+				ok = b.disinfect(part, idx, float(m.get("power", 1.0)))
 			"splint":
 				ok = b.splint(part, idx)
 			"suture":
@@ -766,7 +816,7 @@ func use_medical(it: Dictionary, part: String) -> void:
 			"tweezers":
 				ok = b.remove_embedded(part, idx)
 			"first_aid_kit":
-				ok = b.disinfect(part, idx)
+				ok = b.disinfect(part, idx, float(m.get("power", 1.0)))
 				b.bandage(part, idx, true)
 		if ok:
 			s.skills.add_xp("medicine", 5.0)
@@ -804,7 +854,8 @@ func _wound_index_for(part: String, action: String) -> int:
 		var w: Dictionary = arr[i]
 		match action:
 			"bandage", "rag_bandage", "first_aid_kit":
-				if int(w.get("bandage", 0)) == 0:
+				# None yet, or a dirty one (2) that needs changing.
+				if int(w.get("bandage", 0)) != 1:
 					return i
 			"disinfect":
 				if not bool(w.get("disinf", false)):

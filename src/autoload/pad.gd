@@ -34,6 +34,12 @@ var _scroll_t := 0.0
 var _last_warp := Vector2(-9999, -9999)
 
 
+func _ready() -> void:
+	# Keeps reading the controller while the game is paused, so the pause
+	# menu can be used with the stick, A and B.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func _set_using(on: bool) -> void:
 	if on == using_pad:
 		return

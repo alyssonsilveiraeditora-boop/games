@@ -742,6 +742,9 @@ def check_buildables(rep: Report, builds: list, items: dict, env: Path) -> tuple
         kind = b.get("kind")
         if kind not in BUILD_KINDS:
             rep.err(where, f"kind {kind!r} not allowed")
+        if "station" in b:
+            # Crafting.check reads it as a station needed nearby, not one provided.
+            rep.err(where, "a buildable 'station' is a requirement to build it, not what it provides")
         if not is_num(b.get("minutes")) or b["minutes"] <= 0:
             rep.err(where, "minutes must be > 0")
         if kind == "edge":

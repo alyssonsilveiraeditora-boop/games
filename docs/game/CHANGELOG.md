@@ -7,6 +7,34 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 
 ### Adicionado
 
+- **Regra de morte escolhida no Novo Jogo (todos os modos):** morte
+  permanente (como antes), ou renascer mantendo tudo, renascer com os itens
+  deixados onde morreu (marcados no mapa) ou renascer perdendo tudo.
+- **Ponto de renascimento:** a última cama em que você dormiu (camas,
+  beliche, cama de hospital, cama construída, catre ou saco de dormir; o
+  sofá não conta). Sem cama, ou se ela for destruída, você volta ao ponto
+  inicial. Funciona também em camas de andares de cima.
+- Tela "Você morreu" com Renascer e Renascer e sair para o menu. A cama
+  aparece no mapa; o lugar da morte aparece como uma caveira, que some
+  assim que você passa por lá. Ao renascer: saúde cheia, sem
+  ferimentos nem infecção, fome e sede em 20; habilidades mantidas.
+- Teste `tests/integration/respawn_run.gd` (39 checagens).
+
+### Corrigido
+
+- **44 bugs da caça a bugs de 2026-12-10** (lista em
+  `production/qa/bug-hunt-2026-12-10.md`), entre eles: fogueira e bancada
+  impossíveis de construir, mochila duplicada ao vestir do chão, comer sem
+  gastar o item, necessidades que não mudavam ao correr ou dormir, chuva
+  eterna, bônus de XP multiplicado a cada carregamento, escadas que queimavam,
+  tela de morte vazia e menu de pausa travado no controle.
+- Novo teste de regressão `tests/integration/bugfix_run.gd` (49 checagens).
+- Itens antes sem uso agora servem para algo (cigarros, kit de costura,
+  troca de pilhas, fitas, mapa da cidade, marcador, corda, despertador e
+  fazedor de barulho).
+
+### Adicionado
+
 - **Catálogo de itens (tecla L):** lista os 301 itens do jogo desde o
   começo, com busca por nome (sem ligar para acentos ou maiúsculas) e filtro
   por categoria. A página de cada item mostra:

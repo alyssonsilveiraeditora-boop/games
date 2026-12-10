@@ -408,7 +408,7 @@ func ensure_mission(n: Dictionary) -> void:
 ## What mission progress is measured against right now.
 func mission_state(n: Dictionary) -> Dictionary:
 	var m: Dictionary = n["mission"]
-	var count := game.survivor.count_item(str(m["id"])) if str(m.get("type", "")) == "fetch" else 0
+	var count := game.survivor.count_item(str(m["id"]), true) if str(m.get("type", "")) == "fetch" else 0
 	return {"kills": int(game.survivor.stats.get("kills", 0)), "count": count}
 
 
@@ -429,7 +429,7 @@ func complete_mission(n: Dictionary) -> bool:
 	if not NpcMissions.is_done(m, mission_state(n)):
 		return false
 	if str(m["type"]) == "fetch":
-		game.survivor.consume(str(m["id"]), int(m["n"]))
+		game.survivor.consume(str(m["id"]), int(m["n"]), true)
 	for it: Dictionary in m.get("reward", []):
 		_hand_over(it.duplicate(true))
 	n["done"] = int(n.get("done", 0)) + 1

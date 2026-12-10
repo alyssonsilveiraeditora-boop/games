@@ -177,6 +177,10 @@ func _run() -> void:
 	s.survival.hunger = 60.0
 	var food := Items.make("chips", 1, game.clock.hours)
 	s.give(food)
+	# give() may merge it into a held stack: eat what is actually held.
+	for held: Dictionary in s.main.items:
+		if str(held["id"]) == "chips":
+			food = held
 	var finished: Array = []
 	game.player.action_finished.connect(func(label: String, ok: bool) -> void: finished.append([label, ok, game.player.state]))
 	var hp_before := game.survivor.body.health

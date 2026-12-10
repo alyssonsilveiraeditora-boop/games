@@ -57,6 +57,42 @@ func add(it: Dictionary) -> void:
 		items.append(part)
 
 
+## Splits stacks larger than their item allows (bottles saved as stacks by
+## older versions) into separate units.
+func split_oversized() -> void:
+	var out: Array = []
+	for it in items:
+		var mx := Items.stack_max(str(it["id"]))
+		var n := int(it.get("n", 1))
+		if n <= mx:
+			out.append(it)
+			continue
+		while n > 0:
+			var part: Dictionary = it.duplicate(true)
+			part["n"] = mini(n, mx)
+			n -= int(part["n"])
+			out.append(part)
+	items.clear()
+	items.append_array(out)
+
+
+## Splits every stack of containers into single units, so filling or
+## emptying one does not change the others.
+func split_containers() -> void:
+	var out: Array = []
+	for it in items:
+		var n := int(it.get("n", 1))
+		if n <= 1 or not it.has("fl"):
+			out.append(it)
+			continue
+		for i in n:
+			var one: Dictionary = it.duplicate(true)
+			one["n"] = 1
+			out.append(one)
+	items.clear()
+	items.append_array(out)
+
+
 ## Removes and returns the stack at [param index].
 func remove_at(index: int) -> Dictionary:
 	if index < 0 or index >= items.size():
@@ -87,10 +123,12 @@ func split(index: int, count: int) -> Dictionary:
 	return part
 
 
-func count_of(id: String) -> int:
+## Units of [param id]. With [param whole_only], partly used or partly
+## filled ones do not count (see [method Items.is_whole]).
+func count_of(id: String, whole_only: bool = false) -> int:
 	var n := 0
 	for it in items:
-		if it["id"] == id:
+		if it["id"] == id and (not whole_only or Items.is_whole(it)):
 			n += int(it.get("n", 1))
 	return n
 
@@ -119,12 +157,12 @@ func count_tag(tag: String) -> int:
 
 
 ## Consumes up to [param count] units of [param id]. Returns how many were removed.
-func take(id: String, count: int) -> int:
+func take(id: String, count: int, whole_only: bool = false) -> int:
 	var taken := 0
 	var i := items.size() - 1
 	while i >= 0 and taken < count:
 		var it: Dictionary = items[i]
-		if it["id"] == id:
+		if it["id"] == id and (not whole_only or Items.is_whole(it)):
 			var n := int(it.get("n", 1))
 			var use := mini(n, count - taken)
 			taken += use

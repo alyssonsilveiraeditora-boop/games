@@ -23,7 +23,7 @@ const FLOOR_FUEL := {"wood_floor": 1.0, "floor_plank": 1.0, "carpet": 1.0, "lino
 ## Object types that never burn.
 const FIREPROOF := ["fridge", "stove", "toilet", "bathtub", "sink", "washing_machine", "street_lamp",
 	"gas_pump", "generator", "generator_placed", "metal_locker", "dumpster", "campfire", "campfire_lit",
-	"rain_collector", "trap_spike", "car_wreck", "fire_barrel"]
+	"rain_collector", "trap_spike", "car_wreck", "fire_barrel", "stairs_up", "stairs_down"]
 const ASH_FLOOR := "mud_0"
 const VIEW_RADIUS := 26.0
 const FRAMES := 8

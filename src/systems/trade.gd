@@ -33,6 +33,23 @@ static func unit_price(id: String) -> float:
 
 
 ## Worth of [param n] units of instance [param it], after wear and spoilage.
+## How much of [param it] is left (0-1): uses left, half eaten, or how full a
+## container of water or fuel is. Empty containers count as whole.
+static func fill_fraction(it: Dictionary) -> float:
+	var id := str(it.get("id", ""))
+	var f := 1.0
+	if it.has("u"):
+		f *= clampf(float(it["u"]) / float(Items.full_uses(id)), 0.0, 1.0)
+	if bool(it.get("half", false)):
+		f *= 0.5
+	var def := Data.item(id)
+	if it.has("fl") and str(it.get("ft", "empty")) != "empty":
+		var cap := float(def.get("fluid_container", {}).get("capacity", def.get("fuel", {}).get("liters", 0.0)))
+		if cap > 0.0:
+			f *= clampf(float(it["fl"]) / cap, 0.0, 1.0)
+	return f
+
+
 static func item_value(it: Dictionary, n: int) -> float:
 	var f := 1.0
 	match Items.freshness(it):
@@ -42,6 +59,7 @@ static func item_value(it: Dictionary, n: int) -> float:
 			return 0.0
 	var c := clampf(float(it.get("c", 1.0)), 0.0, 1.0)
 	f *= 1.0 - float(_cfg().get("wear_loss", 0.7)) * (1.0 - c)
+	f *= fill_fraction(it)
 	return unit_price(str(it.get("id", ""))) * n * f
 
 

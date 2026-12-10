@@ -31,6 +31,8 @@ var npcs: NpcSystem
 var fires: FireSystem
 ## Build placement state (see [BuildSystem]); empty when not placing.
 var placing: Dictionary = {}
+## How restful the current sleep is (1 bed, less for a sofa or a bedroll).
+var sleep_quality := 1.0
 ## Object ids of placed generators (refreshed hourly).
 var generators: Array = []
 var rng := RandomNumberGenerator.new()
@@ -65,6 +67,10 @@ var _aim_world := Vector2.ZERO
 var _autosave_t := 0.0
 var _hour_t := 0.0
 var _dead := false
+## The "You died" panel while waiting to respawn (death modes that respawn).
+var _respawn_overlay: RespawnOverlay
+## Layer above the HUD for modal panels (pause menu, respawn panel).
+var _ui_layer: CanvasLayer
 var _sleep_hours := 0.0
 var _ended := false
 var _stats_t := 0.0
@@ -145,9 +151,15 @@ func _start_kit(kit: String) -> void:
 		"none":
 			survivor.main.items.clear()
 		"builder":
+			# A hiking backpack carries the building materials, so the kit
+			# does not start the character overloaded.
+			if Data.items.has("backpack_hiking"):
+				survivor.equip_item(Items.make("backpack_hiking"))
+			var into := survivor.bag() if survivor.bag() != null else survivor.main
 			for pair in [["hammer", 1], ["nails", 40], ["plank", 6], ["saw", 1], ["canned_beans", 3], ["water_bottle", 2]]:
 				if Data.items.has(pair[0]):
-					survivor.main.add(Items.make(str(pair[0]), int(pair[1])))
+					var inv: Inventory = survivor.main if str(pair[0]) == "hammer" else into
+					inv.add(Items.make(str(pair[0]), int(pair[1])))
 		_:
 			for id in ["kitchen_knife", "bandage"]:
 				if Data.items.has(id):
@@ -220,13 +232,14 @@ func _build_scene() -> void:
 	pl.layer = 20
 	pl.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(pl)
+	_ui_layer = pl
 	pause_menu = PauseMenu.new()
 	pl.add_child(pause_menu)
 	pause_menu.visible = false
 	pause_menu.resume_requested.connect(_on_resume)
 	pause_menu.save_requested.connect(func() -> void:
-		save()
-		message(Data.t("msg_saved"), "info"))
+		if save():
+			message(Data.t("msg_saved"), "info"))
 	pause_menu.quit_to_menu_requested.connect(func() -> void:
 		save()
 		Router.go("menu"))
@@ -288,6 +301,7 @@ func _process(delta: float) -> void:
 			world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
 		_announce_region()
 		BuildSystem.tick_traps(self)
+	_check_death_spot()
 	_update_survival(delta, dh)
 	weather.update(dh, clock)
 	renderer.wind_strength = weather.wind
@@ -351,7 +365,19 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _ended:
+	# Also during the few seconds between death and the death screen: there is
+	# nothing left to save or pause.
+	if _ended or _dead:
+		return
+	# Esc always backs out of windows and building, even with pause moved to another key.
+	var esc := event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo \
+		and (event as InputEventKey).physical_keycode == KEY_ESCAPE
+	if esc and not event.is_action_pressed("pause") and (not placing.is_empty() or windows.blocks_input()):
+		if not placing.is_empty():
+			BuildSystem.cancel(self)
+		else:
+			windows.close_top()
+		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pause"):
 		if not placing.is_empty():
@@ -434,8 +460,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("flashlight"):
 		toggle_flashlight()
 	elif event.is_action_pressed("quick_save"):
-		save()
-		message(Data.t("msg_saved"), "info")
+		if save():
+			message(Data.t("msg_saved"), "info")
 	elif event.is_action_pressed("zoom_in"):
 		_set_zoom(_zoom_i + 1)
 	elif event.is_action_pressed("zoom_out"):
@@ -573,15 +599,20 @@ func _update_survival(delta: float, dh: float) -> void:
 	var air := weather.temperature(clock)
 	if indoors:
 		air = lerpf(air, 19.0 if power_on else 16.0, 0.55)
-	var activity := 0.35
+	# Survival.update matches these names (see its doc comment).
+	var activity := "idle"
 	if player.state == "sleep":
-		activity = 0.0
+		activity = "sleep"
+	elif vehicles != null and not vehicles.driving.is_empty():
+		activity = "drive"
 	elif player.moving and player.running:
-		activity = 2.2
+		activity = "run"
 	elif player.state in ["attack", "push", "dodge", "climb"]:
-		activity = 2.0
+		activity = "fight"
+	elif player.moving and player.sneaking:
+		activity = "sneak"
 	elif player.moving:
-		activity = 1.0
+		activity = "walk"
 	var threats := 0
 	var nearest := 99.0
 	for z in zombies.query(player.world_pos, 12.0):
@@ -594,10 +625,11 @@ func _update_survival(delta: float, dh: float) -> void:
 		"threats": threats, "threat_dist": nearest, "heard_threat": threats > 0,
 		"night": clock.is_night(), "safe_base": indoors and threats == 0, "pain": s.body.pain(),
 		"carrying_ratio": s.encumbrance(), "sleeping": player.state == "sleep",
+		"sleep_quality": sleep_quality,
 	}
 	s.survival.update(dh, ctx)
 	var cause := s.body.update(dh, {"hunger": s.survival.hunger, "thirst": s.survival.thirst,
-		"body_temp": s.survival.body_temp, "sleeping": player.state == "sleep"})
+		"body_temp": s.survival.body_temp, "wetness": s.survival.wetness, "sleeping": player.state == "sleep"})
 	if s.body.is_dead():
 		_die(cause if cause != "" else s.body.last_damage_cause)
 
@@ -717,7 +749,9 @@ func start_sleep(quality: float) -> void:
 	player.state = "sleep"
 	player.state_t = 0.0
 	_sleep_hours = 0.0
-	clock.time_scale = float(Data.bal("sleep.time_scale", 45.0)) * quality
+	# Quality is how restful the bed is: a sofa restores less per hour slept.
+	sleep_quality = quality
+	clock.time_scale = float(Data.bal("sleep.time_scale", 45.0))
 	hud.set_sleeping(true)
 
 
@@ -878,12 +912,19 @@ func on_zombie_killed(z: Zombie, weapon_id: String) -> void:
 ## Visual range (tiles) of the player for drawing actors.
 func player_sight_range() -> float:
 	var day := clock.daylight()
-	var base := lerpf(float(Data.bal("player.sight_night", 7.0)), float(Data.bal("player.sight_day", 22.0)), day)
+	var night := float(Data.bal("player.sight_night", 7.0)) * survivor.fx("night_vision")
+	var base := lerpf(night, float(Data.bal("player.sight_day", 22.0)), day)
 	base *= lerpf(0.5, 1.0, weather.visibility())
 	base *= survivor.fx("vision_range") * float(survivor.survival.modifiers(survivor.body)["vision"])
 	if player.flashlight_on:
 		base = maxf(base, 13.0)
 	return base
+
+
+## Distance (tiles) at which the player hears a moving zombie even when it is
+## out of sight or behind a wall (the hearing_range trait scales it).
+func player_hearing_range() -> float:
+	return float(Data.bal("player.hearing_range", 5.0)) * survivor.fx("hearing_range")
 
 
 ## True when the player has line of sight to [param p] (and it is in the
@@ -966,8 +1007,8 @@ func open_pad_menu() -> void:
 		var win: String = w
 		opts.append({"label": Data.t("action." + win), "fn": func() -> void: windows.toggle(win)})
 	opts.append({"label": Data.t("action.quick_save"), "fn": func() -> void:
-		save()
-		message(Data.t("msg_saved"), "info")})
+		if save():
+			message(Data.t("msg_saved"), "info")})
 	Pad.warp_to(get_viewport().get_visible_rect().size * 0.5)
 	windows.show_context(opts)
 
@@ -997,14 +1038,23 @@ func _die(cause: String) -> void:
 		return
 	_dead = true
 	stop_sleep()
+	if not vehicles.driving.is_empty():
+		# Out of the car first, so the body (and any dropped items) lie beside it.
+		vehicles.driving["speed"] = 0.0
+		vehicles.exit_vehicle()
 	player.die()
 	var c := cause
 	if c in ["scratch", "laceration", "bite", "deep", "bullet", "glass"]:
 		c = "bleeding"
+	elif c == "burn":
+		c = "fire"
 	if c == "":
 		c = "unknown"
 	Audio.play_ui("death", -2.0)
 	Events.player_died.emit(c)
+	if Respawn.enabled(options):
+		_die_and_wait(c)
+		return
 	var s := survivor
 	var skills := {}
 	for sk in Skills.IDS:
@@ -1019,7 +1069,7 @@ func _die(cause: String) -> void:
 		"memories": int(s.stats.get("memories", 0)), "cause": c,
 		"date_string": "%02d/%02d/%d" % [int(date[2]), int(date[1]), int(date[0])],
 	}
-	run = SaveManager.record_run(run)
+	SaveManager.record_run(run)  # fills run["new_best"]; returns the records
 	var rec := SaveManager.load_records()
 	run["best_days"] = rec.get("best_days", 0.0)
 	run["best_kills"] = rec.get("best_kills", 0)
@@ -1031,6 +1081,79 @@ func _die(cause: String) -> void:
 	t.timeout.connect(func() -> void:
 		_ended = true
 		Router.go("death"))
+
+
+## Death in a mode that respawns: the run goes on. The inventory rule is
+## applied where the survivor fell, then the "You died" panel waits for the
+## player to respawn.
+func _die_and_wait(cause: String) -> void:
+	survivor.stats["deaths"] = int(survivor.stats.get("deaths", 0)) + 1
+	Respawn.on_death(self, player.tile(), map_pos())
+	message(Data.t("msg_you_died"), "danger")
+	var t := get_tree().create_timer(float(Data.bal("respawn.overlay_delay_s", 2.5)))
+	t.timeout.connect(func() -> void: _show_respawn_overlay(cause))
+
+
+func _show_respawn_overlay(cause: String) -> void:
+	if not _dead or _ended or is_instance_valid(_respawn_overlay):
+		return
+	_respawn_overlay = RespawnOverlay.new()
+	_respawn_overlay.setup(cause, not survivor.spawn_bed.is_empty(), Respawn.mode_of(options))
+	_ui_layer.add_child(_respawn_overlay)
+	_respawn_overlay.respawn_requested.connect(respawn)
+	_respawn_overlay.quit_requested.connect(func() -> void:
+		respawn()
+		_ended = true
+		Router.go("menu"))
+
+
+## Brings the survivor back after a death (death modes other than
+## permadeath): full health and fresh needs, at the last bed slept in or
+## the world spawn, then saves. Does nothing while alive.
+func respawn() -> void:
+	if not _dead or not Respawn.enabled(options):
+		return
+	if is_instance_valid(_respawn_overlay):
+		_respawn_overlay.queue_free()
+	_respawn_overlay = null
+	Respawn.revive(survivor)
+	var sp := Respawn.find_spawn(self)
+	var pos: Vector2 = sp["pos"]
+	player.world_pos = pos
+	player.revive()
+	player.sync()
+	streamer.ensure_around(pos)
+	zombies.despawn_within(pos, float(Data.bal("respawn.clear_radius", 10.0)))
+	snap_camera()
+	_dead = false
+	if bool(sp["lost_bed"]):
+		message(Data.t("msg_bed_missing"), "warn")
+	message(Data.t("msg_respawned_bed" if bool(sp["bed"]) else "msg_respawned_start"), "good")
+	# Waking up right on the spot (no bed, died at the start) needs no skull.
+	_check_death_spot()
+	if not survivor.death_spot.is_empty():
+		message(Data.t("msg_items_left"), "info")
+	save()
+
+
+## Sleeps in bed object [param oid]; a bed (not a sofa) also becomes the
+## respawn point.
+func sleep_in_bed(oid: int, quality: float) -> void:
+	if Respawn.set_bed(self, oid) and Respawn.enabled(options):
+		message(Data.t("msg_spawn_set"), "good")
+	start_sleep(quality)
+
+
+## Takes the skull off the map as soon as the survivor passes by the spot
+## (checked every frame, so running or driving past still counts). What
+## was left there stays on the ground.
+func _check_death_spot() -> void:
+	var ds := survivor.death_spot
+	if ds.is_empty() or _dead:
+		return
+	var c := Vector2(int(ds.get("x", 0)), int(ds.get("y", 0))) + Vector2(0.5, 0.5)
+	if player.world_pos.distance_to(c) <= float(Data.bal("respawn.death_spot_clear_dist", 2.0)):
+		survivor.death_spot = {}
 
 
 # --- Save / load -----------------------------------------------------------
@@ -1110,3 +1233,7 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _dead and not _ended and world != null:
 		save()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST and _dead and not _ended and world != null and Respawn.enabled(options):
+		# Closing the window while dead must not undo the death: respawn
+		# (which saves) first.
+		respawn()

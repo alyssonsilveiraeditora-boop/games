@@ -3,7 +3,9 @@ extends Control
 ## their world rules read-only; Sandbox reveals an editor generated from
 ## modes.json "sandbox_options" (float/int -> slider, choice -> option list,
 ## range -> two spin boxes). Seed field (random by default; any text is
-## hashed). Next stores Router.pending_world and opens character creation.
+## hashed). The death rule (modes.json "death_modes": permanent death or
+## respawn keeping / dropping / losing the inventory) is chosen here for any
+## mode. Next stores Router.pending_world and opens character creation.
 ##
 ## Dev/test hooks: --ui-mode=<mode id>, --shot=<png>.
 
@@ -13,6 +15,12 @@ const MAX_RANDOM_SEED := 999999999
 
 var _order: Array = []
 var _sandbox_opts: Array = []
+## Death rule choices from modes.json "death_modes".
+var _death_modes: Array = []
+## Chosen death rule id (world option "death_mode").
+var _death_mode := "permadeath"
+var _death_pick: OptionButton
+var _death_desc: Label
 var _cards: Dictionary = {}
 var _mode_id := ""
 ## Values edited in the sandbox editor (persist while switching modes).
@@ -41,6 +49,11 @@ func _ready() -> void:
 		_sandbox_values = (prev["options"] as Dictionary).duplicate(true)
 	if prev.has("seed") and str(prev.get("mode", "")) != "":
 		_seed_edit.text = str(prev.get("seed", ""))
+	if prev.get("options") is Dictionary:
+		_set_death_mode(str((prev["options"] as Dictionary).get("death_mode", _death_mode)))
+	var death_hook := UIUtil.cmd_arg("ui-death")
+	if death_hook != "":
+		_set_death_mode(death_hook)
 	if not _cards.has(start_mode):
 		start_mode = str(_order[0]) if not _order.is_empty() else ""
 	_select(start_mode)
@@ -53,6 +66,7 @@ func _load_mode_meta() -> void:
 	var doc: Dictionary = Data._read_json(MODES_PATH, true)
 	_order = doc.get("order", [])
 	_sandbox_opts = doc.get("sandbox_options", [])
+	_death_modes = doc.get("death_modes", [])
 	if _order.is_empty():
 		_order = Data.modes.keys()
 	var valid: Array = []
@@ -123,6 +137,7 @@ func _build() -> void:
 		_seed_edit.text = str(randi_range(1, MAX_RANDOM_SEED)))
 	seed_row.add_child(dice)
 
+
 	# Right: rules / sandbox editor.
 	var right := PanelContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -130,6 +145,22 @@ func _build() -> void:
 	cols.add_child(right)
 	var rv := VBoxContainer.new()
 	right.add_child(rv)
+	# Death rule: for every mode, so it sits above the (fixed) world rules.
+	rv.add_child(UITheme.header("newgame.death"))
+	_death_pick = OptionButton.new()
+	_death_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for i in _death_modes.size():
+		var dm: Dictionary = _death_modes[i]
+		_death_pick.add_item(Data.l(dm.get("label", dm.get("id", ""))), i)
+	_death_pick.item_selected.connect(func(i: int) -> void:
+		_set_death_mode(str((_death_modes[i] as Dictionary).get("id", "permadeath"))))
+	UIUtil.wire_sounds(_death_pick)
+	rv.add_child(_death_pick)
+	_death_desc = UITheme.label("", &"DimLabel", true)
+	_death_desc.custom_minimum_size = Vector2(0, 44)
+	rv.add_child(_death_desc)
+	_set_death_mode(_death_mode)
+	rv.add_child(UITheme.rule())
 	_rules_title = Label.new()
 	_rules_title.theme_type_variation = &"HeaderLabel"
 	_rules_title.uppercase = true
@@ -186,7 +217,23 @@ func _merged_options() -> Dictionary:
 	if bool(m.get("custom", false)):
 		for k: String in _sandbox_values.keys():
 			out[k] = _sandbox_values[k]
+	out["death_mode"] = _death_mode
 	return out
+
+
+## Selects death rule [param id] (unknown ids are ignored) and shows its
+## description.
+func _set_death_mode(id: String) -> void:
+	for i in _death_modes.size():
+		var dm: Dictionary = _death_modes[i]
+		if str(dm.get("id", "")) != id:
+			continue
+		_death_mode = id
+		if is_instance_valid(_death_pick):
+			_death_pick.select(i)
+		if is_instance_valid(_death_desc):
+			_death_desc.text = Data.l(dm.get("desc", ""))
+		return
 
 
 func _fill_rules(editable: bool) -> void:

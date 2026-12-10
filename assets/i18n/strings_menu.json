@@ -938,5 +938,41 @@
   "skill_survival": {
     "en": "Survival",
     "pt_BR": "Sobrevivência"
+  },
+  "newgame.death": {
+    "en": "When you die",
+    "pt_BR": "Ao morrer"
+  },
+  "respawn.title": {
+    "en": "You died",
+    "pt_BR": "Você morreu"
+  },
+  "respawn.at_bed": {
+    "en": "You will wake up at the last bed you slept in.",
+    "pt_BR": "Você vai acordar na última cama em que dormiu."
+  },
+  "respawn.at_start": {
+    "en": "You have not slept in a bed yet: you will come back where you started.",
+    "pt_BR": "Você ainda não dormiu numa cama: vai voltar ao ponto de partida."
+  },
+  "respawn.items_keep": {
+    "en": "You keep everything you carried.",
+    "pt_BR": "Você mantém tudo o que carregava."
+  },
+  "respawn.items_drop": {
+    "en": "Everything you carried stayed where you fell, marked with a skull on the map.",
+    "pt_BR": "Tudo o que você carregava ficou onde você caiu, marcado com uma caveira no mapa."
+  },
+  "respawn.items_lose": {
+    "en": "Everything you carried is lost.",
+    "pt_BR": "Tudo o que você carregava foi perdido."
+  },
+  "respawn.button": {
+    "en": "Respawn",
+    "pt_BR": "Renascer"
+  },
+  "respawn.quit": {
+    "en": "Respawn and quit to menu",
+    "pt_BR": "Renascer e sair para o menu"
   }
 }

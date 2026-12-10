@@ -62,6 +62,8 @@ func update(dh: float, clock: GameClock) -> void:
 		front_started.emit(front)
 	var k := clampf(dh * 1.2, 0.0, 1.0)
 	rain = lerpf(rain, _target_rain, k)
+	if absf(rain - _target_rain) < 0.01:
+		rain = _target_rain
 	fog = lerpf(fog, _target_fog, k)
 	cloud = lerpf(cloud, _target_cloud, k)
 	if kind == "storm":

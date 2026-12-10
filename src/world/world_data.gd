@@ -335,6 +335,15 @@ func fill_zone(r: Rect2i, z: int) -> void:
 			set_zone(x, y, z)
 
 
+## True when the floor itself blocks walking: water, or the void around a
+## building level above or below the street.
+func floor_blocks(x: int, y: int) -> bool:
+	var s := sector_at(x, y)
+	if s == null:
+		return false
+	return _floor_water[s.floor[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)]] != 0
+
+
 ## True when the tile is walkable water (lakes): blocks walking.
 func is_water(x: int, y: int) -> bool:
 	var s := sector_at(x, y)

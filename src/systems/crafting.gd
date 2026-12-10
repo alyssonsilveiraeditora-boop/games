@@ -8,7 +8,7 @@ extends RefCounted
 ## Count of an input entry available to the survivor.
 static func have_input(s: Survivor, e: Dictionary) -> int:
 	if e.has("id"):
-		return s.count_item(str(e["id"]))
+		return s.count_item(str(e["id"]), true)
 	return s.count_tag(str(e.get("tag", "")))
 
 
@@ -68,7 +68,7 @@ static func consume_inputs(game: GameSession, r: Dictionary, cost_mult: float = 
 		var need := ceili(float(e.get("count", 1)) * cost_mult)
 		var got := 0
 		if e.has("id"):
-			got = s.consume(str(e["id"]), need)
+			got = s.consume(str(e["id"]), need, true)
 		else:
 			got = s.consume_tag(str(e.get("tag", "")), need)
 		if got < need:
@@ -86,7 +86,9 @@ static func craft(game: GameSession, r: Dictionary, station_prop: String = "") -
 	var hours := float(r.get("minutes", 10)) / 60.0 / game.survivor.fx("craft_speed")
 	var real := maxf(hours / (game.clock.hours_per_second() * ts), 1.0)
 	game.player.start_action(Data.l(r.get("name", {})), real, func() -> void:
-		if not consume_inputs(game, r):
+		# Check everything again before taking anything: something may have
+		# been dropped or used meanwhile, and a failed craft must cost nothing.
+		if not bool(check(game, r, 1.0, station_prop)["ok"]) or not consume_inputs(game, r):
 			game.message(Data.t("msg_craft_failed"), "warn")
 			return
 		for o in r.get("outputs", []):

@@ -262,6 +262,12 @@ func _build_bottom() -> void:
 	endurance_bar = _bar(Color("8fa37a"))
 	bars.add_child(_labeled(Data.t("hud_health"), health_bar))
 	bars.add_child(_labeled(Data.t("hud_endurance"), endurance_bar))
+	# Relabel after a language change made during the game.
+	var labels: Array = [bars.get_child(0).get_child(0), bars.get_child(1).get_child(0)]
+	Settings.changed.connect(func(section: String) -> void:
+		if section == "game":
+			(labels[0] as Label).text = Data.t("hud_health")
+			(labels[1] as Label).text = Data.t("hud_endurance"))
 
 
 func _bar(c: Color) -> ProgressBar:
@@ -279,6 +285,15 @@ func _bar(c: Color) -> ProgressBar:
 	b.add_theme_stylebox_override("background", bg)
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return b
+
+
+## The control for [param action] on the device in use. On a controller,
+## actions with no button of their own are in the Back menu.
+func _tut_key(action: String) -> String:
+	if not Pad.using_pad:
+		return Settings.binding_label(action)
+	var l := Settings.pad_label(action)
+	return l if l != "" else Data.t("pad.j4")
 
 
 func _labeled(text: String, c: Control) -> HBoxContainer:
@@ -559,8 +574,9 @@ func _update_tutorial() -> void:
 		tutorial_panel.visible = false
 		Settings.set_value("game", "tutorial", false)
 		return
-	tutorial_label.text = Data.t(str(_tut_steps[_tut_i]), [Settings.binding_label("move_up") + Settings.binding_label("move_left") + Settings.binding_label("move_down") + Settings.binding_label("move_right"),
-		Settings.binding_label("interact"), Settings.binding_label("inventory"), Settings.binding_label("push"), Settings.binding_label("health"), Settings.binding_label("sneak"), Settings.binding_label("build")])
+	var move := Data.t("pad.a0") if Pad.using_pad else Settings.binding_label("move_up") + Settings.binding_label("move_left") + Settings.binding_label("move_down") + Settings.binding_label("move_right")
+	tutorial_label.text = Data.t(str(_tut_steps[_tut_i]), [move,
+		_tut_key("interact"), _tut_key("inventory"), _tut_key("push"), _tut_key("health"), _tut_key("sneak"), _tut_key("build")])
 	if _tut_timer > 11.0:
 		_tut_timer = 0.0
 		_tut_i += 1

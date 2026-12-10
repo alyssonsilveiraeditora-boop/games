@@ -270,7 +270,7 @@ static func _xp(game: GameSession, key: String) -> void:
 ## Applies stamina, noise and tool wear for one tool job.
 static func _effort(game: GameSession, tool: Dictionary, stamina_key: String, noise_key: String, sound: String) -> void:
 	var s := game.survivor
-	s.survival.use_endurance(float(_bal(stamina_key, 15.0)) * s.fx("endurance_cost"))
+	s.survival.use_endurance(float(_bal(stamina_key, 15.0)))
 	game.emit_noise(game.player.world_pos, float(_bal(noise_key, 12.0)), "chop")
 	Audio.play_at(sound, game.player.world_pos, -3.0)
 	if wear_tool(tool):

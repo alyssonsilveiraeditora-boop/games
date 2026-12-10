@@ -186,9 +186,18 @@ func spawn_zombie(p: Vector2, outfit: String = "") -> Zombie:
 			z.tier = Zombie.Tier.SPRINTER if r2 < 0.05 else (Zombie.Tier.FAST_SHAMBLER if r2 < 0.25 else Zombie.Tier.SHAMBLER)
 	z.crawler = rng.randf() < float(Data.bal("zombie.crawler_chance", 0.05))
 	z.state = "idle" if rng.randf() < 0.6 else "wander"
+	if z.state == "wander":
+		z.target = p + Vector2(rng.randf_range(-6, 6), rng.randf_range(-6, 6))
 	z.think_t = rng.randf() * 2.0
 	zombies.append(z)
 	return z
+
+
+## Where a zombie heads for nav path point [param pt]: the point itself,
+## since NavGrid points are already tile centres (adding half a tile again
+## aimed at tile corners and caught zombies on door frames).
+static func path_step(pt: Vector2) -> Vector2:
+	return pt
 
 
 # --- Update ----------------------------------------------------------------
@@ -277,6 +286,7 @@ func _update_active(z: Zombie, delta: float) -> void:
 	if z.think_t <= 0.0 and z.state not in ["down", "dead", "climb"]:
 		z.think_t = 0.25 + rng.randf() * 0.15
 		_perceive(z, dist, to_p, 0.3)
+		ItemUses.check_alarm(g, z.tile())
 	match z.state:
 		"idle":
 			if z.state_t > 4.0 and rng.randf() < 0.01:
@@ -458,14 +468,14 @@ func _go_towards(z: Zombie, tgt: Vector2, speed: float, delta: float) -> bool:
 			if z.path.is_empty():
 				z.repath_t = 3.0
 				return z.state != "chase" and d < 2.0
-		while z.path_i < z.path.size() and z.pos.distance_to(z.path[z.path_i] + Vector2(0.5, 0.5)) < 0.3:
+		while z.path_i < z.path.size() and z.pos.distance_to(path_step(z.path[z.path_i])) < 0.3:
 			z.path_i += 1
 		if z.path_i >= z.path.size():
 			z.path = PackedVector2Array()
 			step_target = tgt
 		else:
 			var nxt := z.path[z.path_i]
-			step_target = nxt + Vector2(0.5, 0.5)
+			step_target = path_step(nxt)
 			# Blocked edge between our tile and the next path tile?
 			var cur := z.tile()
 			var dx := int(nxt.x) - cur.x
@@ -589,7 +599,8 @@ func _respawn(dt: float) -> void:
 	var hours := float(_opt("zombie_respawn_hours", 96))
 	if hours <= 0.0:
 		return
-	_respawn_t += dt * game.clock.hours_per_second()
+	# Game hours, so sleeping (a faster clock) counts in full.
+	_respawn_t += dt * game.clock.hours_per_second() * maxf(game.clock.time_scale, 1.0)
 	if _respawn_t < hours / 8.0:
 		return
 	_respawn_t = 0.0
@@ -731,6 +742,7 @@ func _update_nodes(delta: float) -> void:
 	var pp := g.player.world_pos
 	var vr2 := view_radius * view_radius
 	var seen_range := g.player_sight_range()
+	var hear_range := g.player_hearing_range()
 	for z in zombies:
 		var d2 := z.pos.distance_squared_to(pp)
 		if d2 <= vr2 and g.renderer.is_loaded(z.tile()):
@@ -743,6 +755,9 @@ func _update_nodes(delta: float) -> void:
 				seen = d2 < seen_range * seen_range * 1.2
 			elif d2 < seen_range * seen_range:
 				seen = g.player_can_see(z.pos)
+			# A shuffling zombie close by is heard through walls and in the dark.
+			if not seen and z.state != "dead" and z.state != "idle" and d2 < hear_range * hear_range:
+				seen = true
 			z.node.set_seen(seen)
 			z.node.update_visual(delta)
 		elif z.node != null:

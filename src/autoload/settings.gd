@@ -144,6 +144,26 @@ func get_value(section: String, key: String, default: Variant = null) -> Variant
 
 
 ## Sets a value, applies it immediately and persists.
+## Graphics options set by each quality preset.
+const QUALITY_PRESETS := {
+	"low": {"view_distance": 2, "rain_density": 0.35, "vegetation_sway": false, "lights": false},
+	"medium": {"view_distance": 3, "rain_density": 0.7, "vegetation_sway": true, "lights": true},
+	"high": {"view_distance": 4, "rain_density": 1.0, "vegetation_sway": true, "lights": true},
+}
+
+
+## Selects quality preset [param q] and sets the graphics options it covers.
+func apply_quality(q: String) -> void:
+	var g: Dictionary = values["graphics"]
+	g["quality"] = q
+	var preset: Dictionary = QUALITY_PRESETS.get(q, {})
+	for k: String in preset.keys():
+		g[k] = preset[k]
+	apply_all()
+	save_settings()
+	changed.emit("graphics")
+
+
 func set_value(section: String, key: String, value: Variant) -> void:
 	values[section][key] = value
 	apply_all()
@@ -271,7 +291,11 @@ func binding_label(action: String) -> String:
 	var specs: Array = values["controls"].get(action, DEFAULT_BINDINGS.get(action, []))
 	if specs.is_empty():
 		return "-"
-	var spec: Dictionary = specs[0]
+	return spec_label(specs[0])
+
+
+## Label of one key or mouse binding spec ({"k": keycode} or {"m": button}).
+func spec_label(spec: Dictionary) -> String:
 	if spec.has("k"):
 		return OS.get_keycode_string(int(spec["k"]))
 	match int(spec.get("m", 0)):
@@ -281,6 +305,28 @@ func binding_label(action: String) -> String:
 		MOUSE_BUTTON_WHEEL_UP: return Data.t("key.wheel_up")
 		MOUSE_BUTTON_WHEEL_DOWN: return Data.t("key.wheel_down")
 	return "Mouse %d" % int(spec.get("m", 0))
+
+
+## Keys or mouse buttons bound to more than one action, counting every
+## binding of every action (also the fixed ones: hotbar, quick save,
+## screenshot): [[label, [action ids]], ...].
+func binding_conflicts() -> Array:
+	var by_sig: Dictionary = {}
+	var labels: Dictionary = {}
+	for action: String in DEFAULT_BINDINGS.keys():
+		var specs: Array = values["controls"].get(action, DEFAULT_BINDINGS[action])
+		for spec: Dictionary in specs:
+			var sig := ("k%d" % int(spec["k"])) if spec.has("k") else ("m%d" % int(spec.get("m", 0)))
+			var list: Array = by_sig.get(sig, [])
+			if not action in list:
+				list.append(action)
+			by_sig[sig] = list
+			labels[sig] = spec_label(spec)
+	var out: Array = []
+	for sig: String in by_sig.keys():
+		if (by_sig[sig] as Array).size() > 1:
+			out.append([labels[sig], by_sig[sig]])
+	return out
 
 
 ## Chunk load radius derived from graphics settings.

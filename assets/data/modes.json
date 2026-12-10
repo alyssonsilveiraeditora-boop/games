@@ -23,7 +23,8 @@
         "horde_events": 1.0,
         "weather_extremes": 1.0,
         "start_kit": "basic",
-        "start_month": 3
+        "start_month": 3,
+        "death_mode": "permadeath"
       }
     },
     "apocalypse": {
@@ -47,7 +48,8 @@
         "horde_events": 1.8,
         "weather_extremes": 1.4,
         "start_kit": "none",
-        "start_month": 6
+        "start_month": 6,
+        "death_mode": "permadeath"
       }
     },
     "builder": {
@@ -71,7 +73,8 @@
         "horde_events": 0.4,
         "weather_extremes": 0.7,
         "start_kit": "builder",
-        "start_month": 3
+        "start_month": 3,
+        "death_mode": "permadeath"
       }
     },
     "sandbox": {
@@ -96,10 +99,17 @@
         "horde_events": 1.0,
         "weather_extremes": 1.0,
         "start_kit": "basic",
-        "start_month": 3
+        "start_month": 3,
+        "death_mode": "permadeath"
       }
     }
   },
+  "death_modes": [
+    {"id": "permadeath", "label": {"en": "Permanent death", "pt_BR": "Morte permanente"}, "desc": {"en": "One life. When you die the run ends and the save is deleted.", "pt_BR": "Uma vida só. Ao morrer, a partida acaba e o save é apagado."}},
+    {"id": "keep", "label": {"en": "Respawn, keep everything", "pt_BR": "Renascer mantendo tudo"}, "desc": {"en": "You come back at the last bed you slept in with everything you carried.", "pt_BR": "Você volta na última cama em que dormiu com tudo o que carregava."}},
+    {"id": "drop", "label": {"en": "Respawn, items stay where you died", "pt_BR": "Renascer, itens ficam onde morreu"}, "desc": {"en": "You come back at the last bed you slept in with nothing. Everything you carried stays on the ground where you died, marked with a skull on the map.", "pt_BR": "Você volta na última cama em que dormiu sem nada. Tudo o que carregava fica no chão onde você morreu, marcado com uma caveira no mapa."}},
+    {"id": "lose", "label": {"en": "Respawn, lose everything", "pt_BR": "Renascer perdendo tudo"}, "desc": {"en": "You come back at the last bed you slept in with nothing. Everything you carried is gone for good.", "pt_BR": "Você volta na última cama em que dormiu sem nada. Tudo o que carregava some para sempre."}}
+  ],
   "sandbox_options": [
     {"key": "zombie_density", "type": "float", "min": 0.0, "max": 3.0, "step": 0.1, "label": {"en": "Zombie density", "pt_BR": "Densidade de zumbis"}},
     {"key": "zombie_speed", "type": "choice", "choices": ["shamblers", "mixed", "fast"], "choice_labels": {"shamblers": {"en": "Shamblers", "pt_BR": "Lentos"}, "mixed": {"en": "Mixed", "pt_BR": "Misto"}, "fast": {"en": "Fast", "pt_BR": "Rápidos"}}, "label": {"en": "Zombie speed", "pt_BR": "Velocidade dos zumbis"}},

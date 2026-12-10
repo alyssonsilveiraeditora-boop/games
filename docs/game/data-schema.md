@@ -418,3 +418,24 @@ v0.4 adds:
 
   `tools/asset-pipeline/validate_data.py` checks the kind, the inputs, tools
   and skills, and that every buildable has art in the environment atlases.
+
+v0.5 adds the death rule (`src/systems/respawn.gd`):
+
+- `modes.json` world option `death_mode`: `permadeath` (the run ends and
+  the save is deleted), `keep`, `drop` or `lose` (respawn at the last bed
+  slept in, or the world spawn, keeping the inventory, leaving it on the
+  ground where the survivor died, or losing it). Every fixed mode sets
+  `permadeath`; a missing or unknown value is read as `permadeath`, so older
+  saves keep permanent death. The player picks it on the new game screen
+  for any mode.
+- `modes.json` `death_modes`: the choices shown there, in order, each with
+  `id`, `label` and `desc` (localized). The ids must match
+  `Respawn.MODES` (a unit test checks it).
+- `balance.respawn`: `hunger` and `thirst` on respawn, `overlay_delay_s`
+  (seconds before the "You died" panel), `clear_radius` (zombies within it
+  of the respawn spot are removed) and `death_spot_clear_dist` (the skull
+  marking the dropped items on the map goes once the player passes this
+  close; the items stay on the ground).
+- Saves: the survivor gains `spawn_bed` (`{x, y, type, map: [x, y]}`) and
+  `death_spot` (`{x, y, map: [x, y]}`), both `{}` when unset, and
+  `stats.deaths`.

@@ -118,6 +118,9 @@ static func catch_up(objs: Array, hours: float) -> void:
 		var c: Dictionary = o["crop"]
 		if bool(c.get("wild", false)) and int(c.get("stage", 0)) >= 3:
 			continue
+		# A dead crop stays dead while you are away.
+		if float(c.get("health", 1.0)) <= 0.0:
+			continue
 		c["age"] = float(c.get("age", 0.0)) + hours * float(Data.bal("farming.catch_up_growth", 0.6))
 		c["water"] = 0.4
 		var stage := clampi(int(float(c["age"]) / (_grow_days(str(c["type"])) * 24.0) * 3.0), 0, 3)

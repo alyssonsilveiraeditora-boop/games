@@ -15,7 +15,13 @@
     "noise_sneak": 1.5,
     "sight_day": 22.0,
     "sight_night": 7.0,
-    "vision_cone_deg": 150.0
+    "vision_cone_deg": 150.0,
+    "hearing_range": 5.0,
+    "climb_fall_chance": 0.06,
+    "climb_fall_damage": 6.0,
+    "run_trip_per_s": 0.004,
+    "trip_endurance": 15.0,
+    "climb_fracture_chance": 0.15
   },
   "needs": {
     "hunger_per_hour": 3.6,
@@ -120,6 +126,8 @@
   "build": {
     "plank_hp": 12.0,
     "generator_fuel_per_hour": 0.4,
+    "generator_wear_per_hour": 0.004,
+    "spark_plug_repair": 0.35,
     "generator_radius": 14.0,
     "roof_span": 3,
     "dismantle_refund": 0.5,
@@ -220,5 +228,30 @@
       "hatchet": 1.25
     },
     "noise_hand": 3.0
+  },
+  "item_uses": {
+    "smoke_stress": 15.0,
+    "smoke_panic": 10.0,
+    "smoke_unhappiness": 5.0,
+    "cigarettes_per_pack": 20,
+    "sew_repair": 0.25,
+    "tape_boredom": 25.0,
+    "tape_unhappiness": 8.0,
+    "max_marks": 30,
+    "noise_maker_rings": 10,
+    "noise_maker_every_s": 2.0,
+    "noise_maker_radius": 24.0,
+    "alarm_radius": 10.0,
+    "alarm_heard": 30.0,
+    "soap_unhappiness": 6.0,
+    "soap_infection": 0.1
+  },
+  "respawn": {
+    "_doc": "Respawning after death (death_mode other than permadeath). Needs start at these values; zombies within clear_radius tiles of the respawn spot are removed so a respawn cannot be an instant second death. The skull marking the death spot on the map goes once the player comes within death_spot_clear_dist tiles of it.",
+    "hunger": 20.0,
+    "thirst": 20.0,
+    "overlay_delay_s": 2.5,
+    "clear_radius": 10.0,
+    "death_spot_clear_dist": 2.0
   }
 }

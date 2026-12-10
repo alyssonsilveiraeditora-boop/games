@@ -106,7 +106,7 @@ func inflict(part: String, kind: String, severity: float, damage: float, zombie_
 
 
 ## Advances all conditions by [param dh] game hours. [param ctx] keys:
-## hunger, thirst (0-100), body_temp (°C), sleeping (bool).
+## hunger, thirst (0-100), body_temp (°C), wetness (0-100), sleeping (bool).
 ## Returns the dominant cause of damage this step ("" if none).
 func update(dh: float, ctx: Dictionary) -> String:
 	if dh <= 0.0:
@@ -180,8 +180,14 @@ func update(dh: float, ctx: Dictionary) -> String:
 		if food_poison > 0.4:
 			dmg += food_poison * 1.5 * dh
 			cause = "food_poisoning"
-	if sickness > 0.0:
+	# Common cold: caught when wet and chilled, fades otherwise.
+	var chilled := float(ctx.get("wetness", 0.0)) > 50.0 and float(ctx.get("body_temp", 37.0)) < 36.6
+	if chilled:
+		sickness = minf(1.0, sickness + dh * float(Data.bal("medical.cold_catch_per_hour", 0.04)))
+	elif sickness > 0.0:
 		sickness = maxf(0.0, sickness - dh * 0.02)
+	if sickness > 0.7:
+		dmg += (sickness - 0.7) * 1.5 * dh
 	var hunger := float(ctx.get("hunger", 0.0))
 	var thirst := float(ctx.get("thirst", 0.0))
 	var temp := float(ctx.get("body_temp", 37.0))
@@ -303,12 +309,16 @@ func bandage(part: String, index: int, sterile: bool) -> bool:
 	return true
 
 
-func disinfect(part: String, index: int) -> bool:
+## Cleans a wound. [param power] is the item's medical power: weak
+## disinfectants (wild herbs) only lower the infection risk a little and do
+## not count as a properly cleaned wound.
+func disinfect(part: String, index: int, power: float = 1.0) -> bool:
 	var w := _wound(part, index)
 	if w.is_empty():
 		return false
-	w["disinf"] = true
-	w["infect"] = maxf(0.0, float(w["infect"]) - 0.5)
+	if power >= 0.6:
+		w["disinf"] = true
+	w["infect"] = maxf(0.0, float(w["infect"]) - 0.5 * clampf(power, 0.0, 1.0))
 	return true
 
 
@@ -344,6 +354,21 @@ func take_painkiller(power: float = 1.0) -> void:
 
 func take_antibiotic(hours: float = 12.0) -> void:
 	antibiotic_hours = maxf(antibiotic_hours, hours)
+
+
+## Back to full health for a respawn: no wounds, infections or illness.
+## Trait multipliers (healing, wound infection) are kept.
+func reset() -> void:
+	health = 100.0
+	for p in PARTS:
+		wounds[p] = []
+	zombie_infection = 0.0
+	infected = false
+	food_poison = 0.0
+	sickness = 0.0
+	painkiller = 0.0
+	antibiotic_hours = 0.0
+	last_damage_cause = ""
 
 
 func to_dict() -> Dictionary:

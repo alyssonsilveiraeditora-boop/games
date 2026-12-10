@@ -20,7 +20,12 @@ func _ready() -> void:
 		out = ProjectSettings.globalize_path("res://" + out)
 	DirAccess.make_dir_recursive_absolute(out)
 	var mode: Dictionary = Data.modes.get("survivor", {})
-	Router.pending_world = {"mode": "survivor", "options": (mode.get("options", {}) as Dictionary).duplicate(true), "seed": SEED}
+	var world_opts: Dictionary = (mode.get("options", {}) as Dictionary).duplicate(true)
+	# --death=keep|drop|lose: play with that death rule (see _death_shots).
+	var death := _arg("death", "")
+	if death != "":
+		world_opts["death_mode"] = death
+	Router.pending_world = {"mode": "survivor", "options": world_opts, "seed": SEED}
 	Router.pending_character = {}
 	Router.pending_load_slot = ""
 	Settings.values["game"]["tutorial"] = false
@@ -99,6 +104,8 @@ func _ready() -> void:
 		Pad._set_using(true)
 	await get_tree().create_timer(2.5).timeout
 	_save(out, prefix + "_world")
+	if death != "":
+		await _death_shots(game, out, prefix)
 	# --padmenu: the controller's window menu (Back button).
 	if _arg("padmenu", "") != "":
 		game.open_pad_menu()
@@ -528,6 +535,47 @@ func _explore(game: GameSession, radius: int) -> void:
 	game.player.world_pos = home
 	game.player.sync()
 	game.streamer.ensure_around(home)
+
+
+## --death: sleep in the nearest bed (respawn point), walk off, die and
+## capture the "You died" panel, then respawn and capture the room and the
+## map with the bed and death markers.
+func _death_shots(game: GameSession, out: String, prefix: String) -> void:
+	var bed := -1
+	var best := INF
+	for oid: int in game.world.objects.keys():
+		var o: Dictionary = game.world.objects[oid]
+		var t := Vector2i(int(o["x"]), int(o["y"]))
+		if not Respawn.is_bed(str(o.get("type", ""))) or Levels.is_pocket_tile(t.x, t.y):
+			continue
+		var d := Vector2(t).distance_to(game.player.world_pos)
+		if d < best and Respawn.beside(game, t) != Vector2.INF:
+			best = d
+			bed = oid
+	if bed >= 0:
+		var bo: Dictionary = game.world.objects[bed]
+		game.player.world_pos = Respawn.beside(game, Vector2i(int(bo["x"]), int(bo["y"])))
+		game.player.sync()
+		game.survivor.survival.sleepiness = 10.0
+		game.sleep_in_bed(bed, 1.0)
+	var far := game.physics.resolve(game.world.spawn_point + Vector2(float(_arg("death-dx", "16")), float(_arg("death-dy", "10"))), Player.RADIUS)
+	game.player.world_pos = far
+	game.player.sync()
+	game.streamer.ensure_around(far)
+	game.snap_camera()
+	game.zombies.despawn_within(far, 40.0)
+	await get_tree().create_timer(1.0).timeout
+	game._die("bite")
+	await get_tree().create_timer(float(Data.bal("respawn.overlay_delay_s", 2.5)) + 1.0).timeout
+	_save(out, prefix + "_death_panel")
+	if is_instance_valid(game._respawn_overlay):
+		game._respawn_overlay.respawn_button().pressed.emit()
+	await get_tree().create_timer(2.0).timeout
+	_save(out, prefix + "_respawned")
+	game.windows.toggle("map")
+	await get_tree().create_timer(1.0).timeout
+	_save(out, prefix + "_death_map")
+	game.windows.close_all()
 
 
 func _save(out: String, name: String) -> void:

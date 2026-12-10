@@ -53,7 +53,7 @@ func resolve(pos: Vector2, radius: float) -> Vector2:
 					p = _push_segment(p, r, Vector2(x, y), Vector2(x, y + 1))
 				if world.solid_at(x, y) != 0:
 					p = _push_box(p, radius, Rect2(x + 0.08, y + 0.08, 0.84, 0.84))
-				elif world.is_water(x, y):
+				elif world.floor_blocks(x, y):
 					p = _push_box(p, radius, Rect2(x, y, 1, 1))
 	return p
 
@@ -153,7 +153,7 @@ func trace(a: Vector2, b: Vector2, mode: int = 0) -> float:
 			t_max_y += t_dy
 		if not world.in_bounds(x, y):
 			return minf(t_max_x, t_max_y)
-		if mode == 1 and world.solid_at(x, y) != 0:
+		if mode == 1 and (world.solid_at(x, y) != 0 or world.floor_blocks(x, y)):
 			return minf(t_max_x - t_dx if step_x != 0 else 1.0, t_max_y)
 	return 1.0
 

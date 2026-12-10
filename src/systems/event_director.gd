@@ -44,12 +44,14 @@ func daily(day: int) -> void:
 
 func _far_point(min_d: float, max_d: float) -> Vector2:
 	var w := game.world
-	var pp := game.player.world_pos
+	# On another level, measure from the building on the street, and never
+	# land in the pocket area where the levels live.
+	var pp := game.map_pos()
 	for i in 40:
 		var a := game.rng.randf() * TAU
 		var d := game.rng.randf_range(min_d, max_d)
 		var p := pp + Vector2.from_angle(a) * d
-		if w.in_bounds(int(p.x), int(p.y)):
+		if w.in_bounds(int(p.x), int(p.y)) and not Levels.is_pocket_tile(int(p.x), int(p.y)):
 			return p
 	return pp
 

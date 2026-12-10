@@ -43,6 +43,11 @@ const MAP_UNKNOWN := Color("0d0d0e")
 const MAP_PLAYER := Color("d84a3a")
 const MAP_SAFE := Color("62c47e")
 const MAP_MILITARY := Color("d2a640")
+const MAP_MARK := Color("7fc8e8")
+## Respawn bed, and the skull where the inventory was left on death.
+const MAP_BED := Color("9be37a")
+const MAP_DEATH := Color("ff6a5a")
+const MAP_SKULL := Color("efe6d2")
 ## Colours by [enum WorldData.MapClass].
 const MAP_CLASS_COLORS := [Color("34452c"), Color("3b3b3d"), Color("6a6862"), Color("6b5a48"), Color("231f1b"),
 	Color("27384a"), Color("1f2e1d"), Color("4d4030"), Color("4a3826"), Color("5d5c58"), Color("7a6e52")]
@@ -105,6 +110,8 @@ var _map_military_seed := -1
 func setup(g: GameSession) -> void:
 	game = g
 	layer = 10
+	Settings.changed.connect(func(_section: String) -> void: refresh_labels())
+	Pad.device_changed.connect(func(_on: bool) -> void: refresh_labels())
 	_root = Control.new()
 	_root.name = "Root"
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -345,6 +352,8 @@ func _make_window(win_name: String, title_key: String) -> void:
 	v.add_child(bar)
 	var title := Label.new()
 	title.text = Data.t(title_key)
+	title.set_meta("title_key", title_key)
+	title.add_to_group(&"win_title")
 	title.theme_type_variation = &"HeaderLabel"
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -354,6 +363,8 @@ func _make_window(win_name: String, title_key: String) -> void:
 	var key := Label.new()
 	key.theme_type_variation = &"DimLabel"
 	key.text = _key_hint(win_name)
+	key.set_meta("win_name", win_name)
+	key.add_to_group(&"win_key_hint")
 	bar.add_child(key)
 	var close := Button.new()
 	close.text = " × "
@@ -379,7 +390,21 @@ func _key_hint(win_name: String) -> String:
 	var a := str(action.get(win_name, ""))
 	if a == "" or not InputMap.has_action(a):
 		return ""
+	if Pad.using_pad:
+		var pl := Settings.pad_label(a)
+		return "[%s]" % pl if pl != "" else ""
 	return "[%s]" % Settings.binding_label(a)
+
+
+## Re-reads window titles and key hints: after a language or key change, or
+## when switching between keyboard and controller.
+func refresh_labels() -> void:
+	for n in get_tree().get_nodes_in_group(&"win_title"):
+		if n is Label and is_ancestor_of(n):
+			(n as Label).text = Data.t(str(n.get_meta("title_key")))
+	for n in get_tree().get_nodes_in_group(&"win_key_hint"):
+		if n is Label and is_ancestor_of(n):
+			(n as Label).text = _key_hint(str(n.get_meta("win_name")))
 
 
 func _on_title_input(e: InputEvent, win: Control) -> void:
@@ -627,7 +652,9 @@ func _item_tooltip(it: Dictionary) -> String:
 		var fd: Dictionary = def["food"]
 		lines.append(Data.t("win_food_stats", [int(fd.get("hunger", 0)), int(fd.get("calories", 0))]))
 	if it.has("bat"):
-		lines.append(Data.t("win_battery", [int(round(float(it["bat"]) * 100.0))]))
+		# "bat" is hours of charge left; show it against a fresh battery.
+		var full := maxf(float(Data.item(str(it["id"])).get("electronics", {}).get("battery_hours", 8.0)), 0.01)
+		lines.append(Data.t("win_battery", [clampi(roundi(float(it["bat"]) / full * 100.0), 0, 100)]))
 	return "\n".join(lines)
 
 
@@ -722,7 +749,7 @@ func _build_inventory(body: Control) -> void:
 	var b := s.bag()
 	if b:
 		var bag_loc := {"k": "bag"}
-		list.add_child(_section(Data.t("win_bag_inv", [Data.item_name(str(s.equip["back"]["id"])),
+		list.add_child(_section(Data.t("win_bag_inv", [Data.item_name(str(s.bag_item()["id"])),
 			UIUtil.fmt_num(b.total_weight()), UIUtil.fmt_num(b.capacity)]), bag_loc))
 		if b.items.is_empty():
 			list.add_child(_label("  " + Data.t("win_empty"), &"DimLabel"))
@@ -844,7 +871,7 @@ func _equip_slot(slot: String) -> Button:
 	var slot_name := Data.t("slot_" + slot)
 	if it.is_empty():
 		b.tooltip_text = slot_name
-		var l := _label(slot_name.left(3), &"SmallLabel")
+		var l := _label(Data.t("slot_short_" + slot), &"SmallLabel")
 		l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -959,7 +986,7 @@ func _can_add(dst: Dictionary, it: Dictionary, from: Dictionary = {}) -> bool:
 			return from_player or s.carried_weight() + w <= s.carry_limit() * 1.5 + 0.001
 		"bag":
 			var b := s.bag()
-			return b != null and not is_same(it, s.equip["back"]) and b.can_fit(it)
+			return b != null and not is_same(it, s.bag_item()) and b.can_fit(it)
 		"equip":
 			var slot := str(dst.get("slot", ""))
 			if slot in HAND_SLOTS:
@@ -1032,10 +1059,16 @@ func _move(it: Dictionary, src: Dictionary, dst_view: Dictionary, count: int = -
 		return false
 	# Clothing goes on with a short timed action (cancellable): stage it in the main inventory.
 	if str(dst.get("k", "")) == "equip" and not (str(dst["slot"]) in HAND_SLOTS):
+		var staged := it
 		if str(src.get("k", "")) != "main" and str(src.get("k", "")) != "bag":
+			var main_items: Array = game.survivor.main.items
+			var before := main_items.size()
 			if not _move(it, src, {"k": "main"}):
 				return false
-		game.interactions.equip_wear(it)
+			# Inventory.add stores a copy: wear that copy, not the original.
+			if main_items.size() > before:
+				staged = main_items.back()
+		game.interactions.equip_wear(staged)
 		_after_move()
 		return true
 	var n := int(it.get("n", 1))
@@ -1152,6 +1185,8 @@ func _item_actions(it: Dictionary, loc: Dictionary) -> Array:
 		"clothing", "bag":
 			if k != "equip":
 				out.append({"label": Data.t("ctx_wear"), "fn": func() -> void: ia.equip_wear(it)})
+	if k != "cont" and k != "ground":
+		out.append_array(ItemUses.options(game, it))
 	if BuildSystem.is_placeable_item(id) and k != "equip":
 		out.append({"label": Data.t("ctx_place"), "fn": func() -> void: BuildSystem.begin_place_item(game, it)})
 	if k == "equip":
@@ -1164,7 +1199,7 @@ func _item_actions(it: Dictionary, loc: Dictionary) -> Array:
 	if def.has("firearm") and int(it.get("ammo", 0)) > 0:
 		out.append({"label": Data.t("ctx_unload"), "fn": func() -> void: _unload(it)})
 	out.append({"label": Data.t("ctx_hotbar"), "fn": func() -> void: show_context(_hotbar_options(id))})
-	if k == "main" and s.bag() and not is_same(it, s.equip["back"]):
+	if k == "main" and s.bag() and not is_same(it, s.bag_item()):
 		out.append({"label": Data.t("ctx_to_bag"), "fn": func() -> void: _move(it, loc, {"k": "bag"})})
 	if k == "bag":
 		out.append({"label": Data.t("ctx_to_main"), "fn": func() -> void: _move(it, loc, {"k": "main"})})
@@ -2017,10 +2052,21 @@ func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> v
 		_map_military = SectorGen.military_sites(game.world_seed)
 		_map_military_seed = game.world_seed
 	for k: Vector2i in _map_military:
-		if k != SectorGen.MILITARY_NEAR_TOWN and not game.world.explored.has(k):
+		if k != SectorGen.MILITARY_NEAR_TOWN and not game.world.explored.has(k) and not game.survivor.knows_map:
 			continue
 		var c := Vector2(k * WorldData.SECTOR) + Vector2(WorldData.SECTOR, WorldData.SECTOR) * 0.5
 		_draw_map_marker(c, Data.t("map_military"), MAP_MILITARY, origin, sc, cs, font, pp)
+
+
+	for m: Array in game.survivor.marks:
+		_draw_map_marker(Vector2(float(m[0]), float(m[1])), Data.t("map_mark"), MAP_MARK, origin, sc, cs, font, pp)
+	if Respawn.enabled(game.options):
+		var bed: Dictionary = game.survivor.spawn_bed
+		if bed.has("map"):
+			_draw_map_marker(Vector2(float(bed["map"][0]), float(bed["map"][1])), Data.t("map_spawn_bed"), MAP_BED, origin, sc, cs, font, pp)
+		var ds: Dictionary = game.survivor.death_spot
+		if ds.has("map"):
+			_draw_map_skull(Vector2(float(ds["map"][0]), float(ds["map"][1])), origin, sc, cs)
 
 
 func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc: float, cs: Vector2, font: Font, from: Vector2) -> void:
@@ -2036,6 +2082,22 @@ func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc
 		_map_canvas.draw_string(font, sp + Vector2(10.0, 5.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, col)
 		return
 	# Off screen: an arrow on the border pointing at it.
+	var arrow := _map_edge_arrow(sp, inner, col)
+	var tip: Vector2 = arrow[0]
+	var dir: Vector2 = arrow[1]
+	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	# Label centred behind the arrow, far enough back not to touch it.
+	var lc := tip - dir * (22.0 + tw * 0.5 * absf(dir.x) + 8.0 * absf(dir.y))
+	var lp := lc - Vector2(tw * 0.5, -4.0)
+	lp.x = clampf(lp.x, 4.0, cs.x - tw - 4.0)
+	lp.y = clampf(lp.y, 14.0, cs.y - 6.0)
+	_map_canvas.draw_string_outline(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.0, 0.0, 0.0, 0.85))
+	_map_canvas.draw_string(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
+
+
+## Draws an arrow on the border of [param inner] pointing at the off-screen
+## map point [param sp]; returns [tip, direction].
+func _map_edge_arrow(sp: Vector2, inner: Rect2, col: Color) -> Array:
 	var c := inner.get_center()
 	var d := sp - c
 	var t := INF
@@ -2048,14 +2110,40 @@ func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc
 	var base := tip - dir * 14.0
 	var side := Vector2(-dir.y, dir.x) * 7.0
 	_map_canvas.draw_colored_polygon(PackedVector2Array([tip, base + side, base - side]), col)
-	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-	# Label centred behind the arrow, far enough back not to touch it.
-	var lc := tip - dir * (22.0 + tw * 0.5 * absf(dir.x) + 8.0 * absf(dir.y))
-	var lp := lc - Vector2(tw * 0.5, -4.0)
-	lp.x = clampf(lp.x, 4.0, cs.x - tw - 4.0)
-	lp.y = clampf(lp.y, 14.0, cs.y - 6.0)
-	_map_canvas.draw_string_outline(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.0, 0.0, 0.0, 0.85))
-	_map_canvas.draw_string(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
+	return [tip, dir]
+
+
+## The death spot: a skull, with no text (off screen, a red arrow on the
+## border with the skull behind it).
+func _draw_map_skull(p: Vector2, origin: Vector2, sc: float, cs: Vector2) -> void:
+	var sp := origin + p * sc
+	var inner := Rect2(Vector2(16.0, 52.0), cs - Vector2(32.0, 88.0))
+	if inner.has_point(sp):
+		_skull(sp, 9.0)
+		return
+	var arrow := _map_edge_arrow(sp, inner, MAP_DEATH)
+	_skull((arrow[0] as Vector2) - (arrow[1] as Vector2) * 26.0, 7.0)
+
+
+## A small skull centred on [param c], [param r] pixels wide at the cranium.
+func _skull(c: Vector2, r: float) -> void:
+	var ink := Color(0.05, 0.04, 0.04, 0.95)
+	var head := c - Vector2(0.0, r * 0.25)
+	var jaw := Rect2(c.x - r * 0.55, c.y + r * 0.3, r * 1.1, r * 0.75)
+	# Dark outline first, so it reads on any map colour.
+	_map_canvas.draw_circle(head, r + 1.5, ink)
+	_map_canvas.draw_rect(jaw.grow(1.5), ink)
+	_map_canvas.draw_circle(head, r, MAP_SKULL)
+	_map_canvas.draw_rect(jaw, MAP_SKULL)
+	# Eye sockets, nose and teeth.
+	for sx: float in [-1.0, 1.0]:
+		_map_canvas.draw_circle(head + Vector2(sx * r * 0.42, r * 0.12), r * 0.3, ink)
+	var nose := head + Vector2(0.0, r * 0.62)
+	_map_canvas.draw_colored_polygon(PackedVector2Array([nose - Vector2(0.0, r * 0.22),
+		nose + Vector2(r * 0.16, r * 0.12), nose + Vector2(-r * 0.16, r * 0.12)]), ink)
+	for i in 3:
+		var x := jaw.position.x + jaw.size.x * (0.25 + 0.25 * i)
+		_map_canvas.draw_line(Vector2(x, jaw.position.y + 1.0), Vector2(x, jaw.end.y - 0.5), ink, 1.0)
 
 
 # --- Journal ---------------------------------------------------------------

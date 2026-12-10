@@ -43,13 +43,40 @@ static func make(id: String, n: int = 1, now: float = 0.0) -> Dictionary:
 		it["ft"] = "gasoline"
 	if def.has("bag"):
 		it["inv"] = []
-	if def.has("electronics"):
+	if def.has("electronics") and int(def.get("stack", 1)) <= 1:
+		# Devices carry a charge; spare batteries (which stack) do not.
 		it["bat"] = float(def["electronics"].get("battery_hours", 8.0))
 	return it
 
 
+## Largest stack of [param id]. Containers only stack while empty (see
+## [method can_stack]); devices with a charge have a stack of 1.
 static func stack_max(id: String) -> int:
 	return maxi(1, int(Data.item(id).get("stack", 1)))
+
+
+## Uses of a full [param id] (1 for single-use items).
+static func full_uses(id: String) -> int:
+	var def := Data.item(id)
+	for k in ["food", "drink", "medical"]:
+		if def.has(k) and int(def[k].get("uses", 1)) > 1:
+			return int(def[k]["uses"])
+	return 1
+
+
+## True when [param it] is untouched: all its uses left and, for a filled
+## container, filled to the top. Recipes, trades and missions only count
+## whole items.
+static func is_whole(it: Dictionary) -> bool:
+	var id := str(it.get("id", ""))
+	if bool(it.get("half", false)) or (it.has("u") and int(it["u"]) < full_uses(id)):
+		return false
+	var def := Data.item(id)
+	if it.has("fl") and str(it.get("ft", "empty")) != "empty":
+		var cap := float(def.get("fluid_container", {}).get("capacity", def.get("fuel", {}).get("liters", 0.0)))
+		if cap > 0.0 and float(it["fl"]) < cap - 0.001:
+			return false
+	return true
 
 
 ## Weight of the whole stack in kg (fluids count 1 kg/litre, bags include contents).
@@ -59,8 +86,10 @@ static func weight(it: Dictionary) -> float:
 	if it.has("u") and def.has("food"):
 		var full := maxi(1, int(def["food"].get("uses", 1)))
 		w *= clampf(float(it["u"]) / full, 0.2, 1.0)
+	if bool(it.get("half", false)):
+		w *= 0.5
 	if it.has("fl"):
-		w += float(it["fl"])
+		w += float(it["fl"]) * int(it.get("n", 1))
 	if it.has("inv"):
 		var inner := 0.0
 		for sub in it["inv"]:
@@ -76,7 +105,16 @@ static func can_stack(a: Dictionary, b: Dictionary) -> bool:
 		return false
 	if stack_max(str(a["id"])) <= 1:
 		return false
-	for k in ["u", "ammo", "fl", "key", "mem", "inv", "bat"]:
+	# Unopened multi-use items stack; opened ones keep their own count.
+	var full := full_uses(str(a["id"]))
+	if int(a.get("u", full)) != full or int(b.get("u", full)) != full:
+		return false
+	# Containers stack only while empty: a filled one keeps its own level.
+	if float(a.get("fl", 0.0)) > 0.0 or float(b.get("fl", 0.0)) > 0.0:
+		return false
+	if str(a.get("ft", "empty")) != str(b.get("ft", "empty")):
+		return false
+	for k in ["ammo", "key", "mem", "inv", "half"]:
 		if a.has(k) or b.has(k):
 			return false
 	if absf(float(a.get("c", 1.0)) - float(b.get("c", 1.0))) > 0.001:
@@ -141,6 +179,7 @@ static func wear_slot(id: String) -> String:
 	var def := Data.item(id)
 	if def.has("clothing"):
 		return str(def["clothing"].get("slot", ""))
-	if def.has("bag") and str(def["bag"].get("slot", "back")) == "back":
-		return "back"
+	if def.has("bag"):
+		# Hand bags (duffel, sack, toolbox...) are carried in the off hand.
+		return "back" if str(def["bag"].get("slot", "back")) == "back" else "secondary"
 	return ""

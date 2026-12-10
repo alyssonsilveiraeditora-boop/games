@@ -130,8 +130,11 @@ static func confirm(game: GameSession, mouse_world: Vector2) -> void:
 			game.survivor.remove_instance(item)
 			if str(pl.get("prop", "")) == "generator":
 				var oid := game.world.add_object({"type": "generator", "x": cand["x"], "y": cand["y"], "solid": true,
-					"data": {"built": true, "bid": "generator", "on": false, "fuel": float(item.get("fl", 0.0))}})
+					"data": {"built": true, "bid": "generator", "on": false, "fuel": float(item.get("fl", 0.0)),
+						"cond": float(item.get("cond", 1.0))}})
 				game.world.objects[oid]["type"] = "generator_placed"
+				# It is solid: zombies have to path around it.
+				game.nav.update_tile(int(cand["x"]), int(cand["y"]))
 			else:
 				_create(game, b, cand)
 			game.renderer.refresh_tile(Vector2i(int(cand["x"]), int(cand["y"]))), "push")
@@ -151,7 +154,7 @@ static func confirm(game: GameSession, mouse_world: Vector2) -> void:
 		if not bool(again["ok"]) and str(b.get("kind", "")) != "edge":
 			game.message(Data.t("msg_cant_place"), "info")
 			return
-		if not Crafting.consume_inputs(game, b, cost_mult(game)):
+		if not bool(Crafting.check(game, b, cost_mult(game))["ok"]) or not Crafting.consume_inputs(game, b, cost_mult(game)):
 			game.message(Data.t("msg_craft_failed"), "warn")
 			return
 		_create(game, b, cand)
@@ -465,7 +468,11 @@ static func dismantle(game: GameSession, oid: int) -> void:
 			for it in (o["cont"] as Dictionary).get("items", []):
 				game.world.drop_item(int(o["x"]), int(o["y"]), it)
 		if str(data.get("bid", "")) == "generator":
-			game.world.drop_item(int(o["x"]), int(o["y"]), Items.make("generator"))
+			# The fuel in the tank and the wear go with it.
+			var gen := Items.make("generator")
+			gen["fl"] = float(data.get("fuel", 0.0))
+			gen["cond"] = float(data.get("cond", 1.0))
+			game.world.drop_item(int(o["x"]), int(o["y"]), gen)
 		game.world.remove_object(oid)
 		game.nav.update_tile(int(o["x"]), int(o["y"]))
 		game.renderer.refresh_tile(Vector2i(int(o["x"]), int(o["y"])))
@@ -510,6 +517,9 @@ static func generator_options(game: GameSession, oid: int) -> Array:
 	var out: Array = []
 	var on := bool(data.get("on", false))
 	out.append({"label": Data.t("act_generator_off" if on else "act_generator_on"), "fn": func() -> void:
+		if not on and float(data.get("cond", 1.0)) <= 0.0:
+			game.message(Data.t("msg_generator_broken"), "info")
+			return
 		if not on and float(data.get("fuel", 0.0)) <= 0.0:
 			game.message(Data.t("msg_generator_no_fuel"), "info")
 			return
@@ -527,8 +537,21 @@ static func generator_options(game: GameSession, oid: int) -> Array:
 			var give := minf(room, float(can.get("fl", 0.0)))
 			data["fuel"] = float(data.get("fuel", 0.0)) + give
 			Interactions.set_fluid(can, "gasoline", float(can["fl"]) - give)})
+	var cond := float(data.get("cond", 1.0))
+	var s := game.survivor
+	for part in ["generator_parts", "spark_plug"]:
+		if cond < 0.999 and s.count_item(part) > 0:
+			out.append({"label": Data.t("act_repair_generator", [Data.item_name(part)]), "fn": func() -> void:
+				game.player.start_action(Data.t("act_repair_generator", [Data.item_name(part)]), 6.0, func() -> void:
+					if s.consume(part, 1) < 1:
+						return
+					var gain := 1.0 if part == "generator_parts" else float(Data.bal("build.spark_plug_repair", 0.35))
+					data["cond"] = minf(float(data.get("cond", 1.0)) + gain, 1.0)
+					s.skills.add_xp("electrical", 6.0)
+					game.message(Data.t("msg_generator_repaired", [roundi(float(data["cond"]) * 100.0)]), "info"))})
 	out.append({"label": Data.t("act_inspect"), "fn": func() -> void:
-		game.message(Data.t("msg_generator_fuel", [snappedf(float(data.get("fuel", 0.0)), 0.1)]), "info")})
+		game.message(Data.t("msg_generator_fuel", [snappedf(float(data.get("fuel", 0.0)), 0.1)]), "info")
+		game.message(Data.t("msg_generator_cond", [roundi(float(data.get("cond", 1.0)) * 100.0)]), "info")})
 	return out
 
 
@@ -539,7 +562,7 @@ static func generator_power(game: GameSession, p: Vector2) -> bool:
 		if o.is_empty():
 			continue
 		var data: Dictionary = o.get("data", {})
-		if bool(data.get("on", false)) and float(data.get("fuel", 0.0)) > 0.0 and Vector2(float(o["x"]), float(o["y"])).distance_to(p) < float(Data.bal("build.generator_radius", 14.0)):
+		if bool(data.get("on", false)) and float(data.get("fuel", 0.0)) > 0.0 and float(data.get("cond", 1.0)) > 0.0 and Vector2(float(o["x"]), float(o["y"])).distance_to(p) < float(Data.bal("build.generator_radius", 14.0)):
 			return true
 	return false
 
@@ -573,7 +596,11 @@ static func hourly(game: GameSession) -> void:
 			game.generators.append(oid)
 			if bool(d.get("on", false)):
 				d["fuel"] = maxf(float(d.get("fuel", 0.0)) - float(Data.bal("build.generator_fuel_per_hour", 0.4)), 0.0)
+				d["cond"] = maxf(float(d.get("cond", 1.0)) - float(Data.bal("build.generator_wear_per_hour", 0.004)), 0.0)
 				game.emit_noise(Vector2(float(o["x"]), float(o["y"])), float(Data.bal("noise.generator", 22.0)), "generator")
+				if float(d["cond"]) <= 0.0:
+					d["on"] = false
+					game.message(Data.t("msg_generator_broke"), "warn")
 				if float(d["fuel"]) <= 0.0:
 					d["on"] = false
 		elif str(d.get("trap", "")) == "snare" and not bool(d.get("caught", false)):

@@ -51,9 +51,9 @@ func _b(key: String, default: float) -> float:
 ## Advances needs by [param dh] game hours. [param ctx] keys:
 ## activity ("idle","walk","run","sneak","fight","sleep","drive"),
 ## indoors (bool), air_temp (°C), insulation (0-1), wind_protect (0-1),
-## raining (bool), threats (int visible zombies), threat_dist (float),
+## raining (rain intensity 0-1), threats (int visible zombies), threat_dist (float),
 ## heard_threat (bool), night (bool), safe_base (bool), pain (0-100),
-## carrying_ratio (0-1.5), sleeping (bool).
+## carrying_ratio (0-1.5), sleeping (bool), sleep_quality (bed 1, sofa 0.75).
 func update(dh: float, ctx: Dictionary) -> void:
 	if dh <= 0.0:
 		return
@@ -68,8 +68,9 @@ func update(dh: float, ctx: Dictionary) -> void:
 	hunger = clampf(hunger + _b("hunger_per_hour", 3.6) * exertion * _r("hunger_rate") * m * dh, 0.0, 100.0)
 	thirst = clampf(thirst + _b("thirst_per_hour", 5.0) * exertion * _r("thirst_rate") * m * (1.0 + maxf(0.0, body_temp - 37.3) * 0.8) * dh, 0.0, 100.0)
 	if sleeping:
-		sleepiness = clampf(sleepiness - _b("sleep_recovery_per_hour", 11.0) * dh, 0.0, 100.0)
-		fatigue = clampf(fatigue - _b("fatigue_recovery_sleep", 9.0) * dh, 0.0, 100.0)
+		var q := clampf(float(ctx.get("sleep_quality", 1.0)), 0.1, 1.5)
+		sleepiness = clampf(sleepiness - _b("sleep_recovery_per_hour", 11.0) * q * dh, 0.0, 100.0)
+		fatigue = clampf(fatigue - _b("fatigue_recovery_sleep", 9.0) * q * dh, 0.0, 100.0)
 	else:
 		sleepiness = clampf(sleepiness + _b("sleepiness_per_hour", 4.2) * _r("sleep_need") * m * dh, 0.0, 100.0)
 		var f_gain := 0.0
@@ -120,13 +121,13 @@ func update(dh: float, ctx: Dictionary) -> void:
 	hygiene = clampf(hygiene + dirt * dh, 0.0, 100.0)
 	drunk = maxf(0.0, drunk - 8.0 * dh)
 	# Wetness and body temperature.
-	if bool(ctx.get("raining", false)) and not bool(ctx.get("indoors", false)):
+	# "raining" is the rain intensity (0-1); a remnant below 0.05 is a dry sky.
+	if float(ctx.get("raining", 0.0)) > 0.05 and not bool(ctx.get("indoors", false)):
 		wetness = clampf(wetness + 40.0 * (1.0 - float(ctx.get("rain_protect", 0.0))) * dh, 0.0, 100.0)
 	else:
 		wetness = clampf(wetness - (25.0 if bool(ctx.get("indoors", false)) else 12.0) * dh, 0.0, 100.0)
+	# The caller already mixes in the indoor temperature (heated or not).
 	var air := float(ctx.get("air_temp", 20.0))
-	if bool(ctx.get("indoors", false)):
-		air = lerpf(air, 19.0, 0.6)
 	var ins := clampf(float(ctx.get("insulation", 0.2)), 0.0, 1.0)
 	var heat_from_activity := 0.0
 	match act:
@@ -223,6 +224,26 @@ func _lvl(out: Array, id: String, v: float, th: Array) -> void:
 			lvl += 1
 	if lvl > 0:
 		out.append([id, lvl])
+
+
+## Fresh needs for a respawn: [param fed_hunger] and [param fed_thirst]
+## for hunger and thirst, everything else rested, dry and calm. Body weight
+## and the day's calorie balance are kept.
+func reset_needs(fed_hunger: float, fed_thirst: float) -> void:
+	hunger = fed_hunger
+	thirst = fed_thirst
+	sleepiness = 15.0
+	fatigue = 0.0
+	endurance = 100.0
+	stress = 5.0
+	anxiety = 5.0
+	panic = 0.0
+	boredom = 5.0
+	unhappiness = 5.0
+	hygiene = 0.0
+	wetness = 0.0
+	body_temp = 37.0
+	drunk = 0.0
 
 
 func to_dict() -> Dictionary:

@@ -2566,5 +2566,217 @@
   "msg_roof_needs_support": {
     "en": "A roof must touch a wall or another roof of yours (up to {0} tiles from a wall).",
     "pt_BR": "O telhado precisa encostar numa parede ou em outro telhado seu (até {0} quadrados de uma parede)."
+  },
+  "msg_item_gone": {
+    "en": "You no longer have the item.",
+    "pt_BR": "Você não está mais com o item."
+  },
+  "msg_fell_climbing": {
+    "en": "You slipped and fell while climbing.",
+    "pt_BR": "Você escorregou e caiu ao pular."
+  },
+  "msg_tripped": {
+    "en": "You tripped.",
+    "pt_BR": "Você tropeçou."
+  },
+  "ctx_smoke": {
+    "en": "Smoke",
+    "pt_BR": "Fumar"
+  },
+  "ctx_read_map": {
+    "en": "Study the map",
+    "pt_BR": "Estudar o mapa"
+  },
+  "ctx_mark_map": {
+    "en": "Mark this spot on the map",
+    "pt_BR": "Marcar este lugar no mapa"
+  },
+  "ctx_rope_down": {
+    "en": "Climb down with the rope",
+    "pt_BR": "Descer pela corda"
+  },
+  "ctx_throw_noise_maker": {
+    "en": "Set and throw",
+    "pt_BR": "Programar e jogar"
+  },
+  "ctx_set_alarm": {
+    "en": "Set the alarm here",
+    "pt_BR": "Armar o alarme aqui"
+  },
+  "ctx_play_tape": {
+    "en": "Play on the radio",
+    "pt_BR": "Tocar no rádio"
+  },
+  "ctx_change_battery": {
+    "en": "Change the battery",
+    "pt_BR": "Trocar a pilha"
+  },
+  "ctx_sew": {
+    "en": "Mend",
+    "pt_BR": "Costurar"
+  },
+  "act_smoke": {
+    "en": "Smoking",
+    "pt_BR": "Fumando"
+  },
+  "act_sew": {
+    "en": "Mending {0}",
+    "pt_BR": "Costurando {0}"
+  },
+  "act_change_battery": {
+    "en": "Changing the battery",
+    "pt_BR": "Trocando a pilha"
+  },
+  "act_play_tape": {
+    "en": "Listening to the tape",
+    "pt_BR": "Ouvindo a fita"
+  },
+  "act_read_map": {
+    "en": "Studying the map",
+    "pt_BR": "Estudando o mapa"
+  },
+  "act_rope_down": {
+    "en": "Climbing down",
+    "pt_BR": "Descendo pela corda"
+  },
+  "act_repair_generator": {
+    "en": "Repair the generator ({0})",
+    "pt_BR": "Consertar o gerador ({0})"
+  },
+  "msg_tool_used_up": {
+    "en": "{0} is used up.",
+    "pt_BR": "{0} acabou."
+  },
+  "msg_sewn": {
+    "en": "Mended: {0}% condition.",
+    "pt_BR": "Costurado: {0}% de condição."
+  },
+  "msg_battery_changed": {
+    "en": "New battery in the {0}.",
+    "pt_BR": "Pilha nova em: {0}."
+  },
+  "msg_tape_0": {
+    "en": "Someone recorded old sambas on it. For a while, it feels like a Sunday.",
+    "pt_BR": "Alguém gravou sambas antigos nela. Por um tempo, parece domingo."
+  },
+  "msg_tape_1": {
+    "en": "A family's voices, a birthday song, laughter. You listen to the end.",
+    "pt_BR": "Vozes de uma família, parabéns a você, risadas. Você ouve até o fim."
+  },
+  "msg_tape_2": {
+    "en": "A radio show taped before it all began. The ads sound absurd now.",
+    "pt_BR": "Um programa de rádio gravado antes de tudo começar. Os anúncios soam absurdos agora."
+  },
+  "msg_map_read": {
+    "en": "You mark the army sites from the map onto yours.",
+    "pt_BR": "Você passa para o seu mapa as áreas do exército."
+  },
+  "msg_map_marked": {
+    "en": "Marked on the map.",
+    "pt_BR": "Marcado no mapa."
+  },
+  "msg_rope_too_high": {
+    "en": "Too high for a sheet rope. It only reaches from the first floor.",
+    "pt_BR": "Alto demais para a corda de lençol. Ela só alcança do 1º andar."
+  },
+  "msg_rope_down": {
+    "en": "You climb down the knotted sheets to the street.",
+    "pt_BR": "Você desce pelos lençóis amarrados até a rua."
+  },
+  "msg_alarm_set": {
+    "en": "Cans strung up. Anything that bumps into them will rattle them.",
+    "pt_BR": "Latas penduradas. O que esbarrar nelas vai fazer barulho."
+  },
+  "msg_alarm_rattle": {
+    "en": "The cans rattle somewhere close.",
+    "pt_BR": "As latas chacoalham aqui perto."
+  },
+  "msg_washed_soap": {
+    "en": "Washed with soap. You feel better.",
+    "pt_BR": "Banho com sabonete. Você se sente melhor."
+  },
+  "msg_generator_broke": {
+    "en": "A generator broke down. It needs repairs.",
+    "pt_BR": "Um gerador quebrou. Ele precisa de conserto."
+  },
+  "msg_generator_broken": {
+    "en": "The generator is broken. Repair it first.",
+    "pt_BR": "O gerador está quebrado. Conserte-o primeiro."
+  },
+  "msg_generator_repaired": {
+    "en": "Generator repaired: {0}% condition.",
+    "pt_BR": "Gerador consertado: {0}% de condição."
+  },
+  "msg_generator_cond": {
+    "en": "Condition: {0}%.",
+    "pt_BR": "Condição: {0}%."
+  },
+  "map_mark": {
+    "en": "Mark",
+    "pt_BR": "Marca"
+  },
+  "msg_gun_broken": {
+    "en": "The gun is broken. It jams.",
+    "pt_BR": "A arma está quebrada e trava."
+  },
+  "slot_short_primary": {
+    "en": "Main",
+    "pt_BR": "M.pri"
+  },
+  "slot_short_secondary": {
+    "en": "Off",
+    "pt_BR": "Outra"
+  },
+  "slot_short_back": {
+    "en": "Back",
+    "pt_BR": "Cost"
+  },
+  "slot_short_head": {
+    "en": "Head",
+    "pt_BR": "Cab"
+  },
+  "slot_short_torso": {
+    "en": "Tors",
+    "pt_BR": "Tron"
+  },
+  "slot_short_torso_outer": {
+    "en": "Coat",
+    "pt_BR": "Agas"
+  },
+  "slot_short_legs": {
+    "en": "Legs",
+    "pt_BR": "Pern"
+  },
+  "slot_short_feet": {
+    "en": "Feet",
+    "pt_BR": "Pés"
+  },
+  "slot_short_hands": {
+    "en": "Hnds",
+    "pt_BR": "Mãos"
+  },
+  "msg_spawn_set": {
+    "en": "Respawn point set: this bed.",
+    "pt_BR": "Ponto de renascimento definido: esta cama."
+  },
+  "msg_bed_missing": {
+    "en": "Your bed is gone or blocked.",
+    "pt_BR": "Sua cama sumiu ou está bloqueada."
+  },
+  "msg_respawned_bed": {
+    "en": "You wake up in your bed.",
+    "pt_BR": "Você acorda na sua cama."
+  },
+  "msg_respawned_start": {
+    "en": "You wake up where it all began.",
+    "pt_BR": "Você acorda onde tudo começou."
+  },
+  "msg_items_left": {
+    "en": "Your things are where you died (the skull on the map).",
+    "pt_BR": "Suas coisas estão onde você morreu (a caveira no mapa)."
+  },
+  "map_spawn_bed": {
+    "en": "Your bed",
+    "pt_BR": "Sua cama"
   }
 }

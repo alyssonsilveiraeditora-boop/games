@@ -200,7 +200,7 @@ static func zombie_hit_player(game: GameSession, z: Zombie) -> void:
 	# Dragged down: surrounded from behind.
 	if attackers >= 3 and from_behind and game.rng.randf() < _b("drag_down_chance", 0.12) * (attackers - 2):
 		for i in 3:
-			s.body.inflict(["neck", "torso", "arm_l"][i], "bite", 1.0, 30.0, 1.0)
+			s.body.inflict(["neck", "torso", "arm_l"][i], "bite", 1.0, 30.0, float(game.options.get("bite_infection", 0.9)))
 		s.body.last_damage_cause = "zombie_attack"
 		game.message(Data.t("msg_dragged_down"), "danger")
 		p.on_hit(z.pos)
@@ -227,6 +227,7 @@ static func zombie_hit_player(game: GameSession, z: Zombie) -> void:
 		return
 	var dmg := {"scratch": 4.0, "laceration": 7.5, "bite": 12.0}[kind] as float
 	dmg *= strength
+	var sev := game.rng.randf_range(0.3, 0.9) * strength
 	var chance := float(game.options.get(kind + "_infection", 0.0))
 	if kind == "laceration":
 		chance = float(game.options.get("laceration_infection", 0.25))
@@ -234,8 +235,11 @@ static func zombie_hit_player(game: GameSession, z: Zombie) -> void:
 		chance = float(game.options.get("scratch_infection", 0.08))
 	else:
 		chance = float(game.options.get("bite_infection", 0.9))
-	var sev := game.rng.randf_range(0.3, 0.9) * strength
-	var w := s.body.inflict(part, kind, sev, dmg, chance)
+	# A very hard tearing blow opens a deep wound (stitches stop it).
+	var wound_kind := kind
+	if kind == "laceration" and sev > _b("deep_wound_severity", 0.75):
+		wound_kind = "deep"
+	var w := s.body.inflict(part, wound_kind, sev, dmg, chance)
 	s.body.last_damage_cause = "zombie_attack"
 	_wear_clothing(s, part)
 	game.splatter(p.world_pos, 1)

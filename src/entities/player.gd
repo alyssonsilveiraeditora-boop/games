@@ -119,7 +119,9 @@ func update(delta: float, inp: Dictionary) -> void:
 	if moved > 0.0 and moved < 2.0:
 		s.stats["distance"] = float(s.stats.get("distance", 0.0)) + moved
 	_last_pos = world_pos
-	s.survival.regen_endurance(delta, moving and running)
+	# No recovery while sprinting: the sprint cost is the whole story.
+	if not (moving and running):
+		s.survival.regen_endurance(delta, moving)
 	_animate(delta)
 	sync()
 
@@ -159,8 +161,12 @@ func _update_normal(delta: float, inp: Dictionary, mods: Dictionary, mouse_world
 	sneaking = bool(inp.get("sneak", false))
 	running = bool(inp.get("run", false)) and moving and not sneaking and bool(mods["can_run"]) and not aiming
 	if running:
-		s.survival.use_endurance(_bal("run_endurance_per_s", 3.2) * s.fx("endurance_cost") * delta)
+		s.survival.use_endurance(_bal("run_endurance_per_s", 3.2) * delta)
 		s.skills.add_xp("sprinting", delta * 0.5)
+		# Tripping while sprinting (the fall_chance trait scales it).
+		if randf() < _bal("run_trip_per_s", 0.004) * s.fx("fall_chance") * delta:
+			s.survival.use_endurance(_bal("trip_endurance", 15.0))
+			game.message(Data.t("msg_tripped"), "warn")
 	if sneaking and moving:
 		s.skills.add_xp("stealth", delta * 0.15)
 	if moving:
@@ -237,7 +243,7 @@ func _start_melee(mods: Dictionary) -> void:
 	spd *= 1.0 + s.skills.level("melee") * 0.035
 	spd *= 0.6 + 0.4 * clampf(s.survival.endurance / 40.0, 0.0, 1.0)
 	_start_state("attack", 1.0 / maxf(spd, 0.3))
-	s.survival.use_endurance(float(m.get("stamina", 3.0)) * s.fx("endurance_cost"))
+	s.survival.use_endurance(float(m.get("stamina", 3.0)))
 	Audio.play_at("swing", world_pos, -8.0, 0.15)
 
 
@@ -256,6 +262,12 @@ func _try_shoot(mods: Dictionary) -> void:
 		return
 	var gun: Dictionary = s.equip["primary"]
 	var f: Dictionary = s.weapon_def().get("firearm", {})
+	if float(gun.get("c", 1.0)) <= 0.0:
+		# Broken: the action jams.
+		Audio.play_at("gun_empty", world_pos, -4.0)
+		_fire_cd = 0.4
+		game.message(Data.t("msg_gun_broken"), "info")
+		return
 	if int(gun.get("ammo", 0)) <= 0:
 		Audio.play_at("gun_empty", world_pos, -4.0)
 		_fire_cd = 0.4
@@ -359,6 +371,16 @@ func on_hit(from: Vector2) -> void:
 func die() -> void:
 	state = "dead"
 	sprite.play("fall", dir8, 1.0, false)
+
+
+## Back on its feet after a respawn (see [method GameSession.respawn]).
+func revive() -> void:
+	action = {}
+	state = "normal"
+	state_t = 0.0
+	visible = true
+	refresh_look()
+	sprite.play("idle", dir8)
 
 
 # --- Animation -------------------------------------------------------------

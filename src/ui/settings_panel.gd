@@ -237,7 +237,7 @@ func _build_graphics() -> Control:
 		q_labels.append(Data.t("settings.quality_" + q))
 	var cur_q := str(Settings.get_value("graphics", "quality", "high"))
 	_row(vb, "settings.quality", _options(q_labels, maxi(QUALITIES.find(cur_q), 0),
-		func(i: int) -> void: _apply_setting("graphics", "quality", QUALITIES[i], true)))
+		func(i: int) -> void: _on_quality(i)))
 	_row(vb, "settings.view_distance", _slider("graphics", "view_distance",
 		VIEW_DIST_MIN, VIEW_DIST_MAX, 1.0, func(v: float) -> String: return str(int(v))))
 	_row(vb, "settings.rain_density", _slider("graphics", "rain_density", 0.0, 1.0, 0.05, _pct))
@@ -349,6 +349,13 @@ func _on_language(i: int) -> void:
 	_rebuild_and_focus.call_deferred()
 
 
+## A quality preset sets the graphics options below it (they stay editable).
+func _on_quality(i: int) -> void:
+	Settings.apply_quality(QUALITIES[i])
+	_current_tab = _tabs.current_tab
+	_rebuild_and_focus.call_deferred()
+
+
 func _rebuild_and_focus() -> void:
 	rebuild()
 	_focus_first()
@@ -389,7 +396,8 @@ func _input(event: InputEvent) -> void:
 		if not k.pressed or k.echo:
 			return
 		get_viewport().set_input_as_handled()
-		if k.keycode == KEY_ESCAPE or k.physical_keycode == KEY_ESCAPE:
+		# Esc cancels, except when choosing the pause key, which may go back to Esc.
+		if (k.keycode == KEY_ESCAPE or k.physical_keycode == KEY_ESCAPE) and _capture_action != "pause":
 			UIUtil.sfx(UIUtil.SFX_BACK)
 			_cancel_capture()
 			return
@@ -424,19 +432,21 @@ func _on_reset_bindings() -> void:
 
 
 ## Shows which keys are bound to more than one rebindable action.
+## Display name of input action [param action] ("Hotbar 3" for hotbar_3).
+static func _action_name(action: String) -> String:
+	if action.begins_with("hotbar_") and action.trim_prefix("hotbar_").is_valid_int():
+		return "%s %s" % [Data.t("action.hotbar"), action.trim_prefix("hotbar_")]
+	return Data.t("action." + action)
+
+
 func _update_conflicts() -> void:
 	if not is_instance_valid(_conflict_label):
 		return
-	var by_label: Dictionary = {}
-	for action: String in Settings.REBINDABLE:
-		var lbl := Settings.binding_label(action)
-		var list: Array = by_label.get(lbl, [])
-		list.append(Data.t("action." + action))
-		by_label[lbl] = list
 	var lines: PackedStringArray = []
-	for lbl: String in by_label.keys():
-		var names: Array = by_label[lbl]
-		if names.size() > 1:
-			lines.append(Data.t("settings.bind_conflict", [lbl, ", ".join(PackedStringArray(names))]))
+	for c: Array in Settings.binding_conflicts():
+		var names := PackedStringArray()
+		for action: String in c[1]:
+			names.append(_action_name(action))
+		lines.append(Data.t("settings.bind_conflict", [c[0], ", ".join(names)]))
 	_conflict_label.text = "\n".join(lines)
 	_conflict_label.visible = not lines.is_empty()

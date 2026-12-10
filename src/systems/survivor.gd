@@ -29,6 +29,16 @@ var effects: Dictionary = {}
 var known_recipes: Array = []
 ## Recipe or buildable shown as a goal on the HUD: "r:<recipe id>", "b:<buildable id>" or "".
 var pinned := ""
+## True once the town map has been read: military sites show on the map.
+var knows_map := false
+## Map marks made with a pen: [[x, y], ...] in world tiles.
+var marks: Array = []
+## Respawn point: the last bed slept in, {"x", "y", "type", "map": [x, y]}
+## ({} = the world spawn). Tiles may be on another level (pocket tiles).
+var spawn_bed: Dictionary = {}
+## Where the inventory was left at the last death ("drop" death mode):
+## {"x", "y", "map": [x, y]}, {} when there is nothing to collect.
+var death_spot: Dictionary = {}
 ## Run statistics for the end screen.
 var stats: Dictionary = {"kills": 0, "distance": 0.0, "built": 0, "crafted": 0, "memories": 0,
 	"items_looted": 0, "shots": 0, "hours_slept": 0.0}
@@ -82,7 +92,11 @@ func create(opts: Dictionary) -> void:
 			main.add(Items.make(id))
 
 
-func _apply_effects() -> void:
+## Pushes trait effects into the survival, body and skill multipliers. On a
+## load [param with_xp] is false: the saved skills already hold the XP
+## multipliers (traits, profession and game mode), and applying them again
+## would compound them.
+func _apply_effects(with_xp: bool = true) -> void:
 	var rate_keys := ["hunger_rate", "thirst_rate", "fatigue_rate", "endurance_regen", "endurance_cost",
 		"panic_rate", "stress_rate", "boredom_rate", "sleep_need", "cold_resist", "heat_resist", "weight_gain"]
 	for k in rate_keys:
@@ -90,6 +104,8 @@ func _apply_effects() -> void:
 			survival.rates[k] = effects[k]
 	body.healing_rate = float(effects.get("healing_rate", 1.0))
 	body.wound_infection_mult = float(effects.get("wound_infection", 1.0))
+	if not with_xp:
+		return
 	skills.global_mult = float(effects.get("xp_all", 1.0))
 	for sk in Skills.IDS:
 		if effects.has("xp_" + sk):
@@ -109,9 +125,23 @@ func carry_limit() -> float:
 
 
 ## Equipped bag inventory or null.
-func bag() -> Inventory:
+## The bag item in use ({} when none), see [method bag].
+func bag_item() -> Dictionary:
 	var b: Dictionary = equip["back"]
-	if b.is_empty() or not b.has("inv"):
+	if b.has("inv"):
+		return b
+	for slot in ["secondary", "primary"]:
+		var h: Dictionary = equip[slot]
+		if h.has("inv"):
+			return h
+	return {}
+
+
+## The bag in use: the one on the back, or else a hand bag held in either
+## hand. Its contents count as carried.
+func bag() -> Inventory:
+	var b := bag_item()
+	if b.is_empty():
 		return null
 	var cap := float(Data.item(str(b["id"])).get("bag", {}).get("capacity", 10.0))
 	return Inventory.new(b["inv"], cap)
@@ -164,10 +194,11 @@ func has_tag(tag: String) -> bool:
 	return not find_tag(tag).is_empty()
 
 
-func count_item(id: String) -> int:
+## Units of [param id] carried; [param whole_only] skips partly used ones.
+func count_item(id: String, whole_only: bool = false) -> int:
 	var n := 0
 	for inv in inventories():
-		n += (inv as Inventory).count_of(id)
+		n += (inv as Inventory).count_of(id, whole_only)
 	return n
 
 
@@ -179,10 +210,10 @@ func count_tag(tag: String) -> int:
 
 
 ## Consumes [param count] of [param id] across inventories. Returns removed count.
-func consume(id: String, count: int) -> int:
+func consume(id: String, count: int, whole_only: bool = false) -> int:
 	var left := count
 	for inv in inventories():
-		left -= (inv as Inventory).take(id, left)
+		left -= (inv as Inventory).take(id, left, whole_only)
 		if left <= 0:
 			break
 	return count - left
@@ -198,6 +229,28 @@ func consume_tag(tag: String, count: int) -> int:
 
 
 ## Removes an exact item instance from wherever it is (inventories or equipment).
+## True while [param it] (this very instance) is worn, held or carried in
+## the main inventory or the bag.
+func holds(it: Dictionary) -> bool:
+	for s in EQUIP_SLOTS:
+		if is_same(equip[s], it):
+			return true
+	for inv in inventories():
+		for other in (inv as Inventory).items:
+			if is_same(other, it):
+				return true
+	return false
+
+
+## The inventory (main or bag) that holds [param it], or null.
+func inventory_of(it: Dictionary) -> Inventory:
+	for inv in inventories():
+		for other in (inv as Inventory).items:
+			if is_same(other, it):
+				return inv
+	return null
+
+
 func remove_instance(it: Dictionary) -> bool:
 	for s in EQUIP_SLOTS:
 		if is_same(equip[s], it):
@@ -337,7 +390,8 @@ func sprite_appearance() -> Dictionary:
 func to_dict() -> Dictionary:
 	return {"profile": profile, "survival": survival.to_dict(), "body": body.to_dict(),
 		"skills": skills.to_dict(), "main": main.items, "equip": equip, "hotbar": hotbar,
-		"effects": effects, "recipes": known_recipes, "stats": stats, "pinned": pinned}
+		"effects": effects, "recipes": known_recipes, "stats": stats, "pinned": pinned,
+		"knows_map": knows_map, "marks": marks, "spawn_bed": spawn_bed, "death_spot": death_spot}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -346,6 +400,7 @@ func from_dict(d: Dictionary) -> void:
 	body.from_dict(d.get("body", {}))
 	skills.from_dict(d.get("skills", {}))
 	main = Inventory.new(d.get("main", []), 20.0)
+	main.split_oversized()
 	equip = d.get("equip", equip)
 	for s in EQUIP_SLOTS:
 		if not equip.has(s):
@@ -355,4 +410,8 @@ func from_dict(d: Dictionary) -> void:
 	known_recipes = d.get("recipes", [])
 	stats = d.get("stats", stats)
 	pinned = str(d.get("pinned", ""))
-	_apply_effects()
+	knows_map = bool(d.get("knows_map", false))
+	marks = d.get("marks", [])
+	spawn_bed = d.get("spawn_bed", {})
+	death_spot = d.get("death_spot", {})
+	_apply_effects(false)
