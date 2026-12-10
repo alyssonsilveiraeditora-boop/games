@@ -275,6 +275,42 @@ Each role needs the strings `npc_role_<role>_f`, `npc_role_<role>_m` and
 `npc_hello_<role>` (in `assets/i18n/strings_npc.json`). `validate_data.py`
 checks the tables, items, building types and strings.
 
+## levels.json
+
+Upper floors and basements (`src/world/levels.gd`, `BuildingGen.build_level`,
+`src/systems/stairs.gd`).
+
+- `pocket`: where the floors live. Each floor or basement is its own sector
+  south of the map, a "pocket": slot `n` is sector
+  `(1 + spacing × (n % columns), row0 + spacing × (n / columns))`.
+  - `row0`: first pocket row of sectors. It must be at least 2 past the
+    last map row (256), so a pocket's 3×3 load never reaches the map.
+  - `spacing`: sectors between two pockets (2 or more, so two floors never
+    load together).
+  - `columns`: pockets per row (`1 + spacing × (columns - 1)` must stay
+    under 256).
+- `visual_max_storeys`: most storeys drawn above the street floor, seen
+  from outside (a 6-floor tower is drawn 4 storeys high).
+- `landing_clear_radius`: tiles around the stairs kept free of zombies when
+  a floor is first loaded.
+- `types`: `{building_type: {...}}`. A type not listed has no floors.
+  - `up_chance`: chance that a building of this type has floors above.
+  - `up`: `[min, max]` floors above, when it has them.
+  - `basement_chance`: chance of a basement.
+  - `upper`: layout of the floors above, the same keys as `BuildingGen.TYPES`
+    (`rooms`, `min_room`, `max_area`, `depth`). Missing keys come from the
+    building's type.
+  - `upper_layout`: `"apartments"` lays the floors above out as flats
+    around a corridor, like the street floor of an apartment block.
+  - `basement`: layout of the basement (same keys as `upper`). Basements
+    have no windows, concrete walls and a concrete floor.
+
+The stairs of every level sit at the same place inside the building (a
+2×3 hall cut into the rooms). A floor is generated the first time you
+climb to it, then kept in the save like any other sector. `validate_data.py`
+checks the pocket area, that every building type and room exists in
+`building_gen.gd` and that every type has its `bt_` string.
+
 ## recipes.json
 
 ```json

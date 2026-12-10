@@ -60,6 +60,20 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 - "Fixar na tela" mostra a receita abaixo do relógio, com o que falta.
   Clique no painel para abrir o catálogo; o botão direito solta o objetivo.
 
+## Escadas, andares e porões
+
+- Prédios com andares parecem mais altos vistos da rua. Dentro deles há uma
+  escada. Chegue perto dela e aperte **E** (A no controle): "Subir para o
+  1º andar", "Descer para o térreo", "Descer para o porão".
+- O andar em que você está aparece abaixo do clima, no canto da tela. No
+  mapa (M), você aparece sobre o prédio.
+- Prédios que podem ter andares: casas, prédios de apartamentos, escritórios,
+  hospitais, clínicas, escolas, bombeiros e delegacias. No centro da cidade
+  há edifícios comerciais e residenciais de 3 a 6 andares.
+- Podem ter porão: casas, apartamentos, escritórios, hospitais, delegacias,
+  igrejas, bares, restaurantes, supermercados e lojas de ferragens. Porões
+  não têm janelas.
+
 ## Sobreviventes (zonas seguras)
 
 - Chegue perto de um sobrevivente e aperte **E** (A no controle) para

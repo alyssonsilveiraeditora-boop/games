@@ -16,6 +16,8 @@ var status_box: VBoxContainer
 var clock_label: Label
 var date_label: Label
 var weather_label: Label
+## Shows the level of the building the player is on ("1º andar", "Porão"); hidden on the street.
+var level_label: Label
 var weather_icon: TextureRect
 var util_box: HBoxContainer
 var hotbar: HBoxContainer
@@ -111,6 +113,11 @@ func _build_clock() -> void:
 	weather_label.add_theme_font_size_override("font_size", 13)
 	weather_label.modulate = Color("a8a499")
 	v.add_child(weather_label)
+	level_label = Label.new()
+	level_label.add_theme_font_size_override("font_size", 15)
+	level_label.add_theme_color_override("font_color", UITheme.COL_ACCENT_HI)
+	level_label.visible = false
+	v.add_child(level_label)
 	util_box = HBoxContainer.new()
 	v.add_child(util_box)
 
@@ -362,6 +369,10 @@ func update_hud(delta: float) -> void:
 	date_label.text = Data.t("hud_date", [int(d[2]), Data.t("month_%d" % int(d[1])), c.days_survived_int() + 1, Data.t("season_" + c.season())])
 	var temp := game.weather.temperature(c)
 	weather_label.text = "%s  %d°C" % [Data.t("weather_" + game.weather.kind), int(round(temp))]
+	var lv := game.player_level()
+	level_label.visible = lv != 0
+	if lv != 0:
+		level_label.text = Levels.level_name(lv)
 	weather_icon.texture = Data.status_icon(game.weather.icon() if c.daylight() > 0.3 or game.weather.kind != "clear" else "moon")
 	_update_utils()
 	_update_hotbar(s)

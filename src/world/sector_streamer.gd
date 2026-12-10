@@ -47,8 +47,15 @@ func _init(g: GameSession, w: WorldData, seed_v: int) -> void:
 	seed_value = seed_v
 
 
-static func _valid(k: Vector2i) -> bool:
-	return k.x >= 0 and k.y >= 0 and k.x < WorldData.SECTORS and k.y < WorldData.SECTORS
+## True for sectors that can be loaded: the map, and the pocket sectors of
+## building levels that have been given a slot (see [Levels]).
+func _valid(k: Vector2i) -> bool:
+	if k.x >= 0 and k.y >= 0 and k.x < WorldData.SECTORS and k.y < WorldData.SECTORS:
+		return true
+	if Levels.is_pocket_key(k):
+		var slot := Levels.slot_of(k)
+		return slot >= 0 and slot < world.pockets.size()
+	return false
 
 
 ## Generates the starting town (3 x 3 sectors in the middle of the world)
@@ -190,6 +197,8 @@ func _ensure(k: Vector2i) -> void:
 ## (by a finished background task when there is one) and stamped.
 func _record_for(k: Vector2i) -> Dictionary:
 	var rec := world.take_cold(k)
+	if rec.is_empty() and Levels.is_pocket_key(k):
+		return _pocket_record(k)
 	if rec.is_empty():
 		var canvas := _take_result(k)
 		if canvas == null:
@@ -199,6 +208,18 @@ func _record_for(k: Vector2i) -> Dictionary:
 		rec = recs.get(k, {})
 		stats["generated"] = int(stats["generated"]) + 1
 	return rec
+
+
+## Generates the building level that owns pocket sector [param k].
+func _pocket_record(k: Vector2i) -> Dictionary:
+	var info := world.pocket_info(Levels.slot_of(k))
+	if info.is_empty():
+		return {}
+	var base := int(info[0])
+	var canvas := PocketGen.new().generate(Levels.slot_of(k), world.building_info(base), base, int(info[1]), seed_value)
+	var recs := world.stamp(canvas, WorldData.sector_rect(k).position, game.clock.hours)
+	stats["generated"] = int(stats["generated"]) + 1
+	return recs.get(k, {})
 
 
 func _insert(rec: Dictionary) -> void:
@@ -232,7 +253,7 @@ func _prefetch(c: Vector2i) -> void:
 				if maxi(absi(dx), absi(dy)) != r:
 					continue
 				var k := c + Vector2i(dx, dy)
-				if not _valid(k) or world.generated.has(k) or _pending.has(k) or _has_result(k):
+				if not _valid(k) or Levels.is_pocket_key(k) or world.generated.has(k) or _pending.has(k) or _has_result(k):
 					continue
 				_pending[k] = WorkerThreadPool.add_task(_generate_task.bind(k), false, "sector %d,%d" % [k.x, k.y])
 				if _pending.size() >= MAX_TASKS:

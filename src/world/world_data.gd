@@ -112,6 +112,11 @@ var buildings: Array = []
 var next_oid: int = 1
 var next_vid: int = 1
 var spawn_point := Vector2(10, 10)
+## Levels of buildings (see [Levels]): slot -> [code][base building id,
+## level][/code], in the order they were first visited.
+var pockets: Array = []
+## "base_bid:level" -> pocket slot.
+var pocket_slot: Dictionary = {}
 
 var _floor_lookup: Dictionary = {}
 var _wall_lookup: Dictionary = {}
@@ -209,7 +214,9 @@ func roof_id(name: String) -> int:
 func _sync_water() -> void:
 	_floor_water.resize(palette_floor.size())
 	for i in palette_floor.size():
-		_floor_water[i] = 1 if palette_floor[i].begins_with("water") else 0
+		var n := palette_floor[i]
+		# 1 water (blocks, fishable), 2 void around a building level (blocks).
+		_floor_water[i] = 1 if n.begins_with("water") else (2 if n == PocketGen.VOID else 0)
 
 
 # --- Tiles -----------------------------------------------------------------
@@ -333,7 +340,7 @@ func is_water(x: int, y: int) -> bool:
 	var s := sector_at(x, y)
 	if s == null:
 		return false
-	return _floor_water[s.floor[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)]] != 0
+	return _floor_water[s.floor[((y & SECTOR_MASK) << SECTOR_SHIFT) | (x & SECTOR_MASK)]] == 1
 
 
 # --- Edges -----------------------------------------------------------------
@@ -995,7 +1002,34 @@ func to_dict(keep_vid: int = -1) -> Dictionary:
 		"version": 2, "palette_floor": palette_floor, "palette_wall": palette_wall, "palette_roof": palette_roof,
 		"buildings": buildings, "next_oid": next_oid, "next_vid": next_vid, "spawn_point": spawn_point,
 		"generated": generated, "explored": explored, "map_pixels": map_pixels, "cold": cold, "loaded": loaded,
+		"pockets": pockets,
 	}
+
+
+## Pocket slot of level [param level] of building [param base_bid], given
+## one the first time it is asked for. The level itself is generated when
+## its sector is first loaded (see [SectorStreamer]).
+func pocket_for(base_bid: int, level: int) -> int:
+	var k := "%d:%d" % [base_bid, level]
+	if pocket_slot.has(k):
+		return int(pocket_slot[k])
+	var slot := pockets.size()
+	pockets.append([base_bid, level])
+	pocket_slot[k] = slot
+	return slot
+
+
+## [code][base building id, level][/code] of pocket slot [param slot], or [].
+func pocket_info(slot: int) -> Array:
+	return pockets[slot] if slot >= 0 and slot < pockets.size() else []
+
+
+## Level of the building at tile (x, y): 0 on the street (and outdoors),
+## 1, 2... upstairs, -1 in a basement.
+func level_at(x: int, y: int) -> int:
+	if not Levels.is_pocket_tile(x, y):
+		return 0
+	return int(building_info(building_at(x, y)).get("level", 0))
 
 
 ## Restores a world saved by [method to_dict]: the sectors that were loaded
@@ -1017,6 +1051,9 @@ static func from_dict(d: Dictionary) -> WorldData:
 	wd.explored = d.get("explored", {})
 	wd.map_pixels = d.get("map_pixels", {})
 	wd.cold = d.get("cold", {})
+	wd.pockets = d.get("pockets", [])
+	for i in wd.pockets.size():
+		wd.pocket_slot["%d:%d" % [int(wd.pockets[i][0]), int(wd.pockets[i][1])]] = i
 	var loaded: Dictionary = d.get("loaded", {})
 	for k in loaded.keys():
 		wd.insert_sector(decode_record(loaded[k]))

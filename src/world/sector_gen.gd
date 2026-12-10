@@ -53,11 +53,13 @@ const BSIZE := {
 	"warehouse": [22, 28, 14, 17], "barn": [12, 14, 10, 12],
 	"gun_store": [11, 14, 9, 11], "barracks": [18, 24, 11, 13], "armory": [12, 15, 9, 11], "command": [14, 17, 10, 12],
 	"safehouse": [24, 30, 16, 20], "depot": [20, 26, 13, 16],
+	"tower_office": [18, 24, 15, 19], "tower_apartments": [18, 24, 14, 17],
 }
 ## Weighted building picks per district ([type, weight, ...]).
 const PICKS := {
 	"downtown": ["supermarket", 6, "pharmacy", 4, "bakery", 4, "hardware", 3, "clothing", 4, "bar", 4, "restaurant", 4,
-		"office", 5, "police", 1, "fire_station", 1, "church", 1, "clinic", 2, "apartments", 4, "hospital", 1, "gun_store", 2],
+		"office", 5, "police", 1, "fire_station", 1, "church", 1, "clinic", 2, "apartments", 4, "hospital", 1, "gun_store", 2,
+		"tower_office", 5, "tower_apartments", 4],
 	"urban": ["apartments", 6, "pharmacy", 3, "bakery", 4, "bar", 3, "restaurant", 2, "clothing", 2, "hardware", 2,
 		"church", 2, "school", 3, "police", 1, "fire_station", 2, "clinic", 2, "office", 2, "supermarket", 5, "gas_station", 1,
 		"gun_store", 2],

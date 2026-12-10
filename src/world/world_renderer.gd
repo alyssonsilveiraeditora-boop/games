@@ -17,7 +17,7 @@ const ENV := "res://assets/sprites/env/"
 const TALL_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "street_lamp", "wardrobe",
 	"bookshelf", "fridge", "cupboard", "metal_locker", "shelf_store", "shelf_metal", "fridge_display",
 	"gun_rack", "toolbox_cabinet", "gas_pump", "bus_stop", "car_lift", "watchtower", "flag_pole", "radio_mast",
-	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall"]
+	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall", "stairs_up"]
 const SWAY_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "bush", "hedge",
 	"grass_tuft_0", "grass_tuft_1", "grass_tuft_2", "flowers"]
 
@@ -90,7 +90,7 @@ func _resolve_floor_rects() -> void:
 		if _floor_rects.has(pi):
 			continue
 		var name := world.palette_floor[pi]
-		if name == "":
+		if name == "" or name == PocketGen.VOID:
 			continue
 		var fi: Variant = frames.get(name)
 		if fi == null:
@@ -111,7 +111,7 @@ func update_view(player_pos: Vector2, delta: float) -> void:
 		var wanted := {}
 		for cy in range(c.y - radius, c.y + radius + 1):
 			for cx in range(c.x - radius, c.x + radius + 1):
-				if cx < 0 or cy < 0 or cx >= world.chunks_x() or cy >= world.chunks_y():
+				if cx < 0 or cy < 0:
 					continue
 				if not world.is_sector_loaded(Vector2i(cx >> 2, cy >> 2)):
 					continue
@@ -213,8 +213,8 @@ func _load(key: Vector2i) -> void:
 	_chunks[key] = ch
 	var x0 := key.x * WorldData.CHUNK
 	var y0 := key.y * WorldData.CHUNK
-	for y in range(y0, mini(y0 + WorldData.CHUNK, world.h)):
-		for x in range(x0, mini(x0 + WorldData.CHUNK, world.w)):
+	for y in range(y0, y0 + WorldData.CHUNK):
+		for x in range(x0, x0 + WorldData.CHUNK):
 			_build_edge(ch, WorldData.Side.N, x, y)
 			_build_edge(ch, WorldData.Side.W, x, y)
 			var i := world.idx(x, y)
@@ -327,7 +327,52 @@ func _build_edge(ch: Dictionary, side: int, x: int, y: int) -> void:
 		sprites.append(s)
 		var kind := "fence" if str(n).begins_with("fence") else "wall"
 		_add_occluder(ch, s, kind, bid, sort_y)
+	_build_upper_storeys(ch, side, x, y, at, anchor, key)
 	(ch["edges"] as Dictionary)[world.edge_key(side, x, y)] = sprites
+
+
+## Building on the street with floors above whose outer wall is the edge
+## (side, x, y), or {}.
+func _tall_building_of(side: int, x: int, y: int) -> Dictionary:
+	var a := world.building_at(x, y)
+	var b := world.building_at(x - 1, y) if side == WorldData.Side.W else world.building_at(x, y - 1)
+	if a == b:
+		return {}
+	for bid in [a, b]:
+		var info := world.building_info(bid)
+		if int(info.get("floors", 0)) > 0 and not info.has("level"):
+			return info
+	return {}
+
+
+## Outer walls of a building with floors above are drawn that many storeys
+## high (at most levels.json "visual_max_storeys"), with windows, so tall
+## buildings read as tall from the street. They hide with the roof when the
+## player is inside.
+func _build_upper_storeys(ch: Dictionary, side: int, x: int, y: int, at: Vector2, anchor: Vector2, key: float) -> void:
+	var info := _tall_building_of(side, x, y)
+	if info.is_empty():
+		return
+	var storeys := mini(int(info["floors"]), int(Data.levels.get("visual_max_storeys", 4)))
+	var o := "n" if side == WorldData.Side.N else "w"
+	var mat := str(info.get("ext", world.edge_material(side, x, y))).trim_suffix("_built")
+	var bid := int(info["id"])
+	for k in range(1, storeys + 1):
+		var name := "%s_%s_%s" % [mat, o, "window" if (x + y + k) % 3 != 0 else "plain"]
+		var r: Variant = _wall_frame(name)
+		if r == null:
+			r = _wall_frame("%s_%s_plain" % [mat, o])
+		if r == null:
+			return
+		var s := _sprite(walls_tex, r, anchor, at + Vector2(0.0, -Iso.WALL_HEIGHT_PX * k), key)
+		(ch["node"] as Node2D).add_child(s)
+		if not _roofs_by_bid.has(bid):
+			_roofs_by_bid[bid] = []
+		(_roofs_by_bid[bid] as Array).append(s)
+		(ch["roof_bids"] as Dictionary)[bid] = true
+		if bid == _hidden_roof_bid:
+			s.visible = false
+		_add_occluder(ch, s, "wall", bid, key)
 
 
 # --- Roofs -----------------------------------------------------------------
@@ -340,7 +385,11 @@ func _build_roof(ch: Dictionary, x: int, y: int) -> void:
 	if not frames.has(name):
 		return
 	var r := Data.grid_rect(int(frames[name]), Data.roofs_meta)
-	var at := Iso.to_screen(Vector2(x, y)) + Vector2(0, -Iso.WALL_HEIGHT_PX)
+	var lift := 1
+	var tall := world.building_info(world.building_at(x, y))
+	if int(tall.get("floors", 0)) > 0 and not tall.has("level"):
+		lift += mini(int(tall["floors"]), int(Data.levels.get("visual_max_storeys", 4)))
+	var at := Iso.to_screen(Vector2(x, y)) + Vector2(0, -Iso.WALL_HEIGHT_PX * lift)
 	var key := Iso.sort_key_cell(x, y, 15.0)
 	var s := _sprite(roofs_tex, r, Vector2(32, 0), at, key)
 	(ch["node"] as Node2D).add_child(s)

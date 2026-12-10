@@ -86,6 +86,7 @@ def build_props():
     import env_props
     import env_props_v3  # noqa: F401  registers the v0.3 props after the originals
     import env_props_v4  # noqa: F401  v0.4 gathering props (stump, boulder) after v0.3
+    import env_props_v5  # noqa: F401  v0.5 stairs after v0.4
     from env_kit import pack
     items, meta = env_props.build_props()
     placement, pages = pack(items, 2048, 1)

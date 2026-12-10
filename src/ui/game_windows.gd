@@ -224,7 +224,7 @@ func _update_map_view(delta: float) -> void:
 	if _map_canvas == null or not (_wins["map"] as Control).visible:
 		return
 	if _map_follow:
-		_map_center = game.player.world_pos
+		_map_center = game.map_pos()
 	_map_tiles_t += delta
 	if _map_tiles_t >= MAP_TILE_REFRESH_S:
 		_map_tiles_t = 0.0
@@ -1901,7 +1901,7 @@ func _cat_recipe(r: Dictionary, build: bool) -> Control:
 
 func _build_map(body: Control) -> void:
 	_map_follow = true
-	_map_center = game.player.world_pos
+	_map_center = game.map_pos()
 	_refresh_map_tiles()
 	_map_canvas = Control.new()
 	_map_canvas.custom_minimum_size = Vector2(860.0, 520.0)
@@ -1917,7 +1917,7 @@ func _build_map(body: Control) -> void:
 				_map_zoom = maxf(_map_zoom / 1.25, MAP_ZOOM_MIN)
 			elif mb.button_index == MOUSE_BUTTON_RIGHT or mb.double_click:
 				_map_follow = true
-				_map_center = game.player.world_pos
+				_map_center = game.map_pos()
 			_map_canvas.queue_redraw()
 			_map_canvas.accept_event()
 		elif e is InputEventMouseMotion and ((e as InputEventMouseMotion).button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
@@ -1990,7 +1990,7 @@ func _draw_map() -> void:
 			_map_canvas.draw_rect(Rect2(origin + vp * sc - Vector2(2, 2), Vector2(4, 4)), Color("8a8f96"))
 	var font := _root.get_theme_default_font()
 	_draw_map_markers(origin, sc, cs, font)
-	var pp := game.player.world_pos
+	var pp := game.map_pos()
 	var ppx := origin + pp * sc
 	var fwd: Vector2 = game.player.facing.normalized()
 	_map_canvas.draw_circle(ppx, maxf(sc * 1.2, 4.0), MAP_PLAYER)
@@ -2007,7 +2007,7 @@ func _draw_map() -> void:
 ## other once the player has been there): a marker when on screen, an arrow
 ## on the border with the distance otherwise.
 func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> void:
-	var pp := game.player.world_pos
+	var pp := game.map_pos()
 	for i in SectorGen.SAFE_ZONE_BLOCKS.size():
 		var b: Vector2i = SectorGen.SAFE_ZONE_BLOCKS[i]
 		var block := Rect2(origin + Vector2(b * WorldData.SECTOR) * sc, Vector2(WorldData.SECTOR, WorldData.SECTOR) * 2.0 * sc)

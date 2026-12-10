@@ -1,0 +1,50 @@
+{
+  "level_ground": {
+    "en": "ground floor",
+    "pt_BR": "Térreo"
+  },
+  "level_floor": {
+    "en": "floor {0}",
+    "pt_BR": "{0}º andar"
+  },
+  "level_basement": {
+    "en": "basement",
+    "pt_BR": "Porão"
+  },
+  "act_stairs_up": {
+    "en": "Go up to {0}",
+    "pt_BR": "Subir para o {0}"
+  },
+  "act_stairs_down": {
+    "en": "Go down to {0}",
+    "pt_BR": "Descer para o {0}"
+  },
+  "msg_level": {
+    "en": "You are now on: {0}.",
+    "pt_BR": "Você está no {0}."
+  },
+  "hud_level": {
+    "en": "{0}",
+    "pt_BR": "{0}"
+  },
+  "prop_stairs_up": {
+    "en": "Stairs up",
+    "pt_BR": "Escada para cima"
+  },
+  "prop_stairs_down": {
+    "en": "Stairs down",
+    "pt_BR": "Escada para baixo"
+  },
+  "bt_tower_office": {
+    "en": "Office tower",
+    "pt_BR": "Edifício comercial"
+  },
+  "bt_tower_apartments": {
+    "en": "Apartment tower",
+    "pt_BR": "Edifício residencial"
+  },
+  "map_you_are_on": {
+    "en": "You are on {0} of this building.",
+    "pt_BR": "Você está no {0} deste prédio."
+  }
+}

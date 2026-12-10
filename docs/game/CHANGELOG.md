@@ -56,6 +56,20 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
     Depois de entregar, a pessoa leva 12 horas para ter outra missão.
   - Trocas e missões cumpridas aparecem no diário (Estatísticas) e ficam no
     save.
+- **Andares e porões:** casas, prédios de apartamentos, escritórios,
+  hospitais, escolas, delegacias e outros podem ter andares de cima e porão.
+  - Uma escada leva de um andar ao outro ("Subir para o 1º andar", "Descer
+    para o porão"). Cada andar tem cômodos, móveis e loot próprios, e os
+    porões são de concreto, sem janelas.
+  - No centro da cidade há prédios novos e altos: o edifício comercial e o
+    edifício residencial, com 3 a 6 andares.
+  - Vistos da rua, prédios com andares aparecem mais altos, com janelas em
+    cada andar.
+  - O andar atual aparece no canto da tela, e no mapa você fica sobre o
+    prédio.
+  - Saves da versão anterior abrem normalmente. Os prédios que você já viu
+    continuam como eram, e os andares aparecem nos prédios das áreas ainda
+    não visitadas.
 - **Procurar comida em arbustos:** frutinhas silvestres, cogumelos, ervas,
   minhocas, pedras e galhos. Arbustos de mata e de praça usam a tabela da
   mata, e os outros usam a do campo. Cada arbusto pode ser revistado uma vez

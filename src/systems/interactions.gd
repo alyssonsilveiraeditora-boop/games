@@ -352,6 +352,8 @@ func _object_options(oid: int) -> Array:
 		out.append_array(Gathering.options(game, oid))
 	if prop == "generator_placed":
 		out.append_array(BuildSystem.generator_options(game, oid))
+	if Stairs.is_stairs(prop):
+		out.append_array(game.stairs.options(oid))
 	if o.get("data", {}) is Dictionary and bool((o.get("data", {}) as Dictionary).get("built", false)):
 		out.append({"label": _t("act_dismantle"), "menu": true, "fn": func() -> void: BuildSystem.dismantle(game, oid)})
 	return out

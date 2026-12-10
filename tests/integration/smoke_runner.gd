@@ -494,6 +494,44 @@ func _run() -> void:
 	game.streamer.ensure_around(home)
 	await _frames(5)
 
+	# Floors: climb the stairs of a building with an upper floor, then save
+	# while upstairs (checked again after loading).
+	var tall := _building_with_floors(start)
+	_check("buildings with floors exist near the town", not tall.is_empty())
+	var upstairs := Vector2.ZERO
+	if not tall.is_empty():
+		var rc: Array = tall["rect"]
+		var core := Vector2i(int(rc[0]) + int(tall["stair"][0]), int(rc[1]) + int(tall["stair"][1]))
+		game.player.world_pos = Vector2(Levels.landing(core, 0)) + Vector2(0.5, 0.55)
+		game.player.sync()
+		game.streamer.ensure_around(game.player.world_pos)
+		await _frames(3)
+		var up_oid := _near_prop("stairs_up")
+		_check("stairs up stand on the street floor", up_oid >= 0 and not game.stairs.options(up_oid).is_empty())
+		var went := up_oid >= 0 and game.stairs.travel(up_oid)
+		await _frames(5)
+		var pt := game.player.tile()
+		var on_floor := game.world.building_info(game.world.building_at(pt.x, pt.y))
+		_check("climbing leads to the first floor of the same building", went and game.player_level() == 1
+			and Levels.is_pocket_tile(pt.x, pt.y) and int(on_floor.get("base", -1)) == int(tall["id"])
+			and game.world.walkable(pt.x, pt.y), "level %d at %s" % [game.player_level(), pt])
+		_check("HUD shows the floor", game.hud.level_label.visible and game.hud.level_label.text == Levels.level_name(1),
+			game.hud.level_label.text)
+		var mp := game.map_pos()
+		_check("map shows you over the building", Rect2(float(rc[0]) - 1.0, float(rc[1]) - 1.0, float(rc[2]) + 2.0, float(rc[3]) + 2.0).has_point(mp), str(mp))
+		var marked := false
+		for k: Vector2i in game.world.explored.keys():
+			marked = marked or Levels.is_pocket_key(k)
+		_check("upper floors stay off the explored map", not marked)
+		var down_oid := _near_prop("stairs_down")
+		var back_down := down_oid >= 0 and game.stairs.travel(down_oid)
+		await _frames(3)
+		_check("coming down returns to the street floor", back_down and game.player_level() == 0
+			and game.world.building_at(game.player.tile().x, game.player.tile().y) == int(tall["id"]))
+		game.stairs.travel(_near_prop("stairs_up"))
+		await _frames(3)
+		upstairs = game.player.world_pos
+
 	# Save, then load into a fresh session.
 	var saved := game.save()
 	_check("save succeeds", saved, game.slot)
@@ -503,6 +541,8 @@ func _run() -> void:
 	var n_buildings := game.world.buildings.size()
 	var n_objects := game.world.objects.size()
 	var n_generated := game.world.generated.size()
+	var n_pockets := game.world.pockets.size()
+	var tall_id := int(tall.get("id", -1))
 	Router.pending_load_slot = slot
 	get_tree().change_scene_to_file("res://src/scenes/game.tscn")
 	await _frames(5)
@@ -518,12 +558,61 @@ func _run() -> void:
 			"%d/%d buildings, %d/%d generated, %d loaded + %d cold, objects %d (saved with %d)" % [game.world.buildings.size(), n_buildings,
 			game.world.generated.size(), n_generated, game.world.sectors.size(), cold_n, game.world.objects.size(), n_objects])
 		var tr2 := game.npcs.get_npc("z0_trader")
+		if upstairs != Vector2.ZERO:
+			var here_slot := Levels.slot_of(WorldData.sector_key(game.player.tile().x, game.player.tile().y))
+			var n_after := game.world.pockets.size()
+			_check("load keeps which floor is where", n_after == n_pockets and n_pockets > 0
+				and game.world.pocket_for(tall_id, 1) == here_slot, "%d/%d floors, slot %d" % [n_after, n_pockets, here_slot])
+			_check("load keeps you upstairs", game.player_level() == 1 and game.player.world_pos.distance_to(upstairs) < 0.5
+				and game.world.walkable(game.player.tile().x, game.player.tile().y), "level %d at %s" % [game.player_level(), game.player.world_pos])
+			var d_oid := _near_prop("stairs_down")
+			_check("stairs still lead down after loading", d_oid >= 0 and game.stairs.travel(d_oid) and game.player_level() == 0)
 		_check("load keeps survivors and their missions", not tr2.is_empty() and int(tr2.get("done", 0)) == 1
 			and int(game.survivor.stats.get("missions", 0)) == 1, str(tr2.get("done", -1)))
 	await _frames(60)
 	_check("loaded session runs", game != null and game.player.state != "dead")
 	SaveManager.delete_slot(slot)
 	_finish()
+
+
+## Nearest street building with a floor above to [param from], searching
+## the sectors around it. {} if none within 4 sectors.
+func _building_with_floors(from: Vector2) -> Dictionary:
+	var c := WorldData.sector_key(int(from.x), int(from.y))
+	for r in 5:
+		var best := {}
+		var bd := INF
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) == r:
+					game.streamer.ensure_around(Vector2(WorldData.sector_rect(c + Vector2i(dx, dy)).get_center()))
+		for b: Dictionary in game.world.buildings:
+			if b.has("level") or int(b.get("floors", 0)) < 1:
+				continue
+			var rc: Array = b["rect"]
+			var d := Vector2(float(rc[0]), float(rc[1])).distance_to(from)
+			if d < bd and game.world.is_sector_loaded(WorldData.sector_key(int(rc[0]), int(rc[1]))):
+				bd = d
+				best = b
+		if not best.is_empty():
+			return best
+	return {}
+
+
+## Id of the nearest [param kind] stairs prop within 4 tiles of the player, or -1.
+func _near_prop(kind: String) -> int:
+	var p := game.player.world_pos
+	var best := -1
+	var bd := 4.0
+	for oid: int in game.world.objects.keys():
+		var o: Dictionary = game.world.objects[oid]
+		if str(o["type"]) != kind:
+			continue
+		var d := Vector2(float(o["x"]) + 0.5, float(o["y"]) + 1.0).distance_to(p)
+		if d < bd:
+			bd = d
+			best = oid
+	return best
 
 
 ## A tile near [param from] with a free (2r+1)^2 block around it: walkable

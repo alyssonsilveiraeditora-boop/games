@@ -926,6 +926,70 @@ def check_npcs(rep: Report, doc: dict, tables: dict, item_ids: set, strings: dic
             rep.err(where, f"missing string npc_hello_{rid}")
 
 
+def gd_dict_keys(src: str, const: str) -> set:
+    """Top-level keys of a `const NAME := { "key": ... }` dictionary in a
+    GDScript file: the lines that open an entry one tab in."""
+    m = re.search(r"^const " + const + r" := \{\n(.*?)^\}", src, re.S | re.M)
+    return set(re.findall(r'^\t"([a-z0-9_]+)":', m.group(1), re.M)) if m else set()
+
+
+def check_levels(rep: Report, doc: dict, building_gd: Path, strings: dict) -> None:
+    """levels.json: the pocket area sits wholly south of the map with a gap
+    between slots, every building type and room it names exists in
+    building_gen.gd, and the chances and floor counts are in range."""
+    W = "levels.json"
+    src = building_gd.read_text(encoding="utf-8")
+    types, rooms = gd_dict_keys(src, "TYPES"), gd_dict_keys(src, "ROOMS")
+    if not types or not rooms:
+        rep.err(W, f"could not read TYPES/ROOMS from {building_gd.name}")
+        return
+    sectors = int(re.search(r"const SECTORS := (\d+)", (building_gd.parent / "world_data.gd")
+                            .read_text(encoding="utf-8")).group(1))
+    p = doc.get("pocket", {})
+    if not all(is_int(p.get(k)) for k in ("row0", "spacing", "columns")):
+        rep.err(W, "pocket needs integer row0, spacing and columns")
+    else:
+        if p["row0"] < sectors + 2:
+            rep.err(W, f"pocket.row0 must be >= {sectors + 2}: a pocket's 3x3 load must not reach the map")
+        if p["spacing"] < 2:
+            rep.err(W, "pocket.spacing must be >= 2 so neighbouring levels never load together")
+        if 1 + p["spacing"] * (p["columns"] - 1) >= sectors:
+            rep.err(W, f"pocket.columns x spacing must fit in the {sectors} sectors of a row")
+    for k in ("visual_max_storeys", "landing_clear_radius"):
+        if not (is_num(doc.get(k)) and doc[k] > 0):
+            rep.err(W, f"{k} must be a positive number")
+    for bt, t in doc.get("types", {}).items():
+        where = f"{W} type {bt}"
+        if bt not in types:
+            rep.err(where, "unknown building type (not in BuildingGen.TYPES)")
+        if "bt_" + bt not in strings:
+            rep.err(where, f"missing string bt_{bt}")
+        for k in ("up_chance", "basement_chance"):
+            if k in t and not (is_num(t[k]) and 0 <= t[k] <= 1):
+                rep.err(where, f"{k} must be in [0, 1]")
+        if t.get("up_chance", 0) > 0:
+            up = t.get("up")
+            if not (isinstance(up, list) and len(up) == 2 and all(is_int(v) for v in up)
+                    and 1 <= up[0] <= up[1] <= 20):
+                rep.err(where, "up must be [min, max] with 1 <= min <= max <= 20")
+            if "upper" not in t and "upper_layout" not in t:
+                rep.err(where, "has floors above but no upper or upper_layout")
+        if t.get("basement_chance", 0) > 0 and "basement" not in t:
+            rep.err(where, "has a basement chance but no basement layout")
+        if t.get("upper_layout") not in (None, "bsp", "apartments"):
+            rep.err(where, "upper_layout must be bsp or apartments")
+        for part in ("upper", "basement"):
+            spec = t.get(part)
+            if spec is None:
+                continue
+            for rid in spec.get("rooms", []):
+                if rid not in rooms:
+                    rep.err(where, f"{part}: unknown room '{rid}'")
+            for k in ("min_room", "max_area", "depth"):
+                if k in spec and not (is_int(spec[k]) and spec[k] > 0):
+                    rep.err(where, f"{part}.{k} must be a positive integer")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default=str(Path(__file__).resolve().parents[2] / "assets" / "data"),
@@ -976,6 +1040,13 @@ def main() -> int:
         if extra_p.exists():
             all_ids |= {i.get("id") for i in json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])}
         check_npcs(rep, npc_doc, loot, all_ids, strings)
+    levels = load(rep, data / "levels.json", "types", dict)
+    if levels is not None:
+        lv_strings: dict = {}
+        for f in sorted((data.parent / "i18n").glob("*.json")):
+            lv_strings.update(json.loads(f.read_text(encoding="utf-8")))
+        check_levels(rep, json.loads((data / "levels.json").read_text(encoding="utf-8")),
+                     data.parents[1] / "src" / "world" / "building_gen.gd", lv_strings)
     if items and None not in (loot, recipes, profs):
         check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
 
@@ -1000,6 +1071,8 @@ def main() -> int:
         print(f"  catalog:     {len(catalog)} places")
     if npcs is not None:
         print(f"  survivors:   {len(npcs)} roles per safe zone")
+    if levels is not None:
+        print(f"  levels:      {len(levels)} building types with floors or basements")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

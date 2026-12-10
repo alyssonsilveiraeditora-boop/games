@@ -21,6 +21,8 @@ const PROP_FOOT := {
 	"newsstand": [2, 1], "body_bag": [1, 2], "hesco": [2, 1],
 	# v0.4 gathering
 	"boulder": [2, 2],
+	# v0.5 floors
+	"stairs_up": [1, 2], "stairs_down": [1, 2],
 }
 
 ## Container capacity (kg) and flags per prop type.
@@ -243,12 +245,18 @@ const TYPES := {
 		"restroom", "safe_pantry"], "min_room": 4, "max_area": 40, "door": ["metal", "white"], "locked": 0.0, "zone": 4},
 	"depot": {"ext": ["metal_shop", "concrete"], "int": ["concrete"], "roof": ["roof_metal"],
 		"layout": "hall", "hall_kind": "depot", "back": ["safe_armory", "safe_medical"], "door": ["metal"], "locked": 0.0, "zone": 3},
+	# v0.5: tall buildings downtown (their upper floors come from levels.json)
+	"tower_office": {"ext": ["concrete", "brick_gray"], "int": ["plaster_white"], "roof": ["roof_flat_concrete", "roof_tar"],
+		"layout": "bsp", "rooms": ["lobby", "office_open", "office", "meeting", "office", "storage", "restroom"],
+		"min_room": 4, "max_area": 38, "door": ["glass", "white"], "locked": 0.35, "zone": 2},
+	"tower_apartments": {"ext": ["brick_gray", "concrete", "brick_red"], "int": ["plaster_white", "plaster_beige"],
+		"roof": ["roof_flat_concrete", "roof_tar"], "layout": "apartments", "door": ["white", "wood"], "locked": 0.55, "zone": 1},
 }
 
 ## Building types placed by [SectorGen] beyond the starting town.
 const SECTOR_TYPES := ["house", "apartments", "supermarket", "pharmacy", "restaurant", "gas_station", "police", "clinic",
 	"school", "mechanic", "warehouse", "barn", "bakery", "hardware", "clothing", "bar", "church", "fire_station", "office",
-	"motel", "hospital", "gun_store", "barracks", "armory", "command", "safehouse", "depot"]
+	"motel", "hospital", "gun_store", "barracks", "armory", "command", "safehouse", "depot", "tower_office", "tower_apartments"]
 
 var world: MapCanvas
 var rng: RandomNumberGenerator
@@ -285,7 +293,7 @@ func build(btype: String, r: Rect2i, door_side: String) -> int:
 	var roof_name: String = _pick(t["roof"])
 	var door_style: String = _pick(t["door"])
 	world.buildings.append({"id": bid, "type": btype, "rect": [r.position.x, r.position.y, r.size.x, r.size.y],
-		"alarm": rng.randf() < 0.12, "alarm_done": false})
+		"alarm": rng.randf() < 0.12, "alarm_done": false, "ext": ext, "int": inn, "roof": roof_name})
 	# Footprint: floors, building id, roof, zone.
 	var rid := world.roof_id(roof_name)
 	for y in range(r.position.y, r.end.y):
@@ -306,7 +314,140 @@ func build(btype: String, r: Rect2i, door_side: String) -> int:
 			_layout_motel(bid, r, t, inn, ext, door_side, door_style)
 	if bool(t.get("abandoned", false)):
 		_abandon(r)
+	_add_levels(bid, btype, r)
 	return bid
+
+
+# --- Floors and basements ---------------------------------------------------
+
+## Plans the upper floors and basement of a new [param btype] building from
+## levels.json and, when it has any, carves a stair hall and places the
+## stairs. Uses its own RNG (seeded by position) so the rest of the
+## generation does not shift.
+func _add_levels(bid: int, btype: String, r: Rect2i) -> void:
+	var lrng := RandomNumberGenerator.new()
+	lrng.seed = hash(Vector3i(r.position.x, r.position.y, int(rng.seed & 0x7FFFFFFF)))
+	var plan := Levels.plan(btype, lrng)
+	if int(plan["floors"]) <= 0 and not bool(plan["basement"]):
+		return
+	var spot := _stair_spot(r, lrng)
+	if spot.x < 0:
+		return
+	var b: Dictionary = world.buildings[bid - 1]
+	b["floors"] = int(plan["floors"])
+	b["basement"] = bool(plan["basement"])
+	b["stair"] = [spot.x - r.position.x, spot.y - r.position.y]
+	_stair_hall(spot, 0, int(plan["floors"]), bool(plan["basement"]))
+
+
+## Top-left tile of the best stair block in [param r] (see [method
+## _stair_hall]), or (-1, -1) when the building is too small.
+func _stair_spot(r: Rect2i, lrng: RandomNumberGenerator) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_score := INF
+	var c := Vector2(r.get_center())
+	for y in range(r.position.y + 1, r.end.y - 3):
+		for x in range(r.position.x + 1, r.end.x - 2):
+			var hall := Levels.hall_rect(Vector2i(x, y))
+			var score := 0.0
+			for yy in range(hall.position.y, hall.end.y):
+				for xx in range(hall.position.x, hall.end.x):
+					score += 10.0 * (world.obj_at.get(world.idx(xx, yy), []) as Array).size()
+					if xx > hall.position.x and world.has_edge(WorldData.Side.W, xx, yy):
+						score += 4.0
+					if yy > hall.position.y and world.has_edge(WorldData.Side.N, xx, yy):
+						score += 4.0
+			score += Vector2(x, y).distance_to(c) * 0.3 + lrng.randf() * 0.5
+			if score < best_score:
+				best_score = score
+				best = Vector2i(x, y)
+	return best
+
+
+## Clears the stair hall at [param spot] (furniture and inner walls) and puts
+## the stairs of level [param level] in it (see [method Levels.stairs_on]).
+func _stair_hall(spot: Vector2i, level: int, floors: int, basement: bool) -> void:
+	var hall := Levels.hall_rect(spot)
+	var gone := {}
+	for yy in range(hall.position.y, hall.end.y):
+		for xx in range(hall.position.x, hall.end.x):
+			for o: Dictionary in world.objects_at(xx, yy):
+				gone[int(o["oid"])] = true
+			if xx > hall.position.x:
+				world.set_edge(WorldData.Side.W, xx, yy, "")
+			if yy > hall.position.y:
+				world.set_edge(WorldData.Side.N, xx, yy, "")
+	for oid: int in gone:
+		world.remove_object(oid)
+	var st := Levels.stairs_on(level, floors, basement)
+	if int(st["up"]) >= 0:
+		place_prop("stairs_up", spot.x + int(st["up"]), spot.y, 0)
+	if int(st["down"]) >= 0:
+		place_prop("stairs_down", spot.x + int(st["down"]), spot.y, 0)
+
+
+## Builds level [param level] (1 and up, or -1 for the basement) of the
+## building described by [param ground] (its building record) inside
+## [param r], a rect of the same size in the pocket area. The level gets its
+## own building record (same type, "level" and "base" set) and the stairs at
+## the same place as on the ground floor. Returns its building id.
+func build_level(ground: Dictionary, level: int, r: Rect2i, base_bid: int) -> int:
+	var btype := str(ground["type"])
+	var lt: Dictionary = (Data.levels.get("types", {}) as Dictionary).get(btype, {})
+	var t: Dictionary = TYPES.get(btype, TYPES["house"])
+	var spec: Dictionary = lt.get("basement" if level < 0 else "upper", {})
+	var layout := "bsp"
+	if level > 0 and lt.has("upper_layout"):
+		layout = str(lt["upper_layout"])
+	var lay := t.duplicate()
+	if not spec.is_empty():
+		for k in spec.keys():
+			lay[k] = spec[k]
+	var ext := str(ground.get("ext", (t["ext"] as Array)[0]))
+	var inn := str(ground.get("int", (t["int"] as Array)[0]))
+	if level < 0:
+		inn = "concrete"
+	var bid := _next_bid
+	_next_bid += 1
+	world.buildings.append({"id": bid, "type": btype, "rect": [r.position.x, r.position.y, r.size.x, r.size.y],
+		"alarm": false, "alarm_done": true, "level": level, "base": base_bid, "ext": ext, "int": inn,
+		"floors": int(ground.get("floors", 0)), "basement": bool(ground.get("basement", false)),
+		"stair": (ground.get("stair", [1, 1]) as Array).duplicate()})
+	var rid := world.roof_id(str(ground.get("roof", "roof_flat_concrete")))
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			var i := world.idx(x, y)
+			world.building[i] = bid
+			world.roof[i] = rid
+			world.zone[i] = int(t.get("zone", 1))
+	_shell(r, ext, inn)
+	var door_style: String = _pick(t["door"])
+	match layout:
+		"apartments":
+			_layout_apartments(bid, r, lay, inn, ext, "", door_style)
+		_:
+			_layout_bsp(bid, r, lay, inn, ext, "", door_style)
+	if level < 0:
+		_seal_windows(r, ext, inn)
+		for y in range(r.position.y, r.end.y):
+			for x in range(r.position.x, r.end.x):
+				if world.floor_name_at(x, y).begins_with("carpet") or world.floor_name_at(x, y).begins_with("wood"):
+					world.set_floor(x, y, "concrete_%d" % (rng.randi() % 2))
+	var st: Array = ground.get("stair", [1, 1])
+	_stair_hall(r.position + Vector2i(int(st[0]), int(st[1])), level, int(ground.get("floors", 0)), bool(ground.get("basement", false)))
+	return bid
+
+
+## Turns every window of the perimeter of [param r] back into wall (basements).
+func _seal_windows(r: Rect2i, ext: String, inn: String) -> void:
+	for x in range(r.position.x, r.end.x):
+		for e: Array in [[x, r.position.y, inn], [x, r.end.y, ext]]:
+			if world.edge_kind(WorldData.Side.N, int(e[0]), int(e[1])) == WorldData.Kind.WINDOW:
+				world.set_edge(WorldData.Side.N, int(e[0]), int(e[1]), str(e[2]))
+	for y in range(r.position.y, r.end.y):
+		for e2: Array in [[r.position.x, y, inn], [r.end.x, y, ext]]:
+			if world.edge_kind(WorldData.Side.W, int(e2[0]), int(e2[1])) == WorldData.Kind.WINDOW:
+				world.set_edge(WorldData.Side.W, int(e2[0]), int(e2[1]), str(e2[2]))
 
 
 # --- Shell -----------------------------------------------------------------
@@ -456,6 +597,12 @@ func _layout_bsp(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, d
 			assigned[cur] = assigned[rooms.size() - 1]
 			assigned[rooms.size() - 1] = wet
 	var locked := rng.randf() < float(t.get("locked", 0.3))
+	if door_side == "":
+		# A level above or below the street: no doors out, only the stairs.
+		_windows(r, ext, inn, 3)
+		for j in rooms.size():
+			_furnish(rooms[j], assigned[j])
+		return
 	# Exterior door into the largest room that touches the street side.
 	var front_room: Rect2i = rooms[0]
 	for rr in rooms:
@@ -1017,7 +1164,9 @@ func _layout_apartments(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: St
 			if i == rooms.size() - 1 and rooms.size() >= 3:
 				rt = "bathroom"
 			_furnish(rooms[i], rt)
-	# Entrance to the corridor from the street side and the far end.
-	_exterior_door(r, "w", float(cy - r.position.y + 1) / r.size.y, ext, inn, "glass", false)
-	_exterior_door(r, "e", float(cy - r.position.y + 1) / r.size.y, ext, inn, "metal", true)
+	# Entrance to the corridor from the street side and the far end
+	# (none on the floors above, reached by the stairs).
+	if door_side != "":
+		_exterior_door(r, "w", float(cy - r.position.y + 1) / r.size.y, ext, inn, "glass", false)
+		_exterior_door(r, "e", float(cy - r.position.y + 1) / r.size.y, ext, inn, "metal", true)
 	_windows(r, ext, inn, 3)

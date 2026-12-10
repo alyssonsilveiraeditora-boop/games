@@ -22,6 +22,8 @@ var player: Player
 var zombies: ZombieManager
 var loot: LootSystem
 var interactions: Interactions
+## Taking the stairs between the levels of a building.
+var stairs: Stairs
 var director: EventDirector
 var vehicles: VehicleSystem
 ## Survivors in the safe zones (trade and missions).
@@ -161,6 +163,7 @@ func _make_systems() -> void:
 	add_child(renderer)
 	renderer.setup(world)
 	interactions = Interactions.new(self)
+	stairs = Stairs.new(self)
 	director = EventDirector.new(self)
 	zombies = ZombieManager.new()
 	zombies.name = "Zombies"
@@ -281,7 +284,8 @@ func _process(delta: float) -> void:
 	if _trap_t <= 0.0:
 		_trap_t = 0.5
 		var et := player.tile()
-		world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
+		if not Levels.is_pocket_tile(et.x, et.y):
+			world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
 		_announce_region()
 		BuildSystem.tick_traps(self)
 	_update_survival(delta, dh)
@@ -493,7 +497,11 @@ func _announce_building() -> void:
 	if bid == 0 or bid == _last_bid:
 		return
 	_last_bid = bid
-	var bt := str(world.building_info(bid).get("type", ""))
+	var info := world.building_info(bid)
+	var bt := str(info.get("type", ""))
+	# Levels above and below the street are announced by the stairs.
+	if info.has("level"):
+		return
 	if Data.strings.has("bt_" + bt):
 		message(Data.t("msg_enter_building", [Data.t("bt_" + bt)]), "dim")
 
@@ -501,6 +509,35 @@ func _announce_building() -> void:
 func _set_zoom(i: int) -> void:
 	_zoom_i = clampi(i, 0, ZOOMS.size() - 1)
 	Settings.set_value("game", "zoom_index", _zoom_i)
+
+
+## Where the player is on the map: their own position on the street, or
+## the stairs of their building when they are on another level.
+func map_pos() -> Vector2:
+	var t := player.tile()
+	if not Levels.is_pocket_tile(t.x, t.y):
+		return player.world_pos
+	var info := world.building_info(world.building_at(t.x, t.y))
+	var base := world.building_info(int(info.get("base", 0)))
+	if base.is_empty():
+		return player.world_pos
+	var r: Array = base["rect"]
+	var st: Array = base.get("stair", [0, 0])
+	return Vector2(float(r[0]) + float(st[0]) + 1.0, float(r[1]) + float(st[1]) + 1.5)
+
+
+## Level the player is on: 0 on the street, 1, 2... upstairs, -1 below.
+func player_level() -> int:
+	var t := player.tile()
+	return world.level_at(t.x, t.y)
+
+
+## Puts the camera on the player at once (after a jump such as the stairs).
+func snap_camera() -> void:
+	if camera == null:
+		return
+	camera.position = Iso.to_screen(player.world_pos, player.height) + Vector2(0, -28)
+	camera.reset_smoothing()
 
 
 func _update_camera(delta: float) -> void:

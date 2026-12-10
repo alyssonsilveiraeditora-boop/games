@@ -153,6 +153,26 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
   novo, plantações avançam pelo tempo que passou (`Farming.catch_up`).
 - Paredes, portas e janelas ficam nas **bordas** dos tiles, não nos tiles.
   Por isso uma casa pode ter paredes finas e cômodos de 2 tiles.
+- **Andares e porões** (`Levels`, `PocketGen`, `Stairs`, dados em
+  `levels.json`):
+  - Ao gerar um prédio, `BuildingGen._add_levels` sorteia quantos andares
+    ele tem e se tem porão, com um RNG próprio (o resto do setor não muda).
+    Escolhe o lugar da escada (2×3 tiles, longe de móveis e paredes) e abre
+    esse espaço.
+  - Cada andar e cada porão é um setor separado, um "bolso", ao sul do
+    mapa (linhas de setor 260 em diante). `WorldData.pocket_for(prédio,
+    andar)` reserva um bolso na primeira subida, e a lista vai no save.
+  - O `SectorStreamer` gera o bolso com `PocketGen` (o prédio do mesmo
+    tamanho, no meio de um setor de "vazio") e depois o trata como qualquer
+    setor: descarrega, guarda frio e salva.
+  - A escada é um móvel (`stairs_up` / `stairs_down`). `Stairs.travel` leva
+    o jogador ao patamar do outro andar. A escada de cada andar fica no
+    mesmo lugar, então a planta bate.
+  - O mapa mostra a posição do prédio quando você está num andar
+    (`game.map_pos()`), e os bolsos não entram no mapa explorado.
+  - Vistos da rua, prédios com andares têm as paredes de fora repetidas
+    por andar (até `visual_max_storeys`) e o telhado mais alto. Essas
+    paredes somem com o telhado quando você entra.
 - O loot não existe até o contêiner ser aberto (`LootSystem.ensure`). Ele é
   sorteado pelo id do móvel, então prédios de mesma planta têm loot
   diferente, e o save fica pequeno.
@@ -192,3 +212,8 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
 
 Veja [build.md](build.md). O projeto usa um executor próprio
 (`tests/run_tests.gd`) no lugar do gdUnit4, que não está instalado.
+
+Para conferir se um save de uma versão anterior abre:
+`godot --headless --path . -s res://tests/tools/compat_load.gd -- --slot=<slot>`.
+Ele carrega o slot, anda até setores novos, sobe a escada de um prédio novo
+e salva de novo como `<slot>_new`.

@@ -25,8 +25,8 @@ func _draw() -> void:
 		return
 	var x0 := chunk.x * WorldData.CHUNK
 	var y0 := chunk.y * WorldData.CHUNK
-	var x1 := mini(x0 + WorldData.CHUNK, world.w)
-	var y1 := mini(y0 + WorldData.CHUNK, world.h)
+	var x1 := x0 + WorldData.CHUNK
+	var y1 := y0 + WorldData.CHUNK
 	# Draw in diagonal order so neighbouring diamonds overlap consistently.
 	for y in range(y0, y1):
 		for x in range(x0, x1):

@@ -39,7 +39,7 @@ simplificada e do que não pôde ser testado.
   - A simulação acontece só nos setores carregados (3×3 em volta do jogador,
     até 20). Longe dele, zumbis e plantações ficam parados; as plantações
     recuperam o tempo quando o setor volta.
-  - Sem andares superiores nem porões. Ainda faltam shopping e prédios altos.
+  - Ainda não há shopping.
   - Os prédios novos reaproveitam os móveis e sprites existentes: não há arte
     nova para eles. A loja de armas, os prédios militares e os abrigos usam
     as mesmas paredes e móveis dos outros prédios.
@@ -70,6 +70,22 @@ simplificada e do que não pôde ser testado.
     A janela avisa quando isso acontece.
   - Missões de visita contam ao entrar em qualquer prédio do tipo pedido,
     mesmo que você já tenha estado lá antes.
+- **Andares e porões:**
+  - Os zumbis não sobem nem descem escadas. Cada andar tem os seus zumbis,
+    sorteados na primeira vez que você sobe, e nenhum fica a menos de 5
+    tiles da escada.
+  - Barulho, fogo e luz não passam de um andar para outro. Um tiro no 3º
+    andar não atrai os zumbis da rua.
+  - De um andar de cima não dá para ver a rua: em volta do prédio fica
+    escuro.
+  - O espaço da escada é aberto à força na planta. Às vezes ele corta um
+    cômodo e deixa um pedaço de parede ou uma porta sem sentido.
+  - Prédios gerados antes desta versão (saves antigos) não ganham andares.
+  - Não há janelas de onde pular, telhados para andar, nem elevador.
+  - Visto da rua, um prédio de 6 andares é desenhado com no máximo 4
+    andares acima do térreo, para não cobrir a tela.
+  - Os prédios novos (edifício comercial e residencial) usam as paredes e
+    os móveis que já existiam: não há arte nova para eles.
 - **Base própria:**
   - Zumbis não quebram paredes, nem as suas. Eles atacam só portas, janelas
     e cercas, então uma base sem porta nem janela fica fechada para eles.
@@ -120,8 +136,8 @@ simplificada e do que não pôde ser testado.
    [steam-integration.md](steam-integration.md).
 5. Arte e som finais, substituindo os gerados por script e mantendo os mesmos
    formatos (veja [asset-contract.md](asset-contract.md)).
-6. Andares superiores e porões; shopping e prédios altos; arte própria para
-   os prédios novos.
+6. Zumbis que seguem você pela escada e barulho que passa entre andares;
+   shopping; arte própria para os prédios novos.
 7. Gravar setores frios em disco aos poucos, para saves de partidas muito
    longas.
 8. Sobreviventes: andar pela zona, conversar com falas variadas e se

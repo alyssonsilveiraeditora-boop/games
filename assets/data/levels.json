@@ -1,0 +1,314 @@
+{
+  "pocket": {
+    "row0": 260,
+    "spacing": 2,
+    "columns": 128
+  },
+  "visual_max_storeys": 4,
+  "landing_clear_radius": 5,
+  "types": {
+    "house": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 0.4,
+      "basement_chance": 0.3,
+      "upper": {
+        "rooms": [
+          "bedroom",
+          "bedroom_small",
+          "bathroom",
+          "office",
+          "bedroom_small"
+        ],
+        "min_room": 3,
+        "max_area": 24
+      },
+      "basement": {
+        "rooms": [
+          "storage",
+          "garage",
+          "storage"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      }
+    },
+    "apartments": {
+      "up": [
+        1,
+        3
+      ],
+      "up_chance": 1.0,
+      "basement_chance": 0.35,
+      "upper_layout": "apartments",
+      "basement": {
+        "rooms": [
+          "storage",
+          "storage",
+          "lockers"
+        ],
+        "min_room": 4,
+        "max_area": 40
+      }
+    },
+    "tower_apartments": {
+      "up": [
+        3,
+        6
+      ],
+      "up_chance": 1.0,
+      "basement_chance": 0.6,
+      "upper_layout": "apartments",
+      "basement": {
+        "rooms": [
+          "storage",
+          "garage",
+          "storage",
+          "lockers"
+        ],
+        "min_room": 4,
+        "max_area": 44
+      }
+    },
+    "office": {
+      "up": [
+        1,
+        2
+      ],
+      "up_chance": 0.7,
+      "basement_chance": 0.25,
+      "upper": {
+        "rooms": [
+          "office_open",
+          "office",
+          "meeting",
+          "office",
+          "storage",
+          "restroom"
+        ],
+        "min_room": 4,
+        "max_area": 36
+      },
+      "basement": {
+        "rooms": [
+          "storage",
+          "storage",
+          "office"
+        ],
+        "min_room": 4,
+        "max_area": 40
+      }
+    },
+    "tower_office": {
+      "up": [
+        3,
+        6
+      ],
+      "up_chance": 1.0,
+      "basement_chance": 0.5,
+      "upper": {
+        "rooms": [
+          "office_open",
+          "office",
+          "meeting",
+          "office_open",
+          "office",
+          "storage",
+          "restroom"
+        ],
+        "min_room": 4,
+        "max_area": 38
+      },
+      "basement": {
+        "rooms": [
+          "storage",
+          "garage",
+          "storage"
+        ],
+        "min_room": 4,
+        "max_area": 44
+      }
+    },
+    "hospital": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 1.0,
+      "basement_chance": 1.0,
+      "upper": {
+        "rooms": [
+          "ward",
+          "ward",
+          "surgery",
+          "exam",
+          "med_storage",
+          "ward",
+          "lab",
+          "office",
+          "restroom"
+        ],
+        "min_room": 4,
+        "max_area": 44,
+        "depth": 5
+      },
+      "basement": {
+        "rooms": [
+          "morgue",
+          "med_storage",
+          "storage",
+          "morgue",
+          "lab"
+        ],
+        "min_room": 4,
+        "max_area": 44,
+        "depth": 5
+      }
+    },
+    "clinic": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 0.4,
+      "basement_chance": 0.0,
+      "upper": {
+        "rooms": [
+          "ward",
+          "exam",
+          "office",
+          "med_storage",
+          "restroom"
+        ],
+        "min_room": 3,
+        "max_area": 32
+      }
+    },
+    "school": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 0.5,
+      "basement_chance": 0.0,
+      "upper": {
+        "rooms": [
+          "classroom",
+          "classroom",
+          "library",
+          "classroom",
+          "restroom"
+        ],
+        "min_room": 4,
+        "max_area": 42
+      }
+    },
+    "fire_station": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 0.6,
+      "basement_chance": 0.0,
+      "upper": {
+        "rooms": [
+          "dorm",
+          "dorm",
+          "fire_lockers",
+          "kitchen",
+          "restroom"
+        ],
+        "min_room": 4,
+        "max_area": 36
+      }
+    },
+    "police": {
+      "up": [
+        1,
+        1
+      ],
+      "up_chance": 0.3,
+      "basement_chance": 0.6,
+      "upper": {
+        "rooms": [
+          "police_office",
+          "police_office",
+          "lockers",
+          "meeting",
+          "restroom"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      },
+      "basement": {
+        "rooms": [
+          "cells",
+          "evidence",
+          "armory",
+          "storage"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      }
+    },
+    "church": {
+      "basement_chance": 0.5,
+      "basement": {
+        "rooms": [
+          "storage",
+          "sacristy",
+          "storage"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      }
+    },
+    "bar": {
+      "basement_chance": 0.5,
+      "basement": {
+        "rooms": [
+          "bar_storage",
+          "storage"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      }
+    },
+    "restaurant": {
+      "basement_chance": 0.3,
+      "basement": {
+        "rooms": [
+          "storage",
+          "rest_kitchen"
+        ],
+        "min_room": 3,
+        "max_area": 30
+      }
+    },
+    "supermarket": {
+      "basement_chance": 0.3,
+      "basement": {
+        "rooms": [
+          "market_storage",
+          "storage",
+          "market_storage"
+        ],
+        "min_room": 4,
+        "max_area": 40
+      }
+    },
+    "hardware": {
+      "basement_chance": 0.3,
+      "basement": {
+        "rooms": [
+          "hardware_storage",
+          "storage"
+        ],
+        "min_room": 4,
+        "max_area": 36
+      }
+    }
+  }
+}

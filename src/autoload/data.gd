@@ -33,6 +33,9 @@ var achievements: Array = []
 var catalog: Dictionary = {}
 ## Safe-zone survivors: trade prices, missions, names and roles (npcs.json).
 var npcs: Dictionary = {}
+## Upper floors and basements: which building types have them, their rooms
+## and where the pocket levels live (levels.json).
+var levels: Dictionary = {}
 var strings: Dictionary = {}
 
 var floors_meta: Dictionary = {}
@@ -89,6 +92,7 @@ func load_all() -> void:
 	achievements = _read_json(DATA_DIR + "achievements.json").get("achievements", [])
 	catalog = _read_json(DATA_DIR + "catalog.json")
 	npcs = _read_json(DATA_DIR + "npcs.json")
+	levels = _read_json(DATA_DIR + "levels.json")
 	strings = {}
 	_load_strings("res://assets/i18n/")
 

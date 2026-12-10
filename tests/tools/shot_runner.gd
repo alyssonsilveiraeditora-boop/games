@@ -80,6 +80,12 @@ func _ready() -> void:
 	var npc_id := _arg("npc", "")
 	if npc_id != "":
 		await _npc_go(game, npc_id)
+	# --levels=<building type>: go to the nearest building of that type with
+	# floors (or a basement), capture its stairs, then climb to every floor
+	# and go down to the basement, capturing each (and an outside view).
+	var levels_type := _arg("levels", "")
+	if levels_type != "":
+		await _levels(game, levels_type, out, prefix)
 	var explore := int(_arg("explore", "0"))
 	if explore > 0:
 		_explore(game, explore)
@@ -207,6 +213,81 @@ func _npc_shots(game: GameSession, id: String, out: String, prefix: String) -> v
 
 ## Moves the player into the nearest building of [param btype], loading
 ## sectors ring by ring around the town until one exists.
+func _find_levels(game: GameSession, btype: String) -> Dictionary:
+	var c := WorldData.TOWN_SECTOR
+	for r in 10:
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r:
+					continue
+				var k := c + Vector2i(dx, dy)
+				game.streamer.ensure_around(Vector2(WorldData.sector_rect(k).get_center()))
+				for b: Dictionary in game.world.buildings:
+					if b.has("level") or not b.has("stair") or (btype != "any" and str(b.get("type", "")) != btype):
+						continue
+					var rc: Array = b["rect"]
+					if game.world.is_sector_loaded(WorldData.sector_key(int(rc[0]), int(rc[1]))):
+						return b
+	return {}
+
+
+func _stair_obj(game: GameSession, kind: String) -> int:
+	var p := game.player.world_pos
+	var best := -1
+	var bd := INF
+	for oid: int in game.world.objects.keys():
+		var o: Dictionary = game.world.objects[oid]
+		if str(o["type"]) != kind:
+			continue
+		var d := Vector2(float(o["x"]) + 0.5, float(o["y"]) + 1.0).distance_to(p)
+		if d < bd:
+			bd = d
+			best = oid
+	return best if bd < 4.0 else -1
+
+
+func _levels(game: GameSession, btype: String, out: String, prefix: String) -> void:
+	var b := _find_levels(game, btype)
+	if b.is_empty():
+		push_error("shot: no %s with floors" % btype)
+		return
+	var rc: Array = b["rect"]
+	print("shot: %s floors=%d basement=%s at %s" % [b["type"], int(b.get("floors", 0)), b.get("basement", false), rc])
+	# Outside view, a few tiles south of the building.
+	var outside := Vector2(float(rc[0]) + float(rc[2]) * 0.5, float(rc[1]) + float(rc[3]) + 4.0)
+	game.player.world_pos = outside
+	game.player.sync()
+	game.streamer.ensure_around(outside)
+	game.zombies.despawn_within(outside, 12.0)
+	game.snap_camera()
+	await get_tree().create_timer(1.5).timeout
+	_save(out, prefix + "_outside")
+	var core := Vector2i(int(rc[0]) + int(b["stair"][0]), int(rc[1]) + int(b["stair"][1]))
+	game.player.world_pos = Vector2(Levels.landing(core, 0)) + Vector2(0.5, 0.55)
+	game.player.sync()
+	game.zombies.despawn_within(game.player.world_pos, 6.0)
+	game.snap_camera()
+	await get_tree().create_timer(1.2).timeout
+	_save(out, prefix + "_level_0")
+	for i in int(b.get("floors", 0)):
+		var oid := _stair_obj(game, "stairs_up")
+		if oid < 0 or not game.stairs.travel(oid):
+			push_error("shot: no way up")
+			return
+		game.zombies.despawn_within(game.player.world_pos, 4.0)
+		await get_tree().create_timer(1.2).timeout
+		_save(out, prefix + "_level_%d" % (i + 1))
+	if bool(b.get("basement", false)):
+		for i in int(b.get("floors", 0)) + 1:
+			var oid2 := _stair_obj(game, "stairs_down")
+			if oid2 < 0 or not game.stairs.travel(oid2):
+				push_error("shot: no way down")
+				return
+		game.zombies.despawn_within(game.player.world_pos, 4.0)
+		await get_tree().create_timer(1.2).timeout
+		_save(out, prefix + "_level_b")
+
+
 func _goto(game: GameSession, btype: String) -> bool:
 	var c := WorldData.TOWN_SECTOR
 	for r in 8:
