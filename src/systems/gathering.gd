@@ -9,6 +9,8 @@ extends RefCounted
 ## - Boulders (2x2): need a pickaxe and give stone several times before they
 ##   are gone.
 ## - Trees and bushes: branches by hand, once a day per plant.
+## - Bushes: searched for wild food (berries, mushrooms, herbs, worms) with
+##   the loot table of the area, once per forage cooldown.
 ##
 ## The static world helpers (harvest_tree, mine, pick_branches, ...) only touch
 ## [WorldData] and a [RandomNumberGenerator], so they are unit-tested on their
@@ -20,6 +22,8 @@ const BUSHES := ["bush"]
 const ROCK := "rock"
 const BOULDER := "boulder"
 const STUMP := "tree_stump"
+## Areas whose bushes use the woodland forage table; anywhere else uses the field one.
+const FOREST_ZONES := [WorldData.Zone.FOREST, WorldData.Zone.PARK]
 
 
 static func _bal(key: String, def: Variant) -> Variant:
@@ -132,6 +136,31 @@ static func pick_branches(w: WorldData, oid: int, rng: RandomNumberGenerator, ho
 	return _range("hand_branches", [1, 2], rng)
 
 
+## Loot table searched when foraging in [enum WorldData.Zone] [param zone].
+static func forage_table(zone: int) -> String:
+	return "forage_forest" if zone in FOREST_ZONES else "forage_field"
+
+
+## True when bush [param o] can be searched for food at game time [param hours].
+static func can_forage(o: Dictionary, hours: float) -> bool:
+	if kind_of(str(o.get("type", ""))) != "bush":
+		return false
+	var data: Dictionary = o.get("data", {}) if o.get("data") is Dictionary else {}
+	if not data.has("fg"):
+		return true
+	return hours - float(data["fg"]) >= float(_bal("forage_cooldown_h", 48.0))
+
+
+## Remembers on bush [param oid] that it was searched at [param hours].
+static func mark_foraged(w: WorldData, oid: int, hours: float) -> void:
+	var o: Dictionary = w.objects.get(oid, {})
+	if o.is_empty():
+		return
+	if not o.get("data") is Dictionary:
+		o["data"] = {}
+	(o["data"] as Dictionary)["fg"] = hours
+
+
 ## Time multiplier of [param item_id] as a gathering tool (stone tools are slower).
 static func tool_factor(item_id: String) -> float:
 	var slow: Dictionary = _bal("tool_slow", {})
@@ -174,6 +203,8 @@ static func options(game: GameSession, oid: int) -> Array:
 			if can_pick_branches(o, game.clock.hours):
 				out.append({"label": Data.t("act_gather_branches"), "fn": func() -> void: gather_branches(game, oid)})
 		"bush":
+			if can_forage(o, game.clock.hours):
+				out.append({"label": Data.t("act_forage"), "fn": func() -> void: forage(game, oid)})
 			if can_pick_branches(o, game.clock.hours):
 				out.append({"label": Data.t("act_gather_branches"), "fn": func() -> void: gather_branches(game, oid)})
 		"stump":
@@ -357,3 +388,30 @@ static func gather_branches(game: GameSession, oid: int) -> void:
 		_give(game, {"branch": n})
 		_xp(game, "xp_hand")
 		game.message(Data.t("msg_branches_gathered", [n]), "good"))
+
+
+## Searches a bush for wild food with the forage table of its area.
+static func forage(game: GameSession, oid: int) -> void:
+	var hours := float(_bal("forage_minutes", 15.0)) / 60.0
+	_job(game, oid, Data.t("act_forage"), hours, "push", func() -> void:
+		var o: Dictionary = game.world.objects[oid]
+		if not can_forage(o, game.clock.hours):
+			game.message(Data.t("msg_forage_nothing"), "dim")
+			return
+		mark_foraged(game.world, oid, game.clock.hours)
+		var zone := game.world.zone_at(int(o["x"]), int(o["y"]))
+		var got := game.loot.roll_table(forage_table(zone), oid * 13 + int(game.clock.hours), game.clock.hours)
+		game.emit_noise(game.player.world_pos, float(_bal("noise_hand", 3.0)), "rustle")
+		_xp(game, "xp_forage")
+		if got.is_empty():
+			game.message(Data.t("msg_forage_nothing"), "dim")
+			return
+		var counts := {}
+		var names: PackedStringArray = []
+		for it: Dictionary in got:
+			counts[str(it["id"])] = int(counts.get(str(it["id"]), 0)) + int(it.get("n", 1))
+		for id: String in counts.keys():
+			names.append("%s ×%d" % [Data.item_name(id), int(counts[id])])
+		Audio.play_at("pickup", game.player.world_pos, -6.0)
+		_give(game, counts)
+		game.message(Data.t("msg_forage_found", [", ".join(names)]), "good"))

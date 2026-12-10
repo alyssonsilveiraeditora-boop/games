@@ -400,6 +400,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		windows.toggle("crafting")
 	elif event.is_action_pressed("journal"):
 		windows.toggle("journal")
+	elif event.is_action_pressed("catalog"):
+		windows.toggle("catalog")
 	elif event.is_action_pressed("flashlight"):
 		toggle_flashlight()
 	elif event.is_action_pressed("quick_save"):

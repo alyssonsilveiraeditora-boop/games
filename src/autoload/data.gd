@@ -29,6 +29,8 @@ var balance: Dictionary = {}
 var buildables: Array = []
 var buildables_by_id: Dictionary = {}
 var achievements: Array = []
+## Item catalog extras (assets/data/catalog.json): places, methods, tag uses.
+var catalog: Dictionary = {}
 var strings: Dictionary = {}
 
 var floors_meta: Dictionary = {}
@@ -83,6 +85,7 @@ func load_all() -> void:
 	buildables = _read_json(DATA_DIR + "buildables.json").get("buildables", [])
 	buildables_by_id = _index(buildables)
 	achievements = _read_json(DATA_DIR + "achievements.json").get("achievements", [])
+	catalog = _read_json(DATA_DIR + "catalog.json")
 	strings = {}
 	_load_strings("res://assets/i18n/")
 

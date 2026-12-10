@@ -33,6 +33,7 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 | Crafting | B |
 | Habilidades | K |
 | Diário (Memórias e estatísticas) | J |
+| Catálogo de itens | L |
 | Pausa / fechar janela | Esc |
 
 ## Atalhos fixos
@@ -48,7 +49,16 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
   equipamento, os contêineres e o chão.
 - **Ctrl ou Shift ao soltar** move uma unidade só de uma pilha.
 - **Botão direito em um item** abre as ações: comer, beber, usar, ler,
-  vestir, equipar, separar, largar e outras.
+  vestir, equipar, separar, largar, ver no catálogo e outras.
+
+## Catálogo (L)
+
+- Digite na busca para filtrar por nome; Enter abre o primeiro resultado.
+  Enquanto você digita, o personagem não anda.
+- Clique num ingrediente, numa ferramenta ou num uso para abrir a página
+  dele. "Voltar" refaz o caminho.
+- "Fixar na tela" mostra a receita abaixo do relógio, com o que falta.
+  Clique no painel para abrir o catálogo; o botão direito solta o objetivo.
 
 ## Mapa (M)
 

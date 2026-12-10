@@ -58,10 +58,10 @@ poder ser testado isoladamente.
 | `director` | `EventDirector` | Eventos aleatórios: alarmes, tiros, gritos, helicóptero, incêndios, hordas |
 | `vehicles` | `VehicleSystem` | Direção, combustível, bateria, pneus, chaves e ligação direta |
 | `fires` | `FireSystem` | Fogo por tile: queima, se espalha, é apagado e vira cinza |
-| `hud` / `windows` | `HUD` / `GameWindows` | HUD e janelas: inventário, saúde, habilidades, crafting, construção, mapa, diário |
+| `hud` / `windows` | `HUD` / `GameWindows` | HUD e janelas: inventário, saúde, habilidades, crafting, construção, mapa, diário, catálogo |
 
 Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
-`Gathering`, `Farming`, `Fishing`, `Combat`, `Items`.
+`Gathering`, `Farming`, `Fishing`, `Combat`, `Items`, `Catalog`.
 
 - **`Gathering`** (`src/systems/gathering.gd`): corte de árvores, tocos,
   pedras, pedregulhos e galhos. As funções que mudam o mundo
@@ -69,6 +69,14 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
   recebem o `WorldData` e o RNG, então os testes não precisam da cena. As
   ações com tempo, barulho, desgaste e experiência ficam em `chop`,
   `mine_action` e afins. Os números vêm de `balance.json` → `gather`.
+  Arbustos também são revistados atrás de comida (`forage`), com a tabela
+  `forage_forest` em mata e praça e `forage_field` no resto.
+- **`Catalog`** (`src/systems/catalog.gd`): busca de itens, `sources(id)`
+  (receitas, colheita, métodos e lugares com a chance de cada um) e
+  `uses(id)` (receitas e construções em que o item entra, sementes, armas e
+  munição). Tudo sai dos dados mais `assets/data/catalog.json`. A janela
+  fica em `GameWindows` (`_build_catalog`), e o objetivo fixado
+  (`Survivor.pinned`) aparece no HUD.
 - **Base própria** (`BuildSystem`): `place_roof` põe o telhado no tile e o liga
   a um prédio do tipo `player_base` (`BuildSystem.BASE_TYPE`), criado com
   `WorldData.add_building`. Telhados vizinhos entram no mesmo prédio, e um

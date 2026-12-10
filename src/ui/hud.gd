@@ -36,6 +36,11 @@ var _hint_t := 0.0
 var _tut_steps: Array = []
 var _tut_i := 0
 var _log_entries: Array = []   # [label, time_left]
+var _clock_panel: PanelContainer
+## Pinned catalog goal (Survivor.pinned): what is still missing for it.
+var goal_panel: PanelContainer
+var goal_box: VBoxContainer
+var _goal_t := 0.0
 
 
 func setup(g: GameSession) -> void:
@@ -48,6 +53,7 @@ func setup(g: GameSession) -> void:
 	add_child(root)
 	_build_status()
 	_build_clock()
+	_build_goal()
 	_build_bottom()
 	_build_log()
 	_build_action()
@@ -75,6 +81,7 @@ func _build_status() -> void:
 
 func _build_clock() -> void:
 	var p := _panel()
+	_clock_panel = p
 	p.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	p.offset_left = -230
 	p.offset_right = -12
@@ -106,6 +113,93 @@ func _build_clock() -> void:
 	v.add_child(weather_label)
 	util_box = HBoxContainer.new()
 	v.add_child(util_box)
+
+
+## Small panel under the clock with the pinned recipe and what it still needs.
+func _build_goal() -> void:
+	goal_panel = _panel()
+	goal_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	goal_panel.offset_left = -230
+	goal_panel.offset_right = -12
+	goal_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	goal_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	goal_panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	goal_panel.tooltip_text = Data.t("cat_goal_hint")
+	goal_panel.visible = false
+	goal_panel.gui_input.connect(_on_goal_input)
+	root.add_child(goal_panel)
+	goal_box = VBoxContainer.new()
+	goal_box.add_theme_constant_override("separation", 1)
+	goal_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	goal_panel.add_child(goal_box)
+
+
+func _goal_def() -> Dictionary:
+	var key := game.survivor.pinned
+	if key.begins_with("r:"):
+		return Data.recipes_by_id.get(key.substr(2), {})
+	if key.begins_with("b:"):
+		return Data.buildables_by_id.get(key.substr(2), {})
+	return {}
+
+
+func _on_goal_input(e: InputEvent) -> void:
+	if not (e is InputEventMouseButton and (e as InputEventMouseButton).pressed):
+		return
+	var mb := e as InputEventMouseButton
+	var key := game.survivor.pinned
+	if mb.button_index == MOUSE_BUTTON_RIGHT:
+		game.survivor.pinned = ""
+		_update_goal()
+	elif mb.button_index == MOUSE_BUTTON_LEFT:
+		var r := _goal_def()
+		var outs: Array = r.get("outputs", [])
+		if key.begins_with("b:"):
+			game.windows.open_buildable(key.substr(2))
+		elif not outs.is_empty():
+			game.windows.open_catalog(str((outs[0] as Dictionary).get("id", "")))
+	goal_panel.accept_event()
+
+
+func _goal_line(text: String, ok: bool) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 13)
+	l.add_theme_color_override("font_color", UITheme.COL_GOOD if ok else UITheme.COL_ACCENT_HI)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _update_goal() -> void:
+	var r := _goal_def()
+	goal_panel.visible = not r.is_empty()
+	if r.is_empty():
+		return
+	goal_panel.offset_top = _clock_panel.get_rect().end.y + 8.0
+	for c in goal_box.get_children():
+		goal_box.remove_child(c)
+		c.queue_free()
+	var s := game.survivor
+	var title := Label.new()
+	title.text = Data.t("cat_goal", [Data.l(r.get("name", r.get("id", "")))])
+	title.add_theme_font_size_override("font_size", 14)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title.custom_minimum_size = Vector2(200, 0)
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	goal_box.add_child(title)
+	var all_ok := true
+	for e: Dictionary in r.get("inputs", []):
+		var need := int(e.get("count", 1))
+		var have := Crafting.have_input(s, e)
+		var nm := Data.item_name(str(e["id"])) if e.has("id") else Data.t("tag_" + str(e.get("tag", "")))
+		goal_box.add_child(_goal_line("%s  %d/%d" % [nm, mini(have, need), need], have >= need))
+		all_ok = all_ok and have >= need
+	for t: Variant in r.get("tools", []):
+		var ok := s.has_tag(str(t)) or (str(t) == "sharp" and s.has_tag("knife"))
+		goal_box.add_child(_goal_line(Data.t("tag_" + str(t)), ok))
+		all_ok = all_ok and ok
+	if all_ok:
+		goal_box.add_child(_goal_line(Data.t("cat_goal_ready"), true))
 
 
 func _build_bottom() -> void:
@@ -271,6 +365,10 @@ func update_hud(delta: float) -> void:
 	weather_icon.texture = Data.status_icon(game.weather.icon() if c.daylight() > 0.3 or game.weather.kind != "clear" else "moon")
 	_update_utils()
 	_update_hotbar(s)
+	_goal_t -= delta
+	if _goal_t <= 0.0:
+		_goal_t = 0.25
+		_update_goal()
 	health_bar.value = s.body.health
 	endurance_bar.value = s.survival.endurance
 	_update_log(delta)

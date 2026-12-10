@@ -27,6 +27,8 @@ var hotbar: Array = ["", "", "", "", "", "", "", "", ""]
 ## Merged trait/profession effects (see traits.json effect keys).
 var effects: Dictionary = {}
 var known_recipes: Array = []
+## Recipe or buildable shown as a goal on the HUD: "r:<recipe id>", "b:<buildable id>" or "".
+var pinned := ""
 ## Run statistics for the end screen.
 var stats: Dictionary = {"kills": 0, "distance": 0.0, "built": 0, "crafted": 0, "memories": 0,
 	"items_looted": 0, "shots": 0, "hours_slept": 0.0}
@@ -335,7 +337,7 @@ func sprite_appearance() -> Dictionary:
 func to_dict() -> Dictionary:
 	return {"profile": profile, "survival": survival.to_dict(), "body": body.to_dict(),
 		"skills": skills.to_dict(), "main": main.items, "equip": equip, "hotbar": hotbar,
-		"effects": effects, "recipes": known_recipes, "stats": stats}
+		"effects": effects, "recipes": known_recipes, "stats": stats, "pinned": pinned}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -352,4 +354,5 @@ func from_dict(d: Dictionary) -> void:
 	effects = d.get("effects", {})
 	known_recipes = d.get("recipes", [])
 	stats = d.get("stats", stats)
+	pinned = str(d.get("pinned", ""))
 	_apply_effects()

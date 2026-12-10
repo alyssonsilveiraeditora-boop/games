@@ -1,0 +1,230 @@
+{
+  "win_catalog": {
+    "en": "Catalog",
+    "pt_BR": "Catálogo"
+  },
+  "action.catalog": {
+    "en": "Item catalog",
+    "pt_BR": "Catálogo de itens"
+  },
+  "cat_search_hint": {
+    "en": "Search items…",
+    "pt_BR": "Buscar item…"
+  },
+  "cat_count": {
+    "en": "{0} items",
+    "pt_BR": "{0} itens"
+  },
+  "cat_pick": {
+    "en": "Pick an item from the list to see how to get it and what it is for.",
+    "pt_BR": "Escolha um item na lista para ver como conseguir e para que serve."
+  },
+  "cat_back": {
+    "en": "← Back to {0}",
+    "pt_BR": "← Voltar para {0}"
+  },
+  "cat_have": {
+    "en": "you have {0}",
+    "pt_BR": "você tem {0}"
+  },
+  "cat_how": {
+    "en": "How to get it",
+    "pt_BR": "Como conseguir"
+  },
+  "cat_where": {
+    "en": "Where to find it (chance per container):",
+    "pt_BR": "Onde encontrar (chance por móvel ou contêiner):"
+  },
+  "cat_chance": {
+    "en": "About {0}% chance in each one",
+    "pt_BR": "Cerca de {0}% de chance em cada um"
+  },
+  "cat_no_source": {
+    "en": "There is no known way to get this item.",
+    "pt_BR": "Não há forma conhecida de conseguir este item."
+  },
+  "cat_uses": {
+    "en": "What it is for",
+    "pt_BR": "Para que serve"
+  },
+  "cat_no_use": {
+    "en": "It is not an ingredient or tool in any recipe.",
+    "pt_BR": "Não é ingrediente nem ferramenta de nenhuma receita."
+  },
+  "cat_harvest": {
+    "en": "Harvest: plant {0}",
+    "pt_BR": "Colheita: plante {0}"
+  },
+  "cat_harvest_seed": {
+    "en": "Sometimes comes from harvesting {0}",
+    "pt_BR": "Às vezes vem ao colher {0}"
+  },
+  "cat_use_input": {
+    "en": "Ingredient in: {0}",
+    "pt_BR": "Ingrediente em: {0}"
+  },
+  "cat_use_tool": {
+    "en": "Tool for: {0}",
+    "pt_BR": "Ferramenta para: {0}"
+  },
+  "cat_use_build": {
+    "en": "Material to build: {0}",
+    "pt_BR": "Material para construir: {0}"
+  },
+  "cat_use_build_tool": {
+    "en": "Tool to build: {0}",
+    "pt_BR": "Ferramenta para construir: {0}"
+  },
+  "cat_use_plant": {
+    "en": "Plant to grow: {0}",
+    "pt_BR": "Plante para colher: {0}"
+  },
+  "cat_use_fires": {
+    "en": "Fires: {0}",
+    "pt_BR": "Usa a munição: {0}"
+  },
+  "cat_use_ammo": {
+    "en": "Ammo for: {0}",
+    "pt_BR": "Munição para: {0}"
+  },
+  "cat_any_of": {
+    "en": "Any of: {0}",
+    "pt_BR": "Serve qualquer um: {0}"
+  },
+  "cat_makes": {
+    "en": "Makes: {0}",
+    "pt_BR": "Faz: {0}"
+  },
+  "cat_gun_stats": {
+    "en": "Damage {0} · range {1} · magazine {2}",
+    "pt_BR": "Dano {0} · alcance {1} · pente {2}"
+  },
+  "cat_pin": {
+    "en": "Pin to screen",
+    "pt_BR": "Fixar na tela"
+  },
+  "cat_unpin": {
+    "en": "Unpin",
+    "pt_BR": "Soltar"
+  },
+  "cat_open_craft": {
+    "en": "Craft",
+    "pt_BR": "Fabricar"
+  },
+  "cat_open_build": {
+    "en": "Build",
+    "pt_BR": "Construir"
+  },
+  "cat_goal": {
+    "en": "Goal: {0}",
+    "pt_BR": "Objetivo: {0}"
+  },
+  "cat_goal_ready": {
+    "en": "You have everything.",
+    "pt_BR": "Você já tem tudo."
+  },
+  "cat_goal_hint": {
+    "en": "Click to open in the catalog",
+    "pt_BR": "Clique para ver no catálogo"
+  },
+  "rarity_common": {
+    "en": "common",
+    "pt_BR": "comum"
+  },
+  "rarity_uncommon": {
+    "en": "uncommon",
+    "pt_BR": "ocasional"
+  },
+  "rarity_rare": {
+    "en": "rare",
+    "pt_BR": "raro"
+  },
+  "act_view_catalog": {
+    "en": "View in catalog",
+    "pt_BR": "Ver no catálogo"
+  },
+  "act_forage": {
+    "en": "Forage",
+    "pt_BR": "Procurar comida"
+  },
+  "msg_forage_found": {
+    "en": "You found: {0}.",
+    "pt_BR": "Você encontrou: {0}."
+  },
+  "msg_forage_nothing": {
+    "en": "You found nothing useful.",
+    "pt_BR": "Não achou nada que preste."
+  },
+  "icat_food": {
+    "en": "Food",
+    "pt_BR": "Comida"
+  },
+  "icat_drink": {
+    "en": "Drinks",
+    "pt_BR": "Bebidas"
+  },
+  "icat_medical": {
+    "en": "Medical",
+    "pt_BR": "Medicina"
+  },
+  "icat_melee": {
+    "en": "Melee weapons",
+    "pt_BR": "Armas brancas"
+  },
+  "icat_firearm": {
+    "en": "Firearms",
+    "pt_BR": "Armas de fogo"
+  },
+  "icat_ammo": {
+    "en": "Ammo",
+    "pt_BR": "Munição"
+  },
+  "icat_tool": {
+    "en": "Tools",
+    "pt_BR": "Ferramentas"
+  },
+  "icat_material": {
+    "en": "Materials",
+    "pt_BR": "Materiais"
+  },
+  "icat_clothing": {
+    "en": "Clothing",
+    "pt_BR": "Roupas"
+  },
+  "icat_bag": {
+    "en": "Bags",
+    "pt_BR": "Bolsas"
+  },
+  "icat_fluid_container": {
+    "en": "Containers",
+    "pt_BR": "Recipientes"
+  },
+  "icat_electronics": {
+    "en": "Electronics",
+    "pt_BR": "Eletrônicos"
+  },
+  "icat_fuel": {
+    "en": "Fuel",
+    "pt_BR": "Combustível"
+  },
+  "icat_seed": {
+    "en": "Seeds",
+    "pt_BR": "Sementes"
+  },
+  "icat_book": {
+    "en": "Books and magazines",
+    "pt_BR": "Livros e revistas"
+  },
+  "icat_misc": {
+    "en": "Misc",
+    "pt_BR": "Diversos"
+  },
+  "icat_memory": {
+    "en": "Memories",
+    "pt_BR": "Lembranças"
+  },
+  "icat_key": {
+    "en": "Keys",
+    "pt_BR": "Chaves"
+  }
+}

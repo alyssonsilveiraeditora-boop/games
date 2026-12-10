@@ -69,6 +69,33 @@ func _run() -> void:
 	await _frames(2)
 	_check("windows close", not game.windows.blocks_input())
 
+	# Item catalog: its key opens it with every item listed; typing in the
+	# search stops the character walking; a pinned recipe shows on the HUD.
+	var key_ev := InputEventAction.new()
+	key_ev.action = "catalog"
+	key_ev.pressed = true
+	Input.parse_input_event(key_ev)
+	await _frames(3)
+	var cat_win: Control = game.windows._wins["catalog"]
+	_check("catalog opens with its key", cat_win.visible)
+	game.windows.open_catalog("plank")
+	await _frames(2)
+	var lists := cat_win.find_children("*", "ItemList", true, false)
+	_check("catalog lists every item", lists.size() == 1 and (lists[0] as ItemList).item_count == Data.items.size(),
+		"%d lists" % lists.size())
+	var edits := cat_win.find_children("*", "LineEdit", true, false)
+	if not edits.is_empty():
+		(edits[0] as LineEdit).grab_focus()
+		await _frames(1)
+		_check("no walking while typing a search", not game.windows.allows_movement())
+		(edits[0] as LineEdit).release_focus()
+	s.pinned = "r:" + str((Catalog.sources("plank")[0] as Dictionary)["id"])
+	await get_tree().create_timer(0.4).timeout
+	_check("pinned recipe shows on the HUD", game.hud.goal_panel.visible, s.pinned)
+	s.pinned = ""
+	game.windows.close_all()
+	await _frames(2)
+
 	# Open a real container and loot it.
 	var cont_oid := -1
 	for oid: int in game.world.objects.keys():

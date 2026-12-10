@@ -74,8 +74,12 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   desinfetante, tala e remédios.
 - **Coleta na natureza:** derrubar árvores com machado (toras, galhos e
   toco para lenha), quebrar pedras e pedregulhos com picareta ou catar
-  pedras com a mão, e quebrar galhos de árvores e arbustos. No campo e na
-  mata há pedreiras abandonadas com ferramentas.
+  pedras com a mão, e quebrar galhos de árvores e arbustos. Arbustos também
+  podem ser revistados atrás de frutinhas, cogumelos, ervas e minhocas. No
+  campo e na mata há pedreiras abandonadas com ferramentas.
+- **Catálogo de itens (L):** todos os itens desde o início, com busca,
+  como conseguir cada um (receitas, coleta e onde ele aparece) e para que
+  serve. Uma receita pode ser fixada na tela, mostrando o que falta juntar.
 - **Base própria:** em qualquer lugar, com paredes de tábuas, toras ou
   pedra, portas, porta reforçada, janelas, piso de tábuas ou de pedra e
   telhado de tábuas ou de zinco. Debaixo do seu telhado é dentro de casa

@@ -203,6 +203,11 @@
     "xp_hand": {
       "survival": 1.0
     },
+    "forage_minutes": 15.0,
+    "forage_cooldown_h": 48.0,
+    "xp_forage": {
+      "survival": 2.0
+    },
     "stump_minutes": 20.0,
     "stump_firewood": [
       2,

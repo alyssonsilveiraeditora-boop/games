@@ -46,6 +46,9 @@ func _ready() -> void:
 			game.survivor.main.add(it)
 	if give != "":
 		game.player.refresh_look()
+	var pin := _arg("pin", "")
+	if pin != "":
+		game.survivor.pinned = pin
 	var goto := _arg("goto", "")
 	if goto != "" and not _goto(game, goto):
 		push_error("shot: no %s found" % goto)
@@ -61,7 +64,7 @@ func _ready() -> void:
 		game.player.sync()
 		game.streamer.ensure_around(game.player.world_pos)
 		game.zombies.despawn_within(game.player.world_pos, 10.0)
-	# --gather=tree|rock|boulder: walk up to the nearest one, show its menu,
+	# --gather=tree|rock|boulder|bush|forage: walk up to the nearest one, show its menu,
 	# do the job with the equipped tool and capture before/during/after.
 	var gather := _arg("gather", "")
 	if gather != "":
@@ -89,6 +92,14 @@ func _ready() -> void:
 			game.windows.toggle(w)
 		await get_tree().create_timer(0.6).timeout
 		_save(out, prefix + "_" + w)
+		game.windows.close_all()
+		await get_tree().create_timer(0.2).timeout
+	# Catalog pages: --catalog=item,item (optionally --search=text, --pin=r:recipe_id).
+	for cid in _arg("catalog", "").split(",", false):
+		game.windows._cat_query = _arg("search", "")
+		game.windows.open_catalog(cid)
+		await get_tree().create_timer(0.6).timeout
+		_save(out, prefix + "_catalog_" + cid)
 		game.windows.close_all()
 		await get_tree().create_timer(0.2).timeout
 	if game.slot != "":
@@ -153,7 +164,7 @@ func _find_kind(game: GameSession, kind: String) -> int:
 	var w := game.world
 	for oid: int in w.objects.keys():
 		var o: Dictionary = w.objects[oid]
-		if Gathering.kind_of(str(o["type"])) != kind:
+		if Gathering.kind_of(str(o["type"])) != ("bush" if kind == "forage" else kind):
 			continue
 		var x := int(o["x"])
 		var y := int(o["y"]) + int(o.get("fh", 1))
@@ -187,6 +198,8 @@ func _do_gather(game: GameSession, kind: String, best: int, out: String, prefix:
 			Gathering.cut_stump(game, best)
 		"bush":
 			Gathering.gather_branches(game, best)
+		"forage":
+			Gathering.forage(game, best)
 		_:
 			Gathering.mine_action(game, best)
 	await get_tree().create_timer(0.9).timeout

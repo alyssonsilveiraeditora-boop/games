@@ -23,6 +23,7 @@ const DEFAULT_BINDINGS := {
 	"crafting": [{"k": KEY_B}],
 	"skills": [{"k": KEY_K}],
 	"journal": [{"k": KEY_J}],
+	"catalog": [{"k": KEY_L}],
 	"reload": [{"k": KEY_R}],
 	"push": [{"k": KEY_SPACE}],
 	"dodge": [{"k": KEY_Q}],
@@ -48,7 +49,7 @@ const DEFAULT_BINDINGS := {
 ## Actions the player may rebind in the controls menu (display order).
 const REBINDABLE := ["move_up", "move_down", "move_left", "move_right", "run", "sneak",
 	"interact", "attack", "aim", "push", "dodge", "reload", "flashlight", "inventory",
-	"health", "map", "build", "crafting", "skills", "journal", "zoom_in", "zoom_out", "pause"]
+	"health", "map", "build", "crafting", "skills", "journal", "catalog", "zoom_in", "zoom_out", "pause"]
 
 var values: Dictionary = {
 	"display": {"fullscreen": false, "vsync": true, "max_fps": 0, "ui_scale": 1.0},

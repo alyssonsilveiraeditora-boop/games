@@ -17,7 +17,7 @@ extends CanvasLayer
 ## windows.toggle("inventory")
 ## [/codeblock]
 
-const NAMES := ["inventory", "health", "skills", "map", "build", "crafting", "journal"]
+const NAMES := ["inventory", "health", "skills", "map", "build", "crafting", "journal", "catalog"]
 ## Windows that stop the character from walking while open.
 ## Windows that stop the character from walking while open (none: the map
 ## follows the player like a GPS while you walk).
@@ -79,6 +79,11 @@ var _build_sel := ""
 var _health_part := ""
 var _journal_sel := ""
 var _journal_tab := "memories"
+## Catalog: search text, category filter, item shown and the items visited before it.
+var _cat_query := ""
+var _cat_filter := ""
+var _cat_sel := ""
+var _cat_back: Array[String] = []
 var _map_zoom := 1.0
 var _map_center := Vector2.ZERO
 ## True while the map keeps the player centred (until the map is dragged).
@@ -109,6 +114,7 @@ func setup(g: GameSession) -> void:
 	_make_window("build", "win_build")
 	_make_window("crafting", "win_crafting")
 	_make_window("journal", "win_journal")
+	_make_window("catalog", "win_catalog")
 	_build_context()
 
 
@@ -119,9 +125,10 @@ func blocks_input() -> bool:
 	return not _order.is_empty() or _ctx.visible
 
 
-## True when the open windows still let the character walk.
+## True when the open windows still let the character walk (not while
+## typing in a text field such as the catalog search).
 func allows_movement() -> bool:
-	if _ctx.visible:
+	if _ctx.visible or get_viewport().gui_get_focus_owner() is LineEdit:
 		return false
 	for n: String in _order:
 		if n in MOVE_BLOCKING:
@@ -270,6 +277,28 @@ func open_crafting(filter: String = "", prop: String = "") -> void:
 	open_window("crafting")
 
 
+## Opens the item catalog, on item [param id] when given.
+func open_catalog(id: String = "") -> void:
+	if id != "":
+		_cat_go(id, false)
+	open_window("catalog")
+
+
+## Opens the crafting window on recipe [param rid].
+func open_recipe(rid: String) -> void:
+	_craft_filter = ""
+	_craft_prop = ""
+	_craft_only_ok = false
+	_craft_sel = rid
+	open_window("crafting")
+
+
+## Opens the build window on buildable [param bid].
+func open_buildable(bid: String) -> void:
+	_build_sel = bid
+	open_window("build")
+
+
 ## Opens the journal on memory fragment [param fid].
 func open_memory(fid: String) -> void:
 	_journal_tab = "memories"
@@ -322,7 +351,7 @@ func _make_window(win_name: String, title_key: String) -> void:
 
 func _key_hint(win_name: String) -> String:
 	var action := {"inventory": "inventory", "health": "health", "skills": "skills", "map": "map",
-		"build": "build", "crafting": "crafting", "journal": "journal"}
+		"build": "build", "crafting": "crafting", "journal": "journal", "catalog": "catalog"}
 	var a := str(action.get(win_name, ""))
 	if a == "" or not InputMap.has_action(a):
 		return ""
@@ -391,6 +420,8 @@ func _rebuild(win_name: String) -> void:
 			_build_crafting(body)
 		"journal":
 			_build_journal(body)
+		"catalog":
+			_build_catalog(body)
 	_sig[win_name] = _signature(win_name)
 	var win: Control = _wins[win_name]
 	if win.visible:
@@ -430,6 +461,13 @@ func _signature(win_name: String) -> int:
 			return arr.hash()
 		"journal":
 			return [s.profile.get("memories", []).hash(), _journal_sel, _journal_tab, s.stats.hash()].hash()
+		"catalog":
+			var cparts: Array = [_cat_sel, _cat_back.size(), s.pinned, s.skills.total_levels(), game.player.tile()]
+			for inv in s.inventories():
+				cparts.append(_items_sig((inv as Inventory).items))
+			for slot: String in Survivor.EQUIP_SLOTS:
+				cparts.append(str((s.equip[slot] as Dictionary).get("id", "")))
+			return cparts.hash()
 		"map":
 			return 0
 	return 0
@@ -1109,6 +1147,7 @@ func _item_actions(it: Dictionary, loc: Dictionary) -> Array:
 	out.append({"label": Data.t("ctx_drop"), "fn": func() -> void:
 		var pt := game.player.tile()
 		_move(it, loc, {"k": "ground", "x": pt.x, "y": pt.y})})
+	out.append({"label": Data.t("act_view_catalog"), "fn": func() -> void: open_catalog(id)})
 	return out
 
 
@@ -1540,6 +1579,295 @@ func _build_build(body: Control) -> void:
 		BuildSystem.begin_place(game, _build_sel), not bool(chk["ok"])))
 	det.add_child(_label(Data.t("win_build_help"), &"SmallLabel", true))
 
+
+# --- Catalog -----------------------------------------------------------------
+
+## Shows item [param id] in the catalog, remembering the one shown before.
+func _cat_go(id: String, rebuild: bool = true) -> void:
+	if id == _cat_sel or not Data.items.has(id):
+		return
+	if _cat_sel != "":
+		_cat_back.append(_cat_sel)
+		if _cat_back.size() > 40:
+			_cat_back.pop_front()
+	_cat_sel = id
+	if rebuild:
+		_rebuild("catalog")
+
+
+func _build_catalog(body: Control) -> void:
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	body.add_child(bar)
+	var q := LineEdit.new()
+	q.placeholder_text = Data.t("cat_search_hint")
+	q.text = _cat_query
+	q.clear_button_enabled = true
+	q.custom_minimum_size = Vector2(280.0, 0.0)
+	bar.add_child(q)
+	var cats := Catalog.categories()
+	var ob := OptionButton.new()
+	ob.focus_mode = Control.FOCUS_NONE
+	ob.add_item(Data.t("win_all"), 0)
+	for i in cats.size():
+		ob.add_item(Data.t("icat_" + cats[i]), i + 1)
+		if cats[i] == _cat_filter:
+			ob.select(i + 1)
+	bar.add_child(ob)
+	var count := _label("", &"DimLabel")
+	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	bar.add_child(count)
+
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	body.add_child(h)
+	var lst := ItemList.new()
+	lst.focus_mode = Control.FOCUS_NONE
+	lst.custom_minimum_size = Vector2(300.0, 470.0)
+	lst.fixed_icon_size = Vector2i(24, 24)
+	h.add_child(lst)
+	var fill := func() -> void:
+		lst.clear()
+		var ids := Catalog.search(_cat_query, _cat_filter)
+		for id: String in ids:
+			var idx := lst.add_item(Data.item_name(id), Data.item_icon(id))
+			lst.set_item_metadata(idx, id)
+			if id == _cat_sel:
+				lst.select(idx)
+				lst.call_deferred("ensure_current_is_visible")
+		count.text = Data.t("cat_count", [ids.size()])
+	fill.call()
+	q.text_changed.connect(func(t: String) -> void:
+		_cat_query = t
+		fill.call())
+	q.text_submitted.connect(func(_t: String) -> void:
+		if lst.item_count > 0:
+			_cat_go(str(lst.get_item_metadata(0))))
+	ob.item_selected.connect(func(i: int) -> void:
+		_cat_filter = "" if i == 0 else cats[i - 1]
+		fill.call())
+	lst.item_selected.connect(func(i: int) -> void:
+		_cat_go(str(lst.get_item_metadata(i))))
+
+	var sc := _scroll(Vector2(500.0, 470.0))
+	h.add_child(sc)
+	var det := _vbox(6)
+	sc.add_child(det)
+	if not Data.items.has(_cat_sel):
+		det.add_child(_label(Data.t("cat_pick"), &"DimLabel", true))
+		return
+	_cat_page(det, _cat_sel)
+
+
+## The page of one item: header, stats, how to get it and what it is for.
+func _cat_page(det: VBoxContainer, id: String) -> void:
+	var def := Data.item(id)
+	var s := game.survivor
+	if not _cat_back.is_empty():
+		var back := _button(Data.t("cat_back", [Data.item_name(_cat_back.back())]), func() -> void:
+			_cat_sel = _cat_back.pop_back()
+			_rebuild("catalog"))
+		back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		det.add_child(back)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	det.add_child(top)
+	top.add_child(_icon_rect(id, 48.0))
+	var tv := _vbox(2)
+	top.add_child(tv)
+	tv.add_child(_label(Data.item_name(id), &"HeaderLabel"))
+	var info := "%s · %s" % [Data.t("icat_" + str(def.get("category", "misc"))),
+		Data.t("win_weight", [UIUtil.fmt_num(float(def.get("weight", 0.0)), 2)])]
+	var have := s.count_item(id)
+	if have > 0:
+		info += " · " + Data.t("cat_have", [have])
+	tv.add_child(_label(info, &"DimLabel"))
+	var desc := Data.l(def.get("desc", ""))
+	if desc != "":
+		det.add_child(_label(desc, &"", true))
+	for line: String in _cat_stats(def):
+		det.add_child(_label(line, &"DimLabel", true))
+
+	det.add_child(_cat_heading(Data.t("cat_how")))
+	var places: Array[Dictionary] = []
+	var any := false
+	for src: Dictionary in Catalog.sources(id):
+		any = true
+		match str(src["kind"]):
+			"recipe":
+				det.add_child(_cat_recipe(Data.recipes_by_id.get(str(src["id"]), {}), false))
+			"harvest":
+				det.add_child(_cat_link(Data.t("cat_harvest", [Data.item_name(str(src["id"]))]), str(src["id"])))
+			"harvest_seed":
+				det.add_child(_cat_link(Data.t("cat_harvest_seed", [Data.item_name(str(src["id"]))]), str(src["id"])))
+			"method":
+				var m: Dictionary = Data.catalog.get("methods", {}).get(str(src["id"]), {})
+				det.add_child(_label("•  " + Data.l(m), &"", true))
+			"place":
+				places.append(src)
+	if not places.is_empty():
+		det.add_child(_label(Data.t("cat_where"), &"DimLabel"))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 18)
+		det.add_child(grid)
+		for p: Dictionary in places:
+			var pd: Dictionary = Data.catalog.get("places", {}).get(str(p["id"]), {})
+			grid.add_child(_label("•  " + Data.l(pd.get("name", p["id"]))))
+			var r := _label(Data.t("rarity_" + str(p["rarity"])), &"DimLabel")
+			r.tooltip_text = Data.t("cat_chance", [int(round(float(p["chance"]) * 100.0))])
+			r.mouse_filter = Control.MOUSE_FILTER_PASS
+			grid.add_child(r)
+	if not any:
+		det.add_child(_label(Data.t("cat_no_source"), &"DimLabel", true))
+
+	det.add_child(_cat_heading(Data.t("cat_uses")))
+	var uses := Catalog.uses(id)
+	for u: Dictionary in uses:
+		var uid := str(u["id"])
+		match str(u["kind"]):
+			"input", "tool":
+				var r: Dictionary = Data.recipes_by_id.get(uid, {})
+				var key := "cat_use_input" if u["kind"] == "input" else "cat_use_tool"
+				var outs: Array = r.get("outputs", [])
+				var target := str((outs[0] as Dictionary).get("id", "")) if not outs.is_empty() else ""
+				det.add_child(_cat_link(Data.t(key, [Data.l(r.get("name", uid))]), target))
+			"build_input", "build_tool":
+				var b: Dictionary = Data.buildables_by_id.get(uid, {})
+				var bkey := "cat_use_build" if u["kind"] == "build_input" else "cat_use_build_tool"
+				det.add_child(_cat_action(Data.t(bkey, [Data.l(b.get("name", uid))]), func() -> void: open_buildable(uid)))
+			"plant":
+				det.add_child(_cat_link(Data.t("cat_use_plant", [Data.item_name(uid)]), uid))
+			"fires":
+				det.add_child(_cat_link(Data.t("cat_use_fires", [Data.item_name(uid)]), uid))
+			"ammo_for":
+				det.add_child(_cat_link(Data.t("cat_use_ammo", [Data.item_name(uid)]), uid))
+			"tag":
+				var tu: Dictionary = Data.catalog.get("tag_uses", {}).get(uid, {})
+				det.add_child(_label("•  " + Data.l(tu), &"", true))
+	if uses.is_empty():
+		det.add_child(_label(Data.t("cat_no_use"), &"DimLabel", true))
+
+
+## Weapon and food numbers for the item page.
+func _cat_stats(def: Dictionary) -> PackedStringArray:
+	var out: PackedStringArray = []
+	if def.has("melee"):
+		var m: Dictionary = def["melee"]
+		out.append(Data.t("win_melee_stats", [UIUtil.fmt_num(float(m.get("damage", 0.0))),
+			UIUtil.fmt_num(float(m.get("range", 0.0))), UIUtil.fmt_num(float(m.get("speed", m.get("rate", 1.0))))]))
+	if def.has("firearm"):
+		var f: Dictionary = def["firearm"]
+		out.append(Data.t("cat_gun_stats", [UIUtil.fmt_num(float(f.get("damage", 0.0))), int(f.get("range", 0)),
+			int(f.get("mag", 0))]))
+	if def.has("food"):
+		var fd: Dictionary = def["food"]
+		out.append(Data.t("win_food_stats", [int(fd.get("hunger", 0)), int(fd.get("calories", 0))]))
+	return out
+
+
+func _cat_heading(text: String) -> Control:
+	var v := _vbox(2)
+	v.add_child(HSeparator.new())
+	v.add_child(_label(text, &"HeaderLabel"))
+	return v
+
+
+## A flat clickable line that opens item [param id] in the catalog.
+func _cat_link(text: String, id: String) -> Button:
+	return _cat_action(text, func() -> void: _cat_go(id), not Data.items.has(id))
+
+
+func _cat_action(text: String, fn: Callable, disabled: bool = false) -> Button:
+	var b := _button("•  " + text, fn, disabled)
+	b.flat = true
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return b
+
+
+## Clickable ingredient or tool chip: icon, name and have/need, green when
+## the survivor has enough. A tag opens its first item; the tooltip lists all.
+func _cat_chip(entry: Dictionary, need: int, is_tool: bool) -> Button:
+	var s := game.survivor
+	var ids := Catalog.items_for(entry)
+	var have := 0
+	var label := ""
+	if entry.has("id"):
+		have = s.count_item(str(entry["id"]))
+		label = Data.item_name(str(entry["id"]))
+	else:
+		var tag := str(entry.get("tag", ""))
+		have = s.count_tag(tag) if not is_tool else (1 if s.has_tag(tag) or (tag == "sharp" and s.has_tag("knife")) else 0)
+		label = Data.t("tag_" + tag)
+	var text := label if is_tool else "%s  %d/%d" % [label, mini(have, need), need]
+	var b := _button(text, func() -> void:
+		if not ids.is_empty():
+			_cat_go(ids[0]))
+	b.icon = Data.item_icon(ids[0]) if not ids.is_empty() else null
+	b.expand_icon = false
+	b.add_theme_constant_override("icon_max_width", 20)
+	b.add_theme_color_override("font_color", UITheme.COL_GOOD if have >= need else UITheme.COL_ACCENT_HI)
+	if ids.size() > 1:
+		var names: PackedStringArray = []
+		for i: String in ids:
+			names.append(Data.item_name(i))
+		b.tooltip_text = Data.t("cat_any_of", [", ".join(names)])
+	return b
+
+
+## A recipe (or buildable when [param build]) as a card: ingredients and
+## tools as clickable chips, skills, station and time, pin and open buttons.
+func _cat_recipe(r: Dictionary, build: bool) -> Control:
+	var card := PanelContainer.new()
+	card.theme_type_variation = &"InsetPanel"
+	var v := _vbox(4)
+	card.add_child(v)
+	if r.is_empty():
+		return card
+	var s := game.survivor
+	var rid := str(r["id"])
+	var pin_key := ("b:" if build else "r:") + rid
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var title := _label(Data.l(r.get("name", rid)))
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(title)
+	var pinned := s.pinned == pin_key
+	head.add_child(_button(Data.t("cat_unpin") if pinned else Data.t("cat_pin"), func() -> void:
+		s.pinned = "" if pinned else pin_key
+		_rebuild("catalog")))
+	head.add_child(_button(Data.t("cat_open_build") if build else Data.t("cat_open_craft"), func() -> void:
+		if build:
+			open_buildable(rid)
+		else:
+			open_recipe(rid)))
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 4)
+	chips.add_theme_constant_override("v_separation", 4)
+	v.add_child(chips)
+	for e: Dictionary in r.get("inputs", []):
+		chips.add_child(_cat_chip(e, int(e.get("count", 1)), false))
+	for t: Variant in r.get("tools", []):
+		chips.add_child(_cat_chip({"tag": str(t)}, 1, true))
+	var extra: PackedStringArray = []
+	var sk: Dictionary = r.get("skills", {})
+	for k: String in sk.keys():
+		if int(sk[k]) > 0:
+			extra.append("%s %d" % [UIUtil.skill_name(k), int(sk[k])])
+	var st := str(r.get("station", ""))
+	if st != "":
+		extra.append(Data.t("station_" + st))
+	extra.append(Data.t("win_minutes", [int(r.get("minutes", 10))]))
+	var outs: PackedStringArray = []
+	for o: Dictionary in r.get("outputs", []):
+		outs.append("%s ×%d" % [Data.item_name(str(o.get("id", ""))), int(o.get("count", 1))])
+	if not outs.is_empty():
+		extra.append(Data.t("cat_makes", [", ".join(outs)]))
+	v.add_child(_label("  ·  ".join(extra), &"DimLabel", true))
+	return card
 
 # --- Map -------------------------------------------------------------------
 

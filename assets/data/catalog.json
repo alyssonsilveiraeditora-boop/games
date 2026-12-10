@@ -1,0 +1,553 @@
+{
+ "_doc": "Item catalog (src/systems/catalog.gd): places group loot tables under one readable name; methods are ways to get items that are not loot tables or recipes (written in code: gathering, fishing, farming, traps); extra_sources maps item id -> method ids; tag_uses describes what an item with that tag is for outside recipes. unused_tables are loot tables the game never rolls, so they are not shown. tools/asset-pipeline/validate_data.py checks every loot table is in a place or unused.",
+ "rarity": {
+  "common": 0.25,
+  "uncommon": 0.08
+ },
+ "unused_tables": [
+  "res_freezer",
+  "fishing"
+ ],
+ "places": {
+  "houses": {
+   "name": {
+    "pt_BR": "Casas",
+    "en": "Houses"
+   },
+   "tables": [
+    "res_fridge",
+    "res_kitchen_cabinet",
+    "res_counter",
+    "res_pantry",
+    "res_bathroom",
+    "res_wardrobe",
+    "res_dresser",
+    "res_nightstand",
+    "res_bookshelf",
+    "res_desk",
+    "res_garage",
+    "res_living"
+   ]
+  },
+  "markets": {
+   "name": {
+    "pt_BR": "Mercados",
+    "en": "Grocery stores"
+   },
+   "tables": [
+    "market_shelf_food",
+    "market_shelf_drinks",
+    "market_shelf_hygiene",
+    "market_fridge",
+    "market_freezer",
+    "market_counter",
+    "market_storage"
+   ]
+  },
+  "police": {
+   "name": {
+    "pt_BR": "Delegacias",
+    "en": "Police stations"
+   },
+   "tables": [
+    "police_locker",
+    "police_armory",
+    "police_desk",
+    "police_evidence"
+   ]
+  },
+  "hospitals": {
+   "name": {
+    "pt_BR": "Hospitais e clínicas",
+    "en": "Hospitals and clinics"
+   },
+   "tables": [
+    "hospital_cabinet",
+    "hospital_storage",
+    "hospital_desk",
+    "surgery_cabinet",
+    "morgue_drawer",
+    "lab_cabinet",
+    "lab_fridge",
+    "cafeteria_fridge",
+    "cafeteria_counter"
+   ]
+  },
+  "pharmacies": {
+   "name": {
+    "pt_BR": "Farmácias",
+    "en": "Pharmacies"
+   },
+   "tables": [
+    "pharmacy_shelf",
+    "pharmacy_storage"
+   ]
+  },
+  "gas": {
+   "name": {
+    "pt_BR": "Postos de gasolina",
+    "en": "Gas stations"
+   },
+   "tables": [
+    "gas_counter",
+    "gas_shelf"
+   ]
+  },
+  "restaurants": {
+   "name": {
+    "pt_BR": "Restaurantes",
+    "en": "Restaurants"
+   },
+   "tables": [
+    "restaurant_fridge",
+    "restaurant_kitchen",
+    "restaurant_freezer"
+   ]
+  },
+  "mechanics": {
+   "name": {
+    "pt_BR": "Oficinas",
+    "en": "Car repair shops"
+   },
+   "tables": [
+    "mechanic_toolbox",
+    "mechanic_shelf"
+   ]
+  },
+  "warehouses": {
+   "name": {
+    "pt_BR": "Armazéns",
+    "en": "Warehouses"
+   },
+   "tables": [
+    "warehouse_crate",
+    "warehouse_shelf"
+   ]
+  },
+  "schools": {
+   "name": {
+    "pt_BR": "Escolas",
+    "en": "Schools"
+   },
+   "tables": [
+    "school_desk",
+    "school_locker",
+    "school_shelf"
+   ]
+  },
+  "offices": {
+   "name": {
+    "pt_BR": "Escritórios",
+    "en": "Offices"
+   },
+   "tables": [
+    "office_desk",
+    "office_shelf"
+   ]
+  },
+  "farms": {
+   "name": {
+    "pt_BR": "Fazendas",
+    "en": "Farms"
+   },
+   "tables": [
+    "farm_shed",
+    "farm_barn"
+   ]
+  },
+  "trash": {
+   "name": {
+    "pt_BR": "Lixeiras e caçambas",
+    "en": "Trash cans and dumpsters"
+   },
+   "tables": [
+    "trash",
+    "dumpster"
+   ]
+  },
+  "cars": {
+   "name": {
+    "pt_BR": "Carros",
+    "en": "Cars"
+   },
+   "tables": [
+    "car_trunk",
+    "car_glovebox"
+   ]
+  },
+  "zombies": {
+   "name": {
+    "pt_BR": "Zumbis abatidos",
+    "en": "Killed zombies"
+   },
+   "tables": [
+    "zombie_pockets",
+    "zombie_police",
+    "zombie_doctor",
+    "zombie_soldier"
+   ]
+  },
+  "crates": {
+   "name": {
+    "pt_BR": "Caixas e entulho",
+    "en": "Boxes and rubble"
+   },
+   "tables": [
+    "crate_generic"
+   ]
+  },
+  "bakeries": {
+   "name": {
+    "pt_BR": "Padarias",
+    "en": "Bakeries"
+   },
+   "tables": [
+    "bakery_display",
+    "bakery_counter",
+    "bakery_shelf",
+    "bakery_kitchen",
+    "bakery_storage",
+    "bakery_fridge"
+   ]
+  },
+  "hardware": {
+   "name": {
+    "pt_BR": "Lojas de ferragens",
+    "en": "Hardware stores"
+   },
+   "tables": [
+    "hardware_tools",
+    "hardware_shelf",
+    "hardware_counter",
+    "hardware_storage"
+   ]
+  },
+  "clothing": {
+   "name": {
+    "pt_BR": "Lojas de roupas",
+    "en": "Clothing stores"
+   },
+   "tables": [
+    "clothing_rack",
+    "clothing_storage",
+    "clothing_counter"
+   ]
+  },
+  "bars": {
+   "name": {
+    "pt_BR": "Bares",
+    "en": "Bars"
+   },
+   "tables": [
+    "bar_counter",
+    "bar_fridge",
+    "bar_shelf",
+    "bar_storage"
+   ]
+  },
+  "churches": {
+   "name": {
+    "pt_BR": "Igrejas",
+    "en": "Churches"
+   },
+   "tables": [
+    "church_shelf"
+   ]
+  },
+  "fire": {
+   "name": {
+    "pt_BR": "Quartéis de bombeiros",
+    "en": "Fire stations"
+   },
+   "tables": [
+    "fire_gear",
+    "fire_equipment",
+    "fire_locker"
+   ]
+  },
+  "motels": {
+   "name": {
+    "pt_BR": "Motéis",
+    "en": "Motels"
+   },
+   "tables": [
+    "motel_drawer"
+   ]
+  },
+  "gun_stores": {
+   "name": {
+    "pt_BR": "Lojas de armas",
+    "en": "Gun stores"
+   },
+   "tables": [
+    "gun_store_rack",
+    "gun_store_ammo",
+    "gun_store_counter",
+    "gun_store_storage"
+   ]
+  },
+  "military": {
+   "name": {
+    "pt_BR": "Bases militares",
+    "en": "Military bases"
+   },
+   "tables": [
+    "army_locker",
+    "army_desk",
+    "army_food",
+    "army_electronics",
+    "military_armory",
+    "military_ammo",
+    "military_crate",
+    "military_medical"
+   ]
+  },
+  "safe_zones": {
+   "name": {
+    "pt_BR": "Zonas seguras",
+    "en": "Safe zones"
+   },
+   "tables": [
+    "safezone_armory",
+    "safezone_ammo",
+    "safezone_medical",
+    "safezone_food",
+    "safezone_gear",
+    "safezone_tools",
+    "safezone_materials"
+   ]
+  },
+  "caches": {
+   "name": {
+    "pt_BR": "Esconderijos de armas",
+    "en": "Weapon caches"
+   },
+   "tables": [
+    "weapon_cache"
+   ]
+  },
+  "camps": {
+   "name": {
+    "pt_BR": "Acampamentos",
+    "en": "Camps"
+   },
+   "tables": [
+    "camp_supplies"
+   ]
+  },
+  "stalls": {
+   "name": {
+    "pt_BR": "Barracas de feira",
+    "en": "Market stalls"
+   },
+   "tables": [
+    "market_stall"
+   ]
+  },
+  "newsstands": {
+   "name": {
+    "pt_BR": "Bancas de jornal",
+    "en": "Newsstands"
+   },
+   "tables": [
+    "newsstand"
+   ]
+  },
+  "construction": {
+   "name": {
+    "pt_BR": "Obras",
+    "en": "Construction sites"
+   },
+   "tables": [
+    "construction_site"
+   ]
+  },
+  "bodies": {
+   "name": {
+    "pt_BR": "Sacos de cadáver",
+    "en": "Body bags"
+   },
+   "tables": [
+    "body_bag"
+   ]
+  },
+  "drops": {
+   "name": {
+    "pt_BR": "Suprimentos lançados",
+    "en": "Supply drops"
+   },
+   "tables": [
+    "supply_drop"
+   ]
+  },
+  "quarries": {
+   "name": {
+    "pt_BR": "Pedreiras",
+    "en": "Quarries"
+   },
+   "tables": [
+    "quarry_tools"
+   ]
+  },
+  "bushes": {
+   "name": {
+    "pt_BR": "Arbustos (procurar comida)",
+    "en": "Bushes (forage)"
+   },
+   "tables": [
+    "forage_forest",
+    "forage_field"
+   ]
+  }
+ },
+ "methods": {
+  "chop_tree": {
+   "pt_BR": "Derrubar árvores com um machado",
+   "en": "Fell trees with an axe"
+  },
+  "pick_branches": {
+   "pt_BR": "Catar galhos de árvores e arbustos",
+   "en": "Pick branches from trees and bushes"
+  },
+  "clear_stump": {
+   "pt_BR": "Cortar tocos de árvore",
+   "en": "Cut tree stumps"
+  },
+  "mine_rock": {
+   "pt_BR": "Quebrar pedras e pedregulhos (picareta rende mais)",
+   "en": "Break rocks and boulders (a pickaxe yields more)"
+  },
+  "fishing": {
+   "pt_BR": "Pescar em rios e lagos",
+   "en": "Fish in rivers and lakes"
+  },
+  "snare": {
+   "pt_BR": "Armadilha de laço",
+   "en": "Snare trap"
+  },
+  "barricade": {
+   "pt_BR": "Remover barricadas",
+   "en": "Remove barricades"
+  },
+  "glovebox_key": {
+   "pt_BR": "Porta-luvas do próprio carro",
+   "en": "The car's own glovebox"
+  },
+  "memories": {
+   "pt_BR": "Escondidas em gavetas e móveis pela cidade",
+   "en": "Hidden in drawers and furniture around town"
+  },
+  "wild_fields": {
+   "pt_BR": "Plantações abandonadas",
+   "en": "Abandoned crop fields"
+  }
+ },
+ "extra_sources": {
+  "log": [
+   "chop_tree"
+  ],
+  "branch": [
+   "chop_tree",
+   "pick_branches"
+  ],
+  "firewood": [
+   "clear_stump"
+  ],
+  "stone": [
+   "mine_rock"
+  ],
+  "raw_fish": [
+   "fishing"
+  ],
+  "small_fish": [
+   "fishing"
+  ],
+  "raw_meat": [
+   "snare"
+  ],
+  "plank": [
+   "barricade"
+  ],
+  "car_key": [
+   "glovebox_key"
+  ],
+  "memory_letter": [
+   "memories"
+  ],
+  "memory_photo": [
+   "memories"
+  ],
+  "memory_diary": [
+   "memories"
+  ],
+  "memory_radio": [
+   "memories"
+  ],
+  "memory_document": [
+   "memories"
+  ],
+  "memory_note": [
+   "memories"
+  ],
+  "potato": [
+   "wild_fields"
+  ],
+  "cabbage": [
+   "wild_fields"
+  ],
+  "corn": [
+   "wild_fields"
+  ],
+  "carrot": [
+   "wild_fields"
+  ],
+  "tomato": [
+   "wild_fields"
+  ],
+  "strawberry": [
+   "wild_fields"
+  ]
+ },
+ "tag_uses": {
+  "axe": {
+   "pt_BR": "Derruba árvores e corta tocos",
+   "en": "Fells trees and cuts stumps"
+  },
+  "pickaxe": {
+   "pt_BR": "Quebra pedregulhos para tirar pedra",
+   "en": "Breaks boulders for stone"
+  },
+  "fishing_rod": {
+   "pt_BR": "Pescar em rios e lagos",
+   "en": "Fish in rivers and lakes"
+  },
+  "bait": {
+   "pt_BR": "Isca: aumenta a chance de pescar",
+   "en": "Bait: better odds when fishing"
+  },
+  "can_opener": {
+   "pt_BR": "Abre latas de comida",
+   "en": "Opens food tins"
+  },
+  "light_source": {
+   "pt_BR": "Ilumina no escuro",
+   "en": "Lights the dark"
+  },
+  "firestarter": {
+   "pt_BR": "Acende fogueiras",
+   "en": "Lights campfires"
+  },
+  "fuel_source": {
+   "pt_BR": "Combustível para fogueiras",
+   "en": "Fuel for campfires"
+  },
+  "container_water": {
+   "pt_BR": "Guarda água para beber",
+   "en": "Holds drinking water"
+  },
+  "hammer": {
+   "pt_BR": "Pregar barricadas e desmontar construções",
+   "en": "Nail barricades and dismantle builds"
+  }
+ }
+}

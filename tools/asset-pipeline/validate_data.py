@@ -816,6 +816,44 @@ def check_cross(rep: Report, items: dict, spawned: set, outputs: set, given: set
 
 
 # --------------------------------------------------------------------------- main
+def check_catalog(rep: Report, cat: dict, tables: dict, item_ids: set, item_tags: set) -> None:
+    """catalog.json: every loot table the game rolls belongs to exactly one
+    place (or is listed as unused), and every id it names exists."""
+    W = "catalog.json"
+    placed: dict = {}
+    for pid, p in cat.get("places", {}).items():
+        check_i18n(rep, f"{W} place {pid}", p.get("name"), "name")
+        for t in p.get("tables", []):
+            if t not in tables:
+                rep.err(W, f"place {pid}: unknown loot table '{t}'")
+            if t in placed:
+                rep.err(W, f"loot table '{t}' is in places {placed[t]} and {pid}")
+            placed[t] = pid
+    for t in cat.get("unused_tables", []):
+        if t not in tables:
+            rep.err(W, f"unused_tables: unknown loot table '{t}'")
+        placed.setdefault(t, "(unused)")
+    for t in tables:
+        if t not in placed:
+            rep.err(W, f"loot table '{t}' has no place: add it to a place or to unused_tables")
+    methods = cat.get("methods", {})
+    for mid, m in methods.items():
+        check_i18n(rep, f"{W} method {mid}", m, mid)
+    for iid, ms in cat.get("extra_sources", {}).items():
+        if iid not in item_ids:
+            rep.err(W, f"extra_sources: unknown item '{iid}'")
+        for m in ms:
+            if m not in methods:
+                rep.err(W, f"extra_sources {iid}: unknown method '{m}'")
+    for tag, txt in cat.get("tag_uses", {}).items():
+        if tag not in item_tags:
+            rep.err(W, f"tag_uses: no item has tag '{tag}'")
+        check_i18n(rep, f"{W} tag_uses {tag}", txt, tag)
+    r = cat.get("rarity", {})
+    if not (is_num(r.get("common")) and is_num(r.get("uncommon")) and 0 < r["uncommon"] < r["common"] <= 1):
+        rep.err(W, "rarity needs 0 < uncommon < common <= 1")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default=str(Path(__file__).resolve().parents[2] / "assets" / "data"),
@@ -846,6 +884,15 @@ def main() -> int:
         input_tags |= b_tags
     trait_ids = check_traits(rep, traits) if traits is not None else set()
     given = check_professions(rep, profs, items, trait_ids) if profs is not None else set()
+    catalog = load(rep, data / "catalog.json", "places", dict)
+    if catalog is not None and loot is not None:
+        cat_doc = json.loads((data / "catalog.json").read_text(encoding="utf-8"))
+        all_items = list(items_l or [])
+        extra_p = data / "items_extra.json"
+        if extra_p.exists():
+            all_items += json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])
+        check_catalog(rep, cat_doc, loot, {i.get("id") for i in all_items},
+                      {t for i in all_items for t in i.get("tags", [])})
     if items and None not in (loot, recipes, profs):
         check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
 
@@ -866,6 +913,8 @@ def main() -> int:
         bk = Counter(b.get("kind") for b in builds)
         print(f"  buildables:  {len(builds)}  (" +
               ", ".join(f"{c} {n}" for c, n in sorted(bk.items())) + ")")
+    if catalog is not None:
+        print(f"  catalog:     {len(catalog)} places")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

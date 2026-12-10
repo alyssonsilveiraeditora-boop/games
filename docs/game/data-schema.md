@@ -210,6 +210,30 @@ camps.
 
 ---
 
+## catalog.json
+
+Extras of the item catalog (`src/systems/catalog.gd`, key L in game).
+
+- `places`: `{place_id: {"name": {en, pt_BR}, "tables": [loot table ids]}}`.
+  Groups loot tables under one readable place ("Casas", "Farmácias"...).
+  Every loot table must be in exactly one place or in `unused_tables`
+  (checked by `validate_data.py`).
+- `unused_tables`: loot tables the game never rolls, so the catalog does
+  not offer them as places.
+- `methods`: `{method_id: {en, pt_BR}}`, ways to get items that live in code
+  (felling trees, mining, fishing, traps, removing barricades...).
+- `extra_sources`: `{item_id: [method_id]}`.
+- `tag_uses`: `{tag: {en, pt_BR}}`, what an item with that tag is for
+  outside recipes (an axe fells trees, a can opener opens tins...).
+- `rarity`: `{"common": 0.25, "uncommon": 0.08}`, chance per container
+  above which a place is shown as common or uncommon (otherwise rare).
+
+The chance per container follows `LootSystem.roll_table`: for a whole
+number of rolls `n` between `rolls[0]` and `rolls[1]`, each picking one
+entry by weight, it is the average of `1 - (1 - w/W)^n`.
+
+---
+
 ## recipes.json
 
 ```json

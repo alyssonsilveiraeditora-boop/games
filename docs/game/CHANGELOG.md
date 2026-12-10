@@ -3,6 +3,44 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [Não lançado]
+
+### Adicionado
+
+- **Catálogo de itens (tecla L):** lista os 301 itens do jogo desde o
+  começo, com busca por nome (sem ligar para acentos ou maiúsculas) e filtro
+  por categoria. A página de cada item mostra:
+  - **Como conseguir:**
+    - as receitas que fazem o item, com os ingredientes e as ferramentas
+      verdes quando você tem e vermelhos quando falta;
+    - a colheita, quando o item vem de uma planta;
+    - a coleta na natureza, a pesca e as armadilhas;
+    - os lugares onde ele aparece (casas, farmácias, bases militares e
+      outros 32 tipos), do mais provável ao menos provável, marcados como
+      comum, ocasional ou raro.
+  - **Para que serve:** as receitas e as construções em que ele entra como
+    ingrediente ou ferramenta, o que uma semente planta, a munição de cada
+    arma e as armas de cada munição.
+
+  Clicar num ingrediente ou num uso abre a página dele, e o botão "Voltar"
+  refaz o caminho. "Fabricar" e "Construir" abrem a receita na janela certa.
+  No inventário, o botão direito num item tem a ação "Ver no catálogo".
+- **Objetivo fixado:** "Fixar na tela", numa receita do catálogo, mostra
+  abaixo do relógio o que ainda falta juntar para fazê-la. Clique no painel
+  para abrir o catálogo; o botão direito solta o objetivo. O objetivo fica
+  salvo no jogo.
+- **Procurar comida em arbustos:** frutinhas silvestres, cogumelos, ervas,
+  minhocas, pedras e galhos. Arbustos de mata e de praça usam a tabela da
+  mata, e os outros usam a do campo. Cada arbusto pode ser revistado uma vez
+  a cada 48 horas de jogo.
+
+### Corrigido
+
+- Frutinhas silvestres, cogumelos (comestível e venenoso), ervas silvestres
+  e minhocas não apareciam em lugar nenhum. As tabelas de coleta existiam
+  nos dados, mas o jogo nunca as usava. O catálogo encontrou o problema, e
+  agora esses itens vêm de "Procurar comida".
+
 ## [0.4.0] - 2026-12-08
 
 Chão diferente em cada bairro, coleta na natureza com machado e picareta, e
