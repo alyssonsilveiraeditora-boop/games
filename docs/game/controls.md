@@ -120,7 +120,71 @@ ande.
 | Faróis | F |
 | Sair do veículo | E |
 
+## Controle (Xbox / PlayStation)
+
+O controle funciona ao ser conectado, sem configurar nada. O jogo troca
+sozinho entre teclado e controle: qualquer botão ou analógico liga o modo
+controle, e uma tecla ou um movimento do mouse volta para o teclado. As
+dicas na tela (por exemplo "[A / Xis] Vasculhar") mostram o botão do
+aparelho em uso. Os botões estão em `Settings.PAD_BINDINGS`, em
+`src/autoload/settings.gd`, e aparecem em **Configurações → Controles** e
+em **Pausa → Controles**.
+
+| Ação | Botão |
+|---|---|
+| Andar | Analógico esquerdo |
+| Direção da mira | Analógico direito |
+| Mirar | LT / L2 (segurar) |
+| Atacar | RT / R2 |
+| Correr | LB / L1 (segurar) |
+| Esquivar | RB / R1 |
+| Interagir | A / Xis |
+| Empurrar | B / Bola |
+| Recarregar (gira a peça na construção) | X / Quadrado |
+| Inventário | Y / Triângulo |
+| Lanterna | Direcional para cima |
+| Mapa | Direcional para baixo |
+| Arma anterior / próxima da hotbar | Direcional para a esquerda / direita |
+| Agachar (liga e desliga) | L3 (apertar o analógico esquerdo) |
+| Trocar o zoom | R3 (apertar o analógico direito) |
+| Menu de janelas (saúde, construção, fabricação, habilidades, diário, catálogo, salvamento rápido) | Back / Share |
+| Pausa | Start / Options |
+
+- **Mira:** o analógico direito aponta para onde você quer, de 2 a 7 blocos
+  de distância, conforme o quanto ele é empurrado. Solto, a mira fica à
+  frente do personagem.
+- **Assistência de mira:** com o analógico direito solto, mirar ou atacar
+  vira para o zumbi mais perto que estiver à frente (até 8 blocos, num cone
+  de 35°). Pode ser desligada em Configurações → Controles.
+- **Interagir:** age sobre o que está a um bloco à frente, ou na direção do
+  analógico direito.
+- **Hotbar:** o direcional para os lados só passa por armas brancas e de
+  fogo. Comida e remédios nunca são usados por engano.
+- **Menus e janelas:** com uma janela, um menu ou a pausa abertos, o
+  analógico esquerdo move o cursor do mouse e o personagem fica parado. A
+  clica, X faz o clique direito (opções de um item), B volta (como Esc) e o
+  analógico direito rola a lista. Assim todas as telas funcionam com o
+  controle. A velocidade do cursor fica em Configurações → Controles.
+- **Construção:** a peça fica à frente do personagem ou onde o analógico
+  direito aponta. RT confirma, LT cancela e X gira a peça.
+
+## Acessibilidade
+
+- **Modo para daltônicos** (Configurações → Jogo → Acessibilidade):
+  Protanopia, Deuteranopia ou Tritanopia. É um filtro sobre a tela inteira,
+  em menus, jogo e interface:
+  - Na protanopia e na deuteranopia, a diferença entre vermelho e verde passa
+    para o azul. Os verdes puxam para o azul-esverdeado e os vermelhos ficam
+    quentes.
+  - Na tritanopia, a diferença entre azul e verde passa para o verde.
+  - Cinzas e branco não mudam.
+
+  As contas e os testes estão em `src/systems/color_vision.gd`, e o shader em
+  `src/shaders/canvas_fx_colorblind.gdshader`.
+
 ## Limitações
 
-Ainda não há suporte a **gamepad**. Veja
-[roadmap-limitations.md](roadmap-limitations.md).
+- O controle foi testado com eventos de controle simulados dentro do Godot,
+  mas não com um controle de verdade. Veja
+  [roadmap-limitations.md](roadmap-limitations.md).
+- Os botões do controle ainda não podem ser trocados.

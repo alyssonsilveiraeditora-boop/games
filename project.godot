@@ -25,6 +25,8 @@ Platform="*res://src/autoload/platform.gd"
 Audio="*res://src/autoload/audio.gd"
 SaveManager="*res://src/autoload/save_manager.gd"
 Router="*res://src/autoload/router.gd"
+Pad="*res://src/autoload/pad.gd"
+Access="*res://src/autoload/access.gd"
 
 [debug]
 

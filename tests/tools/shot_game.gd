@@ -5,6 +5,7 @@ extends SceneTree
 ## Options: --out=<dir>  --hour=<hours after start>  --windows=inventory,health,...  --give=item,item
 ##          --at=x,y  --goto=<building type>  --zoom=<0-4>  --gather=tree|rock|boulder|stump|bush|forage  --base=log|stone
 ##          --catalog=item,item  --search=<text>  --pin=r:<recipe>|b:<buildable>
+##          --colorblind=protan|deutan|tritan  --pad=1  --padmenu=1  --settings=3,4 [--scroll=end|<px>]
 
 
 func _initialize() -> void:

@@ -101,6 +101,9 @@ func interact_at(mouse_world: Vector2) -> void:
 		return
 	var focus := mouse_world if mouse_world.distance_to(game.player.world_pos) < 3.0 else game.player.world_pos + game.player.facing
 	var ts := targets(focus)
+	# Skip targets with nothing to do (a bare table in front of a counter).
+	while not ts.is_empty() and options_for(ts[0]).is_empty():
+		ts.remove_at(0)
 	if ts.is_empty():
 		game.message(_t("msg_nothing_here"), "dim")
 		return
@@ -577,13 +580,13 @@ func use_item(it: Dictionary) -> void:
 				game.message(_t("msg_cant_use", [Data.item_name(id)]), "dim")
 
 
-## Lights and throws a molotov towards the mouse (max 8 tiles).
+## Lights and throws a molotov towards the mouse or controller aim (max 8 tiles).
 func _throw_molotov(it: Dictionary) -> void:
 	if not game.survivor.has_tag("firestarter"):
 		game.message(_t("msg_need_tool", [_t("tag_firestarter")]), "info")
 		return
 	var from := game.player.world_pos
-	var target := Iso.to_world(game.get_global_mouse_position())
+	var target := game.pointer_world("aim")
 	if target.distance_to(from) > 8.0:
 		target = from + (target - from).normalized() * 8.0
 	game.player.start_action(_t("act_throw"), 0.6, func() -> void:

@@ -29,6 +29,21 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
   abaixo do relógio o que ainda falta juntar para fazê-la. Clique no painel
   para abrir o catálogo; o botão direito solta o objetivo. O objetivo fica
   salvo no jogo.
+- **Controle de Xbox e PlayStation:** funciona ao conectar, sem configurar
+  nada.
+  - O analógico esquerdo anda e o direito aponta a mira. LT mira, RT ataca,
+    A interage, B empurra, X recarrega e Y abre o inventário.
+  - O direcional liga a lanterna, abre o mapa e troca a arma da hotbar. O
+    botão Back abre um menu com as outras janelas.
+  - Assistência de mira, que pode ser desligada.
+  - Nos menus e janelas, o analógico move o cursor e A clica. Assim todas as
+    telas funcionam com o controle.
+  - As dicas na tela e a ajuda de controles da pausa mostram os botões do
+    controle quando ele está em uso.
+- **Modo para daltônicos:** Protanopia, Deuteranopia ou Tritanopia, em
+  Configurações → Jogo. Um filtro na tela inteira ajusta as cores para
+  separar melhor vermelho e verde (ou azul e verde, na tritanopia). Cinzas e
+  branco não mudam.
 - **Procurar comida em arbustos:** frutinhas silvestres, cogumelos, ervas,
   minhocas, pedras e galhos. Arbustos de mata e de praça usam a tabela da
   mata, e os outros usam a do campo. Cada arbusto pode ser revistado uma vez
@@ -40,6 +55,9 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
   e minhocas não apareciam em lugar nenhum. As tabelas de coleta existiam
   nos dados, mas o jogo nunca as usava. O catálogo encontrou o problema, e
   agora esses itens vêm de "Procurar comida".
+- Interagir com um móvel sem ação, como uma mesa, na frente de outro que
+  tem ação, como uma bancada, não fazia nada. Agora o jogo pula o que não
+  tem ação, tanto na dica da tela quanto ao interagir.
 
 ## [0.4.0] - 2026-12-08
 

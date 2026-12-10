@@ -256,11 +256,19 @@ func _controls_help() -> OverlayPanel:
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	m.add_child(grid)
 	var entries: Array = []
-	for action: String in Settings.REBINDABLE:
-		entries.append([Data.t("action." + action), Settings.binding_label(action)])
-	entries.append([Data.t("action.hotbar"), "1 – 9"])
-	entries.append([Data.t("action.quick_save"), Settings.binding_label("quick_save")])
-	entries.append([Data.t("action.screenshot"), Settings.binding_label("screenshot")])
+	if Pad.using_pad:
+		# On a controller, list its buttons instead of the keys.
+		entries.append([Data.t("action.move"), Settings.pad_label("move_up")])
+		entries.append([Data.t("action.look"), Settings.pad_label("look_up")])
+		for action: String in Settings.PAD_BINDINGS:
+			if not (action.begins_with("move_") or action.begins_with("look_")):
+				entries.append([Data.t("action." + action), Settings.pad_label(action)])
+	else:
+		for action: String in Settings.REBINDABLE:
+			entries.append([Data.t("action." + action), Settings.binding_label(action)])
+		entries.append([Data.t("action.hotbar"), "1 – 9"])
+		entries.append([Data.t("action.quick_save"), Settings.binding_label("quick_save")])
+		entries.append([Data.t("action.screenshot"), Settings.binding_label("screenshot")])
 	for e: Array in entries:
 		var l := Label.new()
 		l.text = str(e[0])

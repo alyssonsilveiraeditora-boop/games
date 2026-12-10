@@ -82,8 +82,15 @@ simplificada e do que não pôde ser testado.
   - Servem para jogar e são originais, mas ainda não são arte final feita à
     mão por um artista.
   - Os sons são sintetizados.
-- **Acessibilidade:** **sem gamepad** e **sem modo para daltônicos**. As regras
-  do próprio projeto pedem os dois.
+- **Acessibilidade:**
+  - O controle de Xbox e PlayStation e o modo para daltônicos existem desde
+    a versão 0.5, mas o controle **não foi testado com um controle de
+    verdade**. Só foi testado com eventos de controle simulados dentro do
+    Godot.
+  - Os botões do controle não podem ser trocados.
+  - Não há navegação por foco nos menus (o controle move o cursor).
+  - O modo para daltônicos é um filtro sobre a tela. Não foi avaliado por
+    pessoas daltônicas.
 - **Testes:**
   - O gdUnit4 não está instalado. Há um executor próprio em `tests/`.
   - O comando de CI descrito em `CLAUDE.md` (gdUnit4) não funciona como está.
@@ -95,7 +102,8 @@ simplificada e do que não pôde ser testado.
 ## Próximos passos sugeridos
 
 1. Rodar o `.exe` em Windows 10 e 11, numa máquina modesta, e medir FPS.
-2. Gamepad e modo para daltônicos.
+2. Testar o controle com um controle de Xbox e um de PlayStation de verdade,
+   no Windows.
 3. Capturas de tela de todas as janelas em 1280×720 e 1920×1080, com escala de
    interface de 100% e de 150%.
 4. Integração Steam real, seguindo o roteiro em

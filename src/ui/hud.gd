@@ -514,17 +514,17 @@ func _update_hint() -> void:
 	if game.player.state != "normal" or game.windows.blocks_input():
 		hint_label.text = ""
 		return
-	var mouse := Iso.to_world(game.get_global_mouse_position())
+	var mouse := game.pointer_world("use")
 	var focus := mouse if mouse.distance_to(game.player.world_pos) < 3.0 else game.player.world_pos + game.player.facing
-	var ts := game.interactions.targets(focus)
-	if ts.is_empty():
-		hint_label.text = ""
-		return
-	var opts := game.interactions.options_for(ts[0])
+	var opts: Array = []
+	for t: Dictionary in game.interactions.targets(focus):
+		opts = game.interactions.options_for(t)
+		if not opts.is_empty():
+			break
 	if opts.is_empty():
 		hint_label.text = ""
 		return
-	var key := Settings.binding_label("interact")
+	var key := Settings.pad_label("interact") if Pad.using_pad else Settings.binding_label("interact")
 	hint_label.text = "[%s] %s" % [key, str(opts[0]["label"])] + ("  …" if opts.size() > 1 else "")
 
 

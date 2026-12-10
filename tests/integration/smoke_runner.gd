@@ -96,6 +96,57 @@ func _run() -> void:
 	game.windows.close_all()
 	await _frames(2)
 
+	# Controller: the left stick walks; Y opens the inventory and the stick
+	# then drives the cursor instead of the character; B closes it; D-pad
+	# right equips the next weapon on the hotbar, skipping food; L3 toggles
+	# sneaking; Back opens the menu of windows.
+	# Walk back left, the way the first walk came (the right may be a wall).
+	var pad_start := game.player.world_pos
+	_pad_axis(JOY_AXIS_LEFT_X, -1.0)
+	await get_tree().create_timer(0.6).timeout
+	_pad_axis(JOY_AXIS_LEFT_X, 0.0)
+	_check("controller stick walks", Pad.using_pad and game.player.world_pos.distance_to(pad_start) > 0.3,
+		"%.2f tiles, using_pad=%s" % [game.player.world_pos.distance_to(pad_start), Pad.using_pad])
+	await _pad_button(JOY_BUTTON_Y)
+	await _frames(3)
+	var inv_win: Control = game.windows._wins["inventory"]
+	_check("controller Y opens the inventory with a cursor", inv_win.visible and Pad.cursor_active)
+	var still := game.player.world_pos
+	_pad_axis(JOY_AXIS_LEFT_X, 1.0)
+	await get_tree().create_timer(0.3).timeout
+	_pad_axis(JOY_AXIS_LEFT_X, 0.0)
+	_check("in menus the stick moves the cursor, not the character", game.player.world_pos.distance_to(still) < 0.05,
+		"%.2f tiles" % game.player.world_pos.distance_to(still))
+	await _pad_button(JOY_BUTTON_B)
+	await _frames(3)
+	_check("controller B closes the window", not game.windows.blocks_input() and not Pad.cursor_active)
+	var bat_p := Items.make("baseball_bat", 1, game.clock.hours)
+	s.main.add(bat_p)
+	s.main.add(Items.make("chips", 1, game.clock.hours))
+	var old_bar := s.hotbar.duplicate()
+	s.hotbar = ["chips", "", "baseball_bat", "", "", "", "", "", ""]
+	s.unequip("primary")
+	await _pad_button(JOY_BUTTON_DPAD_RIGHT)
+	await _frames(3)
+	var eq: Dictionary = s.equip["primary"]
+	_check("D-pad right equips the next hotbar weapon, skipping food", not eq.is_empty() and str(eq["id"]) == "baseball_bat"
+		and s.main.items.any(func(x: Dictionary) -> bool: return str(x["id"]) == "chips"), str(eq.get("id", "")))
+	s.unequip("primary")
+	s.hotbar = old_bar
+	await _pad_button(JOY_BUTTON_LEFT_STICK)
+	await _frames(3)
+	_check("L3 toggles sneaking", game.player.sneaking)
+	await _pad_button(JOY_BUTTON_LEFT_STICK)
+	await _frames(3)
+	_check("L3 again stops sneaking", not game.player.sneaking)
+	await _pad_button(JOY_BUTTON_BACK)
+	await _frames(3)
+	_check("Back opens the controller menu", game.windows._ctx.visible and game.windows._ctx_box.get_child_count() >= 9,
+		"%d entries" % game.windows._ctx_box.get_child_count())
+	game.windows.close_all()
+	await _frames(2)
+	Pad._set_using(false)
+
 	# Open a real container and loot it.
 	var cont_oid := -1
 	for oid: int in game.world.objects.keys():
@@ -394,6 +445,24 @@ func _run() -> void:
 
 ## A tile near [param from] with a free (2r+1)^2 block around it: walkable
 ## (no solid objects), outdoors, no edges. (-1, -1) if none within 40 tiles.
+func _pad_axis(axis: JoyAxis, value: float) -> void:
+	var ev := InputEventJoypadMotion.new()
+	ev.device = 0
+	ev.axis = axis
+	ev.axis_value = value
+	Input.parse_input_event(ev)
+
+
+func _pad_button(button: JoyButton) -> void:
+	for pressed in [true, false]:
+		var ev := InputEventJoypadButton.new()
+		ev.device = 0
+		ev.button_index = button
+		ev.pressed = pressed
+		Input.parse_input_event(ev)
+		await _frames(1)
+
+
 func _open_site(from: Vector2i, r: int) -> Vector2i:
 	var w := game.world
 	for rad in range(0, 40):

@@ -31,6 +31,8 @@ Godot 4.7.2, GDScript com tipagem estática, renderizador `gl_compatibility`
 | `Audio` | Efeitos, ambiente em camadas e música, por nome lógico (`Audio.play("door_open")`) |
 | `SaveManager` | Slots de save com escrita atômica e backup. Também guarda os recordes |
 | `Router` | Troca de cenas e os dados passados de uma cena para a seguinte |
+| `Pad` | Controle: sabe se o jogador está no controle ou no teclado, lê o analógico direito e, com um menu aberto, move o cursor do mouse e transforma A, X e B em clique, clique direito e Esc. A cena diz se está num menu com `pad_ui_mode()` |
+| `Access` | Acessibilidade: filtro de tela inteira para daltônicos (`canvas_fx_colorblind.gdshader`), na camada 127, acima de tudo |
 
 ## Fluxo de cenas
 

@@ -103,6 +103,8 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Interface e opções:**
   - Menus, configurações (vídeo, áudio, controles remapeáveis, idioma) e
     tutorial.
+  - Controle de Xbox e PlayStation (testado com eventos simulados, ainda não
+    com um controle de verdade) e modo para daltônicos.
   - Conquistas locais, créditos e idiomas PT-BR e EN.
 
 O que **não** está pronto ou não foi testado está listado em

@@ -77,8 +77,45 @@ func _ready() -> void:
 	var explore := int(_arg("explore", "0"))
 	if explore > 0:
 		_explore(game, explore)
+	# --colorblind=protan|deutan|tritan: turn the colour filter on (not saved).
+	var cb := _arg("colorblind", "")
+	if cb != "":
+		Settings.values["access"]["colorblind"] = cb
+		Access.apply()
+	# --pad: play as if on a controller (hidden cursor, controller hints).
+	if _arg("pad", "") != "":
+		Pad._set_using(true)
 	await get_tree().create_timer(2.5).timeout
 	_save(out, prefix + "_world")
+	# --padmenu: the controller's window menu (Back button).
+	if _arg("padmenu", "") != "":
+		game.open_pad_menu()
+		await get_tree().create_timer(0.6).timeout
+		_save(out, prefix + "_padmenu")
+		game.windows.close_all()
+	# --settings=<tab>,<tab>: the settings panel on those tabs (0 Display .. 4 Game),
+	# scrolled to the end (--scroll=end) or the top.
+	for tab in _arg("settings", "").split(",", false):
+		game.pause_menu.visible = true
+		game.pause_menu._on_settings()
+		await get_tree().create_timer(0.4).timeout
+		var panels := game.pause_menu.find_children("*", "SettingsPanel", true, false)
+		if panels.is_empty():
+			push_error("shot: no settings panel")
+			break
+		var sp := panels[0] as SettingsPanel
+		sp.show_tab(int(tab))
+		await get_tree().create_timer(0.3).timeout
+		var sv := _arg("scroll", "")
+		if sv != "":
+			for sc: ScrollContainer in sp.find_children("*", "ScrollContainer", true, false):
+				if sc.is_visible_in_tree():
+					sc.scroll_vertical = 100000 if sv == "end" else int(sv)
+		await get_tree().create_timer(0.4).timeout
+		_save(out, prefix + "_settings_" + tab)
+		sp.close()
+		game.pause_menu.visible = false
+		await get_tree().create_timer(0.3).timeout
 	for w in wins.split(",", false):
 		if w == "loot":
 			for oid: int in game.world.objects.keys():

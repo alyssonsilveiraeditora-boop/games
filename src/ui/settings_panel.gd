@@ -283,7 +283,32 @@ func _build_controls() -> Control:
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_END
 	vb.add_child(reset)
 	_update_conflicts()
+	_build_pad_section(vb)
 	return p[0]
+
+
+## Controller part of the controls tab: options and the button list.
+func _build_pad_section(vb: VBoxContainer) -> void:
+	_section(vb, "settings.section_pad")
+	vb.add_child(UITheme.label(Data.t("settings.pad_hint"), &"SmallLabel", true))
+	_row(vb, "settings.cursor_speed", _slider("gamepad", "cursor_speed", 0.5, 2.0, 0.1, _pct))
+	_row(vb, "settings.aim_assist", _toggle("gamepad", "aim_assist"))
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(grid)
+	var rows: Array = [["action.move", "move_up"], ["action.look", "look_up"]]
+	for action: String in Settings.PAD_BINDINGS:
+		if not (action.begins_with("move_") or action.begins_with("look_")):
+			rows.append(["action." + action, action])
+	for r: Array in rows:
+		var l := Label.new()
+		l.text = Data.t(str(r[0]))
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(l)
+		var v := UITheme.label(Settings.pad_label(str(r[1])), &"DimLabel")
+		v.custom_minimum_size = Vector2(220, 0)
+		grid.add_child(v)
 
 
 func _build_game() -> Control:
@@ -303,6 +328,14 @@ func _build_game() -> Control:
 	_row(vb, "settings.autosave", _options(as_labels, maxi(AUTOSAVE_HOURS.find(cur_as), 0),
 		func(i: int) -> void: _apply_setting("game", "autosave_hours", AUTOSAVE_HOURS[i], true)))
 	_row(vb, "settings.reduce_motion", _toggle("game", "reduce_motion"))
+	_section(vb, "settings.section_access")
+	var cb_labels: Array = []
+	for m: String in ColorVision.MODES:
+		cb_labels.append(Data.t("settings.colorblind_" + m))
+	var cur_cb := ColorVision.mode_index(str(Settings.get_value("access", "colorblind", "off")))
+	_row(vb, "settings.colorblind", _options(cb_labels, cur_cb,
+		func(i: int) -> void: _apply_setting("access", "colorblind", ColorVision.MODES[i], true)))
+	vb.add_child(UITheme.label(Data.t("settings.colorblind_hint"), &"SmallLabel", true))
 	return p[0]
 
 
@@ -346,6 +379,10 @@ func _input(event: InputEvent) -> void:
 		return
 	# Ignore the very event that started the capture.
 	if Engine.get_process_frames() == _capture_frame:
+		return
+	# Clicks made up by the controller cursor (A / X) are not bindings;
+	# its B button arrives as Esc and cancels below.
+	if event is InputEventMouseButton and event.has_meta("pad"):
 		return
 	if event is InputEventKey:
 		var k := event as InputEventKey

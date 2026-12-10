@@ -54,6 +54,10 @@ var _zoom_i := 2
 var _attack_held := false
 var _attack_click := false
 var _queued: Dictionary = {}
+## Sneaking switched on by the controller (L3 toggles it, holding a key does not).
+var _pad_sneak := false
+## Where the player aimed this frame (world), for the camera.
+var _aim_world := Vector2.ZERO
 var _autosave_t := 0.0
 var _hour_t := 0.0
 var _dead := false
@@ -253,7 +257,7 @@ func _process(delta: float) -> void:
 	_start_cd = maxf(_start_cd - delta, 0.0)
 	if not placing.is_empty():
 		inp["attack"] = false
-		BuildSystem.update_ghost(self, inp["mouse_world"])
+		BuildSystem.update_ghost(self, pointer_world("place"))
 	player.update(delta, inp)
 	if player.state != "drive":
 		player.world_pos = vehicles.push_out(player.world_pos, Player.RADIUS)
@@ -303,9 +307,14 @@ func _process(delta: float) -> void:
 func _gather_input() -> Dictionary:
 	var ui_block := windows.blocks_input() or pause_menu.visible
 	var mv := Vector2.ZERO
-	if not ui_block or windows.allows_movement():
+	# With a controller in a menu the left stick moves the cursor instead.
+	if (not ui_block or windows.allows_movement()) and not Pad.cursor_active:
 		mv = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var mouse := Iso.to_world(get_global_mouse_position())
+	var mouse := pointer_world("aim")
+	_aim_world = mouse
+	var run := Input.is_action_pressed("run")
+	if run:
+		_pad_sneak = false
 	var attack := false
 	if not ui_block:
 		# Melee weapons and automatic firearms keep attacking while the button
@@ -313,8 +322,8 @@ func _gather_input() -> Dictionary:
 		attack = _attack_click or (_attack_held and (not survivor.is_firearm_equipped() or survivor.is_automatic_equipped()))
 	return {
 		"move": mv,
-		"run": Input.is_action_pressed("run"),
-		"sneak": Input.is_action_pressed("sneak"),
+		"run": run,
+		"sneak": Input.is_action_pressed("sneak") or _pad_sneak,
 		"aim": Input.is_action_pressed("aim") and not ui_block,
 		"attack": attack,
 		"push": bool(_queued.get("push", false)),
@@ -347,7 +356,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not placing.is_empty():
 		if event.is_action_pressed("attack"):
-			BuildSystem.confirm(self, Iso.to_world(get_global_mouse_position()))
+			BuildSystem.confirm(self, pointer_world("place"))
 			get_viewport().set_input_as_handled()
 			return
 		if event.is_action_pressed("aim"):
@@ -374,6 +383,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			_set_zoom(_zoom_i + 1)
 		elif event.is_action_pressed("zoom_out"):
 			_set_zoom(_zoom_i - 1)
+		elif event.is_action_pressed("zoom_cycle"):
+			_set_zoom((_zoom_i + 1) % ZOOMS.size())
+		elif event.is_action_pressed("pad_menu"):
+			open_pad_menu()
 		return
 	if event.is_action_pressed("attack"):
 		_attack_held = true
@@ -385,7 +398,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("reload"):
 		_queued["reload"] = true
 	elif event.is_action_pressed("interact"):
-		interactions.interact_at(Iso.to_world(get_global_mouse_position()))
+		var focus := pointer_world("use")
+		if Pad.using_pad:
+			# Context menus open at the cursor: put it on the target.
+			Pad.warp_to(get_viewport().get_canvas_transform() * Iso.to_screen(focus))
+		interactions.interact_at(focus)
 	elif event.is_action_pressed("inventory"):
 		windows.toggle("inventory")
 	elif event.is_action_pressed("health"):
@@ -413,6 +430,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_zoom(_zoom_i - 1)
 	elif event.is_action_pressed("screenshot"):
 		_screenshot()
+	elif event.is_action_pressed("sneak_toggle"):
+		_pad_sneak = not _pad_sneak
+	elif event.is_action_pressed("zoom_cycle"):
+		_set_zoom((_zoom_i + 1) % ZOOMS.size())
+	elif event.is_action_pressed("hotbar_next"):
+		cycle_hotbar(1)
+	elif event.is_action_pressed("hotbar_prev"):
+		cycle_hotbar(-1)
+	elif event.is_action_pressed("pad_menu"):
+		open_pad_menu()
 	else:
 		for i in 9:
 			if event.is_action_pressed("hotbar_%d" % (i + 1)):
@@ -471,7 +498,7 @@ func _set_zoom(i: int) -> void:
 func _update_camera(delta: float) -> void:
 	var target := Iso.to_screen(player.world_pos, player.height) + Vector2(0, -28)
 	if player.aiming:
-		var mp := get_global_mouse_position()
+		var mp := Iso.to_screen(_aim_world) if Pad.using_pad else get_global_mouse_position()
 		target = target.lerp(mp, 0.25)
 	camera.position = target
 	var z := float(ZOOMS[_zoom_i])
@@ -841,6 +868,63 @@ func toggle_flashlight() -> void:
 		return
 	player.flashlight_on = not player.flashlight_on
 	Audio.play_at("click", player.world_pos, -10.0)
+
+
+## World point the player is pointing at. With the mouse it is the cursor.
+## With a controller it depends on [param mode]: "aim" follows the right
+## stick (aim assist on an idle stick, if enabled), "place" follows the stick
+## without assist (building), and "use" stays within reach for interacting.
+func pointer_world(mode: String) -> Vector2:
+	if not Pad.using_pad or player == null:
+		return Iso.to_world(get_global_mouse_position())
+	var stick := Pad.aim_vector()
+	if mode == "use":
+		return PadAim.focus_point(player.world_pos, player.facing, stick)
+	var near: Array = []
+	var assist := mode == "aim" and bool(Settings.get_value("gamepad", "aim_assist", true))
+	if assist and stick == Vector2.ZERO:
+		for z: Zombie in zombies.query(player.world_pos, PadAim.ASSIST_RANGE):
+			near.append(z.pos)
+	return PadAim.aim_point(player.world_pos, player.facing, stick, near, assist)
+
+
+## True while a menu, window or the pause screen is open: the controller
+## then moves the mouse cursor instead of the character (see the Pad autoload).
+func pad_ui_mode() -> bool:
+	if windows == null or pause_menu == null or player == null:
+		return true
+	return _ended or player.state == "dead" or pause_menu.visible or windows.blocks_input()
+
+
+## Equips the next (+1) or previous (-1) weapon or tool on the hotbar, for
+## controllers (D-pad left/right). Food, medicine and other usable items are
+## skipped so cycling never eats or uses anything.
+func cycle_hotbar(step: int) -> void:
+	var bar: Array = []
+	for id in survivor.hotbar:
+		var cat := str(Data.item(str(id)).get("category", "")) if str(id) != "" else ""
+		bar.append(str(id) if cat in ["melee", "firearm"] else "")
+	var cur: Dictionary = survivor.equip["primary"]
+	var from := bar.find(str(cur["id"])) if not cur.is_empty() else -1
+	if from < 0:
+		from = -1 if step > 0 else 0
+	var i := PadAim.next_slot(bar, from, step)
+	if i >= 0:
+		use_hotbar(i)
+
+
+## Controller menu (Back/View button): every window the keyboard opens with a
+## key, plus quick save.
+func open_pad_menu() -> void:
+	var opts: Array = []
+	for w in ["inventory", "crafting", "build", "health", "skills", "map", "journal", "catalog"]:
+		var win: String = w
+		opts.append({"label": Data.t("action." + win), "fn": func() -> void: windows.toggle(win)})
+	opts.append({"label": Data.t("action.quick_save"), "fn": func() -> void:
+		save()
+		message(Data.t("msg_saved"), "info")})
+	Pad.warp_to(get_viewport().get_visible_rect().size * 0.5)
+	windows.show_context(opts)
 
 
 ## Uses/equips the item assigned to hotbar slot [param i].

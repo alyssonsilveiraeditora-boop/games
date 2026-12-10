@@ -44,7 +44,53 @@ const DEFAULT_BINDINGS := {
 	"hotbar_9": [{"k": KEY_9}],
 	"quick_save": [{"k": KEY_F5}],
 	"screenshot": [{"k": KEY_F12}],
+	# Gamepad-only actions (no default key).
+	"look_up": [],
+	"look_down": [],
+	"look_left": [],
+	"look_right": [],
+	"hotbar_prev": [],
+	"hotbar_next": [],
+	"sneak_toggle": [],
+	"zoom_cycle": [],
+	"pad_menu": [],
 }
+
+## Gamepad layout, added to each action next to its keys. Xbox button names
+## (PlayStation equivalents in [method pad_label]). Spec: {"j": button} or
+## {"a": axis, "d": -1 or 1}. In menus the left stick moves a cursor instead
+## (see the Pad autoload).
+const PAD_BINDINGS := {
+	"move_up": [{"a": JOY_AXIS_LEFT_Y, "d": -1}],
+	"move_down": [{"a": JOY_AXIS_LEFT_Y, "d": 1}],
+	"move_left": [{"a": JOY_AXIS_LEFT_X, "d": -1}],
+	"move_right": [{"a": JOY_AXIS_LEFT_X, "d": 1}],
+	"look_up": [{"a": JOY_AXIS_RIGHT_Y, "d": -1}],
+	"look_down": [{"a": JOY_AXIS_RIGHT_Y, "d": 1}],
+	"look_left": [{"a": JOY_AXIS_RIGHT_X, "d": -1}],
+	"look_right": [{"a": JOY_AXIS_RIGHT_X, "d": 1}],
+	"aim": [{"a": JOY_AXIS_TRIGGER_LEFT, "d": 1}],
+	"attack": [{"a": JOY_AXIS_TRIGGER_RIGHT, "d": 1}],
+	"run": [{"j": JOY_BUTTON_LEFT_SHOULDER}],
+	"dodge": [{"j": JOY_BUTTON_RIGHT_SHOULDER}],
+	"interact": [{"j": JOY_BUTTON_A}],
+	"push": [{"j": JOY_BUTTON_B}],
+	"reload": [{"j": JOY_BUTTON_X}],
+	"inventory": [{"j": JOY_BUTTON_Y}],
+	"flashlight": [{"j": JOY_BUTTON_DPAD_UP}],
+	"map": [{"j": JOY_BUTTON_DPAD_DOWN}],
+	"hotbar_prev": [{"j": JOY_BUTTON_DPAD_LEFT}],
+	"hotbar_next": [{"j": JOY_BUTTON_DPAD_RIGHT}],
+	"sneak_toggle": [{"j": JOY_BUTTON_LEFT_STICK}],
+	"zoom_cycle": [{"j": JOY_BUTTON_RIGHT_STICK}],
+	"pad_menu": [{"j": JOY_BUTTON_BACK}],
+	"pause": [{"j": JOY_BUTTON_START}],
+}
+
+## String keys (assets/i18n) of the controller buttons and axes used in
+## [constant PAD_BINDINGS]: "pad.j<button>" and "pad.a<axis>". Names are
+## written out ("A / Xis") because the UI font has no ✕ ○ □ △ glyphs.
+const PAD_NAME_PREFIX := "pad."
 
 ## Actions the player may rebind in the controls menu (display order).
 const REBINDABLE := ["move_up", "move_down", "move_left", "move_right", "run", "sneak",
@@ -58,6 +104,8 @@ var values: Dictionary = {
 	"audio": {"master": 0.9, "music": 0.55, "sfx": 0.9, "ambient": 0.7, "ui": 0.8},
 	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true},
 	"controls": {},
+	"gamepad": {"cursor_speed": 1.0, "aim_assist": true},
+	"access": {"colorblind": "off"},
 }
 
 
@@ -144,7 +192,7 @@ func _apply_bindings() -> void:
 			InputMap.add_action(action, 0.2)
 		InputMap.action_erase_events(action)
 		var specs: Array = values["controls"].get(action, DEFAULT_BINDINGS[action])
-		for spec in specs:
+		for spec in specs + PAD_BINDINGS.get(action, []):
 			var ev := _event_from_spec(spec)
 			if ev:
 				InputMap.action_add_event(action, ev)
@@ -159,7 +207,29 @@ func _event_from_spec(spec: Dictionary) -> InputEvent:
 		var m := InputEventMouseButton.new()
 		m.button_index = int(spec["m"])
 		return m
+	if spec.has("j"):
+		var j := InputEventJoypadButton.new()
+		j.device = -1
+		j.button_index = int(spec["j"])
+		return j
+	if spec.has("a"):
+		var a := InputEventJoypadMotion.new()
+		a.device = -1
+		a.axis = int(spec["a"])
+		a.axis_value = float(spec.get("d", 1))
+		return a
 	return null
+
+
+## Controller button of [param action] ("A / Xis", "LT / L2"...), or ""
+## when it has none.
+static func pad_label(action: String) -> String:
+	var specs: Array = PAD_BINDINGS.get(action, [])
+	if specs.is_empty():
+		return ""
+	var spec: Dictionary = specs[0]
+	var key := ("j%d" % int(spec["j"])) if spec.has("j") else ("a%d" % int(spec["a"]))
+	return Data.t(PAD_NAME_PREFIX + key)
 
 
 ## Spec dictionary for an input event, or empty when unsupported.

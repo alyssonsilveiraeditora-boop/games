@@ -1,0 +1,170 @@
+{
+  "pad.j0": {
+    "en": "A / Cross",
+    "pt_BR": "A / Xis"
+  },
+  "pad.j1": {
+    "en": "B / Circle",
+    "pt_BR": "B / Bola"
+  },
+  "pad.j2": {
+    "en": "X / Square",
+    "pt_BR": "X / Quadrado"
+  },
+  "pad.j3": {
+    "en": "Y / Triangle",
+    "pt_BR": "Y / Triângulo"
+  },
+  "pad.j4": {
+    "en": "Back / Share",
+    "pt_BR": "Back / Share"
+  },
+  "pad.j6": {
+    "en": "Start / Options",
+    "pt_BR": "Start / Options"
+  },
+  "pad.j7": {
+    "en": "L3 (press left stick)",
+    "pt_BR": "L3 (apertar analógico esq.)"
+  },
+  "pad.j8": {
+    "en": "R3 (press right stick)",
+    "pt_BR": "R3 (apertar analógico dir.)"
+  },
+  "pad.j9": {
+    "en": "LB / L1",
+    "pt_BR": "LB / L1"
+  },
+  "pad.j10": {
+    "en": "RB / R1",
+    "pt_BR": "RB / R1"
+  },
+  "pad.j11": {
+    "en": "D-pad up",
+    "pt_BR": "Direcional para cima"
+  },
+  "pad.j12": {
+    "en": "D-pad down",
+    "pt_BR": "Direcional para baixo"
+  },
+  "pad.j13": {
+    "en": "D-pad left",
+    "pt_BR": "Direcional para a esquerda"
+  },
+  "pad.j14": {
+    "en": "D-pad right",
+    "pt_BR": "Direcional para a direita"
+  },
+  "pad.a0": {
+    "en": "Left stick",
+    "pt_BR": "Analógico esquerdo"
+  },
+  "pad.a1": {
+    "en": "Left stick",
+    "pt_BR": "Analógico esquerdo"
+  },
+  "pad.a2": {
+    "en": "Right stick",
+    "pt_BR": "Analógico direito"
+  },
+  "pad.a3": {
+    "en": "Right stick",
+    "pt_BR": "Analógico direito"
+  },
+  "pad.a4": {
+    "en": "LT / L2",
+    "pt_BR": "LT / L2"
+  },
+  "pad.a5": {
+    "en": "RT / R2",
+    "pt_BR": "RT / R2"
+  },
+  "action.move": {
+    "en": "Move",
+    "pt_BR": "Andar"
+  },
+  "action.look": {
+    "en": "Aim direction",
+    "pt_BR": "Direção da mira"
+  },
+  "action.hotbar_prev": {
+    "en": "Previous hotbar weapon",
+    "pt_BR": "Arma anterior da barra rápida"
+  },
+  "action.hotbar_next": {
+    "en": "Next hotbar weapon",
+    "pt_BR": "Próxima arma da barra rápida"
+  },
+  "action.sneak_toggle": {
+    "en": "Sneak (on/off)",
+    "pt_BR": "Agachar (liga/desliga)"
+  },
+  "action.zoom_cycle": {
+    "en": "Change zoom",
+    "pt_BR": "Trocar o zoom"
+  },
+  "action.pad_menu": {
+    "en": "Window menu",
+    "pt_BR": "Menu de janelas"
+  },
+  "action.look_up": {
+    "en": "Aim up",
+    "pt_BR": "Mirar para cima"
+  },
+  "action.look_down": {
+    "en": "Aim down",
+    "pt_BR": "Mirar para baixo"
+  },
+  "action.look_left": {
+    "en": "Aim left",
+    "pt_BR": "Mirar para a esquerda"
+  },
+  "action.look_right": {
+    "en": "Aim right",
+    "pt_BR": "Mirar para a direita"
+  },
+  "settings.section_pad": {
+    "en": "Controller (Xbox / PlayStation)",
+    "pt_BR": "Controle (Xbox / PlayStation)"
+  },
+  "settings.pad_hint": {
+    "en": "Plug in a controller and play, nothing to set up. In menus the left stick moves the cursor, A clicks, X opens options, B goes back and the right stick scrolls. Controller buttons cannot be changed yet.",
+    "pt_BR": "Conecte o controle e jogue, sem configurar nada. Nos menus, o analógico esquerdo move o cursor, A clica, X abre as opções, B volta e o analógico direito rola a lista. Os botões do controle ainda não podem ser trocados."
+  },
+  "settings.cursor_speed": {
+    "en": "Menu cursor speed",
+    "pt_BR": "Velocidade do cursor nos menus"
+  },
+  "settings.aim_assist": {
+    "en": "Aim assist (turns to the closest zombie ahead)",
+    "pt_BR": "Assistência de mira (vira para o zumbi mais perto à frente)"
+  },
+  "settings.section_access": {
+    "en": "Accessibility",
+    "pt_BR": "Acessibilidade"
+  },
+  "settings.colorblind": {
+    "en": "Colour-blind mode",
+    "pt_BR": "Modo para daltônicos"
+  },
+  "settings.colorblind_off": {
+    "en": "Off",
+    "pt_BR": "Desligado"
+  },
+  "settings.colorblind_protan": {
+    "en": "Protanopia (red)",
+    "pt_BR": "Protanopia (vermelho)"
+  },
+  "settings.colorblind_deutan": {
+    "en": "Deuteranopia (green)",
+    "pt_BR": "Deuteranopia (verde)"
+  },
+  "settings.colorblind_tritan": {
+    "en": "Tritanopia (blue)",
+    "pt_BR": "Tritanopia (azul)"
+  },
+  "settings.colorblind_hint": {
+    "en": "Adjusts the colours of the whole screen so red and green (or blue and green, for tritanopia) are easier to tell apart. Greys and white stay the same.",
+    "pt_BR": "Ajusta as cores da tela inteira para separar melhor vermelho e verde (ou azul e verde, na tritanopia). Cinzas e branco não mudam."
+  }
+}
