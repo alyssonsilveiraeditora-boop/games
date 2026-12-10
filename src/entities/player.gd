@@ -225,7 +225,7 @@ func _footsteps(delta: float, mv: Vector2) -> void:
 	_noise_t -= delta
 	if _noise_t <= 0.0:
 		_noise_t = 0.5
-		var r := _bal("noise_walk", 4.0)
+		var r := _bal("noise_walk", 3.0)
 		if running:
 			r = _bal("noise_run", 9.0)
 		elif sneaking:

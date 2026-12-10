@@ -257,7 +257,7 @@ func query(p: Vector2, r: float) -> Array[Zombie]:
 func _player_visibility_range() -> float:
 	var g := game
 	var day := g.clock.daylight()
-	var base := lerpf(float(Data.bal("zombie.sight_night", 6.0)), float(Data.bal("zombie.sight_day", 15.0)), day)
+	var base := lerpf(float(Data.bal("zombie.sight_night", 5.0)), float(Data.bal("zombie.sight_day", 10.0)), day)
 	base *= lerpf(0.55, 1.0, g.weather.visibility())
 	if g.player.flashlight_on and day < 0.6:
 		base = maxf(base, 16.0)
@@ -368,6 +368,25 @@ func _set_state(z: Zombie, st: String) -> void:
 	z.repath_t = 0.0
 
 
+## Awareness a zombie gains in [param dt] seconds of seeing the player at
+## [param dist] tiles, with sight range [param vr]. [param cosang] is the
+## cosine between its facing and the player: full rate in front, the
+## "notice_side" share to the side, "notice_back" behind (full while chasing).
+static func notice_gain(dist: float, vr: float, cosang: float, chasing: bool, dt: float) -> float:
+	if vr <= 0.0 or dist > vr:
+		return 0.0
+	var cone := 1.0
+	if not chasing:
+		if cosang <= -0.3:
+			cone = float(Data.bal("zombie.notice_back", 0.0))
+		elif cosang <= 0.35:
+			cone = float(Data.bal("zombie.notice_side", 0.15))
+	var gain := (1.0 - dist / vr) * float(Data.bal("zombie.notice_rate", 1.0)) * cone * dt
+	if dist < 2.0:
+		gain += dt * 2.0
+	return gain
+
+
 func _perceive(z: Zombie, dist: float, to_p: Vector2, dt: float) -> void:
 	var g := game
 	if g.player.state == "dead":
@@ -380,9 +399,6 @@ func _perceive(z: Zombie, dist: float, to_p: Vector2, dt: float) -> void:
 		return
 	var dirn := to_p / maxf(dist, 0.001)
 	var cosang := dirn.dot(z.facing.normalized())
-	var cone := 1.0 if cosang > 0.35 else (0.35 if cosang > -0.3 else 0.12)
-	if z.state == "chase":
-		cone = 1.0
 	if not g.physics.line_of_sight(z.pos, g.player.world_pos):
 		if z.state == "chase" and z.lost_t <= 0.0:
 			z.lost_t = 0.001
@@ -390,10 +406,13 @@ func _perceive(z: Zombie, dist: float, to_p: Vector2, dt: float) -> void:
 		if dist < 1.5 and z.state != "chase":
 			z.awareness += dt * 0.5
 		return
-	var gain := (1.0 - dist / vr) * 4.0 * cone * dt
-	if dist < 2.0:
-		gain += dt * 2.0
-	z.awareness = minf(z.awareness + gain, 2.0)
+	z.awareness = minf(z.awareness + notice_gain(dist, vr, cosang, z.state == "chase", dt), 2.0)
+	# Half-noticed: it stops and turns to look, which gives the player a
+	# moment to back off or crouch before it gives chase.
+	if z.awareness >= float(Data.bal("zombie.notice_turn_at", 0.4)) and z.awareness < 1.0 \
+			and z.state in ["idle", "wander", "migrate"]:
+		z.facing = dirn
+		_set_state(z, "idle")
 	if z.awareness >= 1.0:
 		z.last_seen = g.player.world_pos
 		z.lost_t = 0.0
@@ -409,7 +428,7 @@ func _alert_neighbours(z: Zombie) -> void:
 	for o in query(z.pos, float(Data.bal("zombie.alert_share_radius", 5.0))):
 		if o == z or o.state in ["chase", "attack", "down", "climb", "bash"]:
 			continue
-		if rng.randf() < 0.6 and game.physics.line_of_sight(o.pos, z.pos):
+		if rng.randf() < float(Data.bal("zombie.alert_share_chance", 0.35)) and game.physics.line_of_sight(o.pos, z.pos):
 			_set_state(o, "investigate")
 			o.target = game.player.world_pos + Vector2(rng.randf_range(-2, 2), rng.randf_range(-2, 2))
 			o.awareness = maxf(o.awareness, 0.6)

@@ -3,6 +3,22 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.5.1] - 2026-12-10
+
+Zumbis menos atentos: eles percebiam o jogador fácil demais.
+
+### Alterado
+- Visão dos zumbis: 10 tiles de dia (era 15) e 5 à noite (era 6).
+- Um zumbi que olha para você leva cerca de 2 segundos para perceber você a
+  meia distância (antes, cerca de 0,6 s). De lado, percebe bem mais devagar;
+  de costas, não vê. Bem colado continua percebendo na hora.
+- Quase percebendo, o zumbi para e se vira para olhar antes de perseguir: dá
+  tempo de recuar ou se agachar.
+- Passos andando fazem barulho num raio de 3 tiles (era 4).
+- Quando um zumbi persegue você, os vizinhos vão junto com 35% de chance
+  (era 60%).
+- Todos os valores ficam em `assets/data/balance.json` (seção `zombie`).
+
 ## [0.5.0] - 2026-12-10
 
 Catálogo de itens, controle de videogame e modo para daltônicos,

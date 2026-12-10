@@ -4,7 +4,7 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.5.0** (versão jogável de desenvolvimento, não é release
+Versão atual: **0.5.1** (versão jogável de desenvolvimento, não é release
 comercial).
 
 ## Como rodar
