@@ -44,6 +44,18 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
   Configurações → Jogo. Um filtro na tela inteira ajusta as cores para
   separar melhor vermelho e verde (ou azul e verde, na tritanopia). Cinzas e
   branco não mudam.
+- **Sobreviventes nas zonas seguras:** cada uma das duas zonas tem cinco
+  pessoas, cada uma no seu canto: comerciante (feira), médica ou médico
+  (abrigo), intendente (depósito), agricultora ou agricultor (acampamento) e
+  comandante (mastro da bandeira). Nomes e aparência vêm da semente do mundo.
+  - **Troca:** escolha o que dar e o que levar. Cada item vale pontos
+    conforme o valor, o desgaste e o frescor. Eles pagam 60% do que cobram.
+    O estoque muda a cada 3 dias.
+  - **Missões:** trazer itens, matar zumbis ou visitar um tipo de prédio
+    (hospital, delegacia, celeiro...). A recompensa vem do estoque do papel.
+    Depois de entregar, a pessoa leva 12 horas para ter outra missão.
+  - Trocas e missões cumpridas aparecem no diário (Estatísticas) e ficam no
+    save.
 - **Procurar comida em arbustos:** frutinhas silvestres, cogumelos, ervas,
   minhocas, pedras e galhos. Arbustos de mata e de praça usam a tabela da
   mata, e os outros usam a do campo. Cada arbusto pode ser revistado uma vez

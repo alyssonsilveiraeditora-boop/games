@@ -79,6 +79,9 @@ func targets(focus: Vector2) -> Array:
 		var vpos := Vector2(float(v["x"]), float(v["y"]))
 		if vpos.distance_to(p) <= 2.6:
 			out.append({"type": "vehicle", "vid": int(v["vid"]), "pos": vpos})
+	if game.npcs != null:
+		for n: Dictionary in game.npcs.near(p, 2.2):
+			out.append({"type": "npc", "id": str(n["id"]), "pos": NpcSystem.pos_of(n)})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a["pos"] as Vector2).distance_squared_to(focus) < (b["pos"] as Vector2).distance_squared_to(focus))
 	# The roof over the focused tile of your own base comes last, and only
@@ -142,6 +145,11 @@ func options_for(t: Dictionary) -> Array:
 			return game.fires.options(Vector2i(int(t["x"]), int(t["y"])))
 		"water":
 			return Fishing.options(game, Vector2i(int(t["x"]), int(t["y"])))
+		"npc":
+			var nid := str(t["id"])
+			var who := game.npcs.get_npc(nid)
+			return [{"label": _t("act_talk", [str(who.get("name", "")), NpcSystem.role_name(who)]),
+				"fn": func() -> void: game.windows.open_npc(nid)}]
 		"roof":
 			var rx := int(t["x"])
 			var ry := int(t["y"])

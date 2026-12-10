@@ -353,6 +353,86 @@ func _run() -> void:
 		_check("built wall offers dismantling through the menu", has_dis)
 		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
 
+	# Safe-zone survivors: go to the west zone, talk, trade, run a mission.
+	var trader := game.npcs.get_npc("z0_trader")
+	_check("safe zones have survivors", game.npcs.npcs.size() == 2 * Data.npcs["role_order"].size() and not trader.is_empty(),
+		str(game.npcs.npcs.size()))
+	if not trader.is_empty():
+		var hs := Vector2i(int(trader["home"][0]), int(trader["home"][1]))
+		var hc := Vector2((hs.x + 0.5) * WorldData.SECTOR, (hs.y + 0.5) * WorldData.SECTOR)
+		game.player.world_pos = hc
+		game.player.sync()
+		game.streamer.ensure_around(hc)
+		await _frames(45)
+		var tp := NpcSystem.pos_of(trader)
+		_check("survivor takes a spot in its zone", WorldData.sector_key(int(tp.x), int(tp.y)) == hs
+			and game.world.walkable(int(tp.x), int(tp.y)), "%s in %s" % [tp, hs])
+		game.player.world_pos = game.npcs.push_out(tp + Vector2(0.0, 1.0), 0.3)
+		game.player.sync()
+		await _frames(20)
+		_check("survivor is drawn next to the player", game.npcs._nodes.has("z0_trader"))
+		var talk: Callable
+		for tg: Dictionary in game.interactions.targets(tp):
+			if str(tg.get("type", "")) == "npc" and str(tg.get("id", "")) == "z0_trader":
+				var ops := game.interactions.options_for(tg)
+				if not ops.is_empty():
+					talk = (ops[0] as Dictionary)["fn"]
+		_check("survivor offers to talk", talk.is_valid())
+		if talk.is_valid():
+			talk.call()
+		await _frames(2)
+		var npc_win: Control = game.windows._wins["npc"]
+		_check("talking opens the trade window", npc_win.visible and (game.windows._bodies["npc"] as Control).get_child_count() > 0
+			and not (trader["stock"] as Array).is_empty(), "%d stock stacks" % (trader["stock"] as Array).size())
+		# Trade: take one unit of the first stock item, pay with trauma kits.
+		game.npcs.ensure_stock(trader)
+		var want: Dictionary = trader["stock"][0] if not (trader["stock"] as Array).is_empty() else {"id": "none"}
+		var want_id := str(want["id"])
+		var have_before := s.count_item(want_id)
+		var take := [{"it": want, "n": 1}]
+		# Lines point at the stacks the player really holds (the inventory
+		# stores copies), exactly as the trade window builds them.
+		s.give(Items.make("trauma_kit", 3, game.clock.hours))
+		var give: Array = []
+		for it: Dictionary in game.npcs.player_goods():
+			if str(it["id"]) == "trauma_kit" and give.is_empty():
+				give.append({"it": it, "n": 0})
+		while not give.is_empty() and not Trade.is_fair(give, take) and int(give[0]["n"]) < int(give[0]["it"].get("n", 1)):
+			give[0]["n"] = int(give[0]["n"]) + 1
+		var unfair := game.npcs.trade(trader, [], take)
+		var traded := game.npcs.trade(trader, give, take)
+		_check("a fair trade swaps items, an unfair one is refused", not unfair and traded
+			and s.count_item(want_id) == have_before + 1 and int(s.stats.get("trades", 0)) == 1,
+			"%s: %d -> %d, unfair=%s traded=%s, %d vs %d points" % [want_id, have_before, s.count_item(want_id),
+			unfair, traded, Trade.give_total(give), Trade.take_total(take)])
+		# Mission: whatever the trader asks for, do it and hand it in.
+		trader["next_mission"] = 0.0
+		game.npcs.ensure_mission(trader)
+		var m: Dictionary = trader["mission"]
+		game.npcs.accept_mission(trader)
+		match str(m.get("type", "")):
+			"fetch":
+				s.give(Items.make(str(m["id"]), int(m["n"]), game.clock.hours))
+			"kill":
+				s.stats["kills"] = int(s.stats.get("kills", 0)) + int(m["n"])
+			"visit":
+				NpcMissions.note_building(m, str(m["btype"]))
+		var reward: Array = m.get("reward", [])
+		var r_id := str((reward[0] as Dictionary)["id"]) if not reward.is_empty() else ""
+		var r_before := s.count_item(r_id) if r_id != "" else 0
+		var handed := game.npcs.complete_mission(trader)
+		_check("a finished mission pays its reward", handed and int(trader["done"]) == 1 and trader["mission"].is_empty()
+			and (r_id == "" or s.count_item(r_id) > r_before or not game.world.ground_items(game.player.tile().x, game.player.tile().y).is_empty()),
+			"%s mission, reward %s" % [str(m.get("type", "")), r_id])
+		game.player.world_pos = tp + Vector2(6.0, 0.0)
+		game.player.sync()
+		await _frames(3)
+		_check("walking away closes the trade window", not npc_win.visible)
+	game.player.world_pos = start
+	game.player.sync()
+	game.streamer.ensure_around(start)
+	await _frames(5)
+
 	# Survival keeps ticking without errors for a few seconds of game time.
 	await _frames(240)
 	_check("player alive after smoke run", game.player.state != "dead", game.player.state)
@@ -437,6 +517,9 @@ func _run() -> void:
 			and game.world.buildings.size() == n_buildings and game.world.generated.size() == n_generated and stored == n_generated,
 			"%d/%d buildings, %d/%d generated, %d loaded + %d cold, objects %d (saved with %d)" % [game.world.buildings.size(), n_buildings,
 			game.world.generated.size(), n_generated, game.world.sectors.size(), cold_n, game.world.objects.size(), n_objects])
+		var tr2 := game.npcs.get_npc("z0_trader")
+		_check("load keeps survivors and their missions", not tr2.is_empty() and int(tr2.get("done", 0)) == 1
+			and int(game.survivor.stats.get("missions", 0)) == 1, str(tr2.get("done", -1)))
 	await _frames(60)
 	_check("loaded session runs", game != null and game.player.state != "dead")
 	SaveManager.delete_slot(slot)

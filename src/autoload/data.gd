@@ -31,6 +31,8 @@ var buildables_by_id: Dictionary = {}
 var achievements: Array = []
 ## Item catalog extras (assets/data/catalog.json): places, methods, tag uses.
 var catalog: Dictionary = {}
+## Safe-zone survivors: trade prices, missions, names and roles (npcs.json).
+var npcs: Dictionary = {}
 var strings: Dictionary = {}
 
 var floors_meta: Dictionary = {}
@@ -86,6 +88,7 @@ func load_all() -> void:
 	buildables_by_id = _index(buildables)
 	achievements = _read_json(DATA_DIR + "achievements.json").get("achievements", [])
 	catalog = _read_json(DATA_DIR + "catalog.json")
+	npcs = _read_json(DATA_DIR + "npcs.json")
 	strings = {}
 	_load_strings("res://assets/i18n/")
 

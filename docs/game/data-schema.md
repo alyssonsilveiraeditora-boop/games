@@ -234,6 +234,47 @@ entry by weight, it is the average of `1 - (1 - w/W)^n`.
 
 ---
 
+## npcs.json
+
+Survivors of the safe zones (`src/systems/npc_system.gd`). Each safe zone
+has one survivor per role, placed in a quadrant of the zone.
+
+- `trade`: prices for bartering (`src/systems/trade.gd`).
+  - `tier_price`: points per unit by item `value` (index 0-5).
+  - `bundle_by_category` / `bundle_by_item`: how many units share one price
+    (ammo, nails, seeds... are cheap one by one).
+  - `no_trade_categories`: categories survivors never take (keys, memories).
+  - `wear_loss`: share of the price lost by a fully worn item (price ×
+    `1 - wear_loss × (1 - condition)`).
+  - `stale_factor`: price multiplier for stale food (rotten food is worth 0).
+  - `buy_rate`: what a survivor pays for your items, as a share of their
+    own price. A trade is fair when `floor(give × buy_rate) >= ceil(take)`.
+  - `stock_rolls`: loot rolls per stock table; `stock_cap`: most stacks in
+    stock; `restock_hours`: game hours before the stock is rolled again.
+- `missions`: `fetch_mult` and `fetch_bonus` (reward target for a fetch
+  mission = item price × n × `fetch_mult` + `fetch_bonus`), `per_kill`
+  (points per zombie), `visit_value` (points for a visit), `reward_rolls`
+  (most loot rolls to fill the reward) and `cooldown_hours` (rest between
+  two missions of the same survivor).
+- `names`: `{"f": [...], "m": [...], "last": [...]}`, name pools.
+- `roles`: `{role_id: {...}}`:
+  - `quadrant`: `hq`, `depot`, `camp` or `market` (see `SafeZoneGen`).
+  - `anchor`: `{"building": type}` (stands inside it) or `{"prop": type}`
+    (stands next to the prop nearest the quadrant's centre).
+  - `outfit`: an `Appearance.OUTFITS` name or a dict of colours (`"#rrggbb"`)
+    and styles.
+  - `stock`: loot tables rolled for the stock (repeat one to weigh it).
+  - `rewards`: loot tables mission rewards come from.
+  - `missions`: templates, one is picked at random:
+    `{"type": "fetch", "id": item, "n": [min, max]}`,
+    `{"type": "kill", "n": [min, max]}` or `{"type": "visit", "btype": building type}`.
+- `role_order`: order of the roles when the roster is made (names and looks
+  come from the world seed, so a seed always gives the same survivors).
+
+Each role needs the strings `npc_role_<role>_f`, `npc_role_<role>_m` and
+`npc_hello_<role>` (in `assets/i18n/strings_npc.json`). `validate_data.py`
+checks the tables, items, building types and strings.
+
 ## recipes.json
 
 ```json

@@ -1,0 +1,214 @@
+{
+  "win_npc": {
+    "en": "Survivor",
+    "pt_BR": "Sobrevivente"
+  },
+  "act_talk": {
+    "en": "Talk: {0} ({1})",
+    "pt_BR": "Conversar: {0} ({1})"
+  },
+  "npc_role_trader_f": {
+    "en": "Trader",
+    "pt_BR": "Comerciante"
+  },
+  "npc_role_trader_m": {
+    "en": "Trader",
+    "pt_BR": "Comerciante"
+  },
+  "npc_role_medic_f": {
+    "en": "Medic",
+    "pt_BR": "Médica"
+  },
+  "npc_role_medic_m": {
+    "en": "Medic",
+    "pt_BR": "Médico"
+  },
+  "npc_role_quartermaster_f": {
+    "en": "Quartermaster",
+    "pt_BR": "Intendente"
+  },
+  "npc_role_quartermaster_m": {
+    "en": "Quartermaster",
+    "pt_BR": "Intendente"
+  },
+  "npc_role_farmer_f": {
+    "en": "Farmer",
+    "pt_BR": "Agricultora"
+  },
+  "npc_role_farmer_m": {
+    "en": "Farmer",
+    "pt_BR": "Agricultor"
+  },
+  "npc_role_commander_f": {
+    "en": "Commander",
+    "pt_BR": "Comandante"
+  },
+  "npc_role_commander_m": {
+    "en": "Commander",
+    "pt_BR": "Comandante"
+  },
+  "npc_zone_0": {
+    "en": "West safe zone",
+    "pt_BR": "Zona segura oeste"
+  },
+  "npc_zone_1": {
+    "en": "East safe zone",
+    "pt_BR": "Zona segura leste"
+  },
+  "npc_hello_trader": {
+    "en": "Everything has a price out here. Show me what you've got and we'll make it fair.",
+    "pt_BR": "Aqui fora tudo tem preço. Mostra o que você tem e a gente faz uma troca justa."
+  },
+  "npc_hello_medic": {
+    "en": "Sit down if you're bleeding. If you're not, I could use supplies.",
+    "pt_BR": "Se estiver sangrando, senta aí. Se não estiver, estou precisando de material."
+  },
+  "npc_hello_quartermaster": {
+    "en": "Every bullet is counted. Bring me metal and I'll find you something.",
+    "pt_BR": "Cada bala é contada. Me traz metal que eu arrumo alguma coisa pra você."
+  },
+  "npc_hello_farmer": {
+    "en": "The soil doesn't care about the end of the world. Seeds, fish, wood: it all helps.",
+    "pt_BR": "A terra não liga pro fim do mundo. Semente, peixe, lenha: tudo ajuda."
+  },
+  "npc_hello_commander": {
+    "en": "Fewer of them out there means more of us in here. I pay for good work.",
+    "pt_BR": "Quanto menos deles lá fora, mais de nós aqui dentro. Trabalho bem feito eu pago."
+  },
+  "npc_tab_trade": {
+    "en": "Trade",
+    "pt_BR": "Troca"
+  },
+  "npc_tab_mission": {
+    "en": "Mission",
+    "pt_BR": "Missão"
+  },
+  "npc_yours": {
+    "en": "Your items",
+    "pt_BR": "Seus itens"
+  },
+  "npc_theirs": {
+    "en": "{0}'s items",
+    "pt_BR": "Itens de {0}"
+  },
+  "npc_nothing_mine": {
+    "en": "You carry nothing worth trading.",
+    "pt_BR": "Você não carrega nada que dê para trocar."
+  },
+  "npc_nothing_theirs": {
+    "en": "Nothing left to trade. Come back in a few days.",
+    "pt_BR": "Nada para trocar agora. Volte daqui a alguns dias."
+  },
+  "npc_how_to_pick": {
+    "en": "Left click: add one · right click: add the whole stack · click an item below to put it back.",
+    "pt_BR": "Clique esquerdo: adiciona um · clique direito: adiciona tudo · clique num item abaixo para devolver."
+  },
+  "npc_each": {
+    "en": "{0} ea.",
+    "pt_BR": "{0} cada"
+  },
+  "npc_give": {
+    "en": "You give: {0} points",
+    "pt_BR": "Você dá: {0} pontos"
+  },
+  "npc_take": {
+    "en": "You take: {0} points",
+    "pt_BR": "Você leva: {0} pontos"
+  },
+  "npc_put_back": {
+    "en": "Click to put back",
+    "pt_BR": "Clique para devolver"
+  },
+  "npc_pick_something": {
+    "en": "Pick what you give and what you want.",
+    "pt_BR": "Escolha o que você dá e o que quer levar."
+  },
+  "npc_fair": {
+    "en": "Fair trade.",
+    "pt_BR": "Troca justa."
+  },
+  "npc_short": {
+    "en": "Not enough: offer {0} more points.",
+    "pt_BR": "Não dá: ofereça mais {0} pontos."
+  },
+  "npc_clear": {
+    "en": "Clear",
+    "pt_BR": "Limpar"
+  },
+  "npc_do_trade": {
+    "en": "Trade",
+    "pt_BR": "Trocar"
+  },
+  "npc_traded": {
+    "en": "Traded with {0}.",
+    "pt_BR": "Troca feita com {0}."
+  },
+  "npc_m_fetch": {
+    "en": "Bring {0} × {1}.",
+    "pt_BR": "Traga {0} × {1}."
+  },
+  "npc_m_kill": {
+    "en": "Kill {0} zombies.",
+    "pt_BR": "Mate {0} zumbis."
+  },
+  "npc_m_visit": {
+    "en": "Visit any {0} and come back to report.",
+    "pt_BR": "Visite qualquer {0} e volte para contar."
+  },
+  "npc_progress": {
+    "en": "Progress: {0} / {1}",
+    "pt_BR": "Progresso: {0} / {1}"
+  },
+  "npc_reward": {
+    "en": "Reward:",
+    "pt_BR": "Recompensa:"
+  },
+  "npc_accept": {
+    "en": "Accept",
+    "pt_BR": "Aceitar"
+  },
+  "npc_hand_in": {
+    "en": "Hand in",
+    "pt_BR": "Entregar"
+  },
+  "npc_abandon": {
+    "en": "Give up",
+    "pt_BR": "Desistir"
+  },
+  "npc_come_back": {
+    "en": "Come back when it's done.",
+    "pt_BR": "Volte quando terminar."
+  },
+  "npc_no_mission": {
+    "en": "{0} has nothing for you right now. Ask again in about {1} h.",
+    "pt_BR": "{0} não tem nada para você agora. Pergunte de novo em umas {1} h."
+  },
+  "npc_done_count": {
+    "en": "Missions done for {0}: {1}",
+    "pt_BR": "Missões feitas para {0}: {1}"
+  },
+  "msg_npc_visit_done": {
+    "en": "You've seen the place. Go back and tell {0}.",
+    "pt_BR": "Você viu o lugar. Volte e conte para {0}."
+  },
+  "msg_npc_mission_taken": {
+    "en": "Mission: {0}",
+    "pt_BR": "Missão: {0}"
+  },
+  "msg_npc_mission_done": {
+    "en": "Mission done. {0} paid you.",
+    "pt_BR": "Missão cumprida. {0} pagou você."
+  },
+  "win_st_trades": {
+    "en": "Trades",
+    "pt_BR": "Trocas"
+  },
+  "win_st_missions": {
+    "en": "Missions done",
+    "pt_BR": "Missões cumpridas"
+  },
+  "npc_fair_over": {
+    "en": "Fair trade. You are giving {0} points more than needed: there is no change.",
+    "pt_BR": "Troca justa. Você está dando {0} pontos a mais e não tem troco."
+  }
+}

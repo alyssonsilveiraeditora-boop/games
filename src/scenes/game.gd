@@ -24,6 +24,8 @@ var loot: LootSystem
 var interactions: Interactions
 var director: EventDirector
 var vehicles: VehicleSystem
+## Survivors in the safe zones (trade and missions).
+var npcs: NpcSystem
 var fires: FireSystem
 ## Build placement state (see [BuildSystem]); empty when not placing.
 var placing: Dictionary = {}
@@ -129,6 +131,7 @@ func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
 	loot = LootSystem.new(world_seed, float(options.get("loot_mult", 1.0)))
 	slot = SaveManager.new_slot_name()
 	_make_systems()
+	npcs.npcs = NpcSystem.roster(world_seed)
 	streamer = SectorStreamer.new(self, world, world_seed)
 	streamer.create_town()
 	player.setup(self, survivor, world.spawn_point)
@@ -163,6 +166,10 @@ func _make_systems() -> void:
 	zombies.name = "Zombies"
 	add_child(zombies)
 	zombies.setup(self, renderer.entities)
+	npcs = NpcSystem.new()
+	npcs.name = "Survivors"
+	add_child(npcs)
+	npcs.setup(self, renderer.entities)
 	player = Player.new()
 	player.name = "Player"
 	renderer.entities.add_child(player)
@@ -260,12 +267,13 @@ func _process(delta: float) -> void:
 		BuildSystem.update_ghost(self, pointer_world("place"))
 	player.update(delta, inp)
 	if player.state != "drive":
-		player.world_pos = vehicles.push_out(player.world_pos, Player.RADIUS)
+		player.world_pos = npcs.push_out(vehicles.push_out(player.world_pos, Player.RADIUS), Player.RADIUS)
 		player.sync()
 	streamer.update(player.world_pos, delta)
 	_attack_click = false
 	_queued.clear()
 	zombies.update(delta)
+	npcs.update(delta)
 	fires.update_world(dh)
 	fires.update_view(delta)
 	vehicles.update_view(delta)
@@ -1004,6 +1012,7 @@ func save() -> bool:
 		"util": {"power_day": power_off_day, "water_day": water_off_day, "power_off_hours": power_off_hours},
 		"events": director.to_save(),
 		"interactions": interactions.to_save(),
+		"npcs": npcs.to_save(),
 	}
 	var meta := {"name": str(survivor.profile.get("name", "")), "profession": str(survivor.profile.get("profession", "")),
 		"days": snappedf(clock.days_survived(), 0.1), "mode": mode_id, "kills": int(survivor.stats.get("kills", 0))}
@@ -1041,6 +1050,7 @@ func _load(slot_name: String) -> bool:
 	water_off_day = int(u.get("water_day", 14))
 	power_off_hours = float(u.get("power_off_hours", -1.0))
 	_make_systems()
+	npcs.from_save(st.get("npcs", {}), world_seed)
 	streamer = SectorStreamer.new(self, world, world_seed)
 	zombies.from_save(st.get("zombies", {}))
 	var pd: Dictionary = st.get("player", {})

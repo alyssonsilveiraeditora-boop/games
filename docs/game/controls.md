@@ -60,6 +60,17 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 - "Fixar na tela" mostra a receita abaixo do relógio, com o que falta.
   Clique no painel para abrir o catálogo; o botão direito solta o objetivo.
 
+## Sobreviventes (zonas seguras)
+
+- Chegue perto de um sobrevivente e aperte **E** (A no controle) para
+  conversar. A janela fecha sozinha se você se afastar.
+- **Troca:** clique esquerdo num item adiciona uma unidade; clique direito
+  adiciona a pilha toda. Clique num item escolhido, embaixo, para devolver.
+  "Trocar" só fica ativo quando a troca é justa. Não há troco: se você der
+  mais pontos do que precisa, o resto fica com o sobrevivente.
+- **Missão:** "Aceitar" começa a contar. "Entregar" fica ativo quando a
+  missão está cumprida. "Desistir" cancela sem perder nada.
+
 ## Mapa (M)
 
 | Ação | Botão |

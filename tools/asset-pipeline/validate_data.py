@@ -854,6 +854,78 @@ def check_catalog(rep: Report, cat: dict, tables: dict, item_ids: set, item_tags
         rep.err(W, "rarity needs 0 < uncommon < common <= 1")
 
 
+QUADRANTS = {"hq", "depot", "camp", "market"}
+MISSION_TYPES = {"fetch", "kill", "visit"}
+
+
+def check_npcs(rep: Report, doc: dict, tables: dict, item_ids: set, strings: dict) -> None:
+    """npcs.json: every role, loot table, item and building type a survivor
+    names exists, every number has the right shape, and each role has its
+    strings (npc_role_<role>_f/_m, npc_hello_<role>)."""
+    W = "npcs.json"
+    t = doc.get("trade", {})
+    tp = t.get("tier_price")
+    if not (isinstance(tp, list) and len(tp) >= 6 and all(is_num(v) for v in tp)
+            and all(a <= b for a, b in zip(tp, tp[1:]))):
+        rep.err(W, "trade.tier_price needs 6+ non-decreasing numbers (index = item value 0-5)")
+    for k in ("wear_loss", "stale_factor", "buy_rate"):
+        if not (is_num(t.get(k)) and 0 <= t[k] <= 1):
+            rep.err(W, f"trade.{k} must be a number in [0, 1]")
+    for k in ("stock_rolls", "stock_cap", "restock_hours"):
+        if not (is_num(t.get(k)) and t[k] > 0):
+            rep.err(W, f"trade.{k} must be a positive number")
+    for iid in t.get("bundle_by_item", {}):
+        if iid not in item_ids:
+            rep.err(W, f"trade.bundle_by_item: unknown item '{iid}'")
+    m = doc.get("missions", {})
+    for k in ("fetch_mult", "per_kill", "visit_value", "reward_rolls", "cooldown_hours"):
+        if not (is_num(m.get(k)) and m[k] > 0):
+            rep.err(W, f"missions.{k} must be a positive number")
+    names = doc.get("names", {})
+    for k in ("f", "m", "last"):
+        if not (isinstance(names.get(k), list) and len(names[k]) >= 5):
+            rep.err(W, f"names.{k} needs at least 5 names")
+    roles = doc.get("roles", {})
+    order = doc.get("role_order", [])
+    if sorted(order) != sorted(roles):
+        rep.err(W, "role_order must list every role exactly once")
+    for rid, r in roles.items():
+        where = f"{W} role {rid}"
+        if r.get("quadrant") not in QUADRANTS:
+            rep.err(where, f"quadrant must be one of {sorted(QUADRANTS)}")
+        a = r.get("anchor", {})
+        if not (isinstance(a, dict) and len(a) == 1 and ("building" in a or "prop" in a)):
+            rep.err(where, "anchor must be {\"building\": type} or {\"prop\": type}")
+        elif "building" in a and "bt_" + str(a["building"]) not in strings:
+            rep.err(where, f"anchor: unknown building type '{a['building']}'")
+        for k in ("stock", "rewards"):
+            if not r.get(k):
+                rep.err(where, f"{k} needs at least one loot table")
+            for tb in r.get(k, []):
+                if tb not in tables:
+                    rep.err(where, f"{k}: unknown loot table '{tb}'")
+        if not r.get("missions"):
+            rep.err(where, "needs at least one mission template")
+        for i, mt in enumerate(r.get("missions", [])):
+            mw = f"{where} mission {i}"
+            ty = mt.get("type")
+            if ty not in MISSION_TYPES:
+                rep.err(mw, f"type must be one of {sorted(MISSION_TYPES)}")
+            if ty == "fetch" and mt.get("id") not in item_ids:
+                rep.err(mw, f"unknown item '{mt.get('id')}'")
+            if ty == "visit" and "bt_" + str(mt.get("btype")) not in strings:
+                rep.err(mw, f"unknown building type '{mt.get('btype')}'")
+            if ty in ("fetch", "kill"):
+                n = mt.get("n")
+                if not (isinstance(n, list) and len(n) == 2 and all(is_int(v) for v in n) and 1 <= n[0] <= n[1]):
+                    rep.err(mw, "n must be [min, max] with 1 <= min <= max")
+        for g in ("f", "m"):
+            if f"npc_role_{rid}_{g}" not in strings:
+                rep.err(where, f"missing string npc_role_{rid}_{g}")
+        if f"npc_hello_{rid}" not in strings:
+            rep.err(where, f"missing string npc_hello_{rid}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default=str(Path(__file__).resolve().parents[2] / "assets" / "data"),
@@ -893,6 +965,17 @@ def main() -> int:
             all_items += json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])
         check_catalog(rep, cat_doc, loot, {i.get("id") for i in all_items},
                       {t for i in all_items for t in i.get("tags", [])})
+    npcs = load(rep, data / "npcs.json", "roles", dict)
+    if npcs is not None and loot is not None:
+        npc_doc = json.loads((data / "npcs.json").read_text(encoding="utf-8"))
+        strings: dict = {}
+        for f in sorted((data.parent / "i18n").glob("*.json")):
+            strings.update(json.loads(f.read_text(encoding="utf-8")))
+        all_ids = {i.get("id") for i in (items_l or [])}
+        extra_p = data / "items_extra.json"
+        if extra_p.exists():
+            all_ids |= {i.get("id") for i in json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])}
+        check_npcs(rep, npc_doc, loot, all_ids, strings)
     if items and None not in (loot, recipes, profs):
         check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
 
@@ -915,6 +998,8 @@ def main() -> int:
               ", ".join(f"{c} {n}" for c, n in sorted(bk.items())) + ")")
     if catalog is not None:
         print(f"  catalog:     {len(catalog)} places")
+    if npcs is not None:
+        print(f"  survivors:   {len(npcs)} roles per safe zone")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

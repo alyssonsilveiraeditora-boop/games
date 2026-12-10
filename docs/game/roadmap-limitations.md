@@ -60,6 +60,16 @@ simplificada e do que não pôde ser testado.
   - Atravessar setores muito rápido de carro ainda dá travadas curtas (pior
     quadro de cerca de 48 ms num servidor sem placa de vídeo). Não foi medido
     em PC real.
+- **Sobreviventes (NPCs):**
+  - Ficam parados no lugar deles. Viram para você quando você chega perto,
+    mas não andam, não dormem e não seguem rotina.
+  - Zumbis ignoram os sobreviventes, e eles não podem ser feridos nem
+    atacados. Também não ajudam a defender a zona.
+  - Cada papel tem uma fala só, sempre a mesma. Não há diálogo com escolhas.
+  - Não há troco: se você der mais pontos do que precisa, perde a diferença.
+    A janela avisa quando isso acontece.
+  - Missões de visita contam ao entrar em qualquer prédio do tipo pedido,
+    mesmo que você já tenha estado lá antes.
 - **Base própria:**
   - Zumbis não quebram paredes, nem as suas. Eles atacam só portas, janelas
     e cercas, então uma base sem porta nem janela fica fechada para eles.
@@ -114,6 +124,7 @@ simplificada e do que não pôde ser testado.
    os prédios novos.
 7. Gravar setores frios em disco aos poucos, para saves de partidas muito
    longas.
-8. Sobreviventes (NPCs) nas zonas seguras, com troca de itens.
+8. Sobreviventes: andar pela zona, conversar com falas variadas e se
+   defender se um zumbi entrar.
 9. Base própria: vidro para janelas, mais tipos de telhado, marcador no
    mapa, e zumbis que forçam paredes fracas.

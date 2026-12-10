@@ -213,6 +213,8 @@ func _insert(rec: Dictionary) -> void:
 		game.zombies.insert_saved(rec["zombies"])
 	else:
 		game.zombies.populate_sector(k)
+	if game.npcs != null:
+		game.npcs.on_sector_loaded(k)
 	game.renderer.on_sector_loaded(k)
 	_far_t.erase(k)
 	stats["loaded"] = int(stats["loaded"]) + 1

@@ -74,6 +74,12 @@ func _ready() -> void:
 	var base := _arg("base", "")
 	if base != "":
 		await _base(game, base, out, prefix)
+	# --npc=<id> (e.g. z0_trader): stand next to that safe-zone survivor;
+	# after the world shot, capture its trade tab (with a few items picked)
+	# and its mission tab.
+	var npc_id := _arg("npc", "")
+	if npc_id != "":
+		await _npc_go(game, npc_id)
 	var explore := int(_arg("explore", "0"))
 	if explore > 0:
 		_explore(game, explore)
@@ -116,6 +122,8 @@ func _ready() -> void:
 		sp.close()
 		game.pause_menu.visible = false
 		await get_tree().create_timer(0.3).timeout
+	if npc_id != "":
+		await _npc_shots(game, npc_id, out, prefix)
 	for w in wins.split(",", false):
 		if w == "loot":
 			for oid: int in game.world.objects.keys():
@@ -142,6 +150,59 @@ func _ready() -> void:
 	if game.slot != "":
 		SaveManager.delete_slot(game.slot)
 	get_tree().quit(0)
+
+
+func _npc_go(game: GameSession, id: String) -> void:
+	var n := game.npcs.get_npc(id)
+	if n.is_empty():
+		push_error("shot: no survivor %s" % id)
+		return
+	var hc := Vector2((float(n["home"][0]) + 0.5) * WorldData.SECTOR, (float(n["home"][1]) + 0.5) * WorldData.SECTOR)
+	game.player.world_pos = hc
+	game.player.sync()
+	game.streamer.ensure_around(hc)
+	await get_tree().create_timer(1.0).timeout
+	var tp := NpcSystem.pos_of(n)
+	var spot := tp + Vector2(0.0, 1.2)
+	for d: Vector2 in [Vector2(0, 1.2), Vector2(1.2, 0), Vector2(-1.2, 0), Vector2(0, -1.2), Vector2(1.2, 1.2)]:
+		if game.world.walkable(int(tp.x + d.x), int(tp.y + d.y)):
+			spot = tp + d
+			break
+	game.player.world_pos = spot
+	game.player.sync()
+	game.zombies.despawn_within(spot, 14.0)
+	# Face the survivor so the "Talk" hint shows for them.
+	game.player.facing = (tp - spot).normalized()
+	await get_tree().create_timer(0.3).timeout
+	Input.warp_mouse(game.get_viewport().get_canvas_transform() * Iso.to_screen(tp))
+
+
+func _npc_shots(game: GameSession, id: String, out: String, prefix: String) -> void:
+	var n := game.npcs.get_npc(id)
+	if n.is_empty():
+		return
+	game.windows.open_npc(id)
+	await get_tree().create_timer(0.3).timeout
+	# Pick two things to give and the first stock stack to take.
+	var ui := game.windows._npc_ui
+	var goods := game.npcs.player_goods()
+	for i in mini(2, goods.size()):
+		ui._pick(ui.give, goods[i], true)
+	if not (n["stock"] as Array).is_empty():
+		ui._pick(ui.take, n["stock"][0], false)
+	await get_tree().create_timer(0.6).timeout
+	_save(out, prefix + "_npc_trade")
+	ui.tab = "mission"
+	game.windows._rebuild("npc")
+	await get_tree().create_timer(0.5).timeout
+	_save(out, prefix + "_npc_mission")
+	if not (n["mission"] as Dictionary).is_empty():
+		game.npcs.accept_mission(n)
+		game.windows._rebuild("npc")
+		await get_tree().create_timer(0.5).timeout
+		_save(out, prefix + "_npc_mission_taken")
+	game.windows.close_all()
+	await get_tree().create_timer(0.2).timeout
 
 
 ## Moves the player into the nearest building of [param btype], loading

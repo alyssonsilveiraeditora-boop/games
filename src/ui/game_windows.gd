@@ -17,7 +17,7 @@ extends CanvasLayer
 ## windows.toggle("inventory")
 ## [/codeblock]
 
-const NAMES := ["inventory", "health", "skills", "map", "build", "crafting", "journal", "catalog"]
+const NAMES := ["inventory", "health", "skills", "map", "build", "crafting", "journal", "catalog", "npc"]
 ## Windows that stop the character from walking while open.
 ## Windows that stop the character from walking while open (none: the map
 ## follows the player like a GPS while you walk).
@@ -85,6 +85,10 @@ var _cat_filter := ""
 var _cat_sel := ""
 var _cat_back: Array[String] = []
 var _map_zoom := 1.0
+## Survivor window state (trade picks, tab).
+var _npc_ui := NpcPanel.new()
+## Closes the survivor window when the player walks this far away.
+const NPC_REACH := 3.5
 var _map_center := Vector2.ZERO
 ## True while the map keeps the player centred (until the map is dragged).
 var _map_follow := true
@@ -115,6 +119,7 @@ func setup(g: GameSession) -> void:
 	_make_window("crafting", "win_crafting")
 	_make_window("journal", "win_journal")
 	_make_window("catalog", "win_catalog")
+	_make_window("npc", "win_npc")
 	_build_context()
 
 
@@ -196,6 +201,10 @@ func update_windows(delta: float) -> void:
 	if _has_container and game.player.world_pos.distance_to(_loot_origin) > LOOT_REACH:
 		_clear_loot()
 		_sig.erase("inventory")
+	if (_wins["npc"] as Control).visible:
+		var who := game.npcs.get_npc(_npc_ui.npc_id)
+		if who.is_empty() or NpcSystem.pos_of(who).distance_to(game.player.world_pos) > NPC_REACH:
+			close_window("npc")
 	_update_map_view(delta)
 	_refresh_t += delta
 	if _refresh_t < REFRESH_S:
@@ -275,6 +284,21 @@ func open_crafting(filter: String = "", prop: String = "") -> void:
 	_craft_prop = prop
 	_craft_sel = ""
 	open_window("crafting")
+
+
+## Opens the survivor window for the safe-zone survivor [param id]: their
+## stock is refilled and a mission offered when due.
+func open_npc(id: String) -> void:
+	var n := game.npcs.get_npc(id)
+	if n.is_empty():
+		return
+	game.npcs.ensure_stock(n)
+	game.npcs.ensure_mission(n)
+	if _npc_ui.npc_id != id:
+		_npc_ui.tab = "trade"
+	_npc_ui.start(id)
+	(_titles["npc"] as Label).text = str(n["name"])
+	open_window("npc")
 
 
 ## Opens the item catalog, on item [param id] when given.
@@ -422,6 +446,8 @@ func _rebuild(win_name: String) -> void:
 			_build_journal(body)
 		"catalog":
 			_build_catalog(body)
+		"npc":
+			_npc_ui.build(self, body)
 	_sig[win_name] = _signature(win_name)
 	var win: Control = _wins[win_name]
 	if win.visible:
@@ -468,6 +494,8 @@ func _signature(win_name: String) -> int:
 			for slot: String in Survivor.EQUIP_SLOTS:
 				cparts.append(str((s.equip[slot] as Dictionary).get("id", "")))
 			return cparts.hash()
+		"npc":
+			return _npc_ui.signature(self)
 		"map":
 			return 0
 	return 0
@@ -2114,6 +2142,8 @@ func _build_journal_stats(body: Control) -> void:
 		["win_st_built", str(int(st.get("built", 0)))],
 		["win_st_looted", str(int(st.get("items_looted", 0)))],
 		["win_st_slept", UIUtil.fmt_num(float(st.get("hours_slept", 0.0)), 0) + " h"],
+		["win_st_trades", str(int(s.stats.get("trades", 0)))],
+		["win_st_missions", str(int(s.stats.get("missions", 0)))],
 		["win_st_memories", "%d / %d" % [(s.profile.get("memories", []) as Array).size(), Data.memory_fragments.size()]],
 		["win_st_mode", UIUtil.mode_name(game.mode_id)],
 	]

@@ -60,6 +60,7 @@ poder ser testado isoladamente.
 | `director` | `EventDirector` | Eventos aleatórios: alarmes, tiros, gritos, helicóptero, incêndios, hordas |
 | `vehicles` | `VehicleSystem` | Direção, combustível, bateria, pneus, chaves e ligação direta |
 | `fires` | `FireSystem` | Fogo por tile: queima, se espalha, é apagado e vira cinza |
+| `npcs` | `NpcSystem` | Sobreviventes das zonas seguras: onde ficam, estoque, troca e missões |
 | `hud` / `windows` | `HUD` / `GameWindows` | HUD e janelas: inventário, saúde, habilidades, crafting, construção, mapa, diário, catálogo |
 
 Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
@@ -79,6 +80,16 @@ Sistemas sem estado próprio são classes estáticas: `Crafting`, `BuildSystem`,
   munição). Tudo sai dos dados mais `assets/data/catalog.json`. A janela
   fica em `GameWindows` (`_build_catalog`), e o objetivo fixado
   (`Survivor.pinned`) aparece no HUD.
+- **Sobreviventes** (`NpcSystem`, `src/systems/npc_system.gd`): a lista
+  (`roster(seed)`) é feita uma vez, com um sobrevivente por papel em cada
+  zona segura, e vai no save. Cada um ganha um lugar livre quando o setor
+  dele é carregado (perto do prédio ou do objeto do papel, num tile sem
+  parede nem objeto na frente) e é desenhado por `NpcNode` até 18 tiles do
+  jogador. A conta das trocas é estática em `Trade` e a das missões em
+  `NpcMissions`, ambas testadas sem a cena. A janela é `NpcPanel`
+  (`src/ui/npc_panel.gd`), dentro de `GameWindows`; ela só guarda o que o
+  jogador escolheu e pede tudo ao `NpcSystem`. Os números ficam em
+  `assets/data/npcs.json`.
 - **Base própria** (`BuildSystem`): `place_roof` põe o telhado no tile e o liga
   a um prédio do tipo `player_base` (`BuildSystem.BASE_TYPE`), criado com
   `WorldData.add_building`. Telhados vizinhos entram no mesmo prédio, e um
