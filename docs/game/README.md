@@ -4,7 +4,7 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.4.0** (versão jogável de desenvolvimento, não é release
+Versão atual: **0.5.0** (versão jogável de desenvolvimento, não é release
 comercial).
 
 ## Como rodar
@@ -96,8 +96,11 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Ambiente e eventos:**
   - Calendário, estações, clima (chuva, tempestade, neblina) e ciclo dia/noite.
   - Eventos aleatórios: alarmes, incêndios, hordas e helicóptero.
-- **Modos:** Sobrevivente, Apocalipse, Construtor e Sandbox, com morte
-  permanente. A tela final mostra as estatísticas e o recorde.
+- **Modos:** Sobrevivente, Apocalipse, Construtor e Sandbox. No Novo Jogo
+  você escolhe a regra de morte: morte permanente (a tela final mostra as
+  estatísticas e o recorde) ou renascer na última cama em que dormiu,
+  mantendo os itens, deixando-os onde morreu (uma caveira no mapa) ou
+  perdendo tudo.
 - **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
   contêineres. São 14 arcos, com 71 fragmentos.
 - **Interface e opções:**

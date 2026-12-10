@@ -3,35 +3,12 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
-## [Não lançado]
+## [0.5.0] - 2026-12-10
 
-### Adicionado
-
-- **Regra de morte escolhida no Novo Jogo (todos os modos):** morte
-  permanente (como antes), ou renascer mantendo tudo, renascer com os itens
-  deixados onde morreu (marcados no mapa) ou renascer perdendo tudo.
-- **Ponto de renascimento:** a última cama em que você dormiu (camas,
-  beliche, cama de hospital, cama construída, catre ou saco de dormir; o
-  sofá não conta). Sem cama, ou se ela for destruída, você volta ao ponto
-  inicial. Funciona também em camas de andares de cima.
-- Tela "Você morreu" com Renascer e Renascer e sair para o menu. A cama
-  aparece no mapa; o lugar da morte aparece como uma caveira, que some
-  assim que você passa por lá. Ao renascer: saúde cheia, sem
-  ferimentos nem infecção, fome e sede em 20; habilidades mantidas.
-- Teste `tests/integration/respawn_run.gd` (39 checagens).
-
-### Corrigido
-
-- **44 bugs da caça a bugs de 2026-12-10** (lista em
-  `production/qa/bug-hunt-2026-12-10.md`), entre eles: fogueira e bancada
-  impossíveis de construir, mochila duplicada ao vestir do chão, comer sem
-  gastar o item, necessidades que não mudavam ao correr ou dormir, chuva
-  eterna, bônus de XP multiplicado a cada carregamento, escadas que queimavam,
-  tela de morte vazia e menu de pausa travado no controle.
-- Novo teste de regressão `tests/integration/bugfix_run.gd` (49 checagens).
-- Itens antes sem uso agora servem para algo (cigarros, kit de costura,
-  troca de pilhas, fitas, mapa da cidade, marcador, corda, despertador e
-  fazedor de barulho).
+Catálogo de itens, controle de videogame e modo para daltônicos,
+sobreviventes com troca e missões nas zonas seguras, andares e porões, a
+opção de renascer depois de morrer e a correção de 44 bugs encontrados numa
+caça a bugs pelo jogo inteiro.
 
 ### Adicionado
 
@@ -102,9 +79,31 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
   minhocas, pedras e galhos. Arbustos de mata e de praça usam a tabela da
   mata, e os outros usam a do campo. Cada arbusto pode ser revistado uma vez
   a cada 48 horas de jogo.
+- **Regra de morte escolhida no Novo Jogo (todos os modos):** morte
+  permanente (como antes), ou renascer mantendo tudo, renascer com os itens
+  deixados onde morreu (marcados no mapa) ou renascer perdendo tudo.
+- **Ponto de renascimento:** a última cama em que você dormiu (camas,
+  beliche, cama de hospital, cama construída, catre ou saco de dormir; o
+  sofá não conta). Sem cama, ou se ela for destruída, você volta ao ponto
+  inicial. Funciona também em camas de andares de cima.
+- Tela "Você morreu" com Renascer e Renascer e sair para o menu. A cama
+  aparece no mapa; o lugar da morte aparece como uma caveira, que some
+  assim que você passa por lá. Ao renascer: saúde cheia, sem
+  ferimentos nem infecção, fome e sede em 20; habilidades mantidas.
+- Teste `tests/integration/respawn_run.gd` (39 checagens).
 
 ### Corrigido
 
+- **44 bugs da caça a bugs de 2026-12-10** (lista em
+  `production/qa/bug-hunt-2026-12-10.md`), entre eles: fogueira e bancada
+  impossíveis de construir, mochila duplicada ao vestir do chão, comer sem
+  gastar o item, necessidades que não mudavam ao correr ou dormir, chuva
+  eterna, bônus de XP multiplicado a cada carregamento, escadas que queimavam,
+  tela de morte vazia e menu de pausa travado no controle.
+- Novo teste de regressão `tests/integration/bugfix_run.gd` (49 checagens).
+- Itens antes sem uso agora servem para algo (cigarros, kit de costura,
+  troca de pilhas, fitas, mapa da cidade, marcador, corda, despertador e
+  fazedor de barulho).
 - Frutinhas silvestres, cogumelos (comestível e venenoso), ervas silvestres
   e minhocas não apareciam em lugar nenhum. As tabelas de coleta existiam
   nos dados, mas o jogo nunca as usava. O catálogo encontrou o problema, e
@@ -112,6 +111,19 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 - Interagir com um móvel sem ação, como uma mesa, na frente de outro que
   tem ação, como uma bancada, não fazia nada. Agora o jogo pula o que não
   tem ação, tanto na dica da tela quanto ao interagir.
+
+### Conhecido
+
+- O `.exe` não foi rodado num Windows de verdade; o pacote do jogo foi
+  testado no Linux, sem janela.
+- O controle foi testado só com sinais simulados dentro do Godot.
+- A regra de morte é escolhida ao criar a partida. Saves antigos continuam
+  com morte permanente.
+- Nos modos "itens ficam onde morreu" e "perder tudo", você renasce também
+  sem roupa.
+- Zumbis não sobem nem descem escadas, e barulho e fogo não passam de um
+  andar para outro.
+- Ninguém atira no jogador, então o ferimento de bala não acontece.
 
 ## [0.4.0] - 2026-12-08
 

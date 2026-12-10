@@ -32,7 +32,7 @@ teste falhar ou uma suíte não compilar.
 godot --headless --path . -s res://tests/run_tests.gd
 ```
 
-Em 0.4.0: 18 suítes e 124 testes. Cobrem inventário, itens e validade,
+Em 0.5.0: 27 suítes e 195 testes (em 0.4.0 eram 18 suítes e 124 testes). Cobrem inventário, itens e validade,
 habilidades, ferimentos, necessidades, calendário, loot (incluindo loot
 diferente em prédios repetidos), posição das memórias, save e descarga de
 setores, geração de setores (ruas, bairros, litoral, carros), a navegação
@@ -45,7 +45,7 @@ desmontar, portas e janelas no material da parede, save).
 
 ### 3. Teste de integração (smoke)
 
-Sobe o jogo de verdade, sem janela. Depois roda 44 verificações: movimento,
+Sobe o jogo de verdade, sem janela. Depois roda 75 verificações: movimento,
 relógio, inventário, saque de contêiner, comer, combate, fogo, pesca, viagem
 por vários setores (geração, descarga e item que persiste), derrubar uma
 árvore (e o relógio acelerado durante o trabalho), construir parede de toras e
@@ -54,6 +54,16 @@ criou.
 
 ```bash
 godot --headless --path . -s res://tests/integration/smoke_run.gd
+```
+
+Dois testes de integração cobrem a 0.5.0: `bugfix_run.gd` (49 verificações,
+uma por bug da caça a bugs de 2026-12-10) e `respawn_run.gd` (39
+verificações da regra de morte e do renascimento). Os dois guardam e
+devolvem os recordes e as configurações e apagam os saves que criam.
+
+```bash
+timeout 900 godot --headless --path . -s res://tests/integration/bugfix_run.gd
+timeout 900 godot --headless --path . -s res://tests/integration/respawn_run.gd
 ```
 
 ### 4. Capturas de tela
@@ -128,7 +138,8 @@ passe os nomes delas depois da pasta (por exemplo, `... /tmp/trailer-raw guns si
 
 ## Antes de publicar uma versão
 
-1. Rode os três conjuntos de testes. Todos devem passar.
+1. Rode todos os conjuntos de testes (unidade, smoke, bugfix e respawn).
+   Todos devem passar.
 2. Mude a versão em `project.godot` (`config/version`), em `project.yaml`
    e em `export_presets.cfg` (`file_version` e `product_version`).
 3. Atualize o [CHANGELOG.md](CHANGELOG.md).
