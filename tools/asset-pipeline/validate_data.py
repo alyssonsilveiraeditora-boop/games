@@ -35,6 +35,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+PRINTS_DIR = Path(__file__).resolve().parents[2] / "assets" / "sprites" / "prints"
+
 # --------------------------------------------------------------------------- schema enums
 CATEGORIES = {
     "food", "drink", "medical", "melee", "firearm", "ammo", "clothing", "bag", "tool",
@@ -49,6 +51,7 @@ BLOCK_CATEGORIES = {
 UNIQUE_CATEGORIES = {"melee", "firearm", "clothing", "bag"}  # stack must be 1 (tools may stack)
 
 ICON_SHAPES = set("""
+glasses mask_cloth earring scarf chain belt bandana
 can bottle bottle_small carton box bag_snack bread fruit_round vegetable_long leafy meat fish
 jar egg cheese chocolate_bar pill_bottle blister bandage_roll rag syringe tube spray book
 magazine paper photo letter cassette radio battery flashlight lighter matches candle knife
@@ -69,11 +72,12 @@ tinned cotton denim leather firestarter fuel_source bait sterile dirty pickaxe
 """.split())
 
 MEDICAL_ACTIONS = {
-    "bandage", "rag_bandage", "disinfect", "splint", "suture", "painkiller", "antibiotic",
+    "bandage", "adhesive_bandage", "rag_bandage", "disinfect", "splint", "suture", "painkiller", "antibiotic",
     "antidepressant", "sleeping_pill", "vitamins", "tweezers", "cold_meds", "charcoal",
     "first_aid_kit",
 }
-CLOTHING_SLOTS = {"head", "torso", "torso_outer", "legs", "feet", "hands"}
+CLOTHING_SLOTS = {"head", "torso", "torso_outer", "legs", "feet", "hands", "eyes", "face", "ears", "neck",
+                  "necklace", "vest", "belt"}
 CLOTHING_VISUALS = {
     "tshirt", "longsleeve", "jacket", "coat", "vest", "pants", "shorts", "skirt", "shoes",
     "boots", "gloves", "cap", "helmet", "none",
@@ -139,7 +143,7 @@ farm_barn trash dumpster car_trunk car_glovebox zombie_pockets zombie_police zom
 crate_generic forage_forest forage_field fishing
 bakery_display bakery_counter bakery_shelf bakery_kitchen bakery_storage bakery_fridge
 hardware_tools hardware_shelf hardware_counter hardware_storage clothing_rack clothing_storage
-clothing_counter bar_counter bar_fridge bar_shelf bar_storage church_shelf fire_gear
+clothing_counter shoe_rack accessory_rack bar_counter bar_fridge bar_shelf bar_storage church_shelf fire_gear
 fire_equipment fire_locker office_shelf motel_drawer surgery_cabinet morgue_drawer lab_cabinet
 lab_fridge cafeteria_fridge cafeteria_counter
 gun_store_rack gun_store_ammo gun_store_counter gun_store_storage army_locker army_desk army_food
@@ -792,6 +796,15 @@ def check_cross(rep: Report, items: dict, spawned: set, outputs: set, given: set
                       if it.get("category") == "food" and it.get("food", {}).get("cooked_id")}
     obtainable = spawned | outputs | given | cooked_targets | CODE_PLACED
     for iid in items:
+        retired = items[iid].get("retired")
+        if retired:
+            # A cut item stays defined so old saves keep it, but nothing
+            # hands it out any more: it must point at an item that exists.
+            if retired not in items or items[retired].get("retired"):
+                rep.err(f"items.json:{iid}", f"retired: replacement {retired!r} is not a live item")
+            if iid in spawned or iid in outputs or iid in given:
+                rep.err(f"items.json:{iid}", "retired item is still handed out")
+            continue
         if iid not in obtainable:
             rep.err(f"items.json:{iid}",
                     "unobtainable: in no loot table, recipe output or starting kit")
@@ -929,6 +942,164 @@ def check_npcs(rep: Report, doc: dict, tables: dict, item_ids: set, strings: dic
             rep.err(where, f"missing string npc_hello_{rid}")
 
 
+def check_wardrobe(rep: Report, doc: dict, items: dict, prof_ids: set, chars: dict, npc_doc: dict | None) -> None:
+    """wardrobe.json: every slot, garment, accessory and decal is well formed,
+    names a real item or overlay sheet (both bodies for torso overlays), and
+    every preset, profession look, item mapping and survivor outfit uses
+    pieces that exist, in their own slot, with a colour set that exists."""
+    W = "wardrobe.json"
+    slots = doc.get("slots", {})
+    kinds = {"garment": "garments", "accessory": "accessories", "decal": "decals"}
+    if not slots or any(v not in kinds for v in slots.values()):
+        rep.err(W, f"slots must map each slot to one of {sorted(kinds)}")
+    hexre = re.compile(r"^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$")
+    overlays = chars.get("overlays", {})
+    layers = chars.get("layers", {})
+    pieces: dict = {}
+    for kind, sec in kinds.items():
+        for pid, d in doc.get(sec, {}).items():
+            where = f"{W} {sec} {pid}"
+            if pid in pieces:
+                rep.err(where, "id used twice")
+            pieces[pid] = d
+            check_i18n(rep, where, d.get("name"), "name")
+            if slots.get(d.get("slot")) != kind:
+                rep.err(where, f"slot '{d.get('slot')}' is not a {kind} slot")
+            cols = d.get("variants", d.get("colors", []))
+            if not cols:
+                rep.err(where, "needs at least one colour set")
+            for c in cols:
+                for h in (c if isinstance(c, list) else [c]):
+                    if h != "none" and not (isinstance(h, str) and hexre.match(h)):
+                        rep.err(where, f"bad colour '{h}' (#rrggbb, #rrggbbaa or 'none')")
+            if kind == "garment":
+                if d.get("item") not in items:
+                    rep.err(where, f"unknown item '{d.get('item')}'")
+                ncol = min((len(c) for c in cols if isinstance(c, list)), default=1)
+                for cv in d.get("cover", []):
+                    ok = (isinstance(cv, list) and 3 <= len(cv) <= 8 and all(is_num(v) for v in cv)
+                          and 3 <= cv[0] <= 15 and cv[0] != 11 and 0 <= cv[1] <= cv[2] <= 15
+                          and (len(cv) < 4 or 0 <= cv[3] <= 14)
+                          and all(0 <= int(i) < max(ncol, 6) for i in cv[6:8]))
+                    if not ok:
+                        rep.err(where, f"bad cover entry {cv} ([part 3-15 (not 11), v0, v1 <= 15, pattern 0-14, "
+                                       f"param, outer, colour index, colour index 2])")
+                if not d.get("cover"):
+                    rep.err(where, "cover is empty")
+                sh = d.get("shell")
+                if sh is not None:
+                    if sh not in chars.get("shells", {}):
+                        rep.err(where, f"no clothing shell '{sh}' (run gen_characters.py)")
+                    elif any(f"shell_{sh}{sx}_{a}" not in layers for sx in ("", "_f") for a in ("stand", "ground")):
+                        rep.err(where, f"shell '{sh}' is missing a sheet for one body")
+                pid_ = d.get("print")
+                if pid_ is not None:
+                    if not (PRINTS_DIR / f"{pid_}.png").is_file():
+                        rep.err(where, f"no print image '{pid_}' (run gen_prints.py)")
+                    if sh is None or f"print_{sh}_stand" not in layers:
+                        rep.err(where, f"print '{pid_}' needs a shell with a print map")
+                for pr in d.get("prints", []):
+                    if not (isinstance(pr, list) and len(pr) >= 2 and is_int(pr[0]) and 3 <= pr[0] <= 10
+                            and isinstance(pr[1], list) and len(pr[1]) == 4):
+                        rep.err(where, f"bad prints entry {pr} ([part 3-10, [du0, du1, v0, v1], colour index])")
+            elif kind == "accessory":
+                ov = d.get("overlay")
+                if ov not in overlays or f"{ov}_stand" not in layers or f"{ov}_ground" not in layers:
+                    rep.err(where, f"no overlay sheet '{ov}' (run gen_characters.py)")
+                elif overlays[ov] == "torso" and f"{ov}_f_stand" not in layers:
+                    rep.err(where, f"overlay '{ov}' has no female-body sheet")
+                pid_ = d.get("print")
+                if pid_ is not None:
+                    if not (PRINTS_DIR / f"{pid_}.png").is_file():
+                        rep.err(where, f"no print image '{pid_}' (run gen_prints.py)")
+                    if f"print_{ov}_stand" not in layers:
+                        rep.err(where, f"overlay '{ov}' has no print map for '{pid_}'")
+                hc = d.get("hair_clip")
+                if hc is not None and not (is_num(hc) and 0 <= hc <= 2):
+                    rep.err(where, "hair_clip must be a number in [0, 2]")
+            else:
+                r = d.get("rect")
+                if not (is_int(d.get("part")) and 3 <= d["part"] <= 10 and isinstance(r, list) and len(r) == 4
+                        and all(is_num(v) for v in r)):
+                    rep.err(where, "decal needs part (3-10) and rect [du0, du1, v0, v1]")
+    for old, new in doc.get("replaced", {}).items():
+        if old in pieces:
+            rep.err(f"{W} replaced {old}", "a cut piece is still defined")
+        if new not in pieces:
+            rep.err(f"{W} replaced {old}", f"replacement {new!r} is not a piece")
+    for slot, pal in doc.get("palettes", {}).items():
+        if slot not in slots:
+            rep.err(f"{W} palettes {slot}", "unknown slot")
+        for k in ("main", "second"):
+            cols = pal.get(k, [])
+            if not cols or any(not hexre.match(str(c)) for c in cols):
+                rep.err(f"{W} palettes {slot}.{k}", "needs a list of #rrggbb colours")
+    for key in ("hair", "beards"):
+        ids = [h.get("id") for h in doc.get(key, [])]
+        if len(ids) != len(set(ids)) or not ids:
+            rep.err(W, f"{key}: ids must be unique and not empty")
+        for h in doc.get(key, []):
+            check_i18n(rep, f"{W} {key} {h.get('id')}", h.get("name"), "name")
+            hid = h.get("id")
+            if hid in ("bald", "none"):
+                continue
+            base = ("hair_" + hid) if key == "hair" else ("beard" if hid == "short" else "beard_" + hid)
+            if f"{base}_stand" not in layers:
+                rep.err(f"{W} {key} {hid}", f"no overlay sheet '{base}'")
+
+    def check_refs(where: str, refs: dict, pair: bool) -> None:
+        for slot, r in refs.items():
+            pid, v = (r[0], r[1]) if pair else (r.get("g"), r.get("v", 0))
+            d = pieces.get(pid)
+            if d is None:
+                rep.err(where, f"{slot}: unknown piece '{pid}'")
+                continue
+            if d.get("slot") != slot:
+                rep.err(where, f"{slot}: '{pid}' belongs in slot '{d.get('slot')}'")
+            if not (is_int(v) and 0 <= v < len(d.get("variants", d.get("colors", [])))):
+                rep.err(where, f"{slot}: '{pid}' has no colour set {v}")
+
+    for p in doc.get("presets", []):
+        check_i18n(rep, f"{W} preset {p.get('id')}", p.get("name"), "name")
+        for sx in ("m", "f"):
+            check_refs(f"{W} preset {p.get('id')} {sx}", p.get(sx, {}), False)
+    for pid, p in doc.get("professions", {}).items():
+        if pid not in prof_ids:
+            rep.err(W, f"professions: unknown profession '{pid}'")
+        for sx in ("m", "f"):
+            check_refs(f"{W} profession {pid} {sx}", p.get(sx, {}), False)
+    for pid in prof_ids - set(doc.get("professions", {})):
+        rep.warn(W, f"profession '{pid}' has no starting look (uses the plain one)")
+    for iid, m in doc.get("items", {}).items():
+        if iid not in items:
+            rep.err(W, f"items: unknown item '{iid}'")
+        pid = m.get("g", m.get("a"))
+        if pid not in pieces:
+            rep.err(W, f"items {iid}: unknown piece '{pid}'")
+    for iid, it in items.items():
+        c = it.get("clothing")
+        if c and c.get("slot") in CLOTHING_SLOTS - {"head"} and iid not in doc.get("items", {}):
+            rep.err(W, f"clothing item '{iid}' has no look in 'items'")
+    # finds: every look a found item may get exists and belongs to that item.
+    for iid, looks in doc.get("finds", {}).items():
+        if iid not in items:
+            rep.err(W, f"finds: unknown item '{iid}'")
+            continue
+        if iid not in doc.get("items", {}):
+            rep.err(W, f"finds {iid}: item has no default look in 'items'")
+        for lid in looks:
+            d = doc.get("garments", {}).get(lid) or doc.get("accessories", {}).get(lid)
+            if d is None:
+                rep.err(W, f"finds {iid}: unknown piece '{lid}'")
+            elif d.get("item") != iid:
+                rep.err(W, f"finds {iid}: piece '{lid}' belongs to item '{d.get('item')}'")
+    if npc_doc:
+        for rid, r in npc_doc.get("roles", {}).items():
+            o = r.get("outfit")
+            if isinstance(o, dict):
+                check_refs(f"npcs.json role {rid} outfit", o, True)
+
+
 def gd_dict_keys(src: str, const: str) -> set:
     """Top-level keys of a `const NAME := { "key": ... }` dictionary in a
     GDScript file: the lines that open an entry one tab in."""
@@ -1050,6 +1221,13 @@ def main() -> int:
             lv_strings.update(json.loads(f.read_text(encoding="utf-8")))
         check_levels(rep, json.loads((data / "levels.json").read_text(encoding="utf-8")),
                      data.parents[1] / "src" / "world" / "building_gen.gd", lv_strings)
+    wardrobe = load(rep, data / "wardrobe.json", "garments", dict)
+    if wardrobe is not None and items:
+        chars_p = data.parent / "sprites" / "characters" / "characters.json"
+        chars = json.loads(chars_p.read_text(encoding="utf-8")) if chars_p.exists() else {}
+        npc_doc2 = json.loads((data / "npcs.json").read_text(encoding="utf-8")) if (data / "npcs.json").exists() else None
+        check_wardrobe(rep, json.loads((data / "wardrobe.json").read_text(encoding="utf-8")), items,
+                       {p.get("id") for p in (profs or [])}, chars, npc_doc2)
     if items and None not in (loot, recipes, profs):
         check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
 
@@ -1076,6 +1254,8 @@ def main() -> int:
         print(f"  survivors:   {len(npcs)} roles per safe zone")
     if levels is not None:
         print(f"  levels:      {len(levels)} building types with floors or basements")
+    if wardrobe is not None:
+        print(f"  wardrobe:    {len(wardrobe)} garments")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

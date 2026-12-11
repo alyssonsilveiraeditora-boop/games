@@ -2115,6 +2115,20 @@ def sh_hat(ic, it):
         ic.fill(ic.m_rect(5, 19, 27, 26) & ((ic.PX % 2) == 0), c0, tone=3, seam="none", keep=True)
         ic.fill(ic.m_rect(5, 19, 27, 20), c0, tone=1, seam="none", keep=True)
         return
+    if it.id == "sun_hat":
+        ic.ell(16, 20, 14, 5, c0, mat="cloth", p=1.2, seam="full")
+        ic.ell(16, 15, 8.5, 8, c0, mat="cloth", p=1.3)
+        ic.cut(ic.m_rect(0, 21, 40, 40) & ~ic.m_ell(16, 20, 14, 5))
+        ic.fill(ic.m_rect(7.5, 16, 24.5, 18) & ic.m_ell(16, 15, 8.5, 8), c1, tone=2, seam="none", keep=True)
+        return
+    if it.id in ("loose_hood", "balaclava"):
+        ic.ell(16, 16, 11, 12.5, c0, mat="knit" if it.id == "balaclava" else "cloth", p=1.3, seam="full")
+        if it.id == "balaclava":
+            ic.rect(9, 13, 23, 17, "#d8b89a", r=1.5, mat="organic", seam="full")
+            ic.pxs([(12, 15), (13, 15), (19, 15), (20, 15)], DARK, tone=1)
+        else:
+            ic.ell(16, 18, 7.5, 8.5, c1, mat="cloth", sh="flat", tone=4, seam="full")
+        return
     # baseball cap, 3/4 side
     ic.ell(14, 19, 10, 10, c0, mat="cloth", p=1.2)
     ic.cut(ic.m_rect(0, 21, 40, 40))
@@ -2123,6 +2137,80 @@ def sh_hat(ic, it):
     ic.ell(14, 9, 1.6, 1.0, c0, mat="cloth", dt=-1)
     ic.rect(4, 19, 18, 22, c0, mat="cloth", seam="full", dt=1)
     ic.pxs([(11, 14), (12, 14), (11, 15)], mix(c0, BONE, 0.4), tone=2)
+
+
+@shape("glasses")
+def sh_glasses(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    ic.seg(3, 12, 6.5, 15, 0.8, c0, mat="plastic", seam="full")
+    ic.seg(29, 12, 25.5, 15, 0.8, c0, mat="plastic", seam="full")
+    for cx in (10.5, 21.5):
+        ic.ell(cx, 17, 5.6, 4.6, c0, mat="plastic", seam="full")
+        ic.ell(cx, 17, 4.2, 3.3, c1, mat="glass", seam="full")
+        ic.pxs([(cx - 2, 15), (cx - 1, 15), (cx - 2, 16)], mix(c1, BONE, 0.7), tone=1)
+    ic.rect(15, 15, 17, 17, c0, mat="plastic", seam="full")
+
+
+@shape("mask_cloth")
+def sh_mask_cloth(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    ic.seg(3, 12, 7, 15, 0.7, c1, mat="cloth", seam="full")
+    ic.seg(29, 12, 25, 15, 0.7, c1, mat="cloth", seam="full")
+    ic.poly([(6, 12), (16, 10), (26, 12), (26, 21), (16, 25), (6, 21)], c0, sh="cylx", mat="cloth", seam="full")
+    for y in (15, 18):
+        ic.fill(ic.m_line(8, y, 24, y) & ic.filled, c0, tone=3, seam="none", keep=True)
+
+
+@shape("earring")
+def sh_earring(ic, it):
+    c0 = it.c(0)
+    for cx, cy in ((11, 12), (21, 15)):
+        ic.fill(ic.m_ell(cx, cy + 6, 4.2, 4.2) & ~ic.m_ell(cx, cy + 6, 2.6, 2.6), c0, mat="metal",
+                n=ic.n_sph(cx, cy + 6, 4.2, 4.2), seam="full")
+        ic.ell(cx, cy, 1.4, 1.4, c0, mat="metal", seam="full")
+
+
+@shape("scarf")
+def sh_scarf(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    ic.ell(16, 12, 11, 6, c0, mat="knit", p=1.2, seam="full")
+    ic.cut(ic.m_ell(16, 11, 6.5, 2.8))
+    ic.poly([(17, 14), (23, 14), (24, 28), (18, 28)], c0, mat="knit", seam="full")
+    ic.poly([(12, 15), (17, 15), (15, 26), (10, 25)], c0, mat="knit", dt=1, seam="full")
+    for y in (25, 27):
+        ic.fill(ic.m_rect(17, y, 25, y + 1) & ic.filled, c1, tone=2, seam="none", keep=True)
+    ic.fill(ic.m_rect(9, 23, 16, 24) & ic.filled, c1, tone=2, seam="none", keep=True)
+
+
+@shape("chain")
+def sh_chain(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    for k in range(15):
+        a = math.radians(k * 180 / 14)
+        x = 16 + 11 * math.cos(a)
+        y = 6 + 12 * math.sin(a)
+        ic.ell(x, y, 1.4, 1.2, c0, mat="metal", seam="full")
+    ic.ell(16, 23.5, 2.6, 3.6, c0, mat="metal", seam="full")
+    ic.ell(16, 23.5, 1.1, 1.8, c1, mat="metal", seam="none")
+
+
+@shape("belt")
+def sh_belt(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    ic.poly([(2, 13), (30, 9), (30, 15), (2, 19)], c0, mat="leather", seam="full")
+    ic.rect(12, 9, 20, 19, c1, r=1, mat="metal", seam="full")
+    ic.rect(14, 11, 18, 17, c0, mat="leather", seam="none")
+    for x in (5, 24, 27):
+        ic.px(x, 16 - (x - 2) * 0.21, DARK, tone=1)
+
+
+@shape("bandana")
+def sh_bandana(ic, it):
+    c0, c1 = it.c(0), it.c(1)
+    ic.poly([(3, 8), (29, 8), (16, 27)], c0, mat="cloth", seam="full")
+    ic.fill(ic.m_rect(3, 8, 29, 10) & ic.filled, c0, tone=1, seam="none", keep=True)
+    for (x, y) in ((10, 12), (16, 12), (22, 12), (13, 16), (19, 16), (16, 20)):
+        ic.ell(x, y, 1.1, 1.1, c1, mat="cloth", seam="none")
 
 
 @shape("helmet")
@@ -2847,6 +2935,15 @@ def sh_bandage_roll(ic, it):
             ic.rect(x, y, x + 15, y + 15, c0, r=1, mat="cloth", cont=0.6, dt=(2 - k) // 2)
             ic.fill(ic.m_line(x + 1, y + 7, x + 13, y + 7) & ic.filled, c1, tone=2, seam="none")
         ic.fill(ic.m_rect(12, 7, 27, 22) & ((ic.PX + ic.PY) % 3 == 0), c0, tone=3, seam="none", keep=True)
+        return
+    if i == "adhesive_bandage":
+        # two strips, one over the other: tan tape with a white pad
+        for (x0, y0, x1, y1) in ((3, 6, 25, 14), (7, 17, 29, 25)):
+            ic.rect(x0, y0, x1, y1, c0, r=3, mat="paper")
+            ic.fill(ic.m_rect(x0 + 2, y0 + 2, x1 - 2, y1 - 2) & ((ic.PX + ic.PY) % 3 == 0), c0, tone=3,
+                    seam="none", keep=True)
+            mx = (x0 + x1) // 2
+            ic.rect(mx - 4, y0 + 1, mx + 4, y1 - 1, c1, r=1, mat="cloth", seam="none")
         return
     if i == "sterile_bandage":
         ic.rect(4, 8, 28, 26, c0, r=1, mat="paper")

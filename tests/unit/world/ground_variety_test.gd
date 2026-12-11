@@ -69,11 +69,17 @@ func test_downtown_sectors_use_several_pavings() -> void:
 	assert_gt(dominants.size(), 2.0, "main paving differs between downtown sectors: %s" % [dominants.keys()])
 
 
-## Mean luminance of the diamond's rim pixels over the mean of the whole tile.
+## Mean luminance of the diamond's rim (its outermost logical pixel) over the
+## mean of the whole diamond. A floor frame is the 64x32 diamond plus a gutter
+## (floors.json "frame_size", "diamond"), stored Data.hd_meta "scale" times
+## larger; the diamond is found by geometry, not by alpha (frames are opaque).
 func _rim_ratio(img: Image, frame: int) -> float:
-	var fw := 64
-	var fh := 32
+	var sc := int(Data.hd_meta.get("scale", 1))
+	var fs: Array = Data.floors_meta.get("frame_size", [64, 32])
+	var dm: Array = Data.floors_meta.get("diamond", [0, 0, 64, 32])
 	var cols := int(Data.floors_meta.get("columns", 8))
+	var fw := int(fs[0]) * sc
+	var fh := int(fs[1]) * sc
 	var ox := (frame % cols) * fw
 	var oy := (frame / cols) * fh
 	var rim := 0.0
@@ -82,22 +88,29 @@ func _rim_ratio(img: Image, frame: int) -> float:
 	var nall := 0
 	for y in fh:
 		for x in fw:
-			var c := img.get_pixel(ox + x, oy + y)
-			if c.a < 0.5:
+			if not _in_diamond(x, y, sc, dm):
 				continue
+			var c := img.get_pixel(ox + x, oy + y)
 			var lum := c.r * 0.3 + c.g * 0.55 + c.b * 0.15
 			all += lum
 			nall += 1
 			var edge := false
-			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-				var px := x + d.x
-				var py := y + d.y
-				if px < 0 or py < 0 or px >= fw or py >= fh or img.get_pixel(ox + px, oy + py).a < 0.5:
+			for d: Vector2i in [Vector2i(sc, 0), Vector2i(-sc, 0), Vector2i(0, sc), Vector2i(0, -sc)]:
+				if not _in_diamond(x + d.x, y + d.y, sc, dm):
 					edge = true
 			if edge:
 				rim += lum
 				nrim += 1
 	return (rim / maxf(nrim, 1)) / maxf(all / maxf(nall, 1), 0.001)
+
+
+## Whether texel (x, y) of a floor frame lies inside its diamond.
+func _in_diamond(x: int, y: int, sc: int, dm: Array) -> bool:
+	var sx := (x + 0.5) / sc - float(dm[0]) - 32.0
+	var sy := (y + 0.5) / sc - float(dm[1])
+	var tx := (sx / 32.0 + sy / 16.0) * 0.5
+	var ty := (sy / 16.0 - sx / 32.0) * 0.5
+	return tx >= 0.0 and tx < 1.0 and ty >= 0.0 and ty < 1.0
 
 
 func test_plain_concrete_and_sidewalk_tiles_have_no_edge_joints() -> void:

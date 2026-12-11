@@ -10,10 +10,19 @@ Voxels are 1/16 m, so voxel corner (i, j, k) lands exactly on the integer
 pixel corner (2 (i - j), (i + j) - 2 k).  A voxel's visible faces therefore
 always cover the same 4-pixel stencils (see FACES), and a 16x16 voxel slab
 covers exactly the pixels of a 64x32 floor diamond.
+
+HD art (v0.6): builders still speak world voxels (1/16 m), but a Model
+samples every voxel as R x R x R cells of 1/(16 R) m and the renderer puts
+each cell on the same 4-texel stencils of the HD texel grid (HD texels per
+logical px, R = HD). Shapes, edges and noise are therefore twice as fine,
+while sprites, anchors and frames keep their logical size: render() returns
+HD texels with anchors and sizes that are multiples of HD.
 """
 import numpy as np
 
 VPM = 16  # voxels per metre
+HD = 2    # texels per logical pixel in the saved art (assets/sprites/hd.json)
+R = HD    # model cells per voxel side (a cell face = one 4-texel stencil)
 
 # --------------------------------------------------------------------------
 # hashing and noise
@@ -211,20 +220,19 @@ def finish(rgb, alpha):
 # --------------------------------------------------------------------------
 class Model:
     """Dense voxel grid. Coordinates passed to the builders are *world voxel*
-    coordinates (1/16 m); index (0,0,0) of the arrays is world voxel `org`."""
+    coordinates (1/16 m); index (0,0,0) of the arrays is world voxel `org`.
+    Each voxel is stored as R x R x R cells (X/Y/Z hold the cell centres in
+    world voxel units)."""
 
     def __init__(self, x0, y0, z0, x1, y1, z1, seed=0):
         self.org = np.array([x0, y0, z0], np.int64)
-        self.shape = (x1 - x0, y1 - y0, z1 - z0)
+        self.shape = ((x1 - x0) * R, (y1 - y0) * R, (z1 - z0) * R)
         self.m = np.zeros(self.shape, np.uint8)        # material id, 0 = empty
         self.c = np.zeros(self.shape + (3,), np.float32)  # base colour 0..255
         self.e = np.zeros(self.shape, bool)             # emissive (unshaded)
         self.rng = np.random.default_rng(seed)
         self.seed = seed
-        ii = np.indices(self.shape)
-        self.X = ii[0] + x0 + 0.5
-        self.Y = ii[1] + y0 + 0.5
-        self.Z = ii[2] + z0 + 0.5
+        _cell_coords(self)
 
     # ---- generic ------------------------------------------------------
     def put(self, mask, col, n=0.05, mat=1, emit=False, paint=False, grain=None, hue=0.0):
@@ -259,13 +267,17 @@ class Model:
         self.e[idx] = emit
 
     def setv(self, x, y, z, col, mat=1, emit=False):
-        """Set single voxels at world voxel coords (arrays ok), no noise."""
-        i = np.asarray(x) - self.org[0]
-        j = np.asarray(y) - self.org[1]
-        k = np.asarray(z) - self.org[2]
-        self.m[i, j, k] = mat
-        self.c[i, j, k] = col
-        self.e[i, j, k] = emit
+        """Set single voxels at world voxel coords (arrays ok), no noise.
+        Fills all R^3 cells of each voxel."""
+        i0 = (np.asarray(x) - self.org[0]) * R
+        j0 = (np.asarray(y) - self.org[1]) * R
+        k0 = (np.asarray(z) - self.org[2]) * R
+        for a in range(R):
+            for b in range(R):
+                for d in range(R):
+                    self.m[i0 + a, j0 + b, k0 + d] = mat
+                    self.c[i0 + a, j0 + b, k0 + d] = col
+                    self.e[i0 + a, j0 + b, k0 + d] = emit
 
     def cut(self, mask):
         self.m[mask] = 0
@@ -356,6 +368,13 @@ class Model:
         return self
 
 
+def _cell_coords(mdl):
+    ii = np.indices(mdl.shape)
+    mdl.X = (ii[0] + 0.5) / R + mdl.org[0]
+    mdl.Y = (ii[1] + 0.5) / R + mdl.org[1]
+    mdl.Z = (ii[2] + 0.5) / R + mdl.org[2]
+
+
 def transformed(src, m, c, e, org, seed=0):
     out = Model.__new__(Model)
     out.org = np.asarray(org, np.int64)
@@ -363,10 +382,7 @@ def transformed(src, m, c, e, org, seed=0):
     out.m, out.c, out.e = np.ascontiguousarray(m), np.ascontiguousarray(c), np.ascontiguousarray(e)
     out.rng = np.random.default_rng(seed)
     out.seed = seed
-    ii = np.indices(out.shape)
-    out.X = ii[0] + out.org[0] + 0.5
-    out.Y = ii[1] + out.org[1] + 0.5
-    out.Z = ii[2] + out.org[2] + 0.5
+    _cell_coords(out)
     return out
 
 
@@ -392,8 +408,8 @@ def rotate_any(src, theta):
     """Rotate about the world z axis through the origin by theta (radians),
     nearest-neighbour resampling (destination driven, no holes)."""
     nx, ny, nz = src.shape
-    xs = np.array([src.org[0], src.org[0] + nx])
-    ys = np.array([src.org[1], src.org[1] + ny])
+    xs = np.array([src.org[0], src.org[0] + nx / R])
+    ys = np.array([src.org[1], src.org[1] + ny / R])
     cx = np.array([xs[0], xs[1], xs[0], xs[1]], float)
     cy = np.array([ys[0], ys[0], ys[1], ys[1]], float)
     ct, st = np.cos(theta), np.sin(theta)
@@ -401,11 +417,12 @@ def rotate_any(src, theta):
     ry = cx * st + cy * ct
     x0, x1 = int(np.floor(rx.min())) - 1, int(np.ceil(rx.max())) + 1
     y0, y1 = int(np.floor(ry.min())) - 1, int(np.ceil(ry.max())) + 1
-    gx, gy = np.meshgrid(np.arange(x0, x1) + 0.5, np.arange(y0, y1) + 0.5, indexing="ij")
+    gx, gy = np.meshgrid((np.arange(x0 * R, x1 * R) + 0.5) / R, (np.arange(y0 * R, y1 * R) + 0.5) / R,
+                         indexing="ij")
     sx = gx * ct + gy * st
     sy = -gx * st + gy * ct
-    ix = np.floor(sx - src.org[0]).astype(int)
-    iy = np.floor(sy - src.org[1]).astype(int)
+    ix = np.floor((sx - src.org[0]) * R).astype(int)
+    iy = np.floor((sy - src.org[1]) * R).astype(int)
     ok = (ix >= 0) & (ix < nx) & (iy >= 0) & (iy < ny)
     ixc = np.clip(ix, 0, nx - 1)
     iyc = np.clip(iy, 0, ny - 1)
@@ -475,8 +492,9 @@ class Sprite:
 
 
 def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
-           hilite=1.10, quant=True, out_col=0.32, sky_t=40, only=None, smooth_n=0):
-    """Render a voxel Model to a Sprite.
+           hilite=1.10, quant=False, out_col=0.32, sky_t=40, only=None, smooth_n=0):
+    """Render a voxel Model to an HD Sprite (texels; anchor and size are
+    multiples of HD). sky_t and smooth_n are in voxels (1/16 m).
 
     tex:     {material_id: f(P) -> (rgb (N,3), keep (N,) or None)} per-pixel
              texture; P has world voxel coords 'x','y','z' of the pixel centre
@@ -490,45 +508,48 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
     """
     occ = mdl.m > 0
     nx, ny, nz = occ.shape
-    P = np.pad(occ, 1)
+    P = np.pad(occ, R)
 
     def nb(dx, dy, dz):
-        return P[1 + dx:1 + dx + nx, 1 + dy:1 + dy + ny, 1 + dz:1 + dz + nz]
+        return P[R + dx:R + dx + nx, R + dy:R + dy + ny, R + dz:R + dz + nz]
 
     # cumulative occupancy along z for overhead (sky) shadow tests
     Pc = np.pad(occ, ((0, 1), (0, 1), (0, 0))).astype(np.int32)
     C = np.concatenate([np.zeros((nx + 1, ny + 1, 1), np.int32), np.cumsum(Pc, axis=2)], axis=2)
 
-    shadeV = _smooth_shade(occ, smooth_n) if smooth_n else None
+    shadeV = _smooth_shade(occ, smooth_n * R) if smooth_n else None
     allpx, allpy, alld, allc, allf, allm, allx, ally, allz, alle = ([] for _ in range(10))
     for code, nrm, shade, sten in FACES:
         exposed = occ & ~nb(*nrm)
         I, J, K = np.nonzero(exposed)
         if len(I) == 0:
             continue
-        # ambient occlusion: occupancy around the cell in front of the face
+        # ambient occlusion: occupancy around the cell in front of the face,
+        # one and R cells away (a soft two-step falloff about a voxel wide)
         fi, fj, fk = I + nrm[0], J + nrm[1], K + nrm[2]
         a_edge = np.zeros(len(I))
         a_corn = np.zeros(len(I))
         axes = [k for k in range(3) if nrm[k] == 0]
-        for d1 in (-1, 0, 1):
-            for d2 in (-1, 0, 1):
-                if d1 == 0 and d2 == 0:
-                    continue
-                o = [0, 0, 0]
-                o[axes[0]] = d1
-                o[axes[1]] = d2
-                v = P[fi + o[0] + 1, fj + o[1] + 1, fk + o[2] + 1]
-                if d1 == 0 or d2 == 0:
-                    a_edge += v
-                else:
-                    a_corn += v
+        reach = (1,) if R == 1 else (1, R)
+        for step in reach:
+            for d1 in (-step, 0, step):
+                for d2 in (-step, 0, step):
+                    if d1 == 0 and d2 == 0:
+                        continue
+                    o = [0, 0, 0]
+                    o[axes[0]] = d1
+                    o[axes[1]] = d2
+                    v = P[fi + o[0] + R, fj + o[1] + R, fk + o[2] + R] / len(reach)
+                    if d1 == 0 or d2 == 0:
+                        a_edge += v
+                    else:
+                        a_corn += v
         aof = np.clip(1.0 - (ao * 0.15 if smooth_n else ao) * (a_edge + 0.5 * a_corn), 0.55, 1.0)
         # overhead shadow: anything above the front cell within sky_t voxels
         ci = np.clip(fi, 0, nx)
         cj = np.clip(fj, 0, ny)
         k0 = np.clip(fk + 1, 0, nz)
-        k1 = np.clip(fk + 1 + sky_t, 0, nz)
+        k1 = np.clip(fk + 1 + sky_t * R, 0, nz)
         blocked = (C[ci, cj, k1] - C[ci, cj, k0]) > 0
         shf = np.where(blocked, shadow, 1.0)
         col = mdl.c[I, J, K].astype(np.float64)
@@ -537,7 +558,7 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
         if code == 0:
             # rim highlight on exposed top edges
             rim = (~nb(1, 0, 0)[I, J, K]) | (~nb(0, 1, 0)[I, J, K])
-        Wi, Wj, Wk = I + mdl.org[0], J + mdl.org[1], K + mdl.org[2]
+        Wi, Wj, Wk = I + mdl.org[0] * R, J + mdl.org[1] * R, K + mdl.org[2] * R
         Bx = 2 * (Wi - Wj)
         By = Wi + Wj - 2 * Wk
         for si, (ox, oy) in enumerate(sten):
@@ -570,9 +591,9 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
             allc.append(c)
             allf.append(np.full(len(I), code, np.int8))
             allm.append(mdl.m[I, J, K])
-            allx.append(xw)
-            ally.append(yw)
-            allz.append(zw)
+            allx.append(xw / R)
+            ally.append(yw / R)
+            allz.append(zw / R)
             alle.append(lit if True else None)
     if not allpx:
         return Sprite(np.zeros((1, 1, 4), np.uint8), (0, 0))
@@ -602,10 +623,11 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
     px, py, dep, col, fc, mt = px[keep], py[keep], dep[keep], col[keep], fc[keep], mt[keep]
     if len(px) == 0:
         return Sprite(np.zeros((1, 1, 4), np.uint8), (0, 0))
-    minx, maxx = px.min() - 2, px.max() + 2
-    miny, maxy = py.min() - 2, py.max() + 2
-    W = int(maxx - minx + 1)
-    H = int(maxy - miny + 1)
+    # box aligned to the logical pixel grid: anchor and size multiples of HD
+    minx = (px.min() - 2) // HD * HD
+    miny = (py.min() - 2) // HD * HD
+    W = int(-(-(px.max() + 3 - minx) // HD) * HD)
+    H = int(-(-(py.max() + 3 - miny) // HD) * HD)
     key = (py - miny) * W + (px - minx)
     order = np.lexsort((dep, key))
     ks = key[order]
@@ -635,7 +657,7 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nbd = np.roll(np.roll(depth, dy, 0), dx, 1)
             nba = np.roll(np.roll(alpha, dy, 0), dx, 1)
-            dk |= alpha & nba & (nbd - depth > 5)
+            dk |= alpha & nba & (nbd - depth > 5 * R)
         img[dk] *= inner
     if outline:
         add = np.zeros((H, W), bool)
@@ -660,7 +682,9 @@ def render(mdl, tex=None, outline="full", inner=0.62, ao=0.065, shadow=0.74,
 
 
 def place(spr, W, H, ax, ay):
-    """Paste a sprite into a W x H frame so its anchor lands on (ax, ay)."""
+    """Paste an HD sprite into a W x H (logical px) frame so its anchor lands
+    on logical (ax, ay). Returns the HD frame and the clipped texel count."""
+    W, H, ax, ay = W * HD, H * HD, ax * HD, ay * HD
     out = np.zeros((H, W, 4), np.uint8)
     ox = ax - spr.anchor[0]
     oy = ay - spr.anchor[1]
@@ -676,20 +700,31 @@ def place(spr, W, H, ax, ay):
 
 
 def trim(spr):
-    """Crop transparent borders (keeps the anchor consistent)."""
+    """Crop transparent borders (keeps the anchor consistent and the box on
+    the logical pixel grid: offsets and sizes stay multiples of HD)."""
     a = spr.rgba[..., 3] > 0
     if not a.any():
-        return Sprite(np.zeros((1, 1, 4), np.uint8), (0, 0))
+        return Sprite(np.zeros((HD, HD, 4), np.uint8), (0, 0))
     ys, xs = np.nonzero(a)
-    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    return Sprite(spr.rgba[y0:y1, x0:x1].copy(), (spr.anchor[0] - x0, spr.anchor[1] - y0))
+    ax, ay = spr.anchor
+    y0 = ay - -(-(ay - ys.min()) // HD) * HD
+    x0 = ax - -(-(ax - xs.min()) // HD) * HD
+    y1 = y0 + -(-(ys.max() + 1 - y0) // HD) * HD
+    x1 = x0 + -(-(xs.max() + 1 - x0) // HD) * HD
+    h, w = spr.rgba.shape[:2]
+    pad = np.zeros((max(y1, h) - min(y0, 0), max(x1, w) - min(x0, 0), 4), np.uint8)
+    oy, ox = -min(y0, 0), -min(x0, 0)
+    pad[oy:oy + h, ox:ox + w] = spr.rgba
+    return Sprite(pad[y0 + oy:y1 + oy, x0 + ox:x1 + ox].copy(), (ax - x0, ay - y0))
 
 
 # --------------------------------------------------------------------------
 # atlas packing
 # --------------------------------------------------------------------------
 def pack(items, page=2048, pad=1):
-    """Shelf-pack [(key, rgba)] -> ({key: (page, x, y)}, [page arrays])."""
+    """Shelf-pack [(key, rgba)] -> ({key: (page, x, y)}, [page arrays]).
+    With HD art pass pad and page in texels, multiples of HD: positions then
+    stay on the logical grid (x, y multiples of HD)."""
     order = sorted(range(len(items)), key=lambda i: (-items[i][1].shape[0], -items[i][1].shape[1], items[i][0]))
     pages = []
     place_ = {}
@@ -721,5 +756,7 @@ def pack(items, page=2048, pad=1):
         ys, xs = np.nonzero(a)
         hh = int(ys.max()) + 1 + pad if len(ys) else 1
         ww = int(xs.max()) + 1 + pad if len(xs) else 1
+        hh = min(page, -(-hh // 4) * 4)    # HD sizes: whole logical pixels,
+        ww = min(page, -(-ww // 4) * 4)    # and even mip levels
         out.append(p["img"][:hh, :ww])
     return place_, out

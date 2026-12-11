@@ -1,11 +1,20 @@
 {
   "_doc": "Gameplay tuning. Every value here is read through Data.bal(\"section.key\", default); the code default equals the value below, so deleting a key restores the default. Times are game hours unless the key ends in _s (real seconds). Distances are tiles. Mode options (assets/data/modes.json) multiply on top of these.",
   "player": {
+    "_doc": "The player on foot (Player, src/entities/player.gd). Speeds in tiles/s. The velocity eases toward the wanted speed at accel_rate per second (stop_rate when no key is held): 1 - exp(-rate * t) of the way after t s. The body turns toward the direction pressed at turn_rate_deg per second (aiming and attacks face the cursor at once). Walk, run and sneak cycles play at ground speed / the animation's speed in characters.json, clamped to anim_rate_min..anim_rate_max; the run cycle shows while the run key is held or above run_anim_from. A dodge starts at (1 + dodge_burst) x dodge_speed and ends at (1 - dodge_burst) x. camera_lead: seconds of travel the camera looks ahead.",
     "walk_speed": 2.1,
     "run_speed": 3.9,
     "sneak_speed": 1.15,
     "aim_speed": 1.2,
     "dodge_speed": 5.5,
+    "dodge_burst": 0.4,
+    "accel_rate": 14.0,
+    "stop_rate": 18.0,
+    "turn_rate_deg": 720.0,
+    "run_anim_from": 2.9,
+    "anim_rate_min": 0.5,
+    "anim_rate_max": 1.6,
+    "camera_lead": 0.22,
     "dodge_endurance": 9.0,
     "push_endurance": 2.5,
     "run_endurance_per_s": 3.2,
@@ -83,6 +92,8 @@
   },
   "zombie": {
     "base_population": 520,
+    "visual_turn_rate_deg": 360.0,
+    "run_anim_from_speed": 2.0,
     "safe_spawn_radius": 14.0,
     "military_soldier_chance": 0.75,
     "crawler_chance": 0.05,
@@ -139,9 +150,25 @@
     "dismantle_seconds": 3.0
   },
   "vehicle": {
-    "accel": 3.5,
+    "_doc": "Driving (VehicleSystem, src/systems/vehicle_system.gd). Speeds in tiles/s, accelerations in tiles/s2. Screen steering (default) turns the car towards the direction pressed on screen and closes the heading error in aim_time s; a direction more than reverse_angle_deg from the nose reverses (after a stop). The turn rate is limited by the front wheels' lock (max_steer_deg over wheelbase x length) at low speed and by grip (lateral acceleration) at high speed. turn_brake brakes sharp turns above 4 tiles/s. A car scraping a wall at a shallow angle turns along it at align_rate rad/s. Hitting something at more than crash_speed (the part of the speed going into it) damages the car, above hurt_speed the driver. camera_lead: seconds of travel the camera looks ahead.",
+    "accel": 4.0,
     "max_speed": 9.0,
-    "fuel_per_tile": 0.01
+    "fuel_per_tile": 0.01,
+    "brake": 10.0,
+    "handbrake": 14.0,
+    "coast": 1.4,
+    "reverse_ratio": 0.4,
+    "wheelbase": 0.62,
+    "max_steer_deg": 38.0,
+    "grip": 8.5,
+    "steer_rate": 12.0,
+    "aim_time": 0.3,
+    "reverse_angle_deg": 115.0,
+    "turn_brake": 0.6,
+    "align_rate": 2.0,
+    "crash_speed": 3.0,
+    "hurt_speed": 6.0,
+    "camera_lead": 0.35
   },
   "light": {
     "night_darkness": 0.86
@@ -251,6 +278,10 @@
     "soap_unhappiness": 6.0,
     "soap_infection": 0.1
   },
+  "npc": {
+    "_doc": "Safe-zone survivors (NpcNode, src/entities/npc_node.gd). turn_rate_deg: how fast a survivor turns to face the player, degrees per second.",
+    "turn_rate_deg": 300.0
+  },
   "respawn": {
     "_doc": "Respawning after death (death_mode other than permadeath). Needs start at these values; zombies within clear_radius tiles of the respawn spot are removed so a respawn cannot be an instant second death. The skull marking the death spot on the map goes once the player comes within death_spot_clear_dist tiles of it.",
     "hunger": 20.0,
@@ -258,5 +289,21 @@
     "overlay_delay_s": 2.5,
     "clear_radius": 10.0,
     "death_spot_clear_dist": 2.0
+  },
+  "creation": {
+    "_doc": "Character creation. Clothes picked for the look become the starting clothes; pieces with bite protection >= protective_bite start at protective_condition (0-1) so armour is still something to find.",
+    "protective_bite": 0.15,
+    "protective_condition": 0.35
+  },
+  "render": {
+    "_doc": "Look of the world. wall_cut_height: logical px of wall left standing when a wall in front of the player inside a building is cut away (canvas_env_cutaway.gdshader). wall_cut_reach: [horizontal, below] logical px from the player within which those walls are cut. see_through: the oval around the player where a tall prop, tree, roof, fence or outside wall covering them turns see-through (canvas_env_seethrough.gdshader): radius [half width, half height] logical px, softness = soft rim as a fraction of the radius, min_alpha = opacity left inside, chest = logical px above the feet of its centre, min_cover = share of the player's body (32x64 px) that must be hidden before the oval opens.",
+    "wall_cut_height": 10.0,
+    "wall_cut_reach": [640.0, 400.0],
+    "see_through": {"radius": [32.0, 46.0], "softness": 0.6, "min_alpha": 0.25, "chest": 30.0, "min_cover": 0.2}
+  },
+  "hud": {
+    "_doc": "HUD layout. body_scale: size of the wound body (bottom-right) relative to its 100x216 drawing; body_lines: wounded parts listed beside it before \"+N\".",
+    "body_scale": 0.9,
+    "body_lines": 6
   }
 }

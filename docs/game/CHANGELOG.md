@@ -3,6 +3,267 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.8.0] - 2026-12-11
+
+Lojas de roupas abandonadas com as peças dos desenhos do jogador.
+
+### Adicionado
+- **Lojas de roupas com estoque novo.** Cada loja tem araras de roupas,
+  sapateiras de tênis e botas e balcões de vidro com acessórios (móveis
+  novos). Toda roupa, tênis ou acessório encontrado ali vem com o visual de
+  uma das peças desenhadas (por exemplo "Moletom Sina World", "Tênis cano
+  alto", "Corta-vento Niko") e com o nome dela, em cores sorteadas.
+  Guarda-roupas e cômodas de casas e armários de escola também têm 60% de
+  chance de guardar uma peça desenhada.
+- **Acessórios como itens:** chapéu, bandana de cabeça, capuz, balaclava,
+  óculos, máscara, brincos, cachecol, corrente, colete e cinto, cada um
+  podendo vir em qualquer modelo desenhado do seu tipo (34 modelos ao
+  todo). O cachecol, a máscara e o colete esquentam um pouco; o colete e o
+  cachecol protegem um pouco contra arranhões.
+- **Corpo com os ferimentos no canto inferior direito da tela.** Cada
+  parte do corpo fica vermelha quando está ferida (mais forte quanto mais
+  grave), pulsa e mostra uma gota enquanto sangra sem curativo, e fica
+  esverdeada com pontinhos quando infecciona. Mostra onde está cada
+  tratamento: atadura (limpa ou suja), faixa de pano, curativo adesivo,
+  pontos e tala na fratura. Ao lado, uma linha por parte ferida (por exemplo
+  "Braço esq.: Mordida · Atadura"). Passar o mouse sobre uma parte mostra o
+  que ela tem; clicar abre a janela de Saúde nela. O lado direito do
+  personagem fica à esquerda na tela ("D" e "E" embaixo).
+- **Curativo adesivo:** item novo, achado em banheiros, farmácias,
+  hospitais, mercados e armários de escola. Cobre arranhões, cacos de vidro e
+  cortes pequenos; é pequeno demais para mordidas e cortes fundos.
+- **Cor livre do calçado na criação do personagem:** em Roupas, o calçado
+  tem "Cor" (18 cores) e "Cor da sola" (8 cores). Trocar de modelo mantém
+  as cores escolhidas.
+- **Sete espaços novos de equipamento:** olhos, rosto, orelhas, pescoço,
+  colar, colete e cinto. A janela de inventário mostra os 16 espaços em
+  duas fileiras.
+
+### Alterado
+- **Janelas como no PC.** Arraste o título para mover; arraste uma borda ou
+  o canto de baixo à direita (três risquinhas) para aumentar ou diminuir.
+  O jogo lembra onde cada janela ficou e o tamanho dela, mesmo depois de
+  fechar o jogo. Clique duplo no título volta ao padrão. Listas e o mapa
+  crescem e encolhem junto; uma janela não fica menor que o próprio conteúdo
+  nem sai da tela.
+- **Janelas sem sobra vazia.** Saúde, Inventário, Habilidades, Diário,
+  Fabricação, Construir, Catálogo, a troca com sobreviventes e as
+  Configurações terminam logo abaixo do conteúdo, em vez de deixar uma faixa
+  vazia embaixo. Listas longas continuam com rolagem e um tamanho máximo.
+  As Configurações mudam de altura conforme a aba aberta.
+- **Mais lojas de roupas:** cerca de 70% a mais nos centros, bairros
+  urbanos e comerciais e também nos subúrbios (numa área de 41 × 41
+  setores ao redor do início: 306 → 520 lojas).
+- Peças iguais com visuais diferentes não se empilham.
+- **Só três calçados:** Tênis, Tênis cano alto e Botina. Os outros 17
+  modelos (sapato social, chinelo, galocha, coturno, os tênis de marca…)
+  foram tirados. As cores deles passaram para os três que ficaram.
+  Coturno, galocha, bota de trilha e chinelo deixaram de aparecer no mapa
+  (lojas, armários, bases e fazendas agora dão botina ou tênis).
+- Saves antigos: quem vestia um calçado removido passa a vestir o que o
+  substituiu (coturno → botina, chinelo → tênis…), com as mesmas cores.
+  Um coturno, galocha, bota de trilha ou chinelo que já estava no
+  inventário continua lá e funciona, mas não aparece mais no catálogo.
+
+### Limitações conhecidas
+- O ícone do item é o do tipo (todo cachecol usa o mesmo ícone), não o do
+  modelo; o nome e o visual no corpo são os do modelo.
+- A cidade inicial não ganhou loja de roupas, para não mudar a cidade dos
+  saves existentes. A mais próxima fica a poucos setores dela.
+- Contêineres já abertos num save antigo não mudam; lojas ainda não
+  visitadas já vêm com o estoque novo.
+
+## [0.7.0] - 2026-12-11
+
+Criação de personagem com sexo, roupas e acessórios.
+
+### Adicionado
+- **Sexo masculino ou feminino** na criação. O corpo feminino tem a mesma
+  altura e cabeça, ombros mais estreitos, quadril mais largo e busto. As
+  armas ficam na mão certa nos dois corpos.
+- **Criação em abas:**
+  - **Corpo:** sexo, 8 tons de pele, 38 cabelos (degradês, crespos,
+    cacheados, dreads, trança nagô, moicanos, coque, rabo de cavalo e
+    outros), 18 barbas e bigodes, 12 cores de cabelo e de barba e a cor da
+    roupa íntima.
+  - **Roupas:** 50 peças com várias cores cada: camisetas (lisa, estampada,
+    listrada, de time, polo, regata, cropped), manga longa, camisa social,
+    xadrez, moletom, suéter, uniformes, camuflado; jaquetas (aberta,
+    fechada, jeans, college, acolchoada, camuflada), colete acolchoado,
+    casaco longo, sobretudo, jaleco, capa de chuva e casaco de bombeiro;
+    calças (jeans, social, cargo, camuflada, moletom, uniforme, hospitalar,
+    legging), bermuda, shorts; tênis, tênis cano alto, sapato, bota,
+    botina, coturno, galocha, chinelo; três tipos de luva.
+  - **Acessórios:** bonés, gorro, chapéus (bucket, aba larga, palha),
+    capuz, bandana, balaclava, capacetes (tático, bombeiro, obra), óculos de
+    grau, escuros, esportivos, táticos e de proteção, bandana no rosto,
+    máscara contra poeira, respirador, protetor facial, cachecóis, shemagh,
+    bandana tubular, corrente, plaquinhas militares, coletes (leve, tático,
+    à prova de balas, de carga, refletivo), bandoleira, cinto tático,
+    brincos, piercing, tatuagens no braço e no antebraço, emblema no ombro,
+    braçadeira, munhequeira e pulseira.
+  - **Estilos:** 10 combinações prontas (Urbano, Casual, Esportivo,
+    Streetwear, Militar, Sobrevivente, Motoqueiro, Inverno, Operário,
+    Proteção) e o uniforme de cada profissão, todos para os dois corpos.
+- **As roupas escolhidas viram as roupas iniciais** do personagem e mantêm
+  o visual escolhido. Peças com proteção forte (casaco de bombeiro,
+  coturno) começam gastas, para a proteção continuar sendo algo a achar.
+  Os acessórios são só visuais; um capacete ou colete achado aparece por
+  cima deles e, ao tirar, o acessório volta.
+- **Roupas achadas no mundo aparecem como são:** capacete parece capacete,
+  colete parece colete, máscara de gás aparece no rosto.
+- **Zumbis e sobreviventes** usam os dois corpos e as roupas novas
+  (policiais com colete, operários com capacete e colete refletivo,
+  bombeiros, soldados camuflados, médicos de jaleco).
+
+### Alterado
+- As folhas dos personagens guardam onde fica cada ponto em volta e ao
+  longo de cada parte do corpo, e o shader pinta as roupas por cima com
+  estampas (xadrez, camuflado, listras, faixas refletivas, frente aberta,
+  listra lateral, sola, punho, bolso, estampa no peito).
+- Cabelos, chapéus e acessórios têm várias cores por peça (aba, lente,
+  metal) em vez de uma cor só. O cabelo acima da faixa de um chapéu some.
+- Os nomes sorteados combinam com o sexo escolhido.
+- Visuais salvos antes da 0.7 são convertidos ao carregar.
+
+## [0.6.0] - 2026-12-11
+
+Gráficos em alta resolução, menos pixelados.
+
+### Alterado
+- **Tudo é desenhado com o dobro de detalhe:** pisos, paredes, telhados,
+  móveis, carros, personagens, armas e efeitos. Cada imagem tem 2 pontos de
+  textura por pixel do jogo (eram 1) e o mundo é mostrado com filtro suave e
+  mipmaps, em vez de pixels duros ampliados. A interface e os ícones dos
+  itens continuam como estavam.
+- **Personagens:** sombreamento contínuo (sem degraus de cor), contorno
+  fino e rosto, roupas e cabelo mais nítidos. As cores das roupas são
+  trocadas por um shader que agora mistura os pontos vizinhos depois de
+  trocar a cor, então as bordas ficam lisas e sem franjas coloridas.
+- **Efeitos** (sangue, rastros, fumaça, fogo, luzes, sombras, respingos)
+  com bordas suaves e formas mais redondas.
+- **Dentro de casa, as paredes da frente viram um rodapé baixo** com o topo
+  claro, em vez de placas transparentes por cima dos cômodos. Vale para
+  todas as paredes da frente do prédio na tela (antes só as mais próximas;
+  uma parede mais afastada continuava inteira, tapando um cômodo).
+- **Atrás de móveis altos, árvores, telhados e muros, só um círculo suave em
+  volta do personagem fica transparente.** O resto do objeto continua
+  normal. Antes o objeto inteiro virava um "fantasma" translúcido.
+- Um móvel que só encosta nos pés do personagem não fica mais transparente:
+  o círculo abre quando algo esconde pelo menos 20% do corpo.
+- Os pisos ganharam uma margem que continua o desenho, para não aparecerem
+  linhas entre os ladrilhos com o filtro suave.
+- Os valores novos ficam em `assets/data/balance.json`, seção `render`
+  (altura do rodapé, alcance do corte, tamanho do círculo).
+
+### Desempenho
+- Memória de textura medida no jogo: cerca de 129 MB. As folhas dos
+  personagens foram empacotadas (cada quadro recortado no desenho, com 12%
+  dos pontos de antes) e as 5 maiores imagens do cenário usam compressão
+  BPTC. Sem isso, a alta resolução ocupava 587 MB.
+
+### Limitações conhecidas
+- Não testado num Windows de verdade nem em placas de vídeo antigas. A
+  compressão BPTC precisa de uma placa compatível com OpenGL 4.2 ou
+  DirectX 11. Numa placa sem ela, as imagens devem ser descompactadas ao
+  carregar, usando mais memória (não testado).
+- Com a câmera bem afastada, o corpo dos personagens pode cintilar um pouco:
+  o shader de cores lê a imagem em tamanho cheio, sem mipmaps.
+- Quando o objeto que esconde o personagem é o alvo da tecla E (com o
+  brilho dourado), ele fica inteiro translúcido, como antes, em vez de abrir
+  o círculo.
+- A aparência foi avaliada por capturas de tela, não por uma pessoa jogando.
+
+## [0.5.3] - 2026-12-11
+
+Movimento mais fluido e personagens menos "robóticos".
+
+### Alterado
+- **O personagem acelera e freia aos poucos.** Antes ele ia de parado para a
+  velocidade máxima num único quadro e parava seco. Agora chega à velocidade
+  em cerca de 0,2 s e, ao soltar a tecla, desliza um pouco antes de parar.
+- **O corpo vira em vez de girar na hora.** Ao mudar de direção, o personagem
+  passa pelas direções do meio (meia-volta em 0,25 s). Mirando e atacando,
+  ele continua virando para o mouse na hora, para não atrapalhar a mira.
+- **Animações novas:**
+  - parado, o personagem respira e muda o peso do corpo (antes era uma
+    imagem só);
+  - a caminhada tem 8 quadros (eram 6) e um passo inteiro; antes o passo
+    era encolhido para caber no desenho, e as pernas pareciam arrastar
+    andando para baixo na tela;
+  - correr tem animação própria: corpo inclinado, cotovelos dobrados e os
+    dois pés fora do chão entre os passos (antes era a caminhada acelerada);
+  - andar agachado tem 6 quadros (eram 4); o zumbi arrastando a perna tem 8
+    (eram 6).
+- **Os pés acompanham o chão:** cada animação toca na velocidade em que o
+  personagem realmente anda (machucado, carregando peso, começando a andar),
+  sem os pés deslizarem. Trocar entre andar, correr e agachar continua o
+  passo em vez de recomeçar.
+- O som dos passos toca no quadro em que o pé encosta no chão (antes era um
+  relógio separado da animação).
+- A câmera olha um pouco à frente para onde você anda.
+- **Zumbis:** cada um anda no seu próprio ritmo (antes uma multidão pisava
+  junto, como num desfile), viram o corpo aos poucos, param e balançam
+  quando não estão andando, e os zumbis corredores correm de verdade, em vez
+  de arrastar a perna depressa.
+- **Sobreviventes** das zonas seguras viram aos poucos para olhar você e não
+  respiram todos juntos.
+- Os valores do movimento ficam em `assets/data/balance.json` (seções
+  `player`, `zombie` e `npc`).
+
+### Corrigido
+- Andando contra um carro parado (ou um sobrevivente), o personagem ficava
+  preso com a animação de caminhada tocando no lugar. Agora os pés param.
+
+### Limitações conhecidas
+- A sensação do movimento foi testada por scripts e por imagens paradas, não
+  por uma pessoa jogando. Os valores podem precisar de ajuste.
+- Mirando ou recarregando enquanto anda, as pernas continuam paradas no
+  desenho (o corpo é um desenho só, sem separar braços e pernas).
+- Correr dá cerca de 5 passos por segundo, um ritmo rápido: o passo não pode
+  ser mais longo sem aumentar o tamanho do desenho do personagem.
+
+## [0.5.2] - 2026-12-10
+
+Colisões e desenho corrigidos, e uma direção de carro nova, mais fácil.
+
+### Corrigido
+- Móveis grandes (cama, sofá, mesa) apareciam através das paredes da casa,
+  vistos de fora. Agora o móvel é desenhado em faixas, e a parede da frente
+  sempre cobre o que está atrás dela.
+- Dava para vasculhar e usar coisas do outro lado de uma parede, por exemplo
+  uma escrivaninha dentro da casa estando na rua. Agora paredes, janelas e
+  portas fechadas bloqueiam o alcance. Portas e janelas continuam podendo ser
+  usadas dos dois lados.
+- Carros entravam uns nos outros (a frente de uma caminhonete dentro de uma
+  van). Agora cada carro tem uma caixa de colisão virada para onde ele
+  aponta, e os carros batem de verdade.
+- O carro travava ao encostar numa parede ou cerca. Numa batida de raspão,
+  ele agora desliza ao longo dela; de frente, para.
+- Segurar uma tecla de direção cancelava a partida do motor. Agora liga.
+- Zumbis podiam ficar dentro do carro que você dirige.
+
+### Alterado
+- **Direção nova, "Para onde você aponta (fácil)", agora o padrão:** aperte
+  a direção da tela (W para cima, D para a direita, W+D na diagonal) ou
+  aponte o analógico, e o carro vira para lá e acelera. Para o lado oposto,
+  freia e depois dá ré. A direção antiga continua como **"Clássica"** em
+  Configurações → Controles → Direção do carro.
+- Curvas suaves: o volante gira aos poucos, a curva é mais fechada devagar e
+  mais aberta rápido, e o carro não gira parado. Com o analógico pela metade,
+  o carro anda pela metade da velocidade.
+- O carro tem 32 desenhos de direção (eram 16) e gira sem pulos.
+- A câmera olha um pouco à frente do carro.
+- O objeto que a tecla E vai usar ganha um brilho dourado que pulsa de leve,
+  para ficar claro qual é (por exemplo, a lixeira ao lado de um banco).
+- Os valores da direção ficam em `assets/data/balance.json` (seção
+  `vehicle`).
+
+### Limitações conhecidas
+- Postes, placas e outros objetos finos ainda bloqueiam a passagem um pouco
+  antes de você encostar neles (a caixa de colisão é de 0,84 bloco).
+- A sensação de dirigir foi testada por scripts, não por uma pessoa jogando.
+
 ## [0.5.1] - 2026-12-10
 
 Zumbis menos atentos: eles percebiam o jogador fácil demais.

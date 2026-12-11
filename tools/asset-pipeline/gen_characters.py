@@ -14,14 +14,29 @@ frame and ray-cast through the contract's affine projection
 
 Every bone is a sweep of spheres; the front-most sphere per pixel wins a
 z-test that records its part id. Normals give Lambert light from the upper
-left, quantised to 5 shade bands. Overlays (hair, beard, cap, backpack) are
-ray-cast in the same pass and kept only where they beat the body's depth.
+left as a smooth shade level (0..4, the old 5 bands made continuous).
+Overlays (hair, beard, cap, backpack) are ray-cast in the same pass and kept
+only where they beat the body's depth.
+
+HD (v0.6): every PNG holds HD x HD texels per logical pixel (HD = 2). Frame
+sizes, anchors, hand points and weapon grips in the JSON stay in logical
+pixels; the game shows the sheets at their logical size (Data.tex,
+assets/sprites/hd.json). The animation fit search runs at 1x (fast) and the
+chosen fit is then rendered at HD.
+
+Packed sheets (v0.6): a frame holds a figure in a fraction of its cell (an
+overlay such as hair fills ~2% of the sheet), so every sheet is written
+packed: each frame is cropped to its content plus 1 px, identical crops are
+stored once, and the crops are shelf-packed. characters.json "layers" gives,
+per sheet file and per frame (index dir * cols + col), [x, y, w, h, ox, oy]:
+the crop's rect in the packed PNG and its position inside the frame, all in
+logical pixels (w = 0: nothing to draw in that frame).
 
 Body pixel encoding (contract 3.2): R = shade, G = part_id*16+8,
 B = low-frequency dirt/gore noise fixed to the body surface, A = 0/255.
 Overlays: R=G=B grey shade, A = 0/255.
 
-Contract fit: the stand frame leaves 5 px below the anchor and the ground
+Contract fit: the stand frame leaves 11 px below the anchor and the ground
 frame 16 px. Rather than clip, each (anim, direction) is rendered with a
 spread factor k <= 1 that compresses foot/pelvis travel (stride) until the
 whole silhouette fits; fall frames may also twist the body about the pelvis.
@@ -45,6 +60,9 @@ import os
 import numpy as np
 from PIL import Image
 
+import char_overlays as OV
+import char_shells as SH
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 CHAR_DIR = os.path.join(ROOT, "assets", "sprites", "characters")
@@ -53,24 +71,37 @@ WPN_DIR = os.path.join(ROOT, "assets", "sprites", "weapons")
 # --------------------------------------------------------------------------
 # Contract constants (asset-contract.md section 3.1)
 # --------------------------------------------------------------------------
-STAND_FRAME = (48, 72)
+STAND_FRAME = (48, 78)   # 72 before v0.5.3: 6 px more below the feet for a full stride
 STAND_ANCHOR = (24, 66)
 GROUND_FRAME = (96, 72)
 GROUND_ANCHOR = (48, 56)
 N_DIRS = 8
 
-# (name, frame count, fps) in column order
-STAND_ANIMS = [("idle", 1, 1), ("walk", 6, 8), ("sneak", 4, 6), ("attack", 4, 10),
+# (name, frame count, fps) in column order. The game reads each animation's
+# columns from characters.json ("start", "count"), so counts can change.
+STAND_ANIMS = [("idle", 6, 4), ("walk", 8, 12), ("sneak", 6, 9), ("attack", 4, 10),
                ("aim", 2, 8), ("reload", 2, 3), ("push", 3, 10), ("hit", 2, 8),
-               ("dodge", 2, 8), ("zwalk", 6, 6), ("zattack", 4, 8)]
+               ("dodge", 2, 8), ("zwalk", 8, 8), ("zattack", 4, 8), ("run", 8, 14)]
+
+# Stride of the locomotion cycles (metres the stance foot travels under the
+# body, per foot): the game plays each cycle at (ground speed / "speed") so
+# the feet do not skate. See LOCOMOTION_SPEED below.
+WALK_STRIDE = 0.31
+SNEAK_STRIDE = 0.18
+RUN_STRIDE = 0.34
+RUN_STANCE = 0.25        # a foot is on the ground while sin(phase) > this
+SNEAK_PHASE = math.pi / 4   # the sneak cycle starts an eighth of a cycle in
+ZWALK_LEAD_STRIDE = 0.22    # the zombie's good leg
+ZWALK_DRAG_STRIDE = 0.11    # the leg it drags
 GROUND_ANIMS = [("fall", 4, 6), ("crawl", 4, 5)]
 
-OVERLAYS = ["hair_short", "hair_long", "hair_curly", "hair_buzz", "beard", "cap", "backpack"]
-GROUND_OVERLAYS = ["hair_short", "hair_long", "hair_curly", "hair_buzz", "beard", "cap", "backpack"]  # backpack_ground: extra, not in contract 3.3
 
 # part ids (contract 3.2)
 P_HEAD, P_FACE, P_TORSO, P_UARM, P_FARM, P_HAND = 1, 2, 3, 4, 5, 6
 P_HIPS, P_THIGH, P_SHIN, P_FOOT, P_OUTLINE = 7, 8, 9, 10, 11
+
+# texels per logical pixel in every PNG this script writes (see the doc above)
+HD = 2
 
 # shading
 R_LEVELS = np.array([60, 100, 144, 192, 238], dtype=np.int32)    # body R per band
@@ -89,6 +120,46 @@ L_THIGH, L_SHIN = 0.43, 0.42
 ANKLE_H = 0.08
 SHOULDER_X = 0.145
 HIP_X = 0.082
+
+# Body build per sex (v0.7). The head, neck chain and height are the same for
+# both, so every head overlay (hair, beard, hats, glasses, masks) fits both
+# bodies; torso gear (vests, scarves, belts, backpacks) is drawn per sex.
+BUILD = {
+    # v0.7.2: the user's reference body - a smooth V-shaped torso with
+    # sloping shoulders and a visible neck, narrow hips, full upper thighs
+    # tapering to slim calves, thin arms. "torso" = keyframes (z, half width,
+    # depth radius, forward offset) in the torso frame, see OV.torso_caps;
+    # the older keys stay for the gear that is shaped around them.
+    "m": dict(torso=[(0.02, 0.1, 0.064, 0.0), (0.1, 0.09, 0.058, 0.004), (0.18, 0.098, 0.062, 0.008),
+                     (0.25, 0.112, 0.068, 0.012), (0.31, 0.12, 0.07, 0.012), (0.352, 0.126, 0.062, 0.0),
+                     (0.38, 0.116, 0.048, -0.01), (0.398, 0.07, 0.036, -0.012)],
+              shoulder_x=0.116, shoulder_z=0.37, hip_x=0.064, sh_half=0.1, sh_r=0.048, chest_half=0.05,
+              chest_r=0.074, up_half=0.08, up_r=0.064, waist_y=0.042, waist_r=(0.064, 0.058), pel_half=0.038,
+              pel_r=0.064, pel_s=0.05, arm=0.86, hand=0.92, thigh_r=(0.064, 0.043), shin_r=(0.043, 0.03),
+              foot=0.92, neck_r=(0.042, 0.039), bust=None),
+    "f": dict(torso=[(0.02, 0.108, 0.064, 0.0), (0.1, 0.084, 0.054, 0.004), (0.18, 0.09, 0.056, 0.006),
+                     (0.25, 0.1, 0.062, 0.008), (0.31, 0.106, 0.064, 0.008), (0.35, 0.11, 0.056, 0.0),
+                     (0.374, 0.1, 0.044, -0.01), (0.392, 0.06, 0.033, -0.012)],
+              shoulder_x=0.104, shoulder_z=0.364, hip_x=0.068, sh_half=0.086, sh_r=0.042, chest_half=0.042,
+              chest_r=0.066, up_half=0.07, up_r=0.058, waist_y=0.038, waist_r=(0.058, 0.05), pel_half=0.048,
+              pel_r=0.07, pel_s=0.06, arm=0.78, hand=0.86, thigh_r=(0.066, 0.042), shin_r=(0.042, 0.029),
+              foot=0.86, neck_r=(0.037, 0.034), bust=((0.054, 0.046, 0.285), 0.048)),
+}
+SEXES = ("m", "f")
+OV.BUILD = BUILD
+SH.BUILD = BUILD
+
+# Pattern coordinates (v0.7): every body texel stores where it sits on its
+# part, so the palette shader can draw plaid, camo, stripes, bands, an open
+# jacket front, boots over trousers, a cropped top... with one sheet.
+#   u = 0..15 around the part (8 = front, 4/12 = sides, 0 = back)
+#   v = 0..15 along the part, from its v0 end to its v1 end (bone-local up,
+#       metres; feet use the height above the ground)
+#   Feet (v0.7.1) run 0..0.32 m above the ground, so a boot shaft (drawn as
+#   foot, see char_shells) has room: the bare foot ends near v 6.
+PART_V = {3: (0.0, 0.45), 4: (0.0, 0.28), 5: (0.0, 0.25), 6: (0.0, 0.08), 7: (-0.08, 0.17),
+          8: (0.0, 0.43), 9: (0.0, 0.42), 10: (0.0, 0.32), 1: (-0.04, 0.24)}
+PART_V.update(SH.EXTRA_V)
 
 # bone ids and groups
 (B_PELVIS, B_TORSO, B_NECK, B_HEAD, B_UARM_R, B_FARM_R, B_HAND_R, B_UARM_L, B_FARM_L,
@@ -241,45 +312,6 @@ class Prims:
 
 
 # --------------------------------------------------------------------------
-# Head-local clip predicates for overlay shells (f, r, u relative to head centre)
-# --------------------------------------------------------------------------
-def _line(f, fp):
-    return np.interp(f, [-0.06, -0.02, 0.02, 0.05, 0.07], fp)
-
-
-def clip_short(f, r, u):
-    side_burn = (np.abs(r) > 0.06) & (f > -0.012) & (f < 0.035) & (u > -0.03)
-    return (u > _line(f, [-0.075, -0.035, 0.012, 0.045, 0.05])) | side_burn
-
-
-def clip_long(f, r, u):
-    face = (f > 0.015) & (u < 0.048) & (np.abs(r) < 0.074)
-    return ~face & (u > -0.16)
-
-
-def clip_curly(f, r, u):
-    return u > _line(f, [-0.065, -0.025, 0.018, 0.04, 0.046])
-
-
-def clip_buzz(f, r, u):
-    side_burn = (np.abs(r) > 0.06) & (f > -0.01) & (f < 0.03) & (u > -0.022)
-    return (u > _line(f, [-0.065, -0.025, 0.016, 0.052, 0.058])) | side_burn
-
-
-def clip_beard(f, r, u):
-    jaw = (u < -0.03) & (f > -0.012) & (u > -0.16)
-    burns = (np.abs(r) > 0.052) & (u < 0.004) & (f > -0.022) & (f < 0.04)
-    return jaw | burns
-
-
-def clip_cap(f, r, u):
-    return u > np.interp(f, [-0.1, 0.1], [-0.004, 0.03])
-
-
-CLIPS = {1: clip_short, 2: clip_long, 3: clip_curly, 4: clip_buzz, 5: clip_beard, 6: clip_cap}
-
-
-# --------------------------------------------------------------------------
 # Puppet construction
 # --------------------------------------------------------------------------
 def base_pose():
@@ -310,7 +342,9 @@ def make_pose(**kw):
 class Puppet:
     """Posed skeleton + primitives for one frame."""
 
-    def __init__(self, pose, d, k=1.0, twist=0.0):
+    def __init__(self, pose, d, k=1.0, twist=0.0, sex="m"):
+        bd = BUILD[sex]
+        self.sex = sex
         f, r = dir_vectors(d)
         body = Frame([0.0, 0.0, 0.0], np.column_stack([f, r, [0.0, 0.0, 1.0]]) @ rot(twist))
         self.body = body
@@ -327,19 +361,28 @@ class Puppet:
         bones[B_PELVIS], bones[B_TORSO], bones[B_NECK], bones[B_HEAD] = pelvis, torso, neck, hc
 
         # --- torso (part 3) and hips (part 7)
-        pr.capsule(torso.pt((-0.012, -0.125, 0.388)), torso.pt((-0.012, 0.125, 0.388)), 0.054, 0.054, P_TORSO, B_TORSO)
-        pr.capsule(torso.pt((0.01, -0.062, 0.27)), torso.pt((0.01, 0.062, 0.27)), 0.098, 0.098, P_TORSO, B_TORSO)
-        pr.capsule(torso.pt((0.0, -0.1, 0.335)), torso.pt((0.0, 0.1, 0.335)), 0.078, 0.078, P_TORSO, B_TORSO)
-        for s in (-1.0, 1.0):
-            pr.capsule(torso.pt((0.0, s * 0.058, 0.24)), torso.pt((0.008, s * 0.056, 0.03)), 0.088, 0.084, P_TORSO, B_TORSO)
-        pr.capsule(pelvis.pt((0.0, -0.066, 0.03)), pelvis.pt((0.0, 0.066, 0.03)), 0.094, 0.094, P_HIPS, B_PELVIS)
-        pr.sphere(pelvis.pt((0.012, 0.0, 0.075)), 0.086, P_HIPS, B_PELVIS)
+        for ta, tb, tr in OV.torso_caps(bd):
+            pr.capsule(torso.pt(ta), torso.pt(tb), tr, tr, P_TORSO, B_TORSO)
+        if bd["bust"] is not None:
+            (bf, br, bu), brad = bd["bust"]
+            for s in (-1.0, 1.0):
+                pr.sphere(torso.pt((bf, s * br, bu)), brad, P_TORSO, B_TORSO)
+        ph = bd["pel_half"]
+        pr.capsule(pelvis.pt((0.0, -ph, 0.03)), pelvis.pt((0.0, ph, 0.03)), bd["pel_r"], bd["pel_r"], P_HIPS, B_PELVIS)
+        pr.sphere(pelvis.pt((0.01, 0.0, 0.045)), bd["pel_s"], P_HIPS, B_PELVIS)
+        # bridge the hips into the bottom of the torso stack so the waist
+        # reads as one smooth form (no "nappy" ridge), v0.7.2
+        hw0, hr0 = bd["torso"][0][1], bd["torso"][0][2]
+        for bz in (0.055, 0.075, 0.095):
+            k = (bz - 0.03) / 0.09
+            hw = bd["pel_half"] + bd["pel_r"] + (hw0 - bd["pel_half"] - bd["pel_r"]) * k
+            hr = bd["pel_r"] + (hr0 - bd["pel_r"]) * k
+            pr.capsule(pelvis.pt((0.004, -(hw - hr), bz)), pelvis.pt((0.004, hw - hr, bz)), hr, hr, P_HIPS, B_PELVIS)
 
         # --- neck + head (part 1)
-        pr.capsule(neck.pt((0.0, 0.0, -0.03)), neck.pt((0.012, 0.0, 0.09)), 0.049, 0.043, P_HEAD, B_NECK)
+        pr.capsule(neck.pt((0.0, 0.0, -0.03)), neck.pt((0.012, 0.0, 0.09)), bd["neck_r"][0], bd["neck_r"][1], P_HEAD, B_NECK)
         pr.capsule(hc.pt((-0.006, 0.0, -0.01)), hc.pt((-0.01, 0.0, 0.026)), 0.084, 0.084, P_HEAD, B_HEAD)
         pr.capsule(hc.pt((0.02, 0.0, -0.04)), hc.pt((0.026, 0.0, -0.066)), 0.058, 0.052, P_HEAD, B_HEAD)
-        pr.sphere(hc.pt((0.082, 0.0, -0.02)), 0.02, P_HEAD, B_HEAD)
         for s in (-1.0, 1.0):
             pr.sphere(hc.pt((-0.012, s * 0.079, -0.008)), 0.019, P_HEAD, B_HEAD)
 
@@ -349,7 +392,7 @@ class Puppet:
         self.hand_r_prims = (0, 0)
         for side_name, s in (("R", 1.0), ("L", -1.0)):
             spec = pose["hands"][side_name]
-            shoulder = torso.pt((-0.012, s * SHOULDER_X, 0.385))
+            shoulder = torso.pt((-0.012, s * bd["shoulder_x"], bd["shoulder_z"]))
             hp = spec["p"]
             if spec.get("mode", "t") == "t":
                 target = shoulder + torso.vec((hp[0], s * hp[1], hp[2]))
@@ -381,11 +424,12 @@ class Puppet:
             bones[bu] = seg_frame(shoulder, elbow, torso.fwd)
             bones[bf] = seg_frame(elbow, wrist, torso.fwd)
             bones[bh] = seg_frame(wrist, wrist + hdir, torso.fwd)
-            pr.sphere(shoulder + torso.vec((0.0, s * 0.008, 0.004)), 0.05, P_UARM, bu)
-            pr.capsule(shoulder, elbow, 0.046, 0.039, P_UARM, bu)
-            pr.capsule(elbow, wrist, 0.038, 0.03, P_FARM, bf)
+            am, hm = bd["arm"], bd["hand"]
+            pr.sphere(shoulder + torso.vec((0.0, s * 0.004, -0.004)), 0.044 * am, P_UARM, bu)
+            pr.capsule(shoulder, elbow, 0.046 * am, 0.039 * am, P_UARM, bu)
+            pr.capsule(elbow, wrist, 0.038 * am, 0.03 * am, P_FARM, bf)
             n0 = len(pr.r)
-            pr.capsule(wrist + 0.008 * hdir, wrist + 0.07 * hdir, 0.034, 0.028, P_HAND, bh)
+            pr.capsule(wrist + 0.008 * hdir, wrist + 0.07 * hdir, 0.034 * hm, 0.028 * hm, P_HAND, bh)
             if s > 0:
                 self.hand_r_prims = (n0, len(pr.r))
                 self.grip = wrist + 0.04 * hdir
@@ -394,7 +438,7 @@ class Puppet:
         for side_name, s in (("R", 1.0), ("L", -1.0)):
             spec = pose["feet"][side_name]
             fp = spec["p"]
-            hip = pelvis.pt((0.0, s * HIP_X, 0.0))
+            hip = pelvis.pt((0.0, s * bd["hip_x"], 0.0))
             out = 0.105 + (fp[1] - 0.105) * k
             lying = len(fp) > 2
             ank_z = fp[2] if lying else ANKLE_H + spec.get("lift", 0.0)
@@ -413,68 +457,14 @@ class Puppet:
             bones[bt] = seg_frame(hip, knee, pelvis.fwd)
             bones[bs] = seg_frame(knee, ankle2, pelvis.fwd)
             bones[bfoot] = Frame(ankle2, frot)
-            pr.capsule(hip, knee, 0.068, 0.053, P_THIGH, bt)
-            pr.capsule(knee, ankle2, 0.05, 0.037, P_SHIN, bs)
-            pr.capsule(ff.pt(heel_l), ff.pt(mid_l), 0.036, 0.038, P_FOOT, bfoot)
-            pr.capsule(ff.pt(mid_l), ff.pt(toe_l), 0.038, 0.03, P_FOOT, bfoot)
+            fm = bd["foot"]
+            pr.capsule(hip, knee, bd["thigh_r"][0], bd["thigh_r"][1], P_THIGH, bt)
+            pr.capsule(knee, ankle2, bd["shin_r"][0], bd["shin_r"][1], P_SHIN, bs)
+            pr.capsule(ff.pt(heel_l), ff.pt(mid_l), 0.036 * fm, 0.038 * fm, P_FOOT, bfoot)
+            pr.capsule(ff.pt(mid_l), ff.pt(toe_l), 0.038 * fm, 0.03 * fm, P_FOOT, bfoot)
 
         self.bones = bones
-        self._overlays(pr, torso, hc)
         self.prims = pr
-
-    # ---------------------------------------------------------------- overlays
-    def _overlays(self, pr, torso, hc):
-        crA, crB = hc.pt((-0.006, 0.0, -0.01)), hc.pt((-0.01, 0.0, 0.026))
-        L = {n: i + 1 for i, n in enumerate(OVERLAYS)}
-        # short hair: clipped shell
-        pr.capsule(crA, crB, 0.097, 0.097, 0, B_HEAD, L["hair_short"], 1, 0.012)
-        # long hair: shell + back curtain + side locks
-        pr.capsule(crA, crB, 0.099, 0.099, 0, B_HEAD, L["hair_long"], 2, 0.012)
-        hang = nrm(np.array([0.0, 0.0, -1.0]) - 0.3 * torso.fwd)       # gravity, draped on the back
-        for rr in (-0.066, -0.033, 0.0, 0.033, 0.066):
-            a = hc.pt((-0.05, rr, 0.0))
-            m = hc.pt((-0.085, rr * 1.1, -0.06))
-            pr.capsule(a, m, 0.05, 0.045, 0, B_HEAD, L["hair_long"])
-            pr.capsule(m, m + 0.19 * hang + torso.vec((0.0, rr * 0.25, 0.0)), 0.045, 0.032, 0, B_HEAD, L["hair_long"])
-        for s in (-1.0, 1.0):
-            a = hc.pt((0.012, s * 0.084, 0.0))
-            pr.capsule(a, a + 0.16 * hang + hc.vec((-0.03, s * 0.01, 0.0)), 0.032, 0.026, 0, B_HEAD, L["hair_long"])
-        # curly: base shell + bumps on a fibonacci sphere
-        pr.capsule(crA, crB, 0.1, 0.1, 0, B_HEAD, L["hair_curly"], 3, 0.012)
-        n = 150
-        for i in range(n):
-            y = 1.0 - 2.0 * (i + 0.5) / n
-            rad = math.sqrt(1.0 - y * y)
-            th = math.pi * (3.0 - math.sqrt(5.0)) * i
-            v = np.array([math.cos(th) * rad, math.sin(th) * rad, y])
-            loc = np.array([-0.008, 0.0, 0.008]) + v * np.array([0.104, 0.104, 0.112])
-            if clip_curly(loc[0:1], loc[1:2], loc[2:3])[0] and loc[2] > -0.08:
-                pr.sphere(hc.pt(loc), 0.03, 0, B_HEAD, L["hair_curly"])
-        # buzz
-        pr.capsule(crA, crB, 0.091, 0.091, 0, B_HEAD, L["hair_buzz"], 4, 0.012)
-        # beard: jaw shell + lower cranium shell (sideburns)
-        pr.capsule(hc.pt((0.02, 0.0, -0.04)), hc.pt((0.026, 0.0, -0.066)), 0.068, 0.063,
-                   0, B_HEAD, L["beard"], 5, 0.01)
-        pr.capsule(crA, crB, 0.093, 0.093, 0, B_HEAD, L["beard"], 5, 0.012)
-        # cap: crown shell + brim + button
-        pr.capsule(crA, crB, 0.104, 0.104, 0, B_HEAD, L["cap"], 6, 0.012)
-        for fx in np.arange(0.06, 0.168, 0.011):
-            half = 0.078 * math.sqrt(max(0.0, 1.0 - ((fx - 0.06) / 0.115) ** 2))
-            for rr in np.arange(-half, half + 1e-6, 0.012):
-                pr.sphere(hc.pt((fx, rr, 0.03 - 0.12 * (fx - 0.06))), 0.014, 0, B_HEAD, L["cap"])
-        pr.sphere(hc.pt((-0.008, 0.0, 0.132)), 0.016, 0, B_HEAD, L["cap"])
-        # backpack (torso frame): body, top flap, side pocket, straps
-        lb = L["backpack"]
-        for s in (-1.0, 1.0):
-            pr.capsule(torso.pt((-0.178, s * 0.062, 0.11)), torso.pt((-0.17, s * 0.064, 0.34)), 0.074, 0.07,
-                       0, B_TORSO, lb)
-        pr.capsule(torso.pt((-0.16, -0.075, 0.36)), torso.pt((-0.16, 0.075, 0.36)), 0.05, 0.05, 0, B_TORSO, lb)
-        pr.capsule(torso.pt((-0.24, -0.05, 0.16)), torso.pt((-0.24, 0.05, 0.16)), 0.045, 0.045, 0, B_TORSO, lb)
-        for s in (-1.0, 1.0):
-            pts = [(-0.12, s * 0.095, 0.37), (-0.03, s * 0.1, 0.45), (0.06, s * 0.1, 0.42),
-                   (0.118, s * 0.098, 0.3), (0.105, s * 0.105, 0.14)]
-            for a, b in zip(pts[:-1], pts[1:]):
-                pr.capsule(torso.pt(a), torso.pt(b), 0.017, 0.017, 0, B_TORSO, lb, 0, 0.008)
 
     # ---------------------------------------------------------------- decals
     def face_decals(self):
@@ -482,12 +472,10 @@ class Puppet:
         hc = self.hc
         dec = []
         for s in (-1.0, 1.0):
-            dec.append((hc.pt((0.073, s * 0.031, -0.004)), P_FACE, 70))
+            dec.append((hc.pt((0.073, s * 0.031, -0.004)), P_FACE, 20))
         if self.pose["mouth"]:
             dec.append((hc.pt((0.08, 0.0, -0.062)), P_FACE, 36))
             dec.append((hc.pt((0.076, 0.0, -0.085)), P_FACE, 36))
-        else:
-            dec.append((hc.pt((0.082, 0.0, -0.068)), P_FACE, 150))
         return dec
 
 
@@ -517,113 +505,131 @@ def neighbours4(a, fill):
     return outs
 
 
-def raster(pup, frame_size, anchor):
-    """Ray-cast the puppet. Returns per-frame images and hand info."""
-    C, RAD, PART, LAYER, BONE, CLIP = pup.prims.arrays()
+def _level(inten):
+    """Smooth shade level 0..4: the continuous form of the old 5 bands."""
+    return np.clip((inten - 0.2) / 0.155 - 0.5, 0.0, 4.0)
+
+
+def _decal_idx(c, lo, n, hd):
+    """Texels whose sample lies in [c - 0.5, c + 0.5): a 1-logical-px decal."""
+    i0 = int(math.ceil((c - lo) * hd - 0.5 - 1e-9))
+    return [i for i in range(i0, i0 + hd) if 0 <= i < n]
+
+
+def _qpx(v, hd):
+    """Logical coordinate rounded to the texel grid; an int when whole."""
+    r = round(v * hd) / hd
+    return int(r) if r == int(r) else r
+
+
+class Grid:
+    """Texel grid over a rectangle of screen space (logical px, origin = the
+    character's feet). Texel i samples logical u = umin + (i + 0.5) / hd - 0.5."""
+
+    def __init__(self, umin, umax, vmin, vmax, hd):
+        self.umin, self.vmin, self.hd = int(umin), int(vmin), hd
+        self.nx, self.ny = (int(umax) - int(umin) + 1) * hd, (int(vmax) - int(vmin) + 1) * hd
+        uu, vv = np.meshgrid(self.umin + (np.arange(self.nx) + 0.5) / hd - 0.5,
+                             self.vmin + (np.arange(self.ny) + 0.5) / hd - 0.5)
+        u, v = uu.ravel(), vv.ravel()
+        self.p0 = np.stack([(u / 32.0 + v / 16.0) * 0.5, (v / 16.0 - u / 32.0) * 0.5, np.zeros_like(u)], 1)
+        self.p0d = self.p0 @ VIEW
+
+    @staticmethod
+    def frame(frame_size, anchor, hd):
+        return Grid(-anchor[0], frame_size[0] - anchor[0] - 1, -anchor[1], frame_size[1] - anchor[1] - 1, hd)
+
+
+def _ground(C, RAD):
     C = C.copy()
     C[:, 2] = np.maximum(C[:, 2], RAD * 0.85)        # never below the ground
+    return C
+
+
+def screen_bounds(C, RAD, margin=3):
     cs = np.stack([32.0 * (C[:, 0] - C[:, 1]), 16.0 * (C[:, 0] + C[:, 1]) - 32.0 * C[:, 2]], 1)
-    umin = int(math.floor(np.min(cs[:, 0] - RAD * PX_X))) - 3
-    umax = int(math.ceil(np.max(cs[:, 0] + RAD * PX_X))) + 3
-    vmin = int(math.floor(np.min(cs[:, 1] - RAD * PX_Y))) - 3
-    vmax = int(math.ceil(np.max(cs[:, 1] + RAD * PX_Y))) + 3
-    nx, ny = umax - umin + 1, vmax - vmin + 1
-    uu, vv = np.meshgrid(np.arange(umin, umax + 1, dtype=float), np.arange(vmin, vmax + 1, dtype=float))
-    u, v = uu.ravel(), vv.ravel()
-    p0 = np.stack([(u / 32.0 + v / 16.0) * 0.5, (v / 16.0 - u / 32.0) * 0.5, np.zeros_like(u)], 1)
-    p0d = p0 @ VIEW
+    return (int(math.floor(np.min(cs[:, 0] - RAD * PX_X))) - margin, int(math.ceil(np.max(cs[:, 0] + RAD * PX_X))) + margin,
+            int(math.floor(np.min(cs[:, 1] - RAD * PX_Y))) - margin, int(math.ceil(np.max(cs[:, 1] + RAD * PX_Y))) + margin)
+
+
+def _cast(p0, p0d, C, RAD):
     cd = C @ VIEW
     b = p0d[:, None] - cd[None, :]
     disc = b * b - ((p0 ** 2).sum(1)[:, None] - 2.0 * (p0 @ C.T) + (C ** 2).sum(1)[None, :]) + (RAD ** 2)[None, :]
     hit = disc >= 0.0
     sq = np.sqrt(np.where(hit, disc, 0.0))
-    depth = np.where(hit, cd[None, :] + sq, -np.inf)
+    return hit, sq, cd, np.where(hit, cd[None, :] + sq, -np.inf)
 
-    hc = pup.hc
-    for j in np.nonzero(CLIP)[0]:
-        idx = np.nonzero(hit[:, j])[0]
-        if len(idx) == 0:
-            continue
-        pred = CLIPS[int(CLIP[j])]
-        res = np.full(len(idx), -np.inf)
-        for sign in (-1.0, 1.0):          # back hit first, front hit overrides
-            dd = cd[j] + sign * sq[idx, j]
-            hp = p0[idx] + (dd - p0d[idx])[:, None] * VIEW
-            loc = (hp - hc.o) @ hc.A
-            ok = pred(loc[:, 0], loc[:, 1], loc[:, 2])
-            res = np.where(ok, dd, res)
-        depth[idx, j] = res
 
-    nb = len(pup.bones)
+def raster_body(pup, G):
+    """Ray-cast the puppet's body on grid G. Returns the encoded channels
+    (texel arrays ny x nx), the front depth map and the hand info."""
+    C, RAD, PART, _LAYER, BONE, _CLIP = pup.prims.arrays()
+    C = _ground(C, RAD)
+    hd, nx, ny = G.hd, G.nx, G.ny
+    umin, vmin = G.umin, G.vmin
+    p0, p0d = G.p0, G.p0d
+    hit, sq, cd, depth = _cast(p0, p0d, C, RAD)
+
     bo = np.array([bn.o for bn in pup.bones])
     ba = np.array([bn.A for bn in pup.bones])
-    layers = {}
-    for L in range(len(OVERLAYS) + 1):
-        cols = np.nonzero(LAYER == L)[0]
-        dl = depth[:, cols]
-        a = np.argmax(dl, axis=1)
-        best = dl[np.arange(len(a)), a]
-        win = cols[a]
-        valid = np.isfinite(best)
-        hp = p0 + (np.where(valid, best, 0.0) - p0d)[:, None] * VIEW
-        nrmv = (hp - C[win]) / RAD[win][:, None]
-        flip = (nrmv @ VIEW) < 0.0
-        nrmv[flip] *= -1.0
-        layers[L] = dict(depth=np.where(valid, best, -np.inf), win=win, valid=valid, hp=hp, n=nrmv)
-    assert nb == 16
-
-    body = layers[0]
+    a = np.argmax(depth, axis=1)
+    best = depth[np.arange(len(a)), a]
+    win = a
+    bvalid = np.isfinite(best)
+    hp = p0 + (np.where(bvalid, best, 0.0) - p0d)[:, None] * VIEW
+    n = (hp - C[win]) / RAD[win][:, None]
+    flip = (n @ VIEW) < 0.0
+    n[flip] *= -1.0
     # soft-union normals: blend normals of all same-group body spheres near the
     # front surface so capsule junctions do not quantise into dark creases
     gid = np.array(BONE_GROUP)[BONE]
-    bcols = np.nonzero(LAYER == 0)[0]
-    bv = body["valid"]
-    dsub = depth[:, bcols]
-    same = gid[bcols][None, :] == gid[body["win"]][:, None]
-    wgt = np.where(np.isfinite(dsub) & same & bv[:, None],
-                   np.exp(np.clip((dsub - np.where(bv, body["depth"], 0.0)[:, None]) / 0.018, -30.0, 0.0)), 0.0)
-    wgt = wgt / RAD[bcols][None, :]
-    tsub = np.where(np.isfinite(dsub), dsub, 0.0) - p0d[:, None]
+    same = gid[None, :] == gid[win][:, None]
+    wgt = np.where(np.isfinite(depth) & same & bvalid[:, None],
+                   np.exp(np.clip((depth - np.where(bvalid, best, 0.0)[:, None]) / 0.018, -30.0, 0.0)), 0.0)
+    wgt = wgt / RAD[None, :]
+    tsub = np.where(np.isfinite(depth), depth, 0.0) - p0d[:, None]
     s0 = wgt.sum(1)
     s1 = (wgt * tsub).sum(1)
-    nsm = p0 * s0[:, None] + VIEW[None, :] * s1[:, None] - wgt @ C[bcols]
+    nsm = p0 * s0[:, None] + VIEW[None, :] * s1[:, None] - wgt @ C
     nl = np.linalg.norm(nsm, axis=1)
-    ok = bv & (nl > 1e-9)
-    body["n"] = np.where(ok[:, None], nsm / np.where(ok, nl, 1.0)[:, None], body["n"])
-    valid = body["valid"].reshape(ny, nx)
-    win = body["win"]
-    part = np.where(body["valid"], PART[win], 0).reshape(ny, nx)
+    ok = bvalid & (nl > 1e-9)
+    n = np.where(ok[:, None], nsm / np.where(ok, nl, 1.0)[:, None], n)
+    valid = bvalid.reshape(ny, nx)
+    part = np.where(bvalid, PART[win], 0).reshape(ny, nx)
     bone = BONE[win]
-    hp = body["hp"]
-    n = body["n"]
-    dep = body["depth"].reshape(ny, nx)
+    dep = np.where(bvalid, best, -np.inf).reshape(ny, nx)
 
     # ---- lighting
     lam = np.clip(n @ LIGHT, 0.0, None)
     inten = 0.30 + 0.62 * lam + 0.08 * np.clip(n[:, 2], 0.0, None)
-    inten *= 0.86 + 0.14 * np.clip(hp[:, 2] / 0.5, 0.0, 1.0)          # ground occlusion
-    band = np.clip(np.floor((inten - 0.2) / 0.155), 0, 4).astype(np.int32)
+    inten *= 0.93 + 0.07 * np.clip(hp[:, 2] / 0.5, 0.0, 1.0)          # ground occlusion
+    # the reference face is evenly lit: lift the underside of the head
+    headp = PART[win] == P_HEAD
+    inten = np.where(headp, np.maximum(inten, 0.62), inten)
+    band = _level(inten)
 
-    # ---- bone-local coordinates (for details and dirt noise)
+    # ---- bone-local coordinates (for details, pattern coordinates and dirt noise)
     loc = np.einsum("pi,pij->pj", hp - bo[bone], ba[bone])
     partf = part.ravel()
-    # dirt / gore noise (B)
     noise = 0.65 * vnoise3(loc * 9.0 + partf[:, None] * 7.31, 11) + 0.35 * vnoise3(loc * 21.0 + partf[:, None] * 3.17, 23)
-    bval = np.clip((noise - 0.5) * 2.6 * 127.0 + 128.0, 0, 255).astype(np.int32)
+    nval = np.clip((noise - 0.5) * 2.6 * 127.0 + 128.0, 0, 255).astype(np.int32)
+    # pattern coordinates (see PART_V)
+    ang = np.arctan2(loc[:, 1], loc[:, 0])
+    u4 = np.mod(np.floor(ang / (2.0 * math.pi) * 16.0 + 8.0), 16).astype(np.int32)
+    v0 = np.zeros(len(partf))
+    v1 = np.ones(len(partf))
+    for pid, (lo, hi) in PART_V.items():
+        sel = partf == pid
+        v0[sel], v1[sel] = lo, hi
+    zz = np.where(partf == P_FOOT, hp[:, 2], loc[:, 2])
+    v4 = np.clip(np.floor((zz - v0) / (v1 - v0) * 16.0), 0, 15).astype(np.int32)
 
     # ---- details in R
     sole = (partf == P_FOOT) & (hp[:, 2] < 0.022)
     band[sole] = np.maximum(band[sole] - 2, 0)
-    belt = (partf == P_HIPS) & (loc[:, 2] > 0.075)
-    band[belt] = np.minimum(band[belt], 1)
-    buckle = belt & (np.abs(loc[:, 1]) < 0.024) & (loc[:, 0] > 0.05)
-    band[buckle] = 4
-    tl = loc
-    crease = (partf == P_TORSO) & (bone == B_TORSO) & (tl[:, 2] < 0.13) & (tl[:, 2] > 0.0) & \
-        (np.sin(tl[:, 2] * 95.0 + tl[:, 1] * 40.0 + noise * 5.0) > 0.95)
-    band[crease] = np.maximum(band[crease] - 1, 0)
-    hem = (partf == P_SHIN) & (loc[:, 2] > 0.385)
-    band[hem] = np.maximum(band[hem] - 1, 0)
+    # No shirt creases, trouser hems or buckle here: the same body is bare skin,
+    # underwear or any garment, so those come from the garment patterns.
     knuck = (partf == P_HAND) & (loc[:, 2] > 0.045)
     band[knuck] = np.maximum(band[knuck] - 1, 0)
     band = band.reshape(ny, nx)
@@ -642,101 +648,305 @@ def raster(pup, frame_size, anchor):
         occ |= valid & (qg >= 0) & (qg != grp) & (qd > dep + 0.045)
     band[occ] = np.maximum(band[occ] - 1, 0)
 
-    rval = R_LEVELS[band]
-    # nose shadow: skin pixel left of nose handled by lighting; face decals:
+    rval = np.rint(np.interp(band, np.arange(5), R_LEVELS)).astype(np.int32)
     for pos, pid, rv in pup.face_decals():
         nrm_out = nrm(pos - pup.hc.o)
         if np.dot(nrm_out, VIEW) < 0.18:
             continue
-        s = project(pos)
-        ix, iy = int(round(s[0])) - umin, int(round(s[1])) - vmin
-        if 0 <= ix < nx and 0 <= iy < ny and part[iy, ix] == P_HEAD and \
-                abs(dep[iy, ix] - float(pos @ VIEW)) < 0.04 and bone.reshape(ny, nx)[iy, ix] == B_HEAD:
-            part[iy, ix] = pid
-            rval[iy, ix] = rv
+        sp = project(pos)
+        bone2 = bone.reshape(ny, nx)
+        for iy in _decal_idx(sp[1], vmin, ny, hd):
+            for ix in _decal_idx(sp[0], umin, nx, hd):
+                if part[iy, ix] == P_HEAD and abs(dep[iy, ix] - float(pos @ VIEW)) < 0.04 and \
+                        bone2[iy, ix] == B_HEAD:
+                    part[iy, ix] = pid
+                    rval[iy, ix] = rv
 
-    # outline
     outline = dilate4(valid) & ~valid
     part = np.where(outline, P_OUTLINE, part)
     rval = np.where(outline, R_OUTLINE, rval)
-    bimg = np.where(outline, 128, bval.reshape(ny, nx))
+    gval = np.where(outline, P_OUTLINE * 16 + 8, part * 16 + u4.reshape(ny, nx))
+    bval = np.where(outline, 128, v4.reshape(ny, nx) * 16 + (nval.reshape(ny, nx) >> 4))
 
-    # ---- overlays
-    ov = {}
-    body_mask = valid
-    for li, name in enumerate(OVERLAYS, start=1):
-        lay = layers[li]
-        od = lay["depth"].reshape(ny, nx)
-        m = lay["valid"].reshape(ny, nx) & (od > dep + 0.004)
-        on = lay["n"]
-        lam = np.clip(on @ LIGHT, 0.0, None)
-        it = 0.30 + 0.62 * lam + 0.08 * np.clip(on[:, 2], 0.0, None)
-        ob = np.clip(np.floor((it - 0.2) / 0.155), 0, 4).astype(np.int32).reshape(ny, nx)
-        oloc = ((lay["hp"] - hc.o) @ hc.A)
-        if name.startswith("hair") or name == "beard":
-            strand = hash01(np.floor(oloc[:, 0] * 90).astype(np.int64), np.floor(oloc[:, 1] * 60).astype(np.int64),
-                            np.floor(oloc[:, 2] * 40).astype(np.int64), np.full(len(oloc), li)).reshape(ny, nx)
-            thr = 0.55 if name == "hair_buzz" else 0.72
-            ob = np.where(strand > thr, np.maximum(ob - 1, 0), ob)
-        if name == "backpack":
-            tloc = (lay["hp"] - pup.torso.o) @ pup.torso.A
-            seam = (np.abs(tloc[:, 2] - 0.22) < 0.014).reshape(ny, nx)
-            ob = np.where(seam, np.maximum(ob - 1, 0), ob)
-        # inner contour where the overlay borders visible body
-        nbm = neighbours4(m, False)
-        border = m & np.any([~q for q in nbm], axis=0)
-        ob = np.where(border, np.maximum(ob - 1, 0), ob)
-        grey = OV_LEVELS[ob]
-        out = dilate4(m) & ~m & ~body_mask
-        grey = np.where(out, OV_OUTLINE, grey)
-        alpha = m | out
-        ov[name] = (np.where(alpha, grey, 0), alpha)
-
-    # ---- crop into frame
-    fw, fh = frame_size
-    ax, ay = anchor
-    opaque = (part > 0)
-    for name in OVERLAYS:
-        opaque = opaque | ov[name][1]
-    ys, xs = np.nonzero(opaque)
-    fx = xs + umin + ax
-    fy = ys + vmin + ay
-    sides = (int(max(0, -fx.min())), int(max(0, fx.max() - (fw - 1))), int(max(0, -fy.min())),
-             int(max(0, fy.max() - (fh - 1)))) if len(xs) else (0, 0, 0, 0)
-    overflow = max(sides)
-
-    def crop(a, fill=0):
-        outa = np.full((fh, fw), fill, dtype=a.dtype)
-        x0, y0 = umin + ax, vmin + ay
-        sx0, sy0 = max(0, -x0), max(0, -y0)
-        dx0, dy0 = max(0, x0), max(0, y0)
-        w = min(nx - sx0, fw - dx0)
-        h = min(ny - sy0, fh - dy0)
-        if w > 0 and h > 0:
-            outa[dy0:dy0 + h, dx0:dx0 + w] = a[sy0:sy0 + h, sx0:sx0 + w]
-        return outa
-
-    res = {"part": crop(part), "r": crop(rval), "b": crop(bimg), "overflow": overflow, "sides": sides,
-           "ov": {k2: (crop(g), crop(a, False)) for k2, (g, a) in ov.items()}}
+    res = {"part": part, "r": rval, "g": gval, "b": bval, "dep": dep, "valid": valid}
 
     # ---- hand info
     g = pup.grip
     s0 = project(g)
     s1 = project(g + 0.4 * pup.wdir)
-    ang = math.degrees(math.atan2(s1[1] - s0[1], s1[0] - s0[0])) % 360.0
+    angd = math.degrees(math.atan2(s1[1] - s0[1], s1[0] - s0[0])) % 360.0
     hview = np.array([1.0, 1.0, 0.0]) / math.sqrt(2.0)       # horizontal "towards camera"
     torso_d = float(pup.torso.pt((0.0, 0.0, 0.22)) @ hview)
     behind = float(g @ hview) < torso_d - 0.03
     h0, h1 = pup.hand_r_prims
     hand_hit = np.any(hit[:, h0:h1], axis=1)
     if hand_hit.any():
-        vis = body["valid"] & (win >= h0) & (win < h1)
-        occluders = hand_hit & ~vis & body["valid"]
+        vis = bvalid & (win >= h0) & (win < h1)
+        occluders = hand_hit & ~vis & bvalid
         occ_other = occluders & (np.array(BONE_GROUP)[bone] != G_ARM_R)
         if occ_other.sum() > 0.6 * hand_hit.sum():
             behind = True
-    res["hand"] = [int(round(s0[0])), int(round(s0[1])), int(round(ang)) % 360, int(behind)]
+    res["hand"] = [_qpx(s0[0], hd), _qpx(s0[1], hd), int(round(angd)) % 360, int(behind)]
     return res
+
+
+def body_overflow(pup, frame_size, anchor):
+    """Logical px the body (with its outline) leaves the frame by, at 1x."""
+    C, RAD = pup.prims.arrays()[:2]
+    C = _ground(C, RAD)
+    u0, u1, v0, v1 = screen_bounds(C, RAD)
+    G = Grid(u0, u1, v0, v1, 1)
+    vis = raster_body(pup, G)["part"] > 0
+    ys, xs = np.nonzero(vis)
+    if len(xs) == 0:
+        return 0
+    fx = xs + G.umin + anchor[0]
+    fy = ys + G.vmin + anchor[1]
+    return int(max(0, -fx.min(), fx.max() - (frame_size[0] - 1), -fy.min(), fy.max() - (frame_size[1] - 1)))
+
+
+def _nb_take(vals, m):
+    """For every texel, the value of a 4-neighbour inside mask [param m]
+    (left, right, up, down - first found), else 0."""
+    out = np.zeros_like(vals)
+    got = np.zeros(m.shape, dtype=bool)
+    for dy, dx in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        sv = np.roll(vals, (dy, dx), axis=(0, 1))
+        sm = np.roll(m, (dy, dx), axis=(0, 1))
+        if dy == -1:
+            sm[-1, :] = False
+        if dy == 1:
+            sm[0, :] = False
+        if dx == -1:
+            sm[:, -1] = False
+        if dx == 1:
+            sm[:, 0] = False
+        take = sm & ~got
+        out = np.where(take, sv, out)
+        got |= sm
+    return out
+
+
+# Print maps (v0.7.1): where a garment's print image goes. Torso shells map
+# the front of the torso (torso-local r +-0.16 m, z 0..0.42 m) and leg shells
+# the front of both thighs (wearer's right thigh in x 0..0.5, left in
+# 0.5..1, each thigh-local r +-0.09 m, z 0..0.43 m from the hip).
+PRINT_TORSO = (0.16, 0.42)
+PRINT_THIGH = (0.09, 0.43)
+
+
+def print_coords(region, part, loc, bone):
+    """(x, y, mask) in 0..1 of the print image for shell texels."""
+    x = np.zeros(len(part))
+    y = np.zeros(len(part))
+    sel = np.zeros(len(part), dtype=bool)
+    if region == "torso":
+        hw, hh = PRINT_TORSO
+        sel = (part == P_TORSO) & (loc[:, 0] > -0.01)
+        x = (hw - loc[:, 1]) / (2.0 * hw)
+        y = (hh - loc[:, 2]) / hh
+    elif region == "legs":
+        hw, hh = PRINT_THIGH
+        sel = (part == P_THIGH) & (loc[:, 0] > -0.005)
+        right = bone == B_THIGH_R
+        xl = (hw + loc[:, 1]) / (2.0 * hw)
+        x = np.where(right, xl * 0.5, 0.5 + xl * 0.5)
+        y = loc[:, 2] / hh
+    sel &= (x >= 0.0) & (x <= 1.0) & (y >= 0.0) & (y <= 1.0)
+    return np.clip(x, 0.0, 1.0), np.clip(y, 0.0, 1.0), sel
+
+
+def raster_shell(spec, pup, G):
+    """Ray-cast a clothing shell (char_shells) together with the body on grid
+    G and keep the texels where the shell is in front. They are encoded like
+    the body (R shade, G part * 16 + u, B v * 16 + n). The ring around the
+    shell's silhouette is outline (part 11) whose G low nibble and B high
+    nibble name the part and v of the shell texel it borders, so the game
+    hides it together with that texel. Returns (x0, y0, arrays) or None."""
+    sp = Prims()
+    spec["build"](sp, pup, PART_V)
+    if not sp.r:
+        return None
+    Cs, Rs, Ps, _Ls, Bs, _Cl = sp.arrays()
+    Cb, Rb, Pb, _Lb, Bb, _Cb = pup.prims.arrays()
+    RAD = np.concatenate([Rb, Rs])
+    C = _ground(np.concatenate([Cb, Cs]), RAD)
+    PART = np.concatenate([Pb, Ps])
+    BONE = np.concatenate([Bb, Bs])
+    LAY = np.concatenate([np.zeros(len(Rb), dtype=np.int32), np.ones(len(Rs), dtype=np.int32)])
+    hd = G.hd
+    u0, u1, v0, v1 = screen_bounds(_ground(Cs, Rs), Rs, 2)
+    x0, x1 = max(0, (u0 - G.umin) * hd), min(G.nx, (u1 - G.umin + 1) * hd)
+    y0, y1 = max(0, (v0 - G.vmin) * hd), min(G.ny, (v1 - G.vmin + 1) * hd)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    w, h = x1 - x0, y1 - y0
+    ys, xs = np.mgrid[y0:y1, x0:x1]
+    idx = (ys * G.nx + xs).ravel()
+    p0, p0d = G.p0[idx], G.p0d[idx]
+    hit, sq, cd, depth = _cast(p0, p0d, C, RAD)
+    a = np.argmax(depth, axis=1)
+    best = depth[np.arange(len(a)), a]
+    valid = np.isfinite(best)
+    win_shell = valid & (LAY[a] == 1)
+    if not win_shell.any():
+        return None
+    hp = p0 + (np.where(valid, best, 0.0) - p0d)[:, None] * VIEW
+    n = (hp - C[a]) / RAD[a][:, None]
+    n[(n @ VIEW) < 0.0] *= -1.0
+    gid = np.array(BONE_GROUP)[BONE]
+    same = (gid[None, :] == gid[a][:, None]) & (LAY[None, :] == 1)
+    wgt = np.where(np.isfinite(depth) & same & valid[:, None],
+                   np.exp(np.clip((depth - np.where(valid, best, 0.0)[:, None]) / 0.018, -30.0, 0.0)), 0.0)
+    wgt = wgt / RAD[None, :]
+    tsub = np.where(np.isfinite(depth), depth, 0.0) - p0d[:, None]
+    s0 = wgt.sum(1)
+    s1 = (wgt * tsub).sum(1)
+    nsm = p0 * s0[:, None] + VIEW[None, :] * s1[:, None] - wgt @ C
+    nl = np.linalg.norm(nsm, axis=1)
+    ok = win_shell & (nl > 1e-9)
+    n = np.where(ok[:, None], nsm / np.where(ok, nl, 1.0)[:, None], n)
+    lam = np.clip(n @ LIGHT, 0.0, None)
+    inten = 0.30 + 0.62 * lam + 0.08 * np.clip(n[:, 2], 0.0, None)
+    inten *= 0.86 + 0.14 * np.clip(hp[:, 2] / 0.5, 0.0, 1.0)
+    band = _level(inten).astype(float)
+
+    bo = np.array([bn.o for bn in pup.bones])
+    ba = np.array([bn.A for bn in pup.bones])
+    bone = BONE[a]
+    loc = np.einsum("pi,pij->pj", hp - bo[bone], ba[bone])
+    part = np.where(valid, PART[a], 0)
+    noise = 0.65 * vnoise3(loc * 9.0 + part[:, None] * 7.31, 11) + 0.35 * vnoise3(loc * 21.0 + part[:, None] * 3.17, 23)
+    nval = np.clip((noise - 0.5) * 2.6 * 127.0 + 128.0, 0, 255).astype(np.int32)
+    ang = np.arctan2(loc[:, 1], loc[:, 0])
+    u4 = np.mod(np.floor(ang / (2.0 * math.pi) * 16.0 + 8.0), 16).astype(np.int32)
+    lo = np.zeros(len(part))
+    hi = np.ones(len(part))
+    for pid, (l0, l1) in PART_V.items():
+        sel = part == pid
+        lo[sel], hi[sel] = l0, l1
+    zz = np.where(part == P_FOOT, hp[:, 2], loc[:, 2])
+    v4 = np.clip(np.floor((zz - lo) / (hi - lo) * 16.0), 0, 15).astype(np.int32)
+    sole = (part == P_FOOT) & (hp[:, 2] < 0.02)
+    band[sole] = np.maximum(band[sole] - 1, 0)
+    if spec.get("post") is not None:
+        band = spec["post"](part, loc, v4, band)
+
+    m = win_shell.reshape(h, w)
+    band = band.reshape(h, w)
+    part2 = part.reshape(h, w)
+    dep = np.where(valid, best, -np.inf).reshape(h, w)
+    grp = np.where(m, gid[a].reshape(h, w), -1)
+    # edges: shell texels next to texels that are not shell (the body in front,
+    # the end of a sleeve, empty space) and sleeves in front of the torso
+    nbm = neighbours4(m, False)
+    edge = m & np.any([~q for q in nbm], axis=0)
+    for qd, qg in zip(neighbours4(dep, -np.inf), neighbours4(grp, -1)):
+        edge |= m & (qg >= 0) & (qg != grp) & (qd > dep + 0.045)
+    band = np.where(edge, np.maximum(band - 1, 0), band)
+    rval = np.rint(np.interp(band, np.arange(5), R_LEVELS)).astype(np.int32)
+    gval = part2 * 16 + u4.reshape(h, w)
+    bval = v4.reshape(h, w) * 16 + (nval.reshape(h, w) >> 4)
+    ring = dilate4(m) & ~m & ~valid.reshape(h, w)
+    nb_part = _nb_take(part2, m)
+    nb_v = _nb_take(v4.reshape(h, w), m)
+    rval = np.where(ring, R_OUTLINE, rval)
+    gval = np.where(ring, P_OUTLINE * 16 + nb_part, gval)
+    bval = np.where(ring, nb_v * 16 + 8, bval)
+    alpha = m | ring
+    out = {"r": rval, "g": gval, "b": bval, "a": alpha}
+    px, py, psel = print_coords(spec["region"], part, loc, bone)
+    pm = m & psel.reshape(h, w)
+    if pm.any():
+        out["print"] = {"r": np.rint(px * 255.0).astype(np.int32).reshape(h, w),
+                        "g": np.rint(py * 255.0).astype(np.int32).reshape(h, w),
+                        "b": np.where(edge, rval, rval), "a": pm}
+    return x0, y0, out
+
+
+def raster_overlay(spec, pup, G, dep, body_mask):
+    """Ray-cast one overlay (hair, hat, vest...) on grid G against the body
+    front depth [param dep]. Returns (x0, y0, arrays) for the texel window it
+    covers: R shade, G sub-part, B height code, alpha - or None."""
+    pr = Prims()
+    spec["build"](pr, pup)
+    if not pr.r:
+        return None
+    C, RAD, SUB, _L, _BONE, CLIP = pr.arrays()
+    C = _ground(C, RAD)
+    hd = G.hd
+    u0, u1, v0, v1 = screen_bounds(C, RAD, 2)
+    x0, x1 = max(0, (u0 - G.umin) * hd), min(G.nx, (u1 - G.umin + 1) * hd)
+    y0, y1 = max(0, (v0 - G.vmin) * hd), min(G.ny, (v1 - G.vmin + 1) * hd)
+    if x1 <= x0 or y1 <= y0:
+        return None
+    w, h = x1 - x0, y1 - y0
+    ys, xs = np.mgrid[y0:y1, x0:x1]
+    idx = (ys * G.nx + xs).ravel()
+    p0, p0d = G.p0[idx], G.p0d[idx]
+    hit, sq, cd, depth = _cast(p0, p0d, C, RAD)
+    frames = {"head": pup.hc, "torso": pup.torso, "pelvis": pup.pelvis}
+    for j in np.nonzero(CLIP)[0]:
+        sel = np.nonzero(hit[:, j])[0]
+        if len(sel) == 0:
+            continue
+        fname, pred = OV.CLIPS[int(CLIP[j])]
+        F = frames[fname]
+        res = np.full(len(sel), -np.inf)
+        for sign in (-1.0, 1.0):          # back hit first, front hit overrides
+            dd = cd[j] + sign * sq[sel, j]
+            hpp = p0[sel] + (dd - p0d[sel])[:, None] * VIEW
+            loc = (hpp - F.o) @ F.A
+            okk = pred(loc[:, 0], loc[:, 1], loc[:, 2])
+            res = np.where(okk, dd, res)
+        depth[sel, j] = res
+    a = np.argmax(depth, axis=1)
+    best = depth[np.arange(len(a)), a]
+    valid = np.isfinite(best)
+    if not valid.any():
+        return None
+    hp = p0 + (np.where(valid, best, 0.0) - p0d)[:, None] * VIEW
+    nv = (hp - C[a]) / RAD[a][:, None]
+    flip = (nv @ VIEW) < 0.0
+    nv[flip] *= -1.0
+    dwin = dep[y0:y1, x0:x1].ravel()
+    m = valid & (best > dwin + 0.004)
+    lam = np.clip(nv @ LIGHT, 0.0, None)
+    it = 0.30 + 0.62 * lam + 0.08 * np.clip(nv[:, 2], 0.0, None)
+    ob = _level(it)
+    F = frames[spec.get("frame", "head")]
+    loc = (hp - F.o) @ F.A
+    hloc = (hp - pup.hc.o) @ pup.hc.A
+    sub = SUB[a].astype(np.int32)
+    if spec.get("post") is not None:
+        sub, ob = spec["post"](loc, sub, ob)
+    if spec.get("strands"):
+        strand = hash01(np.floor(hloc[:, 0] * 90).astype(np.int64), np.floor(hloc[:, 1] * 60).astype(np.int64),
+                        np.floor(hloc[:, 2] * 40).astype(np.int64), np.full(len(hloc), spec.get("seed", 1)))
+        ob = np.where(strand > spec.get("strand_thr", 0.72), np.maximum(ob - 1, 0), ob)
+    m = m.reshape(h, w)
+    ob = ob.reshape(h, w)
+    sub = sub.reshape(h, w)
+    nbm = neighbours4(m, False)
+    border = m & np.any([~q for q in nbm], axis=0)
+    ob = np.where(border, np.maximum(ob - 1, 0), ob)
+    grey = np.rint(np.interp(ob, np.arange(5), OV_LEVELS)).astype(np.int32)
+    out = dilate4(m) & ~m & ~body_mask[y0:y1, x0:x1]
+    grey = np.where(out, OV_OUTLINE, grey)
+    sub = np.where(out, 7, np.clip(sub, 0, 6))
+    hgt = np.clip((hloc[:, 2].reshape(h, w) + 0.35) / 0.6 * 255.0, 0, 255).astype(np.int32)
+    alpha = m | out
+    if not alpha.any():
+        return None
+    res = {"r": grey, "g": sub * 32 + 16, "b": hgt, "a": alpha}
+    if spec.get("print"):
+        px, py, psel = print_coords("torso", np.full(len(sub.ravel()), P_TORSO), loc, None)
+        pm = m & psel.reshape(h, w) & (sub == 0)
+        if pm.any():
+            res["print"] = {"r": np.rint(px * 255.0).astype(np.int32).reshape(h, w),
+                            "g": np.rint(py * 255.0).astype(np.int32).reshape(h, w),
+                            "b": np.rint(np.interp(ob, np.arange(5), R_LEVELS)).astype(np.int32), "a": pm}
+    return x0, y0, res
 
 
 # --------------------------------------------------------------------------
@@ -750,11 +960,22 @@ def walk_foot(psi, s, lift, toe_up=30.0, heel_up=34.0):
     return {"p": (s * c, 0.105), "lift": lf, "pitch": pitch}
 
 
-def anim_idle():
-    return [make_pose(pelvis=(0.0, 0.006, 0.912), prot=(0.0, 0.0, 2.0), spine=(0.0, 3.0, -2.0))]
+def anim_idle(n=6):
+    """Standing still: a slow breath (the chest and head rise about a pixel)
+    with a slight shift of weight, so a waiting character is not a statue."""
+    out = []
+    for i in range(n):
+        ph = 2.0 * math.pi * i / n
+        b = math.sin(ph)                      # +1 = lungs full
+        out.append(make_pose(
+            pelvis=(0.0, 0.006 + 0.01 * math.cos(ph), 0.9 + 0.012 * b),
+            prot=(0.0, 0.0, 2.0 + 1.2 * math.cos(ph)),
+            spine=(0.0, 3.0 - 1.6 * b, -2.0 - 1.0 * math.cos(ph)),
+            neck=(0.0, -3.0 + 1.2 * b, 0.0)))
+    return out
 
 
-def anim_walk(n=6):
+def anim_walk(n=8):
     out = []
     for i in range(n):
         ph = 2.0 * math.pi * i / n
@@ -770,15 +991,63 @@ def anim_walk(n=6):
             prot=(6.0 * math.cos(ph), 0.0, 2.5 * math.sin(ph)),
             spine=(-10.0 * math.cos(ph), 5.0, -2.0 * math.sin(ph)),
             neck=(4.0 * math.cos(ph), -4.0, 0.0),
-            feet={"L": walk_foot(ph, 0.26, 0.1), "R": walk_foot(ph + math.pi, 0.26, 0.1)},
+            feet={"L": walk_foot(ph, WALK_STRIDE, 0.1), "R": walk_foot(ph + math.pi, WALK_STRIDE, 0.1)},
             hands=hands))
     return out
 
 
-def anim_sneak(n=4):
+def run_foot(psi, s, lift):
+    """Running foot: on the ground only while sin(psi) > RUN_STANCE (both feet
+    are in the air between steps); the heel kicks up behind, the knee drives
+    forward; lands on the forefoot."""
+    sn = math.sin(psi)
+    c = math.cos(psi)
+    lf = 0.0 if sn > RUN_STANCE else lift * min(1.0, (RUN_STANCE - sn) / (1.0 + RUN_STANCE)) ** 0.8
+    pitch = 10.0 * max(0.0, c) ** 3 - 55.0 * max(0.0, -c) ** 1.2
+    return {"p": (s * c, 0.105), "lift": lf, "pitch": pitch}
+
+
+def bent_arm(theta, bend, out, hand_out):
+    """Hand target and elbow pole for an arm posed by its joint angles, in the
+    torso frame: the upper arm hangs `theta` degrees forward of straight down
+    (negative = behind), the elbow is bent `bend` degrees forward and sits
+    `out` metres to the side; the hand ends `hand_out` metres to the side.
+    Posing by angle keeps a bent elbow pointing back and down; an IK target
+    alone let it swing up and out ("chicken wing") seen from the side."""
+    t = math.radians(theta)
+    tb = math.radians(theta + bend)
+    elbow = np.array([L_UARM * math.sin(t), out, -L_UARM * math.cos(t)])
+    fore = np.array([math.sin(tb), 0.0, -math.cos(tb)])
+    hand = elbow + (L_FARM + 0.04) * fore          # 0.04: wrist to palm
+    hand[1] = hand_out
+    return {"p": tuple(float(x) for x in hand), "pole": tuple(float(x) for x in elbow)}
+
+
+def anim_run(n=8):
+    """Running: leaning forward, elbows bent and pumping against the legs,
+    the body lowest at mid-stance and highest in the air between steps."""
     out = []
     for i in range(n):
-        ph = 2.0 * math.pi * i / n + math.pi / 4
+        ph = 2.0 * math.pi * i / n
+        hands = {}
+        for side, sg in (("R", 1.0), ("L", -1.0)):
+            sw = sg * math.cos(ph)               # +1: this hand forward
+            hands[side] = bent_arm(-5.0 + 25.0 * sw, 90.0 + 12.0 * sw, 0.035,
+                                   0.03 - 0.05 * max(0.0, sw))
+        out.append(make_pose(
+            pelvis=(0.0, 0.0, 0.87 + 0.035 * (0.5 + 0.5 * math.cos(2 * ph))),
+            prot=(8.0 * math.cos(ph), 4.0, 2.0 * math.sin(ph)),
+            spine=(-12.0 * math.cos(ph), 10.0 + 2.0 * math.cos(2 * ph), -2.0 * math.sin(ph)),
+            neck=(4.0 * math.cos(ph), -12.0, 0.0),
+            feet={"L": run_foot(ph, RUN_STRIDE, 0.22), "R": run_foot(ph + math.pi, RUN_STRIDE, 0.22)},
+            hands=hands))
+    return out
+
+
+def anim_sneak(n=6):
+    out = []
+    for i in range(n):
+        ph = 2.0 * math.pi * i / n + SNEAK_PHASE
         hands = {}
         for side, sg in (("R", 1.0), ("L", -1.0)):
             hands[side] = {"p": (0.24 + 0.06 * sg * math.cos(ph), 0.1, -0.36), "pole": (-0.3, 0.9, -0.3)}
@@ -786,9 +1055,10 @@ def anim_sneak(n=4):
             pelvis=(-0.05, 0.0, 0.72 - 0.015 * abs(math.sin(ph))),
             prot=(5.0 * math.cos(ph), 14.0, 0.0), spine=(-6.0 * math.cos(ph), 20.0, 0.0),
             neck=(0.0, -26.0, 0.0),
-            feet={"L": dict(walk_foot(ph, 0.18, 0.07, 10.0, 18.0), p=(0.18 * math.cos(ph) - 0.02, 0.13)),
-                  "R": dict(walk_foot(ph + math.pi, 0.18, 0.07, 10.0, 18.0),
-                            p=(0.18 * math.cos(ph + math.pi) - 0.02, 0.13))},
+            feet={"L": dict(walk_foot(ph, SNEAK_STRIDE, 0.07, 10.0, 18.0),
+                            p=(SNEAK_STRIDE * math.cos(ph) - 0.02, 0.13)),
+                  "R": dict(walk_foot(ph + math.pi, SNEAK_STRIDE, 0.07, 10.0, 18.0),
+                            p=(SNEAK_STRIDE * math.cos(ph + math.pi) - 0.02, 0.13))},
             hands=hands))
     return out
 
@@ -892,14 +1162,14 @@ def anim_dodge():
     ]
 
 
-def anim_zwalk(n=6):
+def anim_zwalk(n=8):
     out = []
     for i in range(n):
         ph = 2.0 * math.pi * i / n
-        lf = walk_foot(ph, 0.22, 0.09)
-        rf = walk_foot(ph + math.pi, 0.11, 0.02, 4.0, 10.0)
+        lf = walk_foot(ph, ZWALK_LEAD_STRIDE, 0.09)
+        rf = walk_foot(ph + math.pi, ZWALK_DRAG_STRIDE, 0.02, 4.0, 10.0)
         rf["pitch"] = rf["pitch"] - 22.0        # dragging foot: toes scrape
-        rf["p"] = (0.11 * math.cos(ph + math.pi) - 0.04, 0.12)
+        rf["p"] = (ZWALK_DRAG_STRIDE * math.cos(ph + math.pi) - 0.04, 0.12)
         limp = 0.04 * max(0.0, math.sin(ph))      # sink when weight is on the bad leg
         out.append(make_pose(
             pelvis=(0.0, 0.0, 0.895 - limp - 0.015 * math.cos(2 * ph)),
@@ -988,7 +1258,8 @@ def anim_crawl():
     return out
 
 
-ANIMS = {"idle": anim_idle, "walk": anim_walk, "sneak": anim_sneak, "attack": anim_attack, "aim": anim_aim,
+ANIMS = {"idle": anim_idle, "walk": anim_walk, "run": anim_run, "sneak": anim_sneak, "attack": anim_attack,
+         "aim": anim_aim,
          "reload": anim_reload, "push": anim_push, "hit": anim_hit, "dodge": anim_dodge, "zwalk": anim_zwalk,
          "zattack": anim_zattack, "fall": anim_fall, "crawl": anim_crawl}
 
@@ -996,17 +1267,16 @@ ANIMS = {"idle": anim_idle, "walk": anim_walk, "sneak": anim_sneak, "attack": an
 # --------------------------------------------------------------------------
 # Sheet generation with contract fit
 # --------------------------------------------------------------------------
-def render_anim(name, d, frame, anchor, verbose):
-    poses = ANIMS[name]()
-
-    def attempt(tw, k):
-        frames, worst = [], 0
+def fit_anim(name, d, poses, frame, anchor, verbose):
+    """Spread factor k (and, for falls, a twist) that keeps the male body
+    inside the frame; the female body is drawn with the same fit so both
+    share every head overlay."""
+    def worst_of(tw, k):
+        w = 0
         for i, pose in enumerate(poses):
             twist = tw * (0.0, 0.35, 0.75, 1.0)[i] if name == "fall" else 0.0
-            res = raster(Puppet(pose, d, k=float(k), twist=twist), frame, anchor)
-            worst = max(worst, res["overflow"])
-            frames.append(res)
-        return worst, frames
+            w = max(w, body_overflow(Puppet(pose, d, k=float(k), twist=twist), frame, anchor))
+        return w
 
     if name == "fall":
         cands = []
@@ -1016,78 +1286,253 @@ def render_anim(name, d, frame, anchor, verbose):
         cands.sort()
         best = None
         for _, tw, k in cands:
-            worst, frames = attempt(tw, k)
-            if best is None or worst < best[0]:
-                best = (worst, tw, k, frames)
-            if worst == 0:
+            w = worst_of(tw, k)
+            if best is None or w < best[0]:
+                best = (w, tw, k)
+            if w == 0:
                 break
     else:
-        worst, frames = attempt(0.0, 1.0)
-        best = (worst, 0.0, 1.0, frames)
-        if worst:
+        w = worst_of(0.0, 1.0)
+        best = (w, 0.0, 1.0)
+        if w:
             lo, hi = 0.12, 1.0                    # binary search the largest fitting spread
-            wlo, flo = attempt(0.0, lo)
-            best = (wlo, 0.0, lo, flo)
+            wlo = worst_of(0.0, lo)
+            best = (wlo, 0.0, lo)
             if wlo == 0:
                 for _ in range(6):
                     mid = 0.5 * (lo + hi)
-                    wm, fm = attempt(0.0, mid)
-                    if wm == 0:
-                        lo, best = mid, (0, 0.0, mid, fm)
+                    if worst_of(0.0, mid) == 0:
+                        lo, best = mid, (0, 0.0, mid)
                     else:
                         hi = mid
-    worst, tw, k, frames = best
+    worst, tw, k = best
     if verbose and (k < 0.999 or tw != 0.0 or worst):
-        print(f"  fit {name:8s} d{d}: k={k:.2f} twist={tw:+.0f} overflow={worst}px")
-    return frames
+        print(f"  fit {name:8s} d{d}: k={k:.2f} twist={tw:+.0f} overflow={worst}px", flush=True)
+    return tw, k
 
 
-def build_sheets(verbose):
-    sheets = {}
-    hand = {}
-    for kind, anims, frame, anchor, ovnames in (
-            ("stand", STAND_ANIMS, STAND_FRAME, STAND_ANCHOR, OVERLAYS),
-            ("ground", GROUND_ANIMS, GROUND_FRAME, GROUND_ANCHOR, GROUND_OVERLAYS)):
-        fw, fh = frame
-        cols = sum(c for _, c, _ in anims)
-        W, H = cols * fw, N_DIRS * fh
-        body = np.zeros((H, W, 4), dtype=np.uint8)
-        ovs = {o: np.zeros((H, W, 4), dtype=np.uint8) for o in ovnames}
+def _body_rgba(res):
+    m = res["part"] > 0
+    t = np.zeros(m.shape + (4,), dtype=np.uint8)
+    t[..., 0] = np.where(m, res["r"], 0)
+    t[..., 1] = np.where(m, res["g"], 0)
+    t[..., 2] = np.where(m, res["b"], 0)
+    t[..., 3] = np.where(m, 255, 0)
+    return t
+
+
+def _overlay_rgba(win, shape):
+    if win is None:
+        return None
+    x0, y0, a = win
+    h, w = a["a"].shape
+    t = np.zeros(shape + (4,), dtype=np.uint8)
+    m = a["a"]
+    for c, key in enumerate(("r", "g", "b")):
+        t[y0:y0 + h, x0:x0 + w, c] = np.where(m, a[key], 0)
+    t[y0:y0 + h, x0:x0 + w, 3] = np.where(m, 255, 0)
+    return t
+
+
+def crop_content(t, fw, fh):
+    """Frame RGBA (HD texels) -> (x0, y0, pixels) cropped to its content
+    plus 1 logical px on logical-pixel bounds, or None when empty."""
+    if t is None:
+        return None
+    a = t[..., 3] > 0
+    if not a.any():
+        return None
+    ys, xs = np.nonzero(a)
+    x0, x1 = max(0, xs.min() // HD - 1), min(fw, xs.max() // HD + 2)
+    y0, y1 = max(0, ys.min() // HD - 1), min(fh, ys.max() // HD + 2)
+    return int(x0), int(y0), np.ascontiguousarray(t[y0 * HD:y1 * HD, x0 * HD:x1 * HD])
+
+
+# Layer names to render (``--only``); empty = all. A partial run merges its
+# sheets into the existing characters.json.
+ONLY = []
+
+
+def _wanted(key):
+    return not ONLY or any(key == o or key == o + "_f" or key == "print_" + o or key == "print_" + o + "_f"
+                           for o in ONLY)
+
+
+def render_job(job):
+    """One (sheet, animation, direction): both bodies, both hands' grips and
+    every overlay, each frame cropped to its content."""
+    kind, name, d, frame, anchor, verbose = job
+    poses = ANIMS[name]()
+    tw, k = fit_anim(name, d, poses, frame, anchor, verbose)
+    G = Grid.frame(frame, anchor, HD)
+    shape = (G.ny, G.nx)
+    hands = {"m": [], "f": []}
+    frames = []
+    for i, pose in enumerate(poses):
+        twist = tw * (0.0, 0.35, 0.75, 1.0)[i] if name == "fall" else 0.0
+        pm = Puppet(pose, d, k=float(k), twist=twist, sex="m")
+        pf = Puppet(pose, d, k=float(k), twist=twist, sex="f")
+        bm, bf = raster_body(pm, G), raster_body(pf, G)
+        hands["m"].append(bm["hand"])
+        hands["f"].append(bf["hand"])
+        layers = {"body": _body_rgba(bm), "body_f": _body_rgba(bf)} if _wanted("body") else {}
+        dep_min = np.minimum(bm["dep"], bf["dep"])
+        any_body = bm["valid"] | bf["valid"]
+        for oname, spec in OV.SPECS.items():
+            if not _wanted(oname):
+                continue
+            if spec["kind"] == "head":
+                layers[oname] = _overlay_rgba(raster_overlay(spec, pm, G, dep_min, any_body), shape)
+            else:
+                for suffix, pup, bres in (("", pm, bm), ("_f", pf, bf)):
+                    res = raster_overlay(spec, pup, G, bres["dep"], bres["valid"])
+                    layers[oname + suffix] = _overlay_rgba(res, shape)
+                    if spec.get("print"):
+                        pr_win = None if res is None or "print" not in res[2] else (res[0], res[1], res[2]["print"])
+                        layers["print_" + oname + suffix] = _overlay_rgba(pr_win, shape)
+        for sname, spec in SH.SHELLS.items():
+            if not _wanted("shell_" + sname) and not _wanted(sname):
+                continue
+            for suffix, pup in (("", pm), ("_f", pf)):
+                res = raster_shell(spec, pup, G)
+                layers["shell_" + sname + suffix] = _overlay_rgba(res, shape)
+                if spec["region"] in ("torso", "legs"):
+                    pr_win = None if res is None or "print" not in res[2] else (res[0], res[1], res[2]["print"])
+                    layers["print_" + sname + suffix] = _overlay_rgba(pr_win, shape)
+        frames.append({key: crop_content(t, frame[0], frame[1]) for key, t in layers.items()})
+    return kind, name, d, hands, frames
+
+
+PACK_PAD = 2          # logical px of empty space between packed crops
+
+
+def pack_crops(cells):
+    """Shelf-pack frame crops (x0, y0, pixels) or None; identical crops are
+    stored once. Returns (atlas, frames): frames[i] = [x, y, w, h, ox, oy]
+    in logical px ([0, 0, 0, 0, 0, 0] = empty)."""
+    crops, frames, seen = [], [], {}
+    for c in cells:
+        if c is None:
+            frames.append(None)
+            continue
+        x0, y0, px = c
+        key = (px.shape, px.tobytes())
+        if key not in seen:
+            seen[key] = len(crops)
+            crops.append(px)
+        frames.append((seen[key], x0, y0))
+    if not crops:
+        return None, [[0, 0, 0, 0, 0, 0] for _ in frames]
+    sizes = [(cp.shape[1] // HD + PACK_PAD, cp.shape[0] // HD + PACK_PAD) for cp in crops]
+    area = sum(w * h for w, h in sizes)
+    width = max([w for w, _ in sizes] + [int(math.ceil(math.sqrt(area) * 1.08))])
+    order = sorted(range(len(crops)), key=lambda i: (-sizes[i][1], -sizes[i][0]))
+    pos, x, y, shelf = {}, 0, 0, 0
+    for i in order:
+        w, h = sizes[i]
+        if x + w > width:
+            x, y, shelf = 0, y + shelf, 0
+        pos[i] = (x, y)
+        x += w
+        shelf = max(shelf, h)
+    height = y + shelf
+    width, height = (width + 1) // 2 * 2, (height + 1) // 2 * 2
+    atlas = np.zeros((height * HD, width * HD, 4), dtype=np.uint8)
+    for i, cp in enumerate(crops):
+        x, y = pos[i]
+        atlas[y * HD:y * HD + cp.shape[0], x * HD:x * HD + cp.shape[1]] = cp
+    out = []
+    for f in frames:
+        if f is None:
+            out.append([0, 0, 0, 0, 0, 0])
+            continue
+        i, ox, oy = f
+        cp = crops[i]
+        out.append([pos[i][0], pos[i][1], cp.shape[1] // HD, cp.shape[0] // HD, int(ox), int(oy)])
+    return atlas, out
+
+
+def build_sheets(verbose, workers):
+    """Renders every job (in parallel) and returns, per sheet kind, the
+    frame crops of every layer indexed dir * cols + col, plus hand grips."""
+    jobs = []
+    starts = {}
+    for kind, anims, frame, anchor in (("stand", STAND_ANIMS, STAND_FRAME, STAND_ANCHOR),
+                                       ("ground", GROUND_ANIMS, GROUND_FRAME, GROUND_ANCHOR)):
         col = 0
         for name, count, _fps in anims:
-            if kind == "stand":
-                hand[name] = []
+            starts[(kind, name)] = (col, count)
             for d in range(N_DIRS):
-                frames = render_anim(name, d, frame, anchor, verbose)
-                assert len(frames) == count, (name, len(frames))
-                if kind == "stand":
-                    hand[name].append([f["hand"] for f in frames])
-                for i, f in enumerate(frames):
-                    x0, y0 = (col + i) * fw, d * fh
-                    part = f["part"]
-                    m = part > 0
-                    tile = np.zeros((fh, fw, 4), dtype=np.uint8)
-                    tile[..., 0] = np.where(m, f["r"], 0)
-                    tile[..., 1] = np.where(m, part * 16 + 8, 0)
-                    tile[..., 2] = np.where(m, f["b"], 0)
-                    tile[..., 3] = np.where(m, 255, 0)
-                    body[y0:y0 + fh, x0:x0 + fw] = tile
-                    for o in ovnames:
-                        g, a = f["ov"][o]
-                        t2 = np.zeros((fh, fw, 4), dtype=np.uint8)
-                        for c in range(3):
-                            t2[..., c] = np.where(a, g, 0)
-                        t2[..., 3] = np.where(a, 255, 0)
-                        ovs[o][y0:y0 + fh, x0:x0 + fw] = t2
+                jobs.append((kind, name, d, frame, anchor, verbose))
             col += count
-        sheets[kind] = (body, ovs)
-    return sheets, hand
+    cells = {"stand": {}, "ground": {}}
+    hand = {"m": {}, "f": {}}
+    if workers > 1:
+        import multiprocessing as mp
+        with mp.Pool(workers) as pool:
+            results = list(pool.imap_unordered(render_job, jobs))
+    else:
+        results = [render_job(j) for j in jobs]
+    for kind, name, d, hands, frames in results:
+        col, count = starts[(kind, name)]
+        assert len(frames) == count, (name, len(frames))
+        cols = sum(c for _, c, _ in (STAND_ANIMS if kind == "stand" else GROUND_ANIMS))
+        if kind == "stand":
+            for sx in SEXES:
+                hand[sx].setdefault(name, [None] * N_DIRS)[d] = hands[sx]
+        for i, fr in enumerate(frames):
+            idx = d * cols + col + i
+            for key, crop in fr.items():
+                cells[kind].setdefault(key, {})[idx] = crop
+    return cells, hand
+
+
+def _stance_travel(stance_from):
+    """(metres per stride unit the stance foot moves under the body,
+    share of the cycle that foot is down) for a foot down while
+    sin(phase) > stance_from and placed at stride * cos(phase)."""
+    a = math.asin(stance_from)
+    return 2.0 * math.cos(a), (math.pi - 2.0 * a) / (2.0 * math.pi)
+
+
+def _locomotion_speed():
+    """Ground speed (m/s = tiles/s) each locomotion cycle is drawn for at
+    its own fps: the body covers what a stance foot travels under it while
+    that foot is down, twice per cycle. The game divides the real speed by
+    this to set the playback rate, so the feet do not skate."""
+    out = {}
+    for name, count, fps in STAND_ANIMS:
+        # The shamble has a long and a short step: the body goes at their mean.
+        stride = {"walk": WALK_STRIDE, "sneak": SNEAK_STRIDE, "run": RUN_STRIDE,
+                  "zwalk": (ZWALK_LEAD_STRIDE + ZWALK_DRAG_STRIDE) / 2.0}.get(name)
+        if stride is None:
+            continue
+        travel, share = _stance_travel(RUN_STANCE if name == "run" else 0.0)
+        cycle = count / float(fps)
+        out[name] = round(stride * travel / (share * cycle), 3)
+    return out
+
+
+LOCOMOTION_SPEED = _locomotion_speed()
+
+
+def _footfalls(name, count):
+    """Frame positions (0 <= f < count) where the left and then the right
+    foot lands in a locomotion cycle; the game plays a footstep there. A foot
+    lands when sin(phase) rises past the stance threshold."""
+    stance_from = RUN_STANCE if name == "run" else 0.0
+    offset = SNEAK_PHASE if name == "sneak" else 0.0
+    f = ((math.asin(stance_from) - offset) / (2.0 * math.pi) * count) % count
+    return [round(f, 3), round((f + count / 2.0) % count, 3)]
 
 
 def anim_table(anims):
     out, col = {}, 0
     for name, count, fps in anims:
         out[name] = {"start": col, "count": count, "fps": fps}
+        if name in LOCOMOTION_SPEED:
+            out[name]["speed"] = LOCOMOTION_SPEED[name]
+            out[name]["steps"] = _footfalls(name, count)
         col += count
     return out
 
@@ -1109,46 +1554,74 @@ RUST = (108, 60, 36)
 BLOOD = (84, 22, 20)
 
 
+def _pal_lerp(pal, ci):
+    """Colour at a fractional palette index (0 = darkest .. 3 = lightest)."""
+    P = np.asarray(pal, dtype=float)
+    ci = np.clip(np.asarray(ci, dtype=float), 0.0, len(P) - 1.0)
+    i0 = np.floor(ci).astype(int)
+    i1 = np.minimum(i0 + 1, len(P) - 1)
+    f = (ci - i0)[..., None]
+    return np.rint(P[i0] * (1.0 - f) + P[i1] * f).astype(np.uint8)
+
+
 class Spr:
-    def __init__(self, w, h):
-        self.w, self.h = w, h
-        self.a = np.zeros((h, w, 4), dtype=np.uint8)
+    """Weapon sprite authored in logical pixels (w x h) and drawn on an HD x HD
+    finer texel grid. Shaded bars and boxes get smooth gradients between the
+    palette's 4 tones; px() fills one logical pixel."""
+
+    def __init__(self, w, h, hd=HD):
+        self.w, self.h, self.s = w, h, hd
+        self.a = np.zeros((h * hd, w * hd, 4), dtype=np.uint8)
+        # logical coordinate each texel stands for (texel centres, 1x-compatible)
+        self.xf = (np.arange(w * hd) + 0.5) / hd - 0.5
+        self.yc = (np.arange(h * hd) + 0.5) / hd          # continuous y of texel centres
 
     def px(self, x, y, c):
+        S = self.s
         if 0 <= x < self.w and 0 <= y < self.h:
-            self.a[y, x, :3] = c[:3]
-            self.a[y, x, 3] = 255
+            self.a[y * S:(y + 1) * S, x * S:(x + 1) * S, :3] = c[:3]
+            self.a[y * S:(y + 1) * S, x * S:(x + 1) * S, 3] = 255
+
+    def clear(self, x, y):
+        S = self.s
+        self.a[y * S:(y + 1) * S, x * S:(x + 1) * S] = 0
 
     def bar(self, x0, x1, yc, half, pal, half1=None):
         """Horizontal shaded bar from x0..x1 inclusive, centre yc (float),
         half thickness tapering from half to half1."""
         half1 = half if half1 is None else half1
-        for x in range(x0, x1 + 1):
-            t = 0.0 if x1 == x0 else (x - x0) / (x1 - x0)
+        S = self.s
+        for X in range(max(0, x0 * S), min(self.w * S, (x1 + 1) * S)):
+            t = 0.0 if x1 == x0 else min(1.0, max(0.0, (self.xf[X] - x0) / (x1 - x0)))
             hh = half + (half1 - half) * t
-            for y in range(self.h):
-                dy = y + 0.5 - yc
-                if abs(dy) <= hh + 1e-6:
-                    rel = (dy + hh) / (2 * hh + 1e-6)
-                    idx = 3 if rel < 0.25 else 2 if rel < 0.55 else 1 if rel < 0.8 else 0
-                    self.px(x, y, pal[idx])
+            dy = self.yc - yc
+            sel = np.nonzero(np.abs(dy) <= hh + 1e-6)[0]
+            if len(sel) == 0:
+                continue
+            rel = (dy[sel] + hh) / (2 * hh + 1e-6)
+            ci = np.interp(rel, [0.125, 0.4, 0.675, 0.9], [3.0, 2.0, 1.0, 0.0])
+            self.a[sel, X, :3] = _pal_lerp(pal, ci)
+            self.a[sel, X, 3] = 255
 
     def rect(self, x0, y0, x1, y1, pal, shade=True):
-        for y in range(y0, y1 + 1):
-            rel = (y - y0) / max(1, (y1 - y0))
-            idx = 3 if rel < 0.2 else 2 if rel < 0.55 else 1 if rel < 0.85 else 0
-            for x in range(x0, x1 + 1):
-                self.px(x, y, pal[idx] if shade else pal[2])
+        S = self.s
+        xa, xb = max(0, x0 * S), min(self.w * S, (x1 + 1) * S)
+        for Y in range(max(0, y0 * S), min(self.h * S, (y1 + 1) * S)):
+            rel = min(1.0, max(0.0, (self.yc[Y] - 0.5 - y0) / max(1, (y1 - y0))))
+            ci = np.interp(rel, [0.1, 0.375, 0.7, 0.925], [3.0, 2.0, 1.0, 0.0]) if shade else 2.0
+            self.a[Y, xa:xb, :3] = _pal_lerp(pal, ci)
+            self.a[Y, xa:xb, 3] = 255
 
     def grime(self, seed, amount=0.18, stains=()):
-        h, w = self.h, self.w
-        ys, xs = np.mgrid[0:h, 0:w]
+        H, W = self.a.shape[:2]
+        ys, xs = np.mgrid[0:H, 0:W]
         n = hash01(xs, ys, np.full_like(xs, seed))
         m = self.a[..., 3] > 0
         dark = m & (n < amount)
         self.a[..., :3][dark] = (self.a[..., :3][dark] * 0.78).astype(np.uint8)
+        lx, ly = self.xf[xs], self.yc[ys] - 0.5
         for (cx, cy, r, col) in stains:
-            sel = m & ((xs - cx) ** 2 + ((ys - cy) * 1.6) ** 2 <= r * r) & (n < 0.75)
+            sel = m & ((lx - cx) ** 2 + ((ly - cy) * 1.6) ** 2 <= r * r) & (n < 0.75)
             self.a[..., :3][sel] = col
 
     def finish(self):
@@ -1331,7 +1804,7 @@ def wpn_wrench():
     s.bar(5, 14, 5.0, 1.0, STEEL)
     s.rect(15, 2, 17, 8, STEEL)
     for y in (4, 5, 6):
-        s.a[y, 17] = 0
+        s.clear(17, y)
     s.px(18, 2, STEEL[1]); s.px(18, 8, STEEL[1])
     s.grime(13, 0.22, [(10, 5, 1.2, RUST)])
     return s.finish(), (7, 5)
@@ -1482,7 +1955,7 @@ def wpn_pipe_shotgun():
 
 def wpn_spiked_bat():
     arr, grip = wpn_bat()
-    s = Spr(arr.shape[1], arr.shape[0])
+    s = Spr(arr.shape[1] // HD, arr.shape[0] // HD)
     s.a[:] = arr
     for x in (25, 29, 33, 37):
         s.px(x, 1, STEEL[3]); s.px(x + 1, 6, STEEL[2])
@@ -1515,28 +1988,49 @@ def build_weapons():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 1)))
+    ap.add_argument("--only", default="", help="comma-separated layers (e.g. shell_jacket,vest_light); "
+                    "merges into the existing characters.json")
     args = ap.parse_args()
     os.makedirs(CHAR_DIR, exist_ok=True)
+    global ONLY
+    ONLY = [o for o in args.only.split(",") if o]
 
-    sheets, hand = build_sheets(args.verbose)
-    body, ovs = sheets["stand"]
-    Image.fromarray(body, "RGBA").save(os.path.join(CHAR_DIR, "body_stand.png"))
-    for o, a in ovs.items():
-        Image.fromarray(a, "RGBA").save(os.path.join(CHAR_DIR, f"{o}_stand.png"))
-    body, ovs = sheets["ground"]
-    Image.fromarray(body, "RGBA").save(os.path.join(CHAR_DIR, "body_ground.png"))
-    for o, a in ovs.items():
-        Image.fromarray(a, "RGBA").save(os.path.join(CHAR_DIR, f"{o}_ground.png"))
+    cells, hand = build_sheets(args.verbose, args.workers)
+    layers = {}
+    for kind, anims in (("stand", STAND_ANIMS), ("ground", GROUND_ANIMS)):
+        n = sum(c for _, c, _ in anims) * N_DIRS
+        for name in sorted(cells[kind].keys()):
+            per = cells[kind][name]
+            atlas, frames = pack_crops([per.get(i) for i in range(n)])
+            if atlas is None:
+                continue
+            key = f"{name}_{kind}"
+            Image.fromarray(atlas, "RGBA").save(os.path.join(CHAR_DIR, key + ".png"), optimize=True)
+            layers[key] = {"size": [atlas.shape[1] // HD, atlas.shape[0] // HD], "frames": frames}
+            if args.verbose:
+                print(f"  packed {key:28s} {atlas.shape[1]}x{atlas.shape[0]}", flush=True)
 
     meta = {
-        "stand": {"frame": list(STAND_FRAME), "anchor": list(STAND_ANCHOR), "anims": anim_table(STAND_ANIMS)},
-        "ground": {"frame": list(GROUND_FRAME), "anchor": list(GROUND_ANCHOR), "anims": anim_table(GROUND_ANIMS)},
-        "hand": hand,
+        "stand": {"frame": list(STAND_FRAME), "anchor": list(STAND_ANCHOR), "anims": anim_table(STAND_ANIMS),
+                  "cols": sum(c for _, c, _ in STAND_ANIMS)},
+        "ground": {"frame": list(GROUND_FRAME), "anchor": list(GROUND_ANCHOR), "anims": anim_table(GROUND_ANIMS),
+                   "cols": sum(c for _, c, _ in GROUND_ANIMS)},
+        "hand": hand["m"],
+        "hand_f": hand["f"],
+        "overlays": {name: spec["kind"] for name, spec in OV.SPECS.items()},
+        "shells": {name: spec["region"] for name, spec in SH.SHELLS.items()},
+        "layers": layers,
     }
+    if ONLY:
+        with open(os.path.join(CHAR_DIR, "characters.json")) as fh:
+            old = json.load(fh)
+        old["layers"].update(layers)
+        meta = old
     with open(os.path.join(CHAR_DIR, "characters.json"), "w") as fh:
         json.dump(meta, fh, separators=(",", ":"))
-    build_weapons()
-    print("characters + weapons written to", os.path.relpath(CHAR_DIR, ROOT), "and", os.path.relpath(WPN_DIR, ROOT))
+    if not ONLY:
+        build_weapons()
 
 
 if __name__ == "__main__":

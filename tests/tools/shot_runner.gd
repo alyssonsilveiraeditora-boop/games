@@ -51,6 +51,28 @@ func _ready() -> void:
 			game.survivor.main.add(it)
 	if give != "":
 		game.player.refresh_look()
+	# --wounds=demo: a sample of wounds and dressings for the HUD body.
+	if _arg("wounds", "") == "demo":
+		var b := game.survivor.body
+		b.inflict("arm_l", "bite", 0.6, 4.0)
+		b.bandage("arm_l", 0, true)
+		b.inflict("leg_r", "laceration", 0.5, 3.0)
+		b.inflict("hand_r", "scratch", 0.2, 1.0)
+		b.bandage("hand_r", 0, true, "adhesive")
+		b.inflict("abdomen", "scratch", 0.3, 1.0)
+		b.bandage("abdomen", 0, true, "adhesive")
+		b.inflict("leg_l", "fracture", 0.7, 6.0)
+		b.splint("leg_l", 0)
+		b.inflict("head", "laceration", 0.4, 2.0)
+		b.bandage("head", 0, false, "rag")
+		b.inflict("arm_r", "deep", 0.6, 4.0)
+		b.suture("arm_r", 0)
+		b.inflict("foot_l", "scratch", 0.3, 1.0)
+		b.wounds["foot_l"][0]["infect"] = 0.6
+		b.wounds["foot_l"][0]["bleed"] = 0.0
+		b.inflict("torso", "laceration", 0.5, 3.0)
+		b.bandage("torso", 0, false)
+		b.wounds["torso"][0]["band_age"] = 30.0
 	var pin := _arg("pin", "")
 	if pin != "":
 		game.survivor.pinned = pin
@@ -137,11 +159,39 @@ func _ready() -> void:
 		await get_tree().create_timer(0.3).timeout
 	if npc_id != "":
 		await _npc_shots(game, npc_id, out, prefix)
+	# --dress=store: wear one found piece per slot, rolled from the clothing
+	# store tables (designs from the wardrobe "finds").
+	if _arg("dress", "") == "store":
+		var ls := LootSystem.new(int(_arg("dress-seed", "3")), 1.0)
+		var got := {}
+		for t in ["clothing_rack", "shoe_rack", "accessory_rack"]:
+			for s in 40:
+				for it: Dictionary in ls.roll_table(t, s, 0.0):
+					var slot := Items.wear_slot(str(it["id"]))
+					if it.has("look") and slot != "" and slot != "back" and slot != "secondary" and not got.has(slot) \
+							and (_arg("dress-slots", "") == "" or slot in _arg("dress-slots", "").split(",")):
+						got[slot] = it
+		for slot: String in got:
+			game.survivor.equip_item(got[slot])
+			print("shot: wearing %s (%s)" % [Items.label(got[slot]), slot])
+		game.player.refresh_look()
+		await get_tree().create_timer(0.8).timeout
+		_save(out, prefix + "_dressed")
+	# --layout=name:x:y:w:h;...: windows placed and sized as a player would
+	# (w = 0 keeps the natural size). Not written to the settings file.
+	for spec in _arg("layout", "").split(";", false):
+		var f := spec.split(":")
+		game.windows._layout[f[0]] = {"x": float(f[1]), "y": float(f[2]), "w": float(f[3]), "h": float(f[4])}
+	# --keep-open=1: leave each window open, so the last shot shows them all.
+	var keep_open := _arg("keep-open", "") == "1"
 	for w in wins.split(",", false):
-		if w == "loot":
+		# loot or loot:<table>: open the nearest container (of that table).
+		if w.begins_with("loot"):
+			var want_t := w.get_slice(":", 1) if w.contains(":") else ""
 			for oid: int in game.world.objects.keys():
 				var o: Dictionary = game.world.objects[oid]
-				if o.has("cont") and o["cont"] is Dictionary and game.player.world_pos.distance_to(Vector2(float(o["x"]), float(o["y"]))) < 12.0:
+				if o.has("cont") and o["cont"] is Dictionary and (want_t == "" or str(o["cont"].get("loot", "")) == want_t) \
+						and game.player.world_pos.distance_to(Vector2(float(o["x"]), float(o["y"]))) < 12.0:
 					game.player.world_pos = Vector2(float(o["x"]) + 0.5, float(o["y"]) + 1.5)
 					game.player.sync()
 					game.interactions.open_object_container(oid)
@@ -149,8 +199,9 @@ func _ready() -> void:
 		else:
 			game.windows.toggle(w)
 		await get_tree().create_timer(0.6).timeout
-		_save(out, prefix + "_" + w)
-		game.windows.close_all()
+		_save(out, prefix + "_" + w.replace(":", "_"))
+		if not keep_open:
+			game.windows.close_all()
 		await get_tree().create_timer(0.2).timeout
 	# Catalog pages: --catalog=item,item (optionally --search=text, --pin=r:recipe_id).
 	for cid in _arg("catalog", "").split(",", false):

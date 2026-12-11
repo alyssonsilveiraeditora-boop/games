@@ -1,17 +1,63 @@
 """Effects sprites (asset contract section 2.6) and the title background.
 
-Hard-edged effects use binary alpha; light textures, rain, smoke and the
-shadow blob use smooth alpha as the contract allows.
+HD (v0.6): the effect sprites hold HD x HD texels per logical pixel. Shapes
+drawn from coordinates (blood, fire, smoke, flash, shadow, lights) are
+sampled SS times finer still and averaged down, so their edges are smooth;
+the few hand-placed pixel sprites (glass, sparks, casing, footprint, rain)
+are enlarged texel for texel. Colour ramps (fire, flash) are continuous.
+The title background (ui/menu_bg.png) stays 1x pixel art.
 """
 import numpy as np
 from PIL import Image, ImageDraw
 
-from env_kit import fbm2, ihash, quantize, smooth, vnoise2, vnoise2a
+from env_kit import HD, fbm2, ihash, quantize, smooth, vnoise2, vnoise2a
 
 FIRE = np.array([[96, 26, 10], [168, 56, 16], [212, 100, 28], [240, 156, 56], [255, 214, 120], [255, 244, 206]], float)
 
 
-def rgba(rgb, mask, quant=True):
+# samples per logical pixel that grid() hands out; _render() raises it
+SAMPLE = 1
+
+
+def _fire(ci):
+    """FIRE colour at a fractional ramp index 0..5."""
+    ci = np.clip(np.asarray(ci, float), 0.0, 5.0)
+    i0 = np.floor(ci).astype(int)
+    i1 = np.minimum(i0 + 1, 5)
+    f = (ci - i0)[..., None]
+    return FIRE[i0] * (1.0 - f) + FIRE[i1] * f
+
+
+def _render(fn, *args, ss=2):
+    """Draw fn at HD * ss samples per logical pixel, then average ss x ss
+    samples into each HD texel (alpha-weighted colour, mean alpha)."""
+    global SAMPLE
+    SAMPLE = HD * ss
+    try:
+        a = fn(*args)
+    finally:
+        SAMPLE = 1
+    if ss == 1:
+        return a
+    h, w = a.shape[0] // ss, a.shape[1] // ss
+    f = a.astype(float).reshape(h, ss, w, ss, 4)
+    al = f[..., 3]
+    asum = al.sum((1, 3))
+    rgb = (f[..., :3] * al[..., None]).sum((1, 3)) / np.maximum(asum, 1e-6)[..., None]
+    out = np.zeros((h, w, 4), np.uint8)
+    out[..., :3] = np.clip(np.rint(rgb), 0, 255)
+    out[..., 3] = np.clip(np.rint(asum / (ss * ss)), 0, 255)
+    out[out[..., 3] == 0, :3] = 0
+    return out
+
+
+def _pixel(fn, *args):
+    """Hand-placed pixel sprite: the 1x drawing, each pixel HD x HD texels."""
+    a = fn(*args)
+    return np.repeat(np.repeat(a, HD, 0), HD, 1)
+
+
+def rgba(rgb, mask, quant=False):
     h, w = mask.shape
     out = np.zeros((h, w, 4), np.uint8)
     if mask.any():
@@ -29,8 +75,9 @@ def soft(rgb, alpha):
 
 
 def grid(w, h):
-    y, x = np.mgrid[0:h, 0:w]
-    return x + 0.5, y + 0.5
+    """Sample centres in logical pixels: (h * SAMPLE, w * SAMPLE) arrays."""
+    y, x = np.mgrid[0:h * SAMPLE, 0:w * SAMPLE]
+    return (x + 0.5) / SAMPLE, (y + 0.5) / SAMPLE
 
 
 # --------------------------------------------------------------------------
@@ -52,9 +99,9 @@ def blood(i):
         for t in np.linspace(0.4, 1, 6):
             qx, qy = cx + np.cos(a) * L * 2 * t, cy + np.sin(a) * L * t
             m |= ((np.abs(x - qx) < 0.6) & (np.abs(y - qy) < 0.6)) & (rng.random() < 0.5)
-    col = np.zeros((h, w, 3)) + (84, 12, 14)
+    col = np.zeros(x.shape + (3,)) + (84, 12, 14)
     col = np.where((n > 0.55)[..., None], (60, 8, 10), col)
-    hi = (ihash(x.astype(int), y.astype(int), seed=i) > 0.93) & (d < r / 2)
+    hi = (ihash((x * HD).astype(int), (y * HD).astype(int), seed=i) > 0.93) & (d < r / 2)
     col = np.where(hi[..., None], (126, 28, 26), col)
     return rgba(col, m)
 
@@ -77,7 +124,7 @@ def blood_trail(i):
     m = (s > 0) & (s < lane_len) & (np.abs(q) < width) & (n > 0.18 + 0.4 * s)
     blob = (((x - 8) / 2.4) ** 2 + (y - 6) ** 2) < 9
     m |= blob & (n > 0.2)
-    col = np.zeros((h, w, 3)) + (82, 12, 14)
+    col = np.zeros(x.shape + (3,)) + (82, 12, 14)
     col = np.where(((n > 0.58) | (np.abs(q) < 0.8))[..., None], (58, 8, 10), col)
     if i == 1:
         m, col = m[:, ::-1][:, ::-1], col
@@ -116,8 +163,7 @@ def muzzle_flash():
     reach = 3 + 10 * np.clip(np.cos(ang), 0, 1) ** 3 + 2.5 * (np.cos(ang * 6) > 0.6)
     m = r < reach
     t = np.clip(r / np.maximum(reach, 1e-3), 0, 1)
-    idx = np.clip((5 - t * 5.5), 0, 5).astype(int)
-    col = FIRE[idx]
+    col = _fire(5 - t * 5.5)
     m &= ~((r > 2) & (np.abs(dy) > 5))
     return rgba(col, m, quant=False)
 
@@ -152,8 +198,7 @@ def fire(i):
     height = smooth(v, 0.05, 0.95)                                    # 0 at top, 1 at bottom
     I = base * (0.25 + 0.95 * height) * (0.55 + 0.9 * n) - 0.12 * (1 - height)
     m = I > 0.42
-    idx = np.clip(((I - 0.42) / 0.75) * 6, 0, 5).astype(int)
-    col = FIRE[idx]
+    col = _fire(((I - 0.42) / 0.75) * 6)
     return rgba(col, m, quant=False)
 
 
@@ -166,7 +211,6 @@ def smoke(i):
     d = np.sqrt((x - cx) ** 2 + ((y - cy) * 1.1) ** 2)
     n = fbm2(x / 32, y / 32, 4, 3, 430 + i, periodic=False)
     a = smooth(rad + (n - 0.5) * 8 - d, 0, 5) * (0.75 - 0.13 * i)
-    a = np.round(a * 8) / 8
     g = 70 + 40 * n
     rgb = np.dstack([g * 0.98, g * 0.97, g])
     return soft(rgb, a)
@@ -180,9 +224,9 @@ def rain_drop():
 
 def splash(i):
     w, h = 16, 8
-    out = np.zeros((h, w, 3))
-    m = np.zeros((h, w), bool)
     x, y = grid(w, h)
+    out = np.zeros(x.shape + (3,))
+    m = np.zeros(x.shape, bool)
     rr = 2.5 + i * 2.2
     ring = np.abs(np.sqrt(((x - 8) / 2) ** 2 + (y - 6) ** 2) * 2 - rr) < 0.9
     if i == 2:
@@ -190,7 +234,7 @@ def splash(i):
     m |= ring
     drops = {0: [(8, 2), (6, 3), (10, 3)], 1: [(4, 2), (12, 2), (8, 1)], 2: [(2, 4), (14, 4)]}[i]
     for dx, dy in drops:
-        m[dy, dx] = True
+        m |= (np.abs(x - dx - 0.5) < 0.5) & (np.abs(y - dy - 0.5) < 0.5)
     out[m] = (170, 182, 190)
     return rgba(out, m, quant=False)
 
@@ -199,7 +243,7 @@ def light_radial():
     x, y = grid(256, 256)
     r = np.sqrt((x - 128) ** 2 + (y - 128) ** 2) / 128
     a = np.clip(1 - r, 0, 1) ** 2
-    return soft(np.ones((256, 256, 3)) * 255, a)
+    return soft(np.ones(a.shape + (3,)) * 255, a)
 
 
 def light_cone():
@@ -210,14 +254,14 @@ def light_cone():
     edge = 1 - smooth(ang, 17, 27)                 # ~50 deg opening, soft edges
     rad = np.clip(1 - r / 256, 0, 1) ** 1.4
     a = edge * rad * smooth(r, 0, 6)
-    return soft(np.ones((512, 512, 3)) * 255, a)
+    return soft(np.ones(a.shape + (3,)) * 255, a)
 
 
 def shadow_blob():
     x, y = grid(24, 12)
     d = np.sqrt(((x - 12) / 12) ** 2 + ((y - 6) / 6) ** 2)
     a = np.clip(1 - d, 0, 1) ** 0.8 * 0.6
-    return soft(np.zeros((12, 24, 3)), a)
+    return soft(np.zeros(a.shape + (3,)), a)
 
 
 def footprint():
@@ -233,25 +277,25 @@ def footprint():
 def build_fx():
     out = []
     for i in range(6):
-        out.append(("blood_%d.png" % i, blood(i)))
+        out.append(("blood_%d.png" % i, _render(blood, i)))
     for i in range(2):
-        out.append(("blood_trail_%d.png" % i, blood_trail(i)))
-    out.append(("glass_shards.png", glass_shards()))
-    out.append(("bullet_casing.png", bullet_casing()))
-    out.append(("muzzle_flash.png", muzzle_flash()))
+        out.append(("blood_trail_%d.png" % i, _render(blood_trail, i)))
+    out.append(("glass_shards.png", _pixel(glass_shards)))
+    out.append(("bullet_casing.png", _pixel(bullet_casing)))
+    out.append(("muzzle_flash.png", _render(muzzle_flash)))
     for i in range(3):
-        out.append(("spark_%d.png" % i, spark(i)))
+        out.append(("spark_%d.png" % i, _pixel(spark, i)))
     for i in range(8):
-        out.append(("fire_%d.png" % i, fire(i)))
+        out.append(("fire_%d.png" % i, _render(fire, i)))
     for i in range(4):
-        out.append(("smoke_%d.png" % i, smoke(i)))
-    out.append(("rain_drop.png", rain_drop()))
+        out.append(("smoke_%d.png" % i, _render(smoke, i)))
+    out.append(("rain_drop.png", _pixel(rain_drop)))
     for i in range(3):
-        out.append(("splash_%d.png" % i, splash(i)))
-    out.append(("light_radial.png", light_radial()))
-    out.append(("light_cone.png", light_cone()))
-    out.append(("shadow_blob.png", shadow_blob()))
-    out.append(("footprint.png", footprint()))
+        out.append(("splash_%d.png" % i, _render(splash, i)))
+    out.append(("light_radial.png", _render(light_radial, ss=1)))
+    out.append(("light_cone.png", _render(light_cone, ss=1)))
+    out.append(("shadow_blob.png", _render(shadow_blob)))
+    out.append(("footprint.png", _pixel(footprint)))
     return out
 
 

@@ -13,6 +13,23 @@ func _ready() -> void:
 	await _run()
 
 
+## Lowest bottom edge of any visible leaf widget under [param root].
+func _content_bottom(root: Control) -> float:
+	var bottom := root.get_global_rect().position.y
+	for c: Node in root.find_children("*", "Control", true, false):
+		var cc := c as Control
+		if cc.is_visible_in_tree() and cc.get_child_count() == 0 and not (cc is ScrollBar) \
+				and not (cc is Container) and cc.size.y > 0.0:
+			var end := cc.get_global_rect().end.y
+			# A list counts down to its last row, not its own (maybe tall) box.
+			if cc is ItemList and (cc as ItemList).item_count > 0:
+				var il := cc as ItemList
+				end = minf(end, cc.global_position.y + il.get_item_rect(il.item_count - 1).end.y
+					+ il.get_theme_stylebox(&"panel").get_minimum_size().y)
+			bottom = maxf(bottom, end)
+	return bottom
+
+
 func _check(name: String, ok: bool, detail: String = "") -> void:
 	checks.append([name, ok, detail])
 	print(("PASS " if ok else "FAIL ") + name + ("" if detail == "" else "  (" + detail + ")"))
@@ -81,7 +98,7 @@ func _run() -> void:
 	game.windows.open_catalog("plank")
 	await _frames(2)
 	var lists := cat_win.find_children("*", "ItemList", true, false)
-	_check("catalog lists every item", lists.size() == 1 and (lists[0] as ItemList).item_count == Data.items.size(),
+	_check("catalog lists every item", lists.size() == 1 and (lists[0] as ItemList).item_count == Catalog.search("").size(),
 		"%d lists" % lists.size())
 	var edits := cat_win.find_children("*", "LineEdit", true, false)
 	if not edits.is_empty():
@@ -94,6 +111,35 @@ func _run() -> void:
 	_check("pinned recipe shows on the HUD", game.hud.goal_panel.visible, s.pinned)
 	s.pinned = ""
 	game.windows.close_all()
+	await _frames(2)
+
+	# Windows end right under their content (the player's report: a tall
+	# empty band under the Health list). Measured as the gap between the
+	# lowest visible widget and the window's bottom edge.
+	for wn: String in ["health", "inventory", "skills", "journal"]:
+		game.windows.open_window(wn)
+		await _frames(4)
+		var w: Control = game.windows._wins[wn]
+		var gap := w.get_global_rect().end.y - _content_bottom(w)
+		_check("%s window has no empty band at the bottom" % wn, gap < 40.0 and w.modulate.a == 1.0,
+			"%.0f px under the content" % gap)
+		game.windows.close_all()
+		await _frames(2)
+	game.pause_menu.visible = true
+	game.pause_menu._on_settings()
+	await _frames(4)
+	var sps := game.pause_menu.find_children("*", "SettingsPanel", true, false)
+	if sps.is_empty():
+		_check("settings panel opens from the pause menu", false)
+	else:
+		var sp := sps[0] as SettingsPanel
+		sp.show_tab(0)
+		await _frames(4)
+		var tabs: TabContainer = sp.find_children("*", "TabContainer", true, false)[0]
+		var sgap := tabs.get_global_rect().end.y - _content_bottom(tabs)
+		_check("settings ends under the Display tab content", sgap < 40.0, "%.0f px under the content" % sgap)
+		sp.close()
+	game.pause_menu.visible = false
 	await _frames(2)
 
 	# Controller: the left stick walks; Y opens the inventory and the stick
@@ -304,6 +350,39 @@ func _run() -> void:
 		_check("timed jobs speed up game time", game.clock.hours - h0 >= job_h * 0.8,
 			"%.2f h passed for a %.2f h job (%.1f s real)" % [game.clock.hours - h0, job_h, waited])
 		game.clock.day_length_minutes = float(game.options.get("day_length_minutes", 60.0))
+
+	# HUD body (v0.7): treat a scratch with an adhesive strip and a bite with
+	# a bandage through the real item use; the HUD body shows each on its part.
+	var bh := s.body
+	bh.inflict("hand_r", "scratch", 0.2, 0.5)
+	bh.inflict("arm_l", "bite", 0.5, 0.5)
+	s.main.add(Items.make("adhesive_bandage", 2))
+	s.main.add(Items.make("bandage", 1))
+	game.interactions.use_medical(s.main.find("adhesive_bandage"), "arm_l")
+	_check("an adhesive strip is refused on a bite", game.player.state != "action" and
+		int(bh.wounds["arm_l"][0].get("bandage", 0)) == 0)
+	for pair: Array in [["adhesive_bandage", "hand_r"], ["bandage", "arm_l"]]:
+		game.interactions.use_medical(s.main.find(str(pair[0])), str(pair[1]))
+		var w8 := 0.0
+		while game.player.state == "action" and w8 < 10.0:
+			await get_tree().create_timer(0.1).timeout
+			w8 += 0.1
+	_check("the strip went on the right hand", str(bh.wounds["hand_r"][0].get("band_kind", "")) == "adhesive",
+		str(bh.wounds["hand_r"]))
+	_check("the bandage went on the left arm", str(bh.wounds["arm_l"][0].get("band_kind", "")) == "gauze",
+		str(bh.wounds["arm_l"]))
+	_check("one strip was used", s.main.count_of("adhesive_bandage") == 1, str(s.main.count_of("adhesive_bandage")))
+	await _frames(30)
+	var hud_lines: PackedStringArray = []
+	for l in game.hud.body_lines.get_children():
+		hud_lines.append((l as Label).text)
+	_check("the HUD lists both dressed parts", hud_lines.size() >= 2 and
+		BodyDiagram.part_line("hand_r", bh.wounds["hand_r"]) in hud_lines and
+		BodyDiagram.part_line("arm_l", bh.wounds["arm_l"]) in hud_lines, " | ".join(hud_lines))
+	_check("the HUD body is drawn bottom-right", game.hud.body_view.is_visible_in_tree() and
+		game.hud.body_view.get_global_rect().end.x > get_viewport().get_visible_rect().size.x * 0.85,
+		str(game.hud.body_view.get_global_rect()))
+	bh.reset()
 
 	# Own base (v0.4): through the real placement flow, build a log wall and a
 	# plank roof against it, then stand under the roof: that tile must count

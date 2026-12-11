@@ -43,6 +43,11 @@ var _clock_panel: PanelContainer
 var goal_panel: PanelContainer
 var goal_box: VBoxContainer
 var _goal_t := 0.0
+## Body with wounds and dressings (bottom-right) and the list beside it.
+var body_view: BodyDiagram
+var body_lines: VBoxContainer
+var _body_t := 0.0
+var _body_key := ""
 
 
 func setup(g: GameSession) -> void:
@@ -58,6 +63,7 @@ func setup(g: GameSession) -> void:
 	_build_goal()
 	_build_bottom()
 	_build_log()
+	_build_body()
 	_build_action()
 	_build_misc()
 
@@ -322,6 +328,74 @@ func _build_log() -> void:
 	root.add_child(log_box)
 
 
+## Bottom-right: the body diagram, with one line per wounded part to its left.
+func _build_body() -> void:
+	var box := HBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	box.offset_right = -12
+	box.offset_bottom = -10
+	box.alignment = BoxContainer.ALIGNMENT_END
+	box.add_theme_constant_override("separation", 8)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := _panel(0.62)
+	panel.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	panel.offset_right = -8
+	panel.offset_bottom = -8
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(panel)
+	panel.add_child(box)
+	body_lines = VBoxContainer.new()
+	body_lines.alignment = BoxContainer.ALIGNMENT_END
+	body_lines.size_flags_vertical = Control.SIZE_SHRINK_END
+	body_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(body_lines)
+	body_view = BodyDiagram.new()
+	body_view.custom_minimum_size = BodyDiagram.BOX * float(Data.bal("hud.body_scale", 0.8))
+	body_view.tooltip_text = " "
+	body_view.part_clicked.connect(func(part: String) -> void:
+		game.windows.show_health_part(part))
+	box.add_child(body_view)
+
+
+## Rebuilds the wound list beside the body when the wounds change.
+func _update_body(s: Survivor) -> void:
+	body_view.body = s.body
+	var lines: PackedStringArray = []
+	for part: String in BodyHealth.PARTS:
+		var ws: Array = s.body.wounds.get(part, [])
+		if not ws.is_empty():
+			lines.append(BodyDiagram.part_line(part, ws))
+	var key := "|".join(lines)
+	if key == _body_key:
+		return
+	_body_key = key
+	for c in body_lines.get_children():
+		body_lines.remove_child(c)
+		c.queue_free()
+	var max_lines := int(Data.bal("hud.body_lines", 6))
+	for i in mini(lines.size(), max_lines):
+		var l := Label.new()
+		l.text = lines[i]
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		l.add_theme_font_size_override("font_size", 12)
+		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+		l.add_theme_constant_override("shadow_offset_x", 1)
+		l.add_theme_constant_override("shadow_offset_y", 1)
+		l.modulate = Color("e0d8c8")
+		body_lines.add_child(l)
+	if lines.size() > max_lines:
+		var more := Label.new()
+		more.text = Data.t("hud_body_more", [lines.size() - max_lines])
+		more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		more.add_theme_font_size_override("font_size", 11)
+		more.modulate = Color("a8a499")
+		body_lines.add_child(more)
+
+
 func _build_action() -> void:
 	action_box = VBoxContainer.new()
 	action_box.set_anchors_preset(Control.PRESET_CENTER)
@@ -396,6 +470,10 @@ func update_hud(delta: float) -> void:
 		_goal_t = 0.25
 		_update_goal()
 	health_bar.value = s.body.health
+	_body_t -= delta
+	if _body_t <= 0.0:
+		_body_t = 0.25
+		_update_body(s)
 	endurance_bar.value = s.survival.endurance
 	_update_log(delta)
 	var prog := game.player.action_progress()
@@ -539,14 +617,20 @@ func set_sleeping(on: bool) -> void:
 func _update_hint() -> void:
 	if game.player.state != "normal" or game.windows.blocks_input():
 		hint_label.text = ""
+		game.renderer.highlight_target({})
 		return
 	var mouse := game.pointer_world("use")
 	var focus := mouse if mouse.distance_to(game.player.world_pos) < 3.0 else game.player.world_pos + game.player.facing
 	var opts: Array = []
+	var target := {}
 	for t: Dictionary in game.interactions.targets(focus):
 		opts = game.interactions.options_for(t)
 		if not opts.is_empty():
+			target = t
 			break
+	# The object the key would use lights up, so the hint below the player
+	# reads as "this one" (a trash can behind a bench, a door by a window).
+	game.renderer.highlight_target(target)
 	if opts.is_empty():
 		hint_label.text = ""
 		return

@@ -1,7 +1,8 @@
 """Vehicle voxel models (asset contract section 2.5).
 
 Models are built with the front along world +x and the vehicle centre at the
-world origin, then resampled to 16 headings (k * 22.5 deg). The sprite anchor
+world origin, then resampled to HEADINGS headings (k * 360 / HEADINGS deg;
+32 since v0.5.2, so a turning car changes picture every 11.25 deg). The sprite anchor
 is the projected centre at ground level.
 """
 import numpy as np
@@ -11,6 +12,7 @@ from env_kit import Model, ihash, render, rotate_any, smooth, trim, fbm3
 TYRE, RIM = (34, 34, 34), (122, 124, 124)
 GLASS = (40, 52, 58)
 HEAD, TAIL = (226, 220, 184), (156, 34, 26)
+HEADINGS = 32
 
 
 def _glass(x, y, z):
@@ -244,8 +246,8 @@ def build_vehicles():
     for name, fn in MODELS.items():
         m, L, W = fn()
         frames = []
-        for k in range(16):
-            mm = rotate_any(m, np.radians(k * 22.5))
+        for k in range(HEADINGS):
+            mm = rotate_any(m, np.radians(k * 360.0 / HEADINGS))
             spr = trim(render(mm, outline="full", sky_t=12, smooth_n=2))
             items.append(((name, k), spr.rgba))
             frames.append((spr.anchor, spr.rgba.shape))

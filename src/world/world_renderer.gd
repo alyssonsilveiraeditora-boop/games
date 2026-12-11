@@ -16,6 +16,7 @@ extends Node2D
 const ENV := "res://assets/sprites/env/"
 const TALL_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "street_lamp", "wardrobe",
 	"bookshelf", "fridge", "cupboard", "metal_locker", "shelf_store", "shelf_metal", "fridge_display",
+	"clothes_rack", "shoe_shelf",
 	"gun_rack", "toolbox_cabinet", "gas_pump", "bus_stop", "car_lift", "watchtower", "flag_pole", "radio_mast",
 	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall", "stairs_up"]
 const SWAY_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "bush", "hedge",
@@ -31,6 +32,14 @@ var walls_tex: Texture2D
 var roofs_tex: Texture2D
 var prop_pages: Array[Texture2D] = []
 var sway_material: ShaderMaterial
+## Material of a wall cut down to a stub in front of the player
+## (canvas_env_cutaway.gdshader), shared by every cut wall.
+var cutaway_material: ShaderMaterial
+## Material of a sprite that covers the player and turns see-through in an
+## oval around them (canvas_env_seethrough.gdshader); the swaying variant is
+## for trees. Shared by every such sprite; [method update_view] moves the oval.
+var seethrough_material: ShaderMaterial
+var seethrough_sway_material: ShaderMaterial
 var decal_textures: Dictionary = {}
 
 var _floor_rects: Dictionary = {}
@@ -40,6 +49,11 @@ var _load_queue: Array[Vector2i] = []
 var _center := Vector2i(-999, -999)
 var _fade_timer := 0.0
 var _faded: Array = []
+var _cut_reach := Vector2(640.0, 400.0)  # balance render.wall_cut_reach
+var _hole_lift := 30.0                   # balance render.see_through.chest
+var _hole_radius := Vector2(32.0, 46.0)  # balance render.see_through.radius
+var _hole_softness := 0.6                # balance render.see_through.softness
+var _min_cover := 0.2                    # balance render.see_through.min_cover
 var _hidden_roof_bid := -1
 var _player_pos := Vector2.ZERO
 var _player_bid := 0
@@ -81,6 +95,44 @@ func setup(w: WorldData) -> void:
 	if sh:
 		sway_material = ShaderMaterial.new()
 		sway_material.shader = sh
+	var hl := load("res://src/shaders/canvas_fx_highlight.gdshader") as Shader
+	if hl:
+		highlight_material = ShaderMaterial.new()
+		highlight_material.shader = hl
+		highlight_sway_material = ShaderMaterial.new()
+		highlight_sway_material.shader = hl
+		highlight_sway_material.set_shader_parameter("sway", true)
+	var cut := load("res://src/shaders/canvas_env_cutaway.gdshader") as Shader
+	if cut:
+		cutaway_material = ShaderMaterial.new()
+		cutaway_material.shader = cut
+		var fs: Array = Data.walls_meta.get("frame_size", [80, 112])
+		var an: Array = Data.walls_meta.get("anchor", [40, 92])
+		cutaway_material.set_shader_parameter("frame_size", Vector2(fs[0], fs[1]))
+		cutaway_material.set_shader_parameter("anchor", Vector2(an[0], an[1]))
+		cutaway_material.set_shader_parameter("hd_scale", float(Data.hd_scale(ENV + "walls.png")))
+		cutaway_material.set_shader_parameter("stub_height", float(Data.bal("render.wall_cut_height", 10.0)))
+	var reach: Variant = Data.bal("render.wall_cut_reach", [640.0, 400.0])
+	if reach is Array and (reach as Array).size() == 2:
+		_cut_reach = Vector2(float(reach[0]), float(reach[1]))
+	var st := load("res://src/shaders/canvas_env_seethrough.gdshader") as Shader
+	if st:
+		var cfg: Variant = Data.bal("render.see_through", {})
+		var d: Dictionary = cfg if cfg is Dictionary else {}
+		var rad: Array = d.get("radius", [32.0, 46.0])
+		_hole_lift = float(d.get("chest", 30.0))
+		_hole_radius = Vector2(float(rad[0]), float(rad[1]))
+		_hole_softness = float(d.get("softness", 0.6))
+		_min_cover = float(d.get("min_cover", 0.2))
+		seethrough_material = ShaderMaterial.new()
+		seethrough_material.shader = st
+		seethrough_sway_material = ShaderMaterial.new()
+		seethrough_sway_material.shader = st
+		seethrough_sway_material.set_shader_parameter("sway", true)
+		for m: ShaderMaterial in [seethrough_material, seethrough_sway_material]:
+			m.set_shader_parameter("hole_radius", _hole_radius)
+			m.set_shader_parameter("softness", _hole_softness)
+			m.set_shader_parameter("min_alpha", float(d.get("min_alpha", 0.25)))
 
 
 func _resolve_floor_rects() -> void:
@@ -136,6 +188,15 @@ func update_view(player_pos: Vector2, delta: float) -> void:
 		_update_fading()
 	if sway_material:
 		sway_material.set_shader_parameter("wind", wind_strength)
+	if highlight_sway_material:
+		highlight_sway_material.set_shader_parameter("wind", wind_strength)
+	if seethrough_material:
+		# Every frame, so the oval follows the player smoothly between the
+		# fade updates.
+		var hole := hole_center()
+		seethrough_material.set_shader_parameter("hole_center", hole)
+		seethrough_sway_material.set_shader_parameter("hole_center", hole)
+		seethrough_sway_material.set_shader_parameter("wind", wind_strength)
 
 
 ## Called by [SectorStreamer] after sector [param k] was loaded: chunks
@@ -391,7 +452,8 @@ func _build_roof(ch: Dictionary, x: int, y: int) -> void:
 		lift += mini(int(tall["floors"]), int(Data.levels.get("visual_max_storeys", 4)))
 	var at := Iso.to_screen(Vector2(x, y)) + Vector2(0, -Iso.WALL_HEIGHT_PX * lift)
 	var key := Iso.sort_key_cell(x, y, 15.0)
-	var s := _sprite(roofs_tex, r, Vector2(32, 0), at, key)
+	var dm: Array = Data.roofs_meta.get("diamond", [0, 0, 64, 32])
+	var s := _sprite(roofs_tex, r, Vector2(32.0 + float(dm[0]), float(dm[1])), at, key)
 	(ch["node"] as Node2D).add_child(s)
 	var bid := world.building_at(x, y)
 	if not _roofs_by_bid.has(bid):
@@ -416,33 +478,79 @@ func prop_frame(prop: String, rot: int) -> Dictionary:
 	return frames[clampi(rot, 0, frames.size() - 1) if int(p.get("rotations", 1)) > 1 else 0]
 
 
-## Creates a sprite for a prop at footprint origin (x, y). Returns null if unknown.
-func make_prop_sprite(prop: String, rot: int, x: int, y: int, fw: int, fh: int) -> Sprite2D:
+## Creates the sprites of a prop at footprint origin (x, y); empty if unknown.
+## A one-tile prop is one sprite. A bigger one is cut into vertical strips half
+## a tile wide, each sorted by the front-most footprint cell under it
+## ([method prop_strips]): sorted as one piece by its front cell, the back of a
+## bed or desk would be drawn over the wall behind it and show outside the house.
+func make_prop_sprites(prop: String, rot: int, x: int, y: int, fw: int, fh: int) -> Array:
 	var f := prop_frame(prop, rot)
 	if f.is_empty():
-		return null
+		return []
 	var page := int(f.get("page", 0))
 	if page >= prop_pages.size():
-		return null
+		return []
 	var rect: Array = f["rect"]
-	var anchor: Array = f["anchor"]
+	var anchor := Vector2(float(f["anchor"][0]), float(f["anchor"][1]))
 	var at := Iso.to_screen(Vector2(x, y))
-	var key := Iso.sort_key_cell(x + fw - 1, y + fh - 1, 8.0)
-	var s := _sprite(prop_pages[page], Rect2(rect[0], rect[1], rect[2], rect[3]), Vector2(anchor[0], anchor[1]), at, key)
-	if prop in SWAY_PROPS and sway_material and Settings.get_value("graphics", "vegetation_sway", true):
-		s.material = sway_material
-	return s
+	var sway := prop in SWAY_PROPS and sway_material != null and bool(Settings.get_value("graphics", "vegetation_sway", true))
+	var out: Array = []
+	# Swaying plants stay whole: the sway shader bends the sprite as one piece.
+	var strips := [[0.0, float(rect[2]), fw - 1, fh - 1]] if sway else prop_strips(anchor.x, float(rect[2]), fw, fh)
+	for st: Array in strips:
+		var l := float(st[0])
+		var key := Iso.sort_key_cell(x + int(st[2]), y + int(st[3]), 8.0)
+		var region := Rect2(float(rect[0]) + l, float(rect[1]), float(st[1]) - l, float(rect[3]))
+		var s := _sprite(prop_pages[page], region, Vector2(anchor.x - l, anchor.y), at, key)
+		if sway:
+			s.material = sway_material
+		out.append(s)
+	return out
+
+
+## How a prop sprite [param width] px wide, whose footprint origin corner sits
+## at x = [param anchor_x] px in it, splits for sorting: [[left px, right px,
+## i, k]], where cell (i, k) of the [param fw] x [param fh] footprint is the
+## front-most one under that strip. Strip j covers the screen columns
+## [anchor_x + j * HALF_W, anchor_x + (j + 1) * HALF_W] and lies over the
+## cells with i - k == j or j + 1; the outer strips also take whatever the
+## art draws beyond the footprint. A one-tile prop is one strip.
+static func prop_strips(anchor_x: float, width: float, fw: int, fh: int) -> Array:
+	if fw <= 1 and fh <= 1:
+		return [[0.0, width, 0, 0]]
+	var out: Array = []
+	for j in range(-fh, fw):
+		var l := anchor_x + j * Iso.HALF_W
+		var r := l + Iso.HALF_W
+		if j == -fh:
+			l = minf(l, 0.0)
+		if j == fw - 1:
+			r = maxf(r, width)
+		l = clampf(l, 0.0, width)
+		r = clampf(r, 0.0, width)
+		if r <= l:
+			continue
+		var best := -1
+		var cell := Vector2i.ZERO
+		for i in fw:
+			for k in fh:
+				if (i - k == j or i - k == j + 1) and i + k > best:
+					best = i + k
+					cell = Vector2i(i, k)
+		out.append([l, r, cell.x, cell.y])
+	return out
 
 
 func _build_object(ch: Dictionary, o: Dictionary) -> void:
-	var s := make_prop_sprite(str(o["type"]), int(o["rot"]), int(o["x"]), int(o["y"]), int(o["fw"]), int(o["fh"]))
-	if s == null:
+	var sprites := make_prop_sprites(str(o["type"]), int(o["rot"]), int(o["x"]), int(o["y"]), int(o["fw"]), int(o["fh"]))
+	if sprites.is_empty():
 		return
-	(ch["node"] as Node2D).add_child(s)
-	(ch["objs"] as Dictionary)[o["oid"]] = s
-	var t := str(o["type"])
-	if t in TALL_PROPS:
-		_add_occluder(ch, s, "tall", world.building_at(int(o["x"]), int(o["y"])), s.position.y)
+	var tall := str(o["type"]) in TALL_PROPS
+	for s: Sprite2D in sprites:
+		(ch["node"] as Node2D).add_child(s)
+		if tall:
+			_add_occluder(ch, s, "tall", world.building_at(int(o["x"]), int(o["y"])), s.position.y)
+	(ch["objs"] as Dictionary)[o["oid"]] = sprites
 
 
 func _build_ground(ch: Dictionary, x: int, y: int, items: Array) -> void:
@@ -463,6 +571,42 @@ func _build_ground(ch: Dictionary, x: int, y: int, items: Array) -> void:
 		shown += 1
 
 
+## Material of the thing the interact key would use (see
+## [method highlight_target]); the swaying variant is for lit plants. A
+## modulate above 1.0 would not show in the Compatibility renderer, so the
+## light is a shader (canvas_fx_highlight.gdshader).
+var highlight_material: ShaderMaterial
+var highlight_sway_material: ShaderMaterial
+var _highlighted: Array = []
+
+
+## Brightens the sprites of interaction target [param t] (a dict from
+## [method Interactions.targets]; {} for none), so it is clear what the
+## interact key acts on. Only one target is lit at a time.
+func highlight_target(t: Dictionary) -> void:
+	var want: Array = []
+	match str(t.get("type", "")):
+		"object":
+			var o: Dictionary = world.objects.get(int(t["oid"]), {})
+			if not o.is_empty():
+				var ch: Dictionary = _chunks.get(world.chunk_of(int(o["x"]), int(o["y"])), {})
+				want = (ch.get("objs", {}) as Dictionary).get(int(t["oid"]), [])
+		"edge":
+			want = edge_sprites(int(t["side"]), int(t["x"]), int(t["y"]))
+	if want == _highlighted or highlight_material == null:
+		return
+	for s in _highlighted:
+		if is_instance_valid(s):
+			(s as CanvasItem).material = (s as CanvasItem).get_meta(&"base_material", null)
+			(s as CanvasItem).remove_meta(&"base_material")
+	_highlighted = want.duplicate()
+	for s in _highlighted:
+		if is_instance_valid(s):
+			var ci := s as CanvasItem
+			ci.set_meta(&"base_material", ci.material)
+			ci.material = highlight_sway_material if ci.material != null and ci.material == sway_material else highlight_material
+
+
 ## Sprites of an edge (for doors toggling without a rebuild). May be empty.
 func edge_sprites(side: int, x: int, y: int) -> Array:
 	var c := world.chunk_of(x, y)
@@ -481,7 +625,7 @@ func set_player(pos: Vector2) -> void:
 func _update_fading() -> void:
 	for s in _faded:
 		if is_instance_valid(s):
-			(s as CanvasItem).modulate.a = 1.0
+			_uncut(s as CanvasItem)
 	_faded.clear()
 	var pt := Vector2i(int(floor(_player_pos.x)), int(floor(_player_pos.y)))
 	var bid := world.building_at(pt.x, pt.y)
@@ -498,7 +642,12 @@ func _update_fading() -> void:
 					(s as CanvasItem).visible = false
 	var ps := Iso.to_screen(_player_pos)
 	var pkey := Iso.sort_key_actor(_player_pos)
-	var prect := Rect2(ps.x - 16.0, ps.y - 60.0, 32.0, 64.0)
+	var prect := player_rect()
+	var hole := hole_rect()
+	# Occluders in front of the player that reach the see-through oval, and
+	# how much of the player's body they hide together.
+	var front: Array = []
+	var covering: Array = []
 	var c := world.chunk_of(pt.x, pt.y)
 	for cy in range(c.y - 1, c.y + 2):
 		for cx in range(c.x - 1, c.x + 2):
@@ -514,17 +663,115 @@ func _update_fading() -> void:
 					continue
 				var kind: String = occ[4]
 				var obid: int = occ[3]
-				var fade := false
-				if (occ[1] as Rect2).intersects(prect):
-					fade = true
-				elif bid != 0 and obid == bid and kind == "wall":
-					# Inside: open up the walls in front of the player within the building.
+				var r: Rect2 = occ[1]
+				if bid != 0 and obid == bid and kind == "wall":
+					# Inside: cut every wall of the building in front of the
+					# player (within balance render.wall_cut_reach) down to a
+					# stub, so the rooms show clearly.
 					var sp: Vector2 = spr.position
-					if absf(sp.x - ps.x) < 260.0 and sp.y - ps.y < 220.0:
-						fade = true
-				if fade:
-					spr.modulate.a = 0.28 if kind != "roof" else 0.15
-					_faded.append(spr)
+					if absf(sp.x - ps.x) < _cut_reach.x and sp.y - ps.y < _cut_reach.y:
+						if cutaway_material != null:
+							_cut(spr)
+						else:
+							spr.modulate.a = 0.28
+						_faded.append(spr)
+						continue
+				if r.intersects(prect):
+					covering.append(r)
+				if r.intersects(hole):
+					front.append([spr, r, kind])
+	# A corner that only grazes the player's feet opens nothing; once the
+	# player is hidden, everything in front of them inside the oval opens
+	# together, so the oval is not broken at sprite edges.
+	if cover_share(covering, prect) < _min_cover:
+		return
+	for f in front:
+		var spr: Sprite2D = f[0]
+		if seethrough_material == null or spr.has_meta(&"base_material"):
+			# Whole-sprite fade: only for what actually covers the player.
+			if not (f[1] as Rect2).intersects(prect):
+				continue
+		_see_through(spr, str(f[2]))
+		_faded.append(spr)
+
+
+## Share of [param body] hidden by the rects [param rects] (0 = none, 1 =
+## all; rects that overlap each other count twice, which only errs towards
+## opening the oval). The oval around the player opens from balance
+## render.see_through.min_cover up.
+static func cover_share(rects: Array, body: Rect2) -> float:
+	var area := body.get_area()
+	if area <= 0.0:
+		return 0.0
+	var sum := 0.0
+	for r: Rect2 in rects:
+		sum += r.intersection(body).get_area()
+	return sum / area
+
+
+## The player's body on the canvas (logical px), for occlusion tests.
+func player_rect() -> Rect2:
+	var ps := Iso.to_screen(_player_pos)
+	return Rect2(ps.x - 16.0, ps.y - 60.0, 32.0, 64.0)
+
+
+## Bounds of the see-through oval around the player, soft rim included.
+func hole_rect() -> Rect2:
+	var half := _hole_radius * (1.0 + _hole_softness)
+	return Rect2(hole_center() - half, half * 2.0)
+
+
+## Centre of the see-through oval on the canvas: the player's chest.
+func hole_center() -> Vector2:
+	return Iso.to_screen(_player_pos) - Vector2(0.0, _hole_lift)
+
+
+## Cuts wall sprite [param s] down to a stub. A wall lit as the interaction
+## target keeps its highlight and is only made see-through.
+func _cut(s: CanvasItem) -> void:
+	if s.has_meta(&"base_material"):
+		s.modulate.a = 0.28
+		return
+	s.set_meta(&"cut_from", s.material)
+	s.material = cutaway_material
+
+
+## Makes sprite [param s] (an occluder of [param kind]) see-through in an oval
+## around the player. Without the shader, or while [param s] is lit as the
+## interaction target, the whole sprite fades instead.
+func _see_through(s: CanvasItem, kind: String) -> void:
+	if seethrough_material == null or s.has_meta(&"base_material"):
+		s.modulate.a = 0.28 if kind != "roof" else 0.15
+		return
+	s.set_meta(&"cut_from", s.material)
+	s.material = seethrough_sway_material if s.material != null and s.material == sway_material else seethrough_material
+
+
+## True for the materials [method _cut] and [method _see_through] put on.
+func _is_fade_material(m: Material) -> bool:
+	return m != null and (m == cutaway_material or m == seethrough_material or m == seethrough_sway_material)
+
+
+## Undoes [method _cut], [method _see_through] and the whole-sprite fade.
+func _uncut(s: CanvasItem) -> void:
+	s.modulate.a = 1.0
+	if s.has_meta(&"cut_from"):
+		if _is_fade_material(s.material):
+			s.material = s.get_meta(&"cut_from")
+		elif s.has_meta(&"base_material") and _is_fade_material(s.get_meta(&"base_material")):
+			s.set_meta(&"base_material", s.get_meta(&"cut_from"))
+		s.remove_meta(&"cut_from")
+
+
+## Whether wall sprite [param s] is cut down to a stub now.
+func is_cut(s: CanvasItem) -> bool:
+	return is_instance_valid(s) and s.material == cutaway_material and cutaway_material != null
+
+
+## True while sprite [param s] is see-through around the player
+## ([method _see_through]).
+func is_see_through(s: CanvasItem) -> bool:
+	return is_instance_valid(s) and seethrough_material != null and (s.material == seethrough_material or s.material == seethrough_sway_material)
 
 
 ## Building id the player is currently inside (0 outdoors).

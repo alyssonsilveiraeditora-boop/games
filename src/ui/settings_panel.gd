@@ -23,6 +23,8 @@ const UI_SCALES: Array[float] = [0.75, 0.85, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0]
 const QUALITIES: Array[String] = ["low", "medium", "high"]
 ## Supported UI languages.
 const LANGUAGES: Array[String] = ["pt_BR", "en"]
+## Driving modes (Settings game.drive_mode; strings "settings.drive_<id>").
+const DRIVE_MODES: Array[String] = ["screen", "classic"]
 ## Autosave interval choices in in-game hours.
 const AUTOSAVE_HOURS: Array[int] = [1, 3, 6, 12, 24]
 ## Audio bus keys in display order (string keys "settings.vol_<id>").
@@ -57,6 +59,7 @@ func _build_content() -> void:
 	_tabs = TabContainer.new()
 	_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_tabs.tab_changed.connect(func(_i: int) -> void: UIUtil.sfx(UIUtil.SFX_CLICK))
+	_tabs.tab_changed.connect(func(_i: int) -> void: refit())
 	body.add_child(_tabs)
 	_add_tab("settings.tab_display", _build_display())
 	_add_tab("settings.tab_graphics", _build_graphics())
@@ -283,6 +286,14 @@ func _build_controls() -> Control:
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_END
 	vb.add_child(reset)
 	_update_conflicts()
+	_section(vb, "settings.section_driving")
+	var cur_dm := maxi(DRIVE_MODES.find(str(Settings.get_value("game", "drive_mode", "screen"))), 0)
+	var dm_labels: Array = []
+	for m: String in DRIVE_MODES:
+		dm_labels.append(Data.t("settings.drive_" + m))
+	_row(vb, "settings.drive_mode", _options(dm_labels, cur_dm,
+		func(i: int) -> void: _apply_setting("game", "drive_mode", DRIVE_MODES[i], true)))
+	vb.add_child(UITheme.label(Data.t("settings.drive_hint"), &"SmallLabel", true))
 	_build_pad_section(vb)
 	return p[0]
 

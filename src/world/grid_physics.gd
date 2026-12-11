@@ -114,8 +114,109 @@ static func push_obb(p: Vector2, r: float, center: Vector2, half: Vector2, angle
 	return center + local.rotated(angle)
 
 
+## Smallest move that takes box A out of box B, or [constant Vector2.ZERO]
+## when they do not overlap (separating axis test). Each box is a centre,
+## half extents (along, across) and a facing angle in radians.
+static func obb_mtv(ca: Vector2, ha: Vector2, aa: float, cb: Vector2, hb: Vector2, ab: float) -> Vector2:
+	return _box_mtv(ca, ha, Vector2.from_angle(aa), cb, hb, Vector2.from_angle(ab))
+
+
+## [method obb_mtv] with the boxes' facing given as unit vectors. [param open]
+## limits the way box A may leave box B to the sides of B with open ground
+## beyond (bits: 1 -x, 2 +x, 4 -y, 8 +y), so a car is never pushed from one
+## blocked tile into the next; if no such way is shorter it takes any.
+static func _box_mtv(ca: Vector2, ha: Vector2, fa: Vector2, cb: Vector2, hb: Vector2, fb: Vector2, open: int = 15) -> Vector2:
+	var sa := Vector2(-fa.y, fa.x)
+	var sb := Vector2(-fb.y, fb.x)
+	var d := cb - ca
+	var best := INF
+	var mtv := Vector2.ZERO
+	var any_best := INF
+	var any_mtv := Vector2.ZERO
+	for i in 4:
+		var n: Vector2 = fa if i == 0 else (sa if i == 1 else (fb if i == 2 else sb))
+		var ra := absf(n.dot(fa)) * ha.x + absf(n.dot(sa)) * ha.y
+		var rb := absf(n.dot(fb)) * hb.x + absf(n.dot(sb)) * hb.y
+		var dn := n.dot(d)
+		var o := ra + rb - absf(dn)
+		if o <= 0.0:
+			return Vector2.ZERO
+		var u := -n if dn > 0.0 else n
+		if o < any_best:
+			any_best = o
+			any_mtv = u * o
+		var ok := open == 15 or (u.x < -0.3 and open & 1) or (u.x > 0.3 and open & 2) \
+				or (u.y < -0.3 and open & 4) or (u.y > 0.3 and open & 8)
+		if ok and o < best:
+			best = o
+			mtv = u * o
+	return mtv if best < INF else any_mtv
+
+
+## Pushes an oriented box (a vehicle: centre, half extents along and across,
+## facing [param angle]) out of the walls, fences, windows, closed doors,
+## solid props, water and unloaded ground it overlaps. Returns the new centre;
+## the push is the difference. Edges in a line count as one long wall and
+## blocked tiles push only through open sides, so a car scraping a wall or a
+## shore slides along it instead of catching on the joints between tiles.
+func resolve_obb(center: Vector2, half: Vector2, angle: float) -> Vector2:
+	var c := center
+	var f := Vector2.from_angle(angle)
+	var t := WALL_HALF_THICK
+	for iter in 3:
+		var start := c
+		var ex := absf(f.x) * half.x + absf(f.y) * half.y + t
+		var ey := absf(f.y) * half.x + absf(f.x) * half.y + t
+		var x0 := int(floor(c.x - ex))
+		var x1 := int(floor(c.x + ex))
+		var y0 := int(floor(c.y - ey))
+		var y1 := int(floor(c.y + ey))
+		# Runs of walls along a row (north edges) and down a column (west edges),
+		# scanned two tiles past the box so a run's cut-off end is never near it.
+		for y in range(y0, y1 + 2):
+			var run := -1
+			for x in range(x0 - 2, x1 + 4):
+				var b := x <= x1 + 2 and world.edge_blocks_move(WorldData.Side.N, x, y)
+				if b and run < 0:
+					run = x
+				elif not b and run >= 0:
+					c += _box_mtv(c, half, f, Vector2((run + x) * 0.5, y), Vector2((x - run) * 0.5, t), Vector2.RIGHT)
+					run = -1
+		for x in range(x0, x1 + 2):
+			var run := -1
+			for y in range(y0 - 2, y1 + 4):
+				var b := y <= y1 + 2 and world.edge_blocks_move(WorldData.Side.W, x, y)
+				if b and run < 0:
+					run = y
+				elif not b and run >= 0:
+					c += _box_mtv(c, half, f, Vector2(x, (run + y) * 0.5), Vector2(t, (y - run) * 0.5), Vector2.RIGHT)
+					run = -1
+		for y in range(y0, y1 + 1):
+			for x in range(x0, x1 + 1):
+				var bh := _tile_box(x, y)
+				if bh == 0.0:
+					continue
+				var open := (1 if _tile_box(x - 1, y) == 0.0 else 0) | (2 if _tile_box(x + 1, y) == 0.0 else 0) \
+						| (4 if _tile_box(x, y - 1) == 0.0 else 0) | (8 if _tile_box(x, y + 1) == 0.0 else 0)
+				c += _box_mtv(c, half, f, Vector2(x + 0.5, y + 0.5), Vector2(bh, bh), Vector2.RIGHT, open)
+		if c.distance_squared_to(start) < 0.0000000001:
+			break
+	return c
+
+
+## Half size of the square a tile blocks a car with: 0.5 for water and ground
+## not loaded, 0.42 for a solid prop (as for people), 0 for open ground.
+func _tile_box(x: int, y: int) -> float:
+	if not world.in_bounds(x, y) or world.floor_blocks(x, y):
+		return 0.5
+	if world.solid_at(x, y) != 0:
+		return 0.42
+	return 0.0
+
+
 ## Fraction (0-1) along a->b where the first blocking edge is crossed, or 1.0.
-## [param mode] 0 = sight (walls, closed doors), 1 = movement.
+## [param mode] 0 = sight (walls, closed doors), 1 = movement, 2 = reach (the
+## edges that stop movement, but not solid props: you reach over a table).
 func trace(a: Vector2, b: Vector2, mode: int = 0) -> float:
 	var x := int(floor(a.x))
 	var y := int(floor(a.y))
@@ -167,6 +268,12 @@ func _blocks(side: int, x: int, y: int, mode: int) -> bool:
 ## True when nothing opaque lies between [param a] and [param b].
 func line_of_sight(a: Vector2, b: Vector2) -> bool:
 	return trace(a, b, 0) >= 1.0
+
+
+## True when a hand at [param a] reaches [param b]: no wall, fence, window or
+## closed door in between (props do not count).
+func reach_clear(a: Vector2, b: Vector2) -> bool:
+	return trace(a, b, 2) >= 1.0
 
 
 ## Distance (tiles) a sight ray travels from [param origin] along [param dir] (unit) up to [param max_dist].

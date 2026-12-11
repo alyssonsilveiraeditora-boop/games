@@ -1,9 +1,15 @@
 {
  "frame_size": [
+  72,
+  40
+ ],
+ "columns": 8,
+ "diamond": [
+  4,
+  4,
   64,
   32
  ],
- "columns": 8,
  "frames": {
   "roof_shingle_red": 0,
   "roof_shingle_gray": 1,

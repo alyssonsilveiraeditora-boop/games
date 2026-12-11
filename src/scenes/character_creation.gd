@@ -17,21 +17,31 @@ const ROTATE_STEP := 0.6
 const PREVIEW_SCALE := 3.0
 ## Max characters in the survivor's name.
 const NAME_MAX := 24
-const TOP_STYLES: Array[String] = ["tshirt", "longsleeve", "jacket", "coat", "none"]
-const BOTTOM_STYLES: Array[String] = ["pants", "shorts"]
-## Picker rows in display order: [appearance key, string key].
-const PICKERS: Array = [
-	["skin", "char.skin"], ["hair", "char.hair_style"], ["hair_color", "char.hair_color"],
-	["beard", "char.beard"], ["top_style", "char.top_style"], ["top", "char.top_color"],
-	["bottom_style", "char.bottom_style"], ["bottom", "char.bottom_color"], ["shoes", "char.shoes"],
+## Look rows per tab: [tab string key, row keys]. Row keys: a look key
+## ("sex", "skin", "hair"...), "wear:<slot>" (what is worn) or
+## "color:<slot>" (its colour set, or its main colour when the slot has a
+## free palette) or "color2:<slot>" (second colour from that palette, e.g.
+## the sole of a shoe). See [Wardrobe].
+const LOOK_TABS: Array = [
+	["char.tab_body", ["sex", "skin", "hair", "hair_color", "beard", "beard_color", "underwear"]],
+	["char.tab_clothes", ["wear:torso", "color:torso", "wear:torso_outer", "color:torso_outer", "wear:legs",
+		"color:legs", "wear:feet", "color:feet", "color2:feet", "wear:hands", "color:hands"]],
+	["char.tab_accessories", ["wear:head", "color:head", "wear:eyes", "color:eyes", "wear:face", "color:face",
+		"wear:neck", "color:neck", "wear:necklace", "color:necklace", "wear:vest", "color:vest", "wear:belt",
+		"color:belt", "wear:ears", "color:ears", "wear:arm_upper", "color:arm_upper", "wear:arm_lower",
+		"color:arm_lower"]],
 ]
+const SEXES: Array[String] = ["m", "f"]
 const FIRST_NAMES: Array[String] = [
 	"Ana", "Beatriz", "Camila", "Daniela", "Fernanda", "Gabriela", "Helena", "Juliana", "Larissa",
 	"Luana", "Mariana", "Patrícia", "Raquel", "Simone", "Tatiane", "Vanessa", "Cláudia", "Rosângela",
+	# --- names after this index are male (see FEMALE_NAMES)
 	"Antônio", "Bruno", "Carlos", "Diego", "Eduardo", "Fábio", "Gustavo", "Henrique", "João",
 	"Leandro", "Marcelo", "Natanael", "Otávio", "Paulo", "Rafael", "Sérgio", "Thiago", "Vinícius",
 	"Wesley", "Zé Carlos",
 ]
+## The first FEMALE_NAMES entries of FIRST_NAMES are female names.
+const FEMALE_NAMES := 18
 const LAST_NAMES: Array[String] = [
 	"Silva", "Santos", "Oliveira", "Souza", "Rodrigues", "Ferreira", "Alves", "Pereira", "Lima",
 	"Gomes", "Costa", "Ribeiro", "Martins", "Carvalho", "Almeida", "Lopes", "Soares", "Fernandes",
@@ -40,10 +50,9 @@ const LAST_NAMES: Array[String] = [
 ]
 
 var _app: Dictionary = {}
-## key -> palette index (-1 = custom colour, e.g. a profession uniform).
-var _pick_index: Dictionary = {}
 var _pick_value_labels: Dictionary = {}
 var _pick_swatches: Dictionary = {}
+var _look_tabs: TabContainer
 var _profession := ""
 var _selected_traits: Array[String] = []
 var _trait_boxes: Dictionary = {}
@@ -70,9 +79,6 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rng.randomize()
 	_app = Appearance.default_survivor()
-	for row: Array in PICKERS:
-		_pick_index[str(row[0])] = 0
-	_sync_indices_from_app()
 	var bg := MenuBackdrop.new()
 	bg.dim = 0.6
 	bg.fog_density = 0.25
@@ -93,13 +99,10 @@ func _ready() -> void:
 func _restore_or_default() -> void:
 	var prev: Dictionary = Router.pending_character
 	var name_text := str(prev.get("name", ""))
-	_name_edit.text = name_text if name_text != "" else random_name(_rng)
+	_name_edit.text = name_text if name_text != "" else random_name(_rng, _sex())
 	var prev_app: Variant = prev.get("appearance")
 	if prev_app is Dictionary and not (prev_app as Dictionary).is_empty():
-		var restored: Dictionary = Appearance.from_save(prev_app as Dictionary)
-		for k: String in restored.keys():
-			_app[k] = restored[k]
-		_sync_indices_from_app()
+		_app = Appearance.from_save(prev_app as Dictionary)
 	var prof := str(prev.get("profession", ""))
 	if not Data.professions_by_id.has(prof):
 		prof = "unemployed" if Data.professions_by_id.has("unemployed") else ""
@@ -116,9 +119,16 @@ func _restore_or_default() -> void:
 	_refresh_pickers()
 
 
-## Random Brazilian "First Last" name.
-static func random_name(rng: RandomNumberGenerator) -> String:
-	return "%s %s" % [FIRST_NAMES[rng.randi() % FIRST_NAMES.size()], LAST_NAMES[rng.randi() % LAST_NAMES.size()]]
+## Random Brazilian "First Last" name; [param sex] "f" or "m" picks the first
+## name from that half of the list ("" = any).
+static func random_name(rng: RandomNumberGenerator, sex: String = "") -> String:
+	var lo := 0
+	var hi := FIRST_NAMES.size()
+	if sex == "f":
+		hi = FEMALE_NAMES
+	elif sex == "m":
+		lo = FEMALE_NAMES
+	return "%s %s" % [FIRST_NAMES[lo + rng.randi() % (hi - lo)], LAST_NAMES[rng.randi() % LAST_NAMES.size()]]
 
 
 # --- Layout ---------------------------------------------------------------------------
@@ -167,7 +177,7 @@ func _build() -> void:
 func _build_identity() -> Control:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.size_flags_stretch_ratio = 0.8
+	panel.size_flags_stretch_ratio = 1.25
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override(&"separation", 10)
 	panel.add_child(vb)
@@ -185,7 +195,7 @@ func _build_identity() -> Control:
 	_name_edit.text_changed.connect(func(_t: String) -> void: _refresh_summary())
 	name_row.add_child(_name_edit)
 	var dice := UITheme.button("char.random_name", func() -> void:
-		_name_edit.text = random_name(_rng)
+		_name_edit.text = random_name(_rng, _sex())
 		_refresh_summary())
 	name_row.add_child(dice)
 
@@ -231,56 +241,96 @@ func _build_identity() -> Control:
 	var rnd := UITheme.button("char.random_look", _randomize_appearance)
 	pv.add_child(rnd)
 
-	# Pickers.
-	var ps := ScrollContainer.new()
-	ps.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	ps.follow_focus = true
-	body.add_child(ps)
-	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override(&"h_separation", 6)
-	grid.add_theme_constant_override(&"v_separation", 6)
-	ps.add_child(grid)
-	for row: Array in PICKERS:
-		var key := str(row[0])
-		var l := Label.new()
-		l.text = Data.t(str(row[1]))
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		l.theme_type_variation = &"DimLabel"
-		grid.add_child(l)
-		var prev := Button.new()
-		prev.text = "<"
-		prev.theme_type_variation = &"ArrowButton"
-		prev.pressed.connect(_step_picker.bind(key, -1))
-		UIUtil.wire_sounds(prev)
-		grid.add_child(prev)
-		var val := HBoxContainer.new()
-		val.custom_minimum_size = Vector2(118, 0)
-		val.add_theme_constant_override(&"separation", 6)
-		var sw := UITheme.swatch(Color.BLACK, 14)
-		val.add_child(sw)
-		var vl := Label.new()
-		vl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		val.add_child(vl)
-		grid.add_child(val)
-		var nxt := Button.new()
-		nxt.text = ">"
-		nxt.theme_type_variation = &"ArrowButton"
-		nxt.pressed.connect(_step_picker.bind(key, 1))
-		UIUtil.wire_sounds(nxt)
-		grid.add_child(nxt)
-		_pick_value_labels[key] = vl
-		_pick_swatches[key] = sw
+	# Look pickers, one tab per group, and ready-made styles.
+	_look_tabs = TabContainer.new()
+	_look_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_look_tabs.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_look_tabs.tab_changed.connect(func(_i: int) -> void: UIUtil.sfx(UIUtil.SFX_CLICK))
+	body.add_child(_look_tabs)
+	for tab: Array in LOOK_TABS:
+		var ps := ScrollContainer.new()
+		ps.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		ps.follow_focus = true
+		_look_tabs.add_child(ps)
+		_look_tabs.set_tab_title(_look_tabs.get_tab_count() - 1, Data.t(str(tab[0])))
+		var grid := GridContainer.new()
+		grid.columns = 4
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_theme_constant_override(&"h_separation", 6)
+		grid.add_theme_constant_override(&"v_separation", 4)
+		ps.add_child(grid)
+		for key: String in tab[1]:
+			_add_picker_row(grid, key)
+	_look_tabs.add_child(_build_styles())
+	_look_tabs.set_tab_title(_look_tabs.get_tab_count() - 1, Data.t("char.tab_styles"))
 	return panel
+
+
+func _add_picker_row(grid: GridContainer, key: String) -> void:
+	var l := Label.new()
+	l.text = _row_label(key)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.theme_type_variation = &"SmallLabel" if key.begins_with("color") else &"DimLabel"
+	grid.add_child(l)
+	var prev := Button.new()
+	prev.text = "<"
+	prev.theme_type_variation = &"ArrowButton"
+	prev.pressed.connect(_step_picker.bind(key, -1))
+	UIUtil.wire_sounds(prev)
+	grid.add_child(prev)
+	var val := HBoxContainer.new()
+	val.custom_minimum_size = Vector2(150, 0)
+	val.add_theme_constant_override(&"separation", 6)
+	var sw := UITheme.swatch(Color.BLACK, 14)
+	val.add_child(sw)
+	var vl := Label.new()
+	vl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	vl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	val.add_child(vl)
+	grid.add_child(val)
+	var nxt := Button.new()
+	nxt.text = ">"
+	nxt.theme_type_variation = &"ArrowButton"
+	nxt.pressed.connect(_step_picker.bind(key, 1))
+	UIUtil.wire_sounds(nxt)
+	grid.add_child(nxt)
+	_pick_value_labels[key] = vl
+	_pick_swatches[key] = sw
+
+
+## The "Estilos" tab: the profession's uniform and the ready-made outfits.
+func _build_styles() -> Control:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var vb := VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_theme_constant_override(&"separation", 6)
+	sc.add_child(vb)
+	vb.add_child(UITheme.label(Data.t("char.styles_hint"), &"SmallLabel", true))
+	var uni := Button.new()
+	uni.text = Data.t("char.styles_uniform")
+	uni.pressed.connect(func() -> void: apply_wear(Appearance.profession_wear(_profession, _sex())))
+	UIUtil.wire_sounds(uni)
+	vb.add_child(uni)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vb.add_child(grid)
+	for p: Dictionary in Data.wardrobe.get("presets", []):
+		var b := Button.new()
+		b.text = Data.l(p.get("name", ""))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var id := str(p.get("id", ""))
+		b.pressed.connect(func() -> void: apply_wear(Appearance.preset_wear(id, _sex())))
+		UIUtil.wire_sounds(b)
+		grid.add_child(b)
+	return sc
 
 
 func _build_tabs() -> Control:
 	_tabs = TabContainer.new()
 	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_tabs.size_flags_stretch_ratio = 1.2
+	_tabs.size_flags_stretch_ratio = 1.0
 	_tabs.tab_changed.connect(func(_i: int) -> void: UIUtil.sfx(UIUtil.SFX_CLICK))
 
 	# Profession tab.
@@ -398,89 +448,191 @@ func _trait_tooltip(t: Dictionary) -> String:
 
 # --- Appearance -------------------------------------------------------------------------
 
-func _picker_values(key: String) -> Array:
+func _sex() -> String:
+	return str(_app.get("sex", "m"))
+
+
+func _wear() -> Dictionary:
+	if not _app.get("wear") is Dictionary:
+		_app["wear"] = {}
+	return _app["wear"]
+
+
+## The wear slot of a "color:" or "color2:" row.
+func _color_slot(key: String) -> String:
+	return key.substr(key.find(":") + 1)
+
+
+## Colour [param i] of a wear entry's colours as a Color (null if unset).
+func _palette_color(cols: Array, i: int) -> Variant:
+	if cols.size() <= i or not cols[i] is String or str(cols[i]) in ["", "none"]:
+		return null
+	return Color.html(str(cols[i]))
+
+
+func _row_label(key: String) -> String:
+	if key.begins_with("wear:"):
+		return Data.t("char.slot_" + key.substr(5))
+	if key.begins_with("color:"):
+		return Data.t("char.color")
+	if key.begins_with("color2:"):
+		return Data.t("char.color_sole")
+	return Data.t("char." + key)
+
+
+## Values a row steps through.
+func _row_values(key: String) -> Array:
+	if key.begins_with("wear:"):
+		var out: Array = [""]
+		out.append_array(Wardrobe.choices(key.substr(5)))
+		return out
+	if key.begins_with("color:") or key.begins_with("color2:"):
+		var slot := _color_slot(key)
+		var e: Dictionary = _wear().get(slot, {})
+		if e.is_empty():
+			return []
+		var pal := Wardrobe.palette(slot)
+		if pal.is_empty():
+			return Wardrobe.variants(str(e.get("g", ""))) if key.begins_with("color:") else []
+		var out2: Array = []
+		for h: Variant in pal.get("main" if key.begins_with("color:") else "second", []):
+			out2.append(Color.html(str(h)))
+		return out2
 	match key:
+		"sex": return SEXES
 		"skin": return Appearance.SKIN_TONES
-		"hair": return Appearance.HAIR_STYLES
-		"hair_color": return Appearance.HAIR_COLORS
-		"beard": return [false, true]
-		"top_style": return TOP_STYLES
-		"top": return Appearance.CLOTH_COLORS
-		"bottom_style": return BOTTOM_STYLES
-		"bottom": return Appearance.PANTS_COLORS
-		"shoes": return Appearance.SHOE_COLORS
+		"hair": return Wardrobe.hair_styles()
+		"hair_color", "beard_color": return Appearance.HAIR_COLORS
+		"beard": return Wardrobe.beard_styles()
+		"underwear": return Appearance.UNDERWEAR_COLORS
 	return []
 
 
-## Finds each current appearance value in its palette (-1 when custom).
-func _sync_indices_from_app() -> void:
-	for row: Array in PICKERS:
-		var key := str(row[0])
-		var vals := _picker_values(key)
-		var cur: Variant = _app.get(key)
-		var idx := -1
-		for i in vals.size():
-			var v: Variant = vals[i]
-			if v is Color and cur is Color:
-				if (v as Color).is_equal_approx(cur as Color):
-					idx = i
-					break
-			elif typeof(v) == typeof(cur) and v == cur:
-				idx = i
-				break
-		_pick_index[key] = idx
+## Index of the current value in [method _row_values] (-1 = not in the list).
+func _row_index(key: String) -> int:
+	var vals := _row_values(key)
+	var cur: Variant
+	if key.begins_with("wear:"):
+		cur = str((_wear().get(key.substr(5), {}) as Dictionary).get("g", ""))
+	elif key.begins_with("color:") or key.begins_with("color2:"):
+		cur = (_wear().get(_color_slot(key), {}) as Dictionary).get("c", [])
+		if not Wardrobe.palette(_color_slot(key)).is_empty():
+			cur = _palette_color(cur as Array, 0 if key.begins_with("color:") else 1)
+	else:
+		cur = _app.get(key)
+	for i in vals.size():
+		var v: Variant = vals[i]
+		if v is Color and cur is Color:
+			if (v as Color).is_equal_approx(cur as Color):
+				return i
+		elif typeof(v) == typeof(cur) and v == cur:
+			return i
+	return -1
+
+
+## Sets row [param key] to value [param idx] of its list.
+func set_row(key: String, idx: int) -> void:
+	var vals := _row_values(key)
+	if vals.is_empty():
+		return
+	idx = posmod(idx, vals.size())
+	if key.begins_with("wear:"):
+		var slot := key.substr(5)
+		var id := str(vals[idx])
+		if id == "":
+			_wear().erase(slot)
+		else:
+			var old: Dictionary = _wear().get(slot, {})
+			_wear()[slot] = Wardrobe.entry(id, 0)
+			# A free-colour slot keeps the colours picked so far when the
+			# model changes (red sneakers become red high-tops).
+			if not Wardrobe.palette(slot).is_empty() and (old.get("c", []) as Array).size() >= 2:
+				_wear()[slot]["c"] = (old["c"] as Array).duplicate()
+	elif key.begins_with("color:") or key.begins_with("color2:"):
+		var slot2 := _color_slot(key)
+		var e: Dictionary = _wear()[slot2]
+		if vals[idx] is Color:
+			var cols: Array = (e.get("c", []) as Array).duplicate()
+			while cols.size() < 2:
+				cols.append("none")
+			cols[0 if key.begins_with("color:") else 1] = "#" + (vals[idx] as Color).to_html(false)
+			e["c"] = cols
+		else:
+			e["c"] = (vals[idx] as Array).duplicate()
+	else:
+		_app[key] = vals[idx]
 
 
 func _step_picker(key: String, delta: int) -> void:
-	var vals := _picker_values(key)
+	var vals := _row_values(key)
 	if vals.is_empty():
 		return
-	var idx: int = int(_pick_index.get(key, 0))
+	var idx := _row_index(key)
 	if idx < 0:
 		idx = 0 if delta > 0 else vals.size() - 1
 	else:
-		idx = posmod(idx + delta, vals.size())
-	_pick_index[key] = idx
-	_app[key] = vals[idx]
+		idx += delta
+	set_row(key, idx)
+	_refresh_pickers()
+
+
+## Replaces what is worn with [param wear] (a profession uniform or a style).
+func apply_wear(wear: Dictionary) -> void:
+	_app["wear"] = wear.duplicate(true)
 	_refresh_pickers()
 
 
 func _randomize_appearance() -> void:
-	for row: Array in PICKERS:
-		var key := str(row[0])
-		var vals := _picker_values(key)
-		if vals.is_empty():
-			continue
-		var idx := _rng.randi() % vals.size()
-		_pick_index[key] = idx
-		_app[key] = vals[idx]
+	for key: String in ["skin", "hair", "hair_color", "underwear"]:
+		set_row(key, _rng.randi())
+	_app["beard_color"] = _app["hair_color"]
+	_app["beard"] = "none"
+	if _sex() == "m" and _rng.randf() < 0.55:
+		set_row("beard", _rng.randi())
+	var presets: Array = Data.wardrobe.get("presets", [])
+	if not presets.is_empty():
+		var p: Dictionary = presets[_rng.randi() % presets.size()]
+		_app["wear"] = Appearance.preset_wear(str(p.get("id", "")), _sex())
+		for slot: String in _wear().keys():
+			set_row("color:" + slot, _rng.randi())
+			if not Wardrobe.palette(slot).is_empty():
+				set_row("color2:" + slot, _rng.randi())
 	_refresh_pickers()
 
 
+func _row_text(key: String, idx: int, cur: Variant) -> String:
+	if key == "sex":
+		return Data.t("char.sex_" + str(cur))
+	if key == "hair":
+		return Wardrobe.style_name("hair", str(cur))
+	if key == "beard":
+		return Wardrobe.style_name("beards", str(cur))
+	if key.begins_with("wear:"):
+		var id := str(cur)
+		return Data.t("char.none") if id == "" else Data.l(Wardrobe.def(id).get("name", id))
+	var n := _row_values(key).size()
+	if n == 0:
+		return "—"
+	return Data.t("char.uniform") if idx < 0 else "%d / %d" % [idx + 1, n]
+
+
 func _refresh_pickers() -> void:
-	for row: Array in PICKERS:
-		var key := str(row[0])
-		var vl: Label = _pick_value_labels.get(key)
-		var sw: PanelContainer = _pick_swatches.get(key)
-		if vl == null or sw == null:
-			continue
-		var idx: int = int(_pick_index.get(key, 0))
-		var vals := _picker_values(key)
-		var cur: Variant = _app.get(key)
+	for key: String in _pick_value_labels.keys():
+		var vl: Label = _pick_value_labels[key]
+		var sw: PanelContainer = _pick_swatches[key]
+		var idx := _row_index(key)
+		var cur: Variant = null
+		if key.begins_with("wear:"):
+			cur = str((_wear().get(key.substr(5), {}) as Dictionary).get("g", ""))
+		elif key.begins_with("color:") or key.begins_with("color2:"):
+			var cols: Array = (_wear().get(_color_slot(key), {}) as Dictionary).get("c", [])
+			cur = _palette_color(cols, 0 if key.begins_with("color:") else 1)
+		else:
+			cur = _app.get(key)
 		sw.visible = cur is Color
 		if cur is Color:
 			UITheme.set_swatch_color(sw, cur as Color)
-			vl.text = Data.t("char.uniform") if idx < 0 else "%d / %d" % [idx + 1, vals.size()]
-		elif key == "beard":
-			vl.text = Data.t("common.yes" if bool(cur) else "common.no")
-		elif key == "hair":
-			vl.text = Data.t("char.hair_" + str(cur))
-		elif key == "top_style":
-			vl.text = Data.t("char.top_" + str(cur))
-		elif key == "bottom_style":
-			vl.text = Data.t("char.bottom_" + str(cur))
-		else:
-			vl.text = str(cur)
+		vl.text = _row_text(key, idx, cur)
 	_sprite.set_appearance(_app)
 	_sprite.play("walk" if _auto_rotate else "idle", _dir)
 
@@ -517,12 +669,7 @@ func _select_profession(id: String, apply_uniform: bool) -> void:
 		_prof_list.ensure_current_is_visible()
 	var p: Dictionary = Data.professions_by_id.get(id, {})
 	if apply_uniform:
-		var clothing: Dictionary = p.get("clothing", {})
-		for k: String in ["top", "bottom"]:
-			var hex := str(clothing.get(k, ""))
-			if hex != "" and Color.html_is_valid(hex):
-				_app[k] = Color.html(hex)
-		_sync_indices_from_app()
+		_app["wear"] = Appearance.profession_wear(id, _sex())
 	# Drop chosen traits that are granted by, or conflict with, the new profession.
 	var granted := _granted_traits()
 	var kept: Array[String] = []

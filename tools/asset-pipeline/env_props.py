@@ -6,7 +6,7 @@ Rotations r1..r3 rotate the voxel grid; the renderer is shared with walls.
 """
 import numpy as np
 
-from env_kit import Model, fbm3, ihash, render, rot90, smooth, trim
+from env_kit import R, Model, fbm3, ihash, render, rot90, smooth, trim
 
 # ---- palette shortcuts (base colours before shading) -----------------------------
 WD, WM, WL, WG = (70, 49, 35), (102, 73, 50), (136, 103, 70), (112, 103, 90)
@@ -1555,7 +1555,7 @@ WALL_PROPS = {"fridge", "stove", "kitchen_counter", "kitchen_sink", "cupboard", 
               "shelf_store", "shelf_store_empty", "fridge_display", "metal_locker", "filing_cabinet",
               "office_desk", "medical_cabinet", "gun_rack", "workbench", "toolbox_cabinet", "shelf_metal",
               "workbench_built", "sofa", "armchair", "bed_single", "bed_double", "hospital_bed", "jail_bed",
-              "bed_built"}
+              "bed_built", "shoe_shelf"}
 
 
 def push_back(m, target=1):
@@ -1563,7 +1563,7 @@ def push_back(m, target=1):
     ys = np.nonzero(occ)[0]
     if len(ys) == 0:
         return
-    dy = (target - m.org[1]) - ys[0]
+    dy = (target - m.org[1]) * R - ys[0]
     if dy >= 0:
         return
     for a in (m.m, m.c, m.e):

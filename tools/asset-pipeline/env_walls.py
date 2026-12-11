@@ -15,11 +15,16 @@ from env_kit import (Model, fbm2, ihash, render, place, smooth, transpose_xy, vn
 FW, FH = 80, 112
 AX, AY = 40, 92
 WALL_H = 40          # voxels (2.5 m)
-TU, TV = 32, 80      # facade texels
+TU, TV = 32, 80      # facade texels per tile: the unit the patterns are written in
+F = 2                # HD (v0.6): samples per facade texel side
+NU, NV = TU * F, TV * F   # size of the sampled facade arrays
 
-U, V = np.meshgrid(np.arange(TU), np.arange(TV), indexing="ij")
-UM = (U + 0.5) / TU          # metres along wall (periodic over 1)
-VM = (V + 0.5) / TU          # metres up
+# U, V: facade texel coordinates of each sample (steps of 1/F). Patterns test
+# them with ==, % and //: an "== k" line is one sample (1/F texel) thin, a
+# range keeps its width; hsh() hashes samples, so grain is F times finer.
+U, V = np.meshgrid(np.arange(NU) / F, np.arange(NV) / F, indexing="ij")
+UM = (U + 0.5 / F) / TU      # metres along wall (periodic over 1)
+VM = (V + 0.5 / F) / TU      # metres up
 
 
 def C(*rgb):
@@ -32,7 +37,7 @@ def mixc(a, b, t):
 
 
 def hsh(*a, s=0):
-    return ihash(*a, seed=s)
+    return ihash(*[np.floor(np.asarray(x, np.float64) * F) for x in a], seed=s)
 
 
 # --------------------------------------------------------------------------
@@ -68,7 +73,7 @@ def tex_brick(base, mortar, seed):
     col = np.where(burnt[..., None], col * C(0.72, 0.7, 0.76), col)
     pale = hsh(r, bi, s=seed + 10) > 0.93
     col = np.where(pale[..., None], col * C(1.12, 1.1, 1.04), col)
-    col = col * np.where(within == 2, 1.07, 0.97)[..., None]
+    col = col * np.where(within >= 2, 1.07, 0.97)[..., None]
     col = col * (0.95 + 0.1 * hsh(U, V, s=seed + 2))[..., None]
     mort = (within == 0) | (bu % 8 == 0)
     mc = C(*mortar) * (0.85 + 0.25 * hsh(U, V, s=seed + 3))[..., None]
@@ -82,7 +87,7 @@ def tex_siding(paint, seed):
     within = V % 6
     row = V // 6
     col = C(*paint) * (0.93 + 0.1 * hsh(row, U // 16 + row, s=seed))[..., None]
-    shade = np.choose(within, [1.08, 1.0, 0.98, 0.95, 0.86, 0.58])
+    shade = np.interp(within, np.arange(6) + 0.25, [1.08, 1.0, 0.98, 0.95, 0.86, 0.58])
     col = col * shade[..., None]
     joint = (U == (hsh(row, s=seed + 1) * 31).astype(int)) & (within < 5)
     col = np.where(joint[..., None], col * 0.7, col)
@@ -108,7 +113,7 @@ def tex_plaster(base, seed, style="plain", trim=(96, 70, 50)):
     if style == "twotone":
         low = V < 38
         col = np.where(low[..., None], C(84, 106, 92) * (0.93 + 0.08 * hsh(U, V, s=seed + 2))[..., None], col)
-        col = np.where(((V == 38) | (V == 39))[..., None], C(58, 70, 62), col)
+        col = np.where(((V >= 38) & (V < 40))[..., None], C(58, 70, 62), col)
     # skirting board
     sk = V < 5
     tc = C(*trim) * np.where(V == 4, 1.15, np.where(V == 0, 0.7, 1.0))[..., None]
@@ -139,7 +144,7 @@ def tex_concrete(seed):
 
 def tex_metal(seed):
     ph = U % 4
-    rib = np.choose(ph, [1.1, 1.0, 0.72, 0.86])
+    rib = np.interp(ph, [0, 1, 2, 3, 4], [1.1, 1.0, 0.72, 0.86, 1.1])
     col = C(90, 98, 102) * rib[..., None]
     col = col * (0.95 + 0.06 * hsh(U, V, s=seed))[..., None]
     lap = V == 40
@@ -151,7 +156,7 @@ def tex_metal(seed):
     down = np.zeros_like(UM)
     for vb in (41, 77):
         dv = vb - V
-        down = np.maximum(down, ((U % 8 == 1) | (U % 8 == 2)) * (dv > 0) * np.clip(1 - dv / (8 + 18 * rs), 0, 1))
+        down = np.maximum(down, ((U % 8 >= 1) & (U % 8 < 3)) * (dv > 0) * np.clip(1 - dv / (8 + 18 * rs), 0, 1))
     rust_c = C(112, 62, 36) * (0.8 + 0.3 * hsh(U, V, s=seed + 4))[..., None]
     col = mixc(col, rust_c * rib[..., None], np.clip(0.8 * down, 0, 1))
     low = smooth(fbm2(UM, VM, 6, 3, seed + 5) - V / 30.0, 0.2, 0.45)
@@ -214,7 +219,8 @@ def tex_stone(seed):
             row[v], top[v], hgt[v] = i, v - v0, hh
         v0 += hh
         i += 1
-    R, W, Hh = row[V], top[V], hgt[V]
+    vi = V.astype(int)
+    R, W, Hh = row[vi], top[vi], hgt[vi]
     n = 3 + (hsh(R, s=seed + 1) > 0.5).astype(int)
     off = (hsh(R, s=seed + 2) * TU).astype(int)
     pos = (U - off) % TU
@@ -269,15 +275,20 @@ def facade(mat, seed):
 
 # piece decals ----------------------------------------------------------------
 def draw_crack(T, rng, start, length, dark=0.45, light=1.12):
+    """Random-walk crack in facade texels, painted one sample thin."""
     u, v = start
     T = T.copy()
     for _ in range(length):
-        iu, iv = int(round(u)) % TU, int(np.clip(round(v), 0, TV - 1))
-        T[iu, iv] *= dark
-        if iu + 1 < TU and iv - 1 >= 0:
-            T[iu + 1, iv - 1] *= light
-        u += rng.choice([-1, 0, 0, 1])
-        v -= rng.choice([0, 1, 1])
+        nu = u + rng.choice([-1, 0, 0, 1])
+        nv = v - rng.choice([0, 1, 1])
+        for k in range(F):                 # the step, one sample at a time
+            fu = u + (nu - u) * k / F
+            fv = v + (nv - v) * k / F
+            iu, iv = int(round(fu * F)) % NU, int(np.clip(round(fv * F), 0, NV - 1))
+            T[iu, iv] *= dark
+            if iu + 1 < NU and iv - 1 >= 0:
+                T[iu + 1, iv - 1] *= light
+        u, v = nu, nv
         if rng.random() < 0.15 and 1 < u < TU - 2:
             T = draw_crack(T, rng, (u, v), length // 3, dark, light)
             length //= 2
@@ -287,19 +298,20 @@ def draw_crack(T, rng, start, length, dark=0.45, light=1.12):
 def bullet_holes(T, rng, n, umin=4, umax=28, vmin=20, vmax=66):
     T = T.copy()
     for _ in range(n):
-        u, v = rng.integers(umin, umax), rng.integers(vmin, vmax)
-        for du, dv in ((-1, 0), (1, 0), (0, 1), (0, -1)):
-            T[u + du, v + dv] *= 1.18
-        T[u, v] = C(26, 24, 22)
+        u, v = rng.integers(umin, umax) * F, rng.integers(vmin, vmax) * F
+        ring = (np.abs(np.arange(-F - 1, F + 2))[:, None] + np.abs(np.arange(-F - 1, F + 2))[None, :]) <= F + 1
+        T[u - F - 1:u + F + 2, v - F - 1:v + F + 2][ring] *= 1.18
+        T[u - F // 2:u + F - F // 2, v - F // 2:v + F - F // 2] = C(26, 24, 22)
     return T
 
 
 def sill_streaks(T, u0, u1, vtop, rng):
     T = T.copy()
-    for u in range(u0, u1):
-        L = rng.integers(6, 22)
-        for v in range(max(0, vtop - L), vtop):
-            T[u, v] *= 1 - 0.25 * (v - (vtop - L)) / L
+    vt = vtop * F
+    for u in range(u0 * F, u1 * F):
+        L = int(rng.integers(6, 22)) * F
+        for v in range(max(0, vt - L), vt):
+            T[u, v] *= 1 - 0.25 * (v - (vt - L)) / L
     return T
 
 
@@ -317,15 +329,15 @@ def tex_glass(style, curtain, trim, seed, u0=6, u1=26, v0=30, v1=64, mun_v=None)
         wv = 4 + 3.0 * np.abs(V - mid) / (v1 - v0) * 2
         left = U < u0 + wv
         right = U >= u1 - wv
-        fold = np.choose(U % 3, [1.0, 0.78, 0.9])
+        fold = np.interp(U % 3, [0, 1, 2, 3], [1.0, 0.78, 0.9, 1.0])
         curt = cc * fold[..., None] * (0.92 + 0.1 * hsh(U, V, s=seed))[..., None]
         m = left | right
         col = np.where(m[..., None], mixc(curt * 0.8, ins, 0.25 * np.ones(V.shape)), col)
         valance = V >= v1 - 4
-        col = np.where(valance[..., None], cc * np.choose(V % 2, [0.8, 0.95])[..., None] * 0.8, col)
+        col = np.where(valance[..., None], cc * np.choose((V % 2).astype(int), [0.8, 0.95])[..., None] * 0.8, col)
     elif style == "blinds":
         cc = C(*curtain)
-        sl = np.choose(V % 2, [0.66, 1.0])
+        sl = np.choose((V % 2).astype(int), [0.66, 1.0])
         bl = cc * sl[..., None] * 0.8
         lift = v0 + 6 + int(rng.integers(0, 8))
         missing = (hsh(V, s=seed) > 0.85)
@@ -349,9 +361,9 @@ def tex_glass(style, curtain, trim, seed, u0=6, u1=26, v0=30, v1=64, mun_v=None)
         col = np.where(band[..., None], mixc(col, C(160, 178, 176), 0.6 * np.ones(V.shape)), col)
     col = col * (1 - 0.25 * np.clip(1 - (V - v0) / 8.0, 0, 1))[..., None]
     if style not in ("plastic",):
-        mun = (U == (u0 + u1) // 2 - 1) | (U == (u0 + u1) // 2)
+        mun = (U >= (u0 + u1) // 2 - 1) & (U < (u0 + u1) // 2 + 1)
         mv = (v0 + v1) // 2 if mun_v is None else mun_v
-        mh = (V == mv) | (V == mv + 1)
+        mh = (V >= mv) & (V < mv + 2)
         col = np.where((mun | mh)[..., None], C(*trim) * 0.9, col)
     return col
 
@@ -463,8 +475,8 @@ def wall_piece(mat, piece, orient, seed):
 
 def _uv(P, orient):
     u = P["x"] if orient == "n" else P["y"]
-    ut = np.clip(np.floor(u * 2).astype(int), 0, TU - 1)
-    vt = np.clip(np.floor(P["z"] * 2).astype(int), 0, TV - 1)
+    ut = np.clip(np.floor(u * 2 * F).astype(int), 0, NU - 1)
+    vt = np.clip(np.floor(P["z"] * 2 * F).astype(int), 0, NV - 1)
     return ut, vt
 
 
@@ -702,10 +714,10 @@ def gate_leaf(m, state, rng):
 # ---- wear overlays --------------------------------------------------------------------
 def overlay(kind, orient, idx, seed):
     rng = np.random.default_rng(seed)
-    A = np.zeros((TU, TV), bool)
-    col = np.zeros((TU, TV, 3))
+    A = np.zeros((NU, NV), bool)
+    col = np.zeros((NU, NV, 3))
     if kind == "crack":
-        T = np.ones((TU, TV, 3)) * 100
+        T = np.ones((NU, NV, 3)) * 100
         T2 = draw_crack(T, rng, (rng.integers(10, 22), 66 - idx * 10), 46 + idx * 10, 0.3, 1.3)
         dark = T2[..., 0] < 90
         light = T2[..., 0] > 110
@@ -728,7 +740,7 @@ def overlay(kind, orient, idx, seed):
             du = int(cx + rng.integers(-6, 7))
             L = int(rng.integers(6, 24))
             top = int(cy + rng.integers(-3, 3))
-            drips[du % TU, max(0, top - L):top] = True
+            drips[(du % TU) * F, max(0, (top - L) * F):top * F] = True
         if idx == 1:   # smeared hand trail
             sm = (np.abs(V - (cy - 4 - 0.5 * (U - cx))) < 2.5) & (U > cx - 2) & (U < cx + 12) & (n > 0.4)
             core |= sm

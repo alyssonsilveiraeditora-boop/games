@@ -34,6 +34,8 @@ func _has(entries: Array, want: Dictionary) -> bool:
 func test_every_item_has_a_way_to_get_it() -> void:
 	var none: Array = []
 	for id: String in Data.items.keys():
+		if Data.items[id].has("retired"):
+			continue
 		if Catalog.sources(id).is_empty():
 			none.append(id)
 	assert_eq(none, [], "items with no source")
@@ -118,7 +120,8 @@ func test_search_ignores_case_and_accents() -> void:
 	assert_true("canned_beans" in Catalog.search("FEIJAO"), "feijão")
 	assert_true("canned_beans" in Catalog.search("lata feij"), "every word must match")
 	assert_false("canned_beans" in Catalog.search("feijao picareta"))
-	assert_eq(Catalog.search("").size(), Data.items.size(), "empty search lists everything")
+	var live := Data.items.values().filter(func(it: Dictionary) -> bool: return not it.has("retired")).size()
+	assert_eq(Catalog.search("").size(), live, "empty search lists everything still in the game")
 
 
 func test_category_filter_keeps_only_that_category() -> void:
@@ -150,3 +153,12 @@ func test_a_pinned_goal_is_kept_in_the_save() -> void:
 	var older := Survivor.new()
 	older.from_dict(old)
 	assert_eq(older.pinned, "", "saves from 0.4 have no goal")
+
+
+func test_a_retired_item_is_left_out_of_the_catalog() -> void:
+	# Act
+	var found := Catalog.search("")
+
+	# Assert
+	assert_false("combat_boots" in found, "cut shoes are not listed")
+	assert_true("work_boots" in found, "the boots that replaced them are")

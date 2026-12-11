@@ -57,9 +57,23 @@ func roll_table(table: String, salt: int, now: float, scarcity: float = 1.0) -> 
 					var it := Items.make(id, mini(cnt, per), 0.0)
 					cnt -= int(it["n"])
 					_randomise(it)
+					if t.has("designs") and rng.randf() < float(t["designs"]):
+						style(it, rng)
 					_merge(out, it)
 				break
 	return out
+
+
+## Gives a found piece of clothing one of the looks drawn for its item (a
+## "Moletom Sina World" instead of a plain hoodie), in a random colour set.
+## No-op for items with no designed looks.
+static func style(it: Dictionary, r: RandomNumberGenerator) -> void:
+	var looks := Wardrobe.finds(str(it.get("id", "")))
+	if looks.is_empty():
+		return
+	var g := str(looks[r.randi() % looks.size()])
+	var n := maxi(Wardrobe.variants(g).size(), 1)
+	it["look"] = Wardrobe.entry(g, r.randi() % n)
 
 
 func _randomise(it: Dictionary) -> void:

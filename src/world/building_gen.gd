@@ -33,7 +33,8 @@ const CONTAINERS := {
 	"wardrobe": {"cap": 20.0}, "dresser": {"cap": 12.0}, "nightstand": {"cap": 4.0},
 	"bookshelf": {"cap": 12.0}, "desk": {"cap": 6.0}, "tv_stand": {"cap": 4.0},
 	"bathroom_sink": {"cap": 4.0}, "washing_machine": {"cap": 6.0},
-	"shelf_store": {"cap": 30.0}, "checkout_counter": {"cap": 6.0}, "crate_wood": {"cap": 25.0},
+	"shelf_store": {"cap": 30.0}, "clothes_rack": {"cap": 30.0}, "shoe_shelf": {"cap": 20.0},
+	"accessory_case": {"cap": 10.0}, "checkout_counter": {"cap": 6.0}, "crate_wood": {"cap": 25.0},
 	"cardboard_box": {"cap": 10.0}, "metal_locker": {"cap": 10.0}, "filing_cabinet": {"cap": 8.0},
 	"office_desk": {"cap": 6.0}, "medical_cabinet": {"cap": 10.0}, "school_desk": {"cap": 3.0},
 	"teacher_desk": {"cap": 6.0}, "gun_rack": {"cap": 12.0}, "workbench": {"cap": 10.0},
@@ -1013,14 +1014,28 @@ func _furnish_hall(hall: Rect2i, kind: String, door_side: String) -> void:
 			place_prop("checkout_counter", hall.position.x + 1, front_y - (1 if door_side == "s" else -1), 1, "hardware_counter")
 		"clothing":
 			world.fill_floor(hall, "wood_floor_%d" % (rng.randi() % 3))
+			# Shelf runs of clothes, accessories and shoes, so even a one-row
+			# store stocks all three.
+			var stock := ["clothing_rack", "accessory_rack", "shoe_rack"]
+			var stand := {"clothing_rack": "clothes_rack", "accessory_rack": "accessory_case", "shoe_rack": "shoe_shelf"}
+			var row_c := 0
 			for y in range(hall.position.y + 2, hall.end.y - 3, 3):
 				for x in range(hall.position.x + 2, hall.end.x - 2):
 					if (x - hall.position.x) % 5 == 0:
 						continue
-					place_prop("shelf_store", x, y, 0, "clothing_rack")
+					var block := (x - hall.position.x) / 5
+					var table: String = stock[(row_c + block) % stock.size()]
+					place_prop(stand[table], x, y, 0, table)
+				row_c += 1
 			var back_c := hall.position.y if door_side == "s" else hall.end.y - 1
+			# Back wall: clothes and shoes in turn.
+			var back_i := 0
 			for x in range(hall.position.x + 1, hall.end.x - 1, 3):
-				place_prop("wardrobe", x, back_c, 0 if door_side == "s" else 2, "clothing_rack")
+				if back_i % 2 == 1:
+					place_prop("shoe_shelf", x, back_c, 0 if door_side == "s" else 2, "shoe_rack")
+				else:
+					place_prop("wardrobe", x, back_c, 0 if door_side == "s" else 2, "clothing_rack")
+				back_i += 1
 			place_prop("checkout_counter", hall.end.x - 2, front_y - (1 if door_side == "s" else -1), 3, "clothing_counter")
 		"bar":
 			world.fill_floor(hall, "wood_floor_%d" % (rng.randi() % 3))

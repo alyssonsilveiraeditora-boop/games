@@ -12,7 +12,8 @@ extends RefCounted
 ## s.equip_item(bat_item)
 ## [/codeblock]
 
-const EQUIP_SLOTS := ["primary", "secondary", "back", "head", "torso", "torso_outer", "legs", "feet", "hands"]
+const EQUIP_SLOTS := ["primary", "secondary", "back", "head", "torso", "torso_outer", "legs", "feet", "hands",
+	"eyes", "face", "ears", "neck", "necklace", "vest", "belt"]
 
 var rng: RandomNumberGenerator
 var profile: Dictionary = {"name": "", "profession": "unemployed", "traits": [], "appearance": {}}
@@ -84,12 +85,37 @@ func create(opts: Dictionary) -> void:
 	for id in prof.get("items", []):
 		if Data.items.has(id):
 			main.add(Items.make(id))
-	for id in ["tshirt", "jeans", "sneakers"]:
-		if Data.items.has(id):
-			equip_item(Items.make(id))
+	_equip_starting_clothes()
 	for id in ["water_bottle", "chips"]:
 		if Data.items.has(id):
 			main.add(Items.make(id))
+
+
+## Equips the clothes of the creation look: each garment is its wardrobe
+## item (stats) carrying the chosen look. Protective pieces (bite protection
+## of at least "creation.protective_bite") start worn
+## ("creation.protective_condition"), so the look is free but armour is not.
+func _equip_starting_clothes() -> void:
+	var wear: Dictionary = Appearance.from_save(profile.get("appearance", {})).get("wear", {})
+	var any := false
+	for slot in Wardrobe.GARMENT_SLOTS:
+		if not wear.has(slot):
+			continue
+		var e: Dictionary = wear[slot]
+		var item_id := str(Wardrobe.def(str(e.get("g", ""))).get("item", ""))
+		if not Data.items.has(item_id):
+			continue
+		var it := Items.make(item_id)
+		it["look"] = e.duplicate(true)
+		var c: Dictionary = Data.item(item_id).get("clothing", {})
+		if float(c.get("bite", 0.0)) >= float(Data.bal("creation.protective_bite", 0.15)):
+			it["c"] = float(Data.bal("creation.protective_condition", 0.35))
+		equip_item(it)
+		any = true
+	if not any:
+		for id in ["tshirt", "jeans", "sneakers"]:
+			if Data.items.has(id):
+				equip_item(Items.make(id))
 
 
 ## Pushes trait effects into the survival, body and skill multipliers. On a
@@ -329,7 +355,7 @@ func is_automatic_equipped() -> bool:
 ## Total insulation 0-1 from clothing.
 func insulation() -> float:
 	var t := 0.0
-	for s in ["head", "torso", "torso_outer", "legs", "feet", "hands"]:
+	for s in ["head", "torso", "torso_outer", "legs", "feet", "hands", "face", "neck", "vest"]:
 		var it: Dictionary = equip[s]
 		if not it.is_empty():
 			t += float(Data.item(str(it["id"])).get("clothing", {}).get("insulation", 0.0))
@@ -354,34 +380,20 @@ func protection(part: String, kind: String) -> float:
 ## Appearance for the sprite, with equipped clothes tinting the palette.
 func sprite_appearance() -> Dictionary:
 	var a := Appearance.from_save(profile.get("appearance", {}))
-	if a.is_empty():
+	if a.is_empty() or not a.has("wear"):
 		a = Appearance.default_survivor()
-	var top: Dictionary = equip["torso_outer"] if not (equip["torso_outer"] as Dictionary).is_empty() else equip["torso"]
-	if not top.is_empty():
-		var c: Dictionary = Data.item(str(top["id"])).get("clothing", {})
-		if c.has("tint"):
-			a["top"] = Color.html(str(c["tint"]))
-		a["top_style"] = str(c.get("visual", "tshirt"))
-	else:
-		a["top_style"] = "none"
-	var legs: Dictionary = equip["legs"]
-	if not legs.is_empty():
-		var c2: Dictionary = Data.item(str(legs["id"])).get("clothing", {})
-		if c2.has("tint"):
-			a["bottom"] = Color.html(str(c2["tint"]))
-		a["bottom_style"] = "shorts" if str(c2.get("visual", "pants")) == "shorts" else "pants"
-	var feet: Dictionary = equip["feet"]
-	if not feet.is_empty():
-		var c3: Dictionary = Data.item(str(feet["id"])).get("clothing", {})
-		if c3.has("tint"):
-			a["shoes"] = Color.html(str(c3["tint"]))
-	var hands: Dictionary = equip["hands"]
-	if not hands.is_empty():
-		a["gloves"] = Color.html(str(Data.item(str(hands["id"])).get("clothing", {}).get("tint", "#3a3530")))
-	var head: Dictionary = equip["head"]
-	a["cap"] = not head.is_empty()
-	if not head.is_empty():
-		a["cap_color"] = Color.html(str(Data.item(str(head["id"])).get("clothing", {}).get("tint", "#3a3a3a")))
+	var wear: Dictionary = (a["wear"] as Dictionary).duplicate(true)
+	# What is equipped decides the clothes; the profile's look decides how a
+	# piece of clothing from the creation screen looks (its "look").
+	for slot in Wardrobe.GARMENT_SLOTS:
+		wear.erase(slot)
+	for slot in Wardrobe.ITEM_SLOTS:
+		var it: Dictionary = equip.get(slot, {})
+		var look := Wardrobe.item_look(it, slot)
+		if look.is_empty():
+			continue
+		wear[str(look["slot"])] = look["e"]
+	a["wear"] = wear
 	a["backpack"] = not (equip["back"] as Dictionary).is_empty()
 	a["gore"] = clampf(survival.hygiene / 140.0, 0.0, 0.6)
 	return a

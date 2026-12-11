@@ -64,6 +64,8 @@ var _queued: Dictionary = {}
 var _pad_sneak := false
 ## Where the player aimed this frame (world), for the camera.
 var _aim_world := Vector2.ZERO
+## Where the camera looks ahead of a moving car (world offset, eased).
+var _cam_lead := Vector2.ZERO
 var _autosave_t := 0.0
 var _hour_t := 0.0
 var _dead := false
@@ -167,6 +169,9 @@ func _start_kit(kit: String) -> void:
 
 
 func _make_systems() -> void:
+	# The world art is HD (Data.hd_meta): smooth filtering with mipmaps for
+	# everything in the world. HUD and windows are CanvasLayers: unaffected.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	physics = GridPhysics.new(world)
 	nav = NavGrid.new(world)
 	nav.rebuild()
@@ -271,7 +276,8 @@ func _process(delta: float) -> void:
 	var dh := clock.advance_real(delta)
 	var inp := _gather_input()
 	if player.state == "drive":
-		if bool(_queued.get("reload", false)) or (inp["move"] as Vector2).y < -0.5 and not bool(vehicles.driving.get("running", false)) and _start_cd <= 0.0:
+		# R, or pressing any direction while the engine is off, turns the key.
+		if bool(_queued.get("reload", false)) or (inp["move"] as Vector2).length() > 0.5 and not bool(vehicles.driving.get("running", false)) and _start_cd <= 0.0:
 			_start_cd = 3.0
 			vehicles.try_start()
 		vehicles.update_driving(delta, inp)
@@ -281,7 +287,8 @@ func _process(delta: float) -> void:
 	if not placing.is_empty():
 		inp["attack"] = false
 		BuildSystem.update_ghost(self, pointer_world("place"))
-	player.update(delta, inp)
+	# Holding a direction to start the car must not cancel the key turn.
+	player.update(delta, inp if not vehicles.starting else _without_move(inp))
 	if player.state != "drive":
 		player.world_pos = npcs.push_out(vehicles.push_out(player.world_pos, Player.RADIUS), Player.RADIUS)
 		player.sync()
@@ -328,6 +335,12 @@ func _process(delta: float) -> void:
 		_autosave_t = 0.0
 		save()
 		message(Data.t("msg_autosaved"), "dim")
+
+
+func _without_move(inp: Dictionary) -> Dictionary:
+	var out := inp.duplicate()
+	out["move"] = Vector2.ZERO
+	return out
 
 
 func _gather_input() -> Dictionary:
@@ -568,6 +581,14 @@ func snap_camera() -> void:
 
 func _update_camera(delta: float) -> void:
 	var target := Iso.to_screen(player.world_pos, player.height) + Vector2(0, -28)
+	# The camera looks a little ahead of where the player is going (further
+	# in a car, and more at speed), easing in and out so stopping does not
+	# jerk the view.
+	var lead := player.velocity * float(Data.bal("player.camera_lead", 0.22))
+	if player.state == "drive":
+		lead = vehicles.velocity() * float(Data.bal("vehicle.camera_lead", 0.35))
+	_cam_lead = _cam_lead.lerp(lead, minf(delta * 2.5, 1.0))
+	target += Iso.to_screen(_cam_lead)
 	if player.aiming:
 		var mp := Iso.to_screen(_aim_world) if Pad.using_pad else get_global_mouse_position()
 		target = target.lerp(mp, 0.25)

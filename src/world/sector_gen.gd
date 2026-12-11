@@ -57,13 +57,13 @@ const BSIZE := {
 }
 ## Weighted building picks per district ([type, weight, ...]).
 const PICKS := {
-	"downtown": ["supermarket", 6, "pharmacy", 4, "bakery", 4, "hardware", 3, "clothing", 4, "bar", 4, "restaurant", 4,
+	"downtown": ["supermarket", 6, "pharmacy", 4, "bakery", 4, "hardware", 3, "clothing", 7, "bar", 4, "restaurant", 4,
 		"office", 5, "police", 1, "fire_station", 1, "church", 1, "clinic", 2, "apartments", 4, "hospital", 1, "gun_store", 2,
 		"tower_office", 5, "tower_apartments", 4],
-	"urban": ["apartments", 6, "pharmacy", 3, "bakery", 4, "bar", 3, "restaurant", 2, "clothing", 2, "hardware", 2,
+	"urban": ["apartments", 6, "pharmacy", 3, "bakery", 4, "bar", 3, "restaurant", 2, "clothing", 4, "hardware", 2,
 		"church", 2, "school", 3, "police", 1, "fire_station", 2, "clinic", 2, "office", 2, "supermarket", 5, "gas_station", 1,
 		"gun_store", 2],
-	"suburb_shop": ["bakery", 5, "pharmacy", 4, "bar", 4, "church", 3, "gas_station", 3, "clothing", 1, "hardware", 1,
+	"suburb_shop": ["bakery", 5, "pharmacy", 4, "bar", 4, "church", 3, "gas_station", 3, "clothing", 3, "hardware", 1,
 		"restaurant", 2, "supermarket", 3, "fire_station", 1, "school", 1, "gun_store", 1],
 	"industrial": ["warehouse", 6, "mechanic", 4, "hardware", 2, "fire_station", 1, "gas_station", 1],
 	"country": ["gas_station", 3, "motel", 3, "bar", 1, "church", 1, "mechanic", 1, "gun_store", 1],

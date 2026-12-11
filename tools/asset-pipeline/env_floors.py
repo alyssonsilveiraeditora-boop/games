@@ -1,31 +1,45 @@
-"""Floor and roof diamonds (64 x 32) for DEAD CITY.
+"""Floor and roof diamonds (64 x 32 logical px) for DEAD CITY, drawn as HD art.
 
-Every pixel of the diamond is mapped back to world tile coordinates
-(x, y) in [0, 1) with the inverse of the contract projection, so planks,
-tiles, lane lines and furrows follow the world axes. Low-frequency noise is
-periodic over one tile (seamless with itself); variant-specific noise is
-blended in only away from the tile edges, so `_0/_1/..` variants also tile
-with each other.
+Every sample of the frame is mapped back to world tile coordinates (x, y)
+with the inverse of the contract projection, so planks, tiles, lane lines
+and furrows follow the world axes. Low-frequency noise is periodic over one
+tile (seamless with itself); variant-specific noise is blended in only away
+from the tile edges, so `_0/_1/..` variants also tile with each other.
+
+HD (v0.6): a frame holds HD texels per logical pixel and a GUT-pixel margin
+of the same pattern around the diamond, so smooth (mipmapped) sampling at
+the diamond's edges reads the tile's own continuation, never a neighbour
+frame or transparency. Each texel averages SS x SS samples (anti-aliased
+lines and joints). Per-texel noise (Tile.h) works on HD texels, so grain,
+grit and grass are twice as fine as the 1x art. Floors are opaque frames
+that the game clips to the diamond; roofs keep the diamond (plus a one-texel
+overlap) in alpha because they are drawn as rectangles.
 """
 import numpy as np
 
-from env_kit import fbm2, ihash, smooth, vnoise2, vnoise2a, finish
+from env_kit import HD, fbm2, ihash, smooth, vnoise2, vnoise2a
 
-TW, TH = 64, 32
-PX = 1.0 / 32   # tile-units width of a 1px axis-aligned iso line
+SS = 2                            # samples per HD texel side (averaged)
+GUT = 4                           # logical px of pattern around the diamond
+TW, TH = 64, 32                   # the diamond, logical px
+FW, FH = TW + 2 * GUT, TH + 2 * GUT   # one atlas frame, logical px
+PX = 1.0 / 32   # tile-units width of a 1px (logical) axis-aligned iso line
 
 
 def _grid():
-    py, px = np.mgrid[0:TH, 0:TW]
-    sx = px + 0.5 - 32
-    sy = py + 0.5
-    x = (sx / 32 + sy / 16) / 2
-    y = (sy / 16 - sx / 32) / 2
+    D = HD * SS
+    gy, gx = np.mgrid[0:FH * D, 0:FW * D]
+    sx = (gx + 0.5) / D - GUT         # logical px; 0 = left of the diamond's box
+    sy = (gy + 0.5) / D - GUT         # logical px; 0 = the diamond's top vertex
+    x = ((sx - 32) / 32 + sy / 16) / 2
+    y = (sy / 16 - (sx - 32) / 32) / 2
     mask = (x >= 0) & (x < 1) & (y >= 0) & (y < 1)
-    return px[mask], py[mask], x[mask], y[mask], mask
+    hx = np.floor(sx * HD).astype(np.int64)
+    hy = np.floor(sy * HD).astype(np.int64)
+    return hx.ravel(), hy.ravel(), x.ravel(), y.ravel(), mask, sx.ravel(), sy.ravel()
 
 
-_PX, _PY, _X, _Y, MASK = _grid()
+_PX, _PY, _X, _Y, MASK, _SX, _SY = _grid()
 
 
 def C(*rgb):
@@ -45,8 +59,8 @@ class Tile:
         self.seed, self.var = seed, var
         self.N = len(self.x)
         self.ed = np.minimum(np.minimum(self.x, 1 - self.x), np.minimum(self.y, 1 - self.y))
-        self.sx = self.px + 0.5
-        self.sy = self.py + 0.5
+        self.sx = _SX   # logical screen px of each sample (box origin)
+        self.sy = _SY
 
     def n(self, freq, octv=3, s=0, shared=False):
         a = fbm2(self.x, self.y, freq, octv, self.seed * 31 + s)
@@ -65,7 +79,7 @@ class Tile:
     def interior(self, m=0.12):
         return self.ed > m
 
-    # ---- line rasterising (Chebyshev distance in screen space => 1px lines)
+    # ---- line rasterising (Chebyshev distance in logical screen px => 1px lines)
     def lines(self, segs, width=1.0):
         out = np.zeros(self.N, bool)
         for (x0, y0), (x1, y1) in segs:
@@ -908,7 +922,16 @@ ROOFS = [
 ]
 
 
+def _downsample(a):
+    """(FH*HD*SS, FW*HD*SS, ...) samples -> (FH*HD, FW*HD, ...) texel means."""
+    h, w = FH * HD, FW * HD
+    return a.reshape((h, SS, w, SS) + a.shape[2:]).mean(axis=(1, 3))
+
+
 def render_tile(seed, fn, var=0, rim=False):
+    """HD RGBA frame. Floors are opaque over the whole frame (the game draws
+    the diamond only); roofs (rim=True) are the diamond grown by one texel,
+    anti-aliased, since they are drawn as rectangles that overlap a little."""
     t = Tile(seed, var)
     col = fn(t)
     if rim:
@@ -918,38 +941,22 @@ def render_tile(seed, fn, var=0, rim=False):
         col = np.where(((sxe >= 1.0) & (sxe < 2.0))[:, None], col * 0.92, col)
     lum = (col @ np.array([0.3, 0.55, 0.15]))[:, None]
     col = lum + (col - lum) * 0.82   # keep the ground desaturated
-    img = np.zeros((TH, TW, 3))
-    img[MASK] = col
-    return finish(img, MASK)
-
-
-def bleed(rgba):
-    """Grow a diamond by one pixel, copying the colour of its edge pixels.
-
-    Neighbouring floor diamonds then overlap by a pixel, so at zoom levels
-    that are not whole numbers (1.5x by default) nearest sampling never
-    lands on a transparent texel of both tiles: no dotted seams between
-    tiles."""
-    out = rgba.copy()
-    a = rgba[..., 3] > 0
-    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-        src = np.roll(rgba, (dy, dx), axis=(0, 1))
-        sa = np.roll(a, (dy, dx), axis=(0, 1))
-        if dy == 1:
-            sa[0, :] = False
-        if dy == -1:
-            sa[-1, :] = False
-        if dx == 1:
-            sa[:, 0] = False
-        if dx == -1:
-            sa[:, -1] = False
-        fill = sa & (out[..., 3] == 0)
-        out[fill] = src[fill]
+    D = HD * SS
+    rgb = _downsample(col.reshape(FH * D, FW * D, 3))
+    if rim:
+        e = 1.0 / (32 * HD)            # one texel, in tile units
+        grown = (t.x >= -e) & (t.x < 1 + e) & (t.y >= -e) & (t.y < 1 + e)
+        alpha = _downsample(grown.reshape(FH * D, FW * D).astype(np.float64))
+    else:
+        alpha = np.ones(rgb.shape[:2])
+    out = np.zeros(rgb.shape[:2] + (4,), np.uint8)
+    out[..., :3] = np.clip(np.rint(rgb), 0, 255)
+    out[..., 3] = np.clip(np.rint(alpha * 255), 0, 255)
     return out
 
 
 def build_floors():
-    return [(n, bleed(render_tile(s, f, v))) for n, s, f, v in FLOORS]
+    return [(n, render_tile(s, f, v)) for n, s, f, v in FLOORS]
 
 
 def build_roofs():

@@ -40,6 +40,20 @@ def save_json(obj, path):
         f.write("\n")
 
 
+# Texels between packed HD sprites: room for mipmaps (level 2 still has 2 px).
+PACK_PAD = 8
+
+
+def _logical(vals):
+    """HD texel values -> logical px (the packer keeps them on the grid)."""
+    from env_kit import HD
+    out = []
+    for v in vals:
+        assert int(v) % HD == 0, "HD value %s is off the logical grid" % (vals,)
+        out.append(int(v) // HD)
+    return out
+
+
 def grid_atlas(frames, fw, fh, cols):
     rows = (len(frames) + cols - 1) // cols
     atlas = np.zeros((rows * fh, cols * fw, 4), np.uint8)
@@ -53,29 +67,40 @@ def grid_atlas(frames, fw, fh, cols):
 
 
 # --------------------------------------------------------------------------
+def _tile_meta(env_floors, idx):
+    """Grid metadata of a floor/roof atlas, in logical px. `diamond` is the
+    64x32 tile's box inside a frame (the rest is the mipmap margin)."""
+    g = env_floors.GUT
+    return {"frame_size": [env_floors.FW, env_floors.FH], "columns": 8,
+            "diamond": [g, g, env_floors.TW, env_floors.TH], "frames": idx}
+
+
 def build_floors():
     import env_floors
+    from env_kit import HD
     frames = env_floors.build_floors()
-    atlas, idx = grid_atlas(frames, 64, 32, 8)
+    atlas, idx = grid_atlas(frames, env_floors.FW * HD, env_floors.FH * HD, 8)
     save_png(atlas, os.path.join(ENV, "floors.png"))
-    save_json({"frame_size": [64, 32], "columns": 8, "frames": idx}, os.path.join(ENV, "floors.json"))
+    save_json(_tile_meta(env_floors, idx), os.path.join(ENV, "floors.json"))
     return atlas.shape
 
 
 def build_roofs():
     import env_floors
+    from env_kit import HD
     frames = env_floors.build_roofs()
-    atlas, idx = grid_atlas(frames, 64, 32, 8)
+    atlas, idx = grid_atlas(frames, env_floors.FW * HD, env_floors.FH * HD, 8)
     save_png(atlas, os.path.join(ENV, "roofs.png"))
-    save_json({"frame_size": [64, 32], "columns": 8, "frames": idx}, os.path.join(ENV, "roofs.json"))
+    save_json(_tile_meta(env_floors, idx), os.path.join(ENV, "roofs.json"))
     return atlas.shape
 
 
 def build_walls():
     import env_walls
+    from env_kit import HD
     frames = env_walls.build_walls()
     cols = 16
-    atlas, idx = grid_atlas(frames, 80, 112, cols)
+    atlas, idx = grid_atlas(frames, 80 * HD, 112 * HD, cols)
     save_png(atlas, os.path.join(ENV, "walls.png"))
     save_json({"frame_size": [80, 112], "anchor": [40, 92], "columns": cols, "frames": idx},
               os.path.join(ENV, "walls.json"))
@@ -87,16 +112,17 @@ def build_props():
     import env_props_v3  # noqa: F401  registers the v0.3 props after the originals
     import env_props_v4  # noqa: F401  v0.4 gathering props (stump, boulder) after v0.3
     import env_props_v5  # noqa: F401  v0.5 stairs after v0.4
-    from env_kit import pack
+    import env_props_v7  # noqa: F401  v0.7.3 clothing store furniture after v0.5
+    from env_kit import HD, pack
     items, meta = env_props.build_props()
-    placement, pages = pack(items, 2048, 1)
+    placement, pages = pack(items, 2048 * HD, PACK_PAD)
     props = {}
     for name, info in meta.items():
         fr = []
         for k, (anchor, foot, shape) in enumerate(info["frames"]):
             p, x, y = placement[(name, k)]
-            fr.append({"page": p, "rect": [int(x), int(y), int(shape[1]), int(shape[0])],
-                       "anchor": [int(anchor[0]), int(anchor[1])], "foot": [int(foot[0]), int(foot[1])]})
+            fr.append({"page": p, "rect": _logical([x, y, shape[1], shape[0]]),
+                       "anchor": _logical(anchor), "foot": [int(foot[0]), int(foot[1])]})
         props[name] = {"rotations": info["rotations"], "frames": fr}
     for f in os.listdir(ENV) if os.path.isdir(ENV) else []:
         if f.startswith("props_") and f.endswith(".png"):
@@ -111,16 +137,16 @@ def build_props():
 
 def build_vehicles():
     import env_vehicles
-    from env_kit import pack
+    from env_kit import HD, pack
     items, meta = env_vehicles.build_vehicles()
-    placement, pages = pack(items, 2048, 1)
+    placement, pages = pack(items, 2048 * HD, PACK_PAD)
     models = {}
     for name, info in meta.items():
         fr = []
         for k, (anchor, shape) in enumerate(info["frames"]):
             p, x, y = placement[(name, k)]
-            fr.append({"page": p, "rect": [int(x), int(y), int(shape[1]), int(shape[0])],
-                       "anchor": [int(anchor[0]), int(anchor[1])]})
+            fr.append({"page": p, "rect": _logical([x, y, shape[1], shape[0]]),
+                       "anchor": _logical(anchor)})
         models[name] = {"length": info["length"], "width": info["width"], "frames": fr}
     names = []
     for i, pg in enumerate(pages):

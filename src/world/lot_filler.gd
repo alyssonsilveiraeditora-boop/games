@@ -22,9 +22,9 @@ const ANNEX_CHANCE := 0.75
 const CACHE_CHANCE := 0.12
 ## Extra buildings per district ([type, weight, ...]); sizes come from SectorGen.BSIZE.
 const ANNEX_PICKS := {
-	"downtown": ["bakery", 3, "pharmacy", 3, "bar", 3, "clothing", 2, "gun_store", 2, "restaurant", 1, "house", 1],
-	"urban": ["house", 3, "bakery", 2, "pharmacy", 2, "bar", 2, "gun_store", 2, "clothing", 1],
-	"suburb": ["house", 6, "bakery", 1, "gun_store", 1, "bar", 1],
+	"downtown": ["bakery", 3, "pharmacy", 3, "bar", 3, "clothing", 4, "gun_store", 2, "restaurant", 1, "house", 1],
+	"urban": ["house", 3, "bakery", 2, "pharmacy", 2, "bar", 2, "gun_store", 2, "clothing", 3],
+	"suburb": ["house", 6, "bakery", 1, "gun_store", 1, "bar", 1, "clothing", 1],
 	"industrial": ["mechanic", 3, "hardware", 1, "gun_store", 1, "house", 1],
 	"country": ["house", 4, "barn", 2, "gun_store", 1],
 }

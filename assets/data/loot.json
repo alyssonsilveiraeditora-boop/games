@@ -735,6 +735,12 @@
           "w": 1,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "adhesive_bandage",
+          "w": 4,
+          "min": 1,
+          "max": 4
         }
       ]
     },
@@ -848,25 +854,13 @@
         },
         {
           "id": "sneakers",
-          "w": 5,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "hiking_boots",
-          "w": 1,
+          "w": 8,
           "min": 1,
           "max": 1
         },
         {
           "id": "work_boots",
-          "w": 1,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "flip_flops",
-          "w": 3,
+          "w": 2,
           "min": 1,
           "max": 1
         },
@@ -905,8 +899,33 @@
           "w": 0.5,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "scarf",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sun_hat",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "light_vest",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "belt_gear",
+          "w": 1,
+          "min": 1,
+          "max": 1
         }
-      ]
+      ],
+      "designs": 0.6
     },
     "res_dresser": {
       "rolls": [
@@ -1015,8 +1034,33 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "eyewear",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "earrings",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "necklace",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scarf",
+          "w": 1,
+          "min": 1,
+          "max": 1
         }
-      ]
+      ],
+      "designs": 0.6
     },
     "res_nightstand": {
       "rolls": [
@@ -2057,6 +2101,12 @@
           "w": 1,
           "min": 2,
           "max": 6
+        },
+        {
+          "id": "adhesive_bandage",
+          "w": 3,
+          "min": 1,
+          "max": 3
         }
       ]
     },
@@ -2357,7 +2407,7 @@
           "max": 1
         },
         {
-          "id": "combat_boots",
+          "id": "work_boots",
           "w": 5,
           "min": 1,
           "max": 1
@@ -2789,6 +2839,12 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "adhesive_bandage",
+          "w": 3,
+          "min": 1,
+          "max": 4
         }
       ]
     },
@@ -3065,6 +3121,12 @@
           "w": 2,
           "min": 2,
           "max": 8
+        },
+        {
+          "id": "adhesive_bandage",
+          "w": 6,
+          "min": 1,
+          "max": 5
         }
       ]
     },
@@ -4319,8 +4381,15 @@
           "w": 2,
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "adhesive_bandage",
+          "w": 1,
+          "min": 1,
+          "max": 2
         }
-      ]
+      ],
+      "designs": 0.6
     },
     "school_shelf": {
       "rolls": [
@@ -4675,7 +4744,7 @@
           "max": 1
         },
         {
-          "id": "rubber_boots",
+          "id": "work_boots",
           "w": 3,
           "min": 1,
           "max": 1
@@ -4911,7 +4980,7 @@
           "max": 6
         },
         {
-          "id": "rubber_boots",
+          "id": "work_boots",
           "w": 2,
           "min": 1,
           "max": 1
@@ -6522,9 +6591,10 @@
     },
     "clothing_rack": {
       "rolls": [
-        1,
-        4
+        2,
+        5
       ],
+      "designs": 1.0,
       "entries": [
         {
           "id": "tshirt",
@@ -6533,31 +6603,43 @@
           "max": 2
         },
         {
-          "id": "jeans",
-          "w": 8,
-          "min": 1,
-          "max": 1
-        },
-        {
           "id": "hoodie",
-          "w": 7,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "longsleeve_shirt",
-          "w": 6,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "flannel_shirt",
-          "w": 5,
+          "w": 9,
           "min": 1,
           "max": 1
         },
         {
           "id": "shorts",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "longsleeve_shirt",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flannel_shirt",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_sweater",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "jeans",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cargo_pants",
           "w": 5,
           "min": 1,
           "max": 1
@@ -6565,6 +6647,18 @@
         {
           "id": "sweatpants",
           "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "windbreaker",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "winter_coat",
+          "w": 4,
           "min": 1,
           "max": 1
         },
@@ -6581,67 +6675,13 @@
           "max": 1
         },
         {
-          "id": "windbreaker",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
           "id": "raincoat",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "winter_coat",
           "w": 2,
           "min": 1,
           "max": 1
         },
         {
-          "id": "wool_sweater",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "cargo_pants",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "sneakers",
-          "w": 4,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "hiking_boots",
-          "w": 2,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "flip_flops",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "baseball_cap",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "beanie",
-          "w": 3,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "wool_gloves",
+          "id": "leather_gloves",
           "w": 2,
           "min": 1,
           "max": 1
@@ -6743,8 +6783,45 @@
           "w": 4,
           "min": 1,
           "max": 3
+        },
+        {
+          "id": "sneakers",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "eyewear",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scarf",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_cap",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "shorts",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "windbreaker",
+          "w": 2,
+          "min": 1,
+          "max": 1
         }
-      ]
+      ],
+      "designs": 1.0
     },
     "clothing_counter": {
       "rolls": [
@@ -7095,7 +7172,7 @@
           "max": 1
         },
         {
-          "id": "rubber_boots",
+          "id": "work_boots",
           "w": 5,
           "min": 1,
           "max": 1
@@ -8001,7 +8078,7 @@
           "max": 1
         },
         {
-          "id": "combat_boots",
+          "id": "work_boots",
           "w": 3,
           "min": 1,
           "max": 1
@@ -8433,7 +8510,7 @@
           "max": 1
         },
         {
-          "id": "combat_boots",
+          "id": "work_boots",
           "w": 2,
           "min": 1,
           "max": 1
@@ -8825,8 +8902,8 @@
           "max": 1
         },
         {
-          "id": "combat_boots",
-          "w": 4,
+          "id": "work_boots",
+          "w": 6,
           "min": 1,
           "max": 1
         },
@@ -8838,12 +8915,6 @@
         },
         {
           "id": "winter_coat",
-          "w": 2,
-          "min": 1,
-          "max": 1
-        },
-        {
-          "id": "hiking_boots",
           "w": 2,
           "min": 1,
           "max": 1
@@ -9735,6 +9806,120 @@
         {
           "id": "crowbar",
           "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "shoe_rack": {
+      "rolls": [
+        1,
+        3
+      ],
+      "designs": 1.0,
+      "entries": [
+        {
+          "id": "sneakers",
+          "w": 17,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "work_boots",
+          "w": 8,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "accessory_rack": {
+      "rolls": [
+        1,
+        4
+      ],
+      "designs": 1.0,
+      "entries": [
+        {
+          "id": "baseball_cap",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "beanie",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sun_hat",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "head_bandana",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "balaclava",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "loose_hood",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "eyewear",
+          "w": 7,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "face_mask",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "earrings",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "scarf",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "necklace",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "light_vest",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "belt_gear",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "wool_gloves",
+          "w": 2,
           "min": 1,
           "max": 1
         }

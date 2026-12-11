@@ -230,7 +230,9 @@
    "tables": [
     "clothing_rack",
     "clothing_storage",
-    "clothing_counter"
+    "clothing_counter",
+    "shoe_rack",
+    "accessory_rack"
    ]
   },
   "bars": {

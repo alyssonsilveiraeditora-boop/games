@@ -40,7 +40,8 @@ func targets(focus: Vector2) -> Array:
 				if kind == WorldData.Kind.WALL and not BuildSystem.is_built_edge(w, side, x, y):
 					continue
 				var mid := Vector2(x + 0.5, y) if side == WorldData.Side.N else Vector2(x, y + 0.5)
-				if mid.distance_to(p) <= REACH:
+				# A door or window counts from either side, but not through another wall.
+				if mid.distance_to(p) <= REACH and _reachable(p, mid + (p - mid).limit_length(0.05)):
 					out.append({"type": "edge", "side": side, "x": x, "y": y, "kind": kind, "pos": mid})
 	var seen := {}
 	for y in range(pt.y - 2, pt.y + 3):
@@ -54,22 +55,25 @@ func targets(focus: Vector2) -> Array:
 				var o: Dictionary = w.objects[oid]
 				var r := Rect2(float(o["x"]), float(o["y"]), float(o["fw"]), float(o["fh"]))
 				var cp := Vector2(clampf(p.x, r.position.x, r.end.x), clampf(p.y, r.position.y, r.end.y))
-				if cp.distance_to(p) <= REACH:
+				# Just inside the prop's footprint, so a wall along its edge counts.
+				var inner := Vector2(clampf(p.x, r.position.x + 0.05, r.end.x - 0.05), clampf(p.y, r.position.y + 0.05, r.end.y - 0.05))
+				if cp.distance_to(p) <= REACH and _reachable(p, inner):
 					out.append({"type": "object", "oid": oid, "pos": r.get_center()})
 			var g: Variant = w.ground.get(w.idx(x, y))
-			if g is Array and not (g as Array).is_empty() and Vector2(x + 0.5, y + 0.5).distance_to(p) <= REACH:
+			if g is Array and not (g as Array).is_empty() and Vector2(x + 0.5, y + 0.5).distance_to(p) <= REACH \
+					and _reachable(p, Vector2(x + 0.5, y + 0.5)):
 				out.append({"type": "ground", "x": x, "y": y, "pos": Vector2(x + 0.5, y + 0.5)})
 	for i in w.corpses.size():
 		var c: Dictionary = w.corpses[i]
 		var cpos := Vector2(float(c["x"]), float(c["y"]))
-		if cpos.distance_to(p) <= REACH:
+		if cpos.distance_to(p) <= REACH and _reachable(p, cpos):
 			out.append({"type": "corpse", "index": i, "pos": cpos})
 	for y in range(pt.y - 1, pt.y + 2):
 		for x in range(pt.x - 1, pt.x + 2):
 			if not w.in_bounds(x, y):
 				continue
 			var tc := Vector2(x + 0.5, y + 0.5)
-			if tc.distance_to(p) > REACH + 0.35:
+			if tc.distance_to(p) > REACH + 0.35 or not _reachable(p, tc):
 				continue
 			if w.fires.has(w.idx(x, y)):
 				out.append({"type": "fire", "x": x, "y": y, "pos": tc})
@@ -77,10 +81,12 @@ func targets(focus: Vector2) -> Array:
 				out.append({"type": "water", "x": x, "y": y, "pos": tc})
 	for v in w.vehicles:
 		var vpos := Vector2(float(v["x"]), float(v["y"]))
-		if vpos.distance_to(p) <= 2.6:
+		if vpos.distance_to(p) <= 2.6 and _reachable(p, vpos):
 			out.append({"type": "vehicle", "vid": int(v["vid"]), "pos": vpos})
 	if game.npcs != null:
 		for n: Dictionary in game.npcs.near(p, 2.2):
+			if not _reachable(p, NpcSystem.pos_of(n)):
+				continue
 			out.append({"type": "npc", "id": str(n["id"]), "pos": NpcSystem.pos_of(n)})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a["pos"] as Vector2).distance_squared_to(focus) < (b["pos"] as Vector2).distance_squared_to(focus))
@@ -93,6 +99,12 @@ func targets(focus: Vector2) -> Array:
 			and (game.survivor.has_tag("hammer") or game.survivor.count_item("crowbar") > 0):
 		out.append({"type": "roof", "x": ft.x, "y": ft.y, "pos": Vector2(ft.x + 0.5, ft.y + 0.5)})
 	return out
+
+
+## True when the player's hand at [param p] gets to [param q] without going
+## through a wall, fence, window or closed door.
+func _reachable(p: Vector2, q: Vector2) -> bool:
+	return game.physics == null or game.physics.reach_clear(p, q)
 
 
 ## E key: performs the main action on the best target, or opens a menu
@@ -802,8 +814,10 @@ func use_medical(it: Dictionary, part: String) -> void:
 		match action:
 			"bandage":
 				ok = b.bandage(part, idx, sterile)
+			"adhesive_bandage":
+				ok = b.bandage(part, idx, sterile, "adhesive")
 			"rag_bandage":
-				ok = b.bandage(part, idx, false)
+				ok = b.bandage(part, idx, false, "rag")
 				if Data.item_has_tag(str(it["id"]), "dirty"):
 					var w: Dictionary = (b.wounds[part] as Array)[idx]
 					w["infect"] = float(w.get("infect", 0.0)) + 0.15
@@ -856,6 +870,9 @@ func _wound_index_for(part: String, action: String) -> int:
 			"bandage", "rag_bandage", "first_aid_kit":
 				# None yet, or a dirty one (2) that needs changing.
 				if int(w.get("bandage", 0)) != 1:
+					return i
+			"adhesive_bandage":
+				if int(w.get("bandage", 0)) != 1 and BodyHealth.adhesive_fits(w):
 					return i
 			"disinfect":
 				if not bool(w.get("disinf", false)):

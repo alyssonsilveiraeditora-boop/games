@@ -2,6 +2,10 @@
 
 The required-name lists here are transcribed from docs/game/asset-contract.md
 section 2 independently of the generators, so a generator typo is caught.
+
+HD (v0.6): the PNGs hold HD x HD texels per logical pixel while every JSON
+size, rect and anchor is logical. Geometric checks run on the logical grid:
+an atlas is reduced to one pixel per logical pixel (_logical) first.
 """
 import json
 import os
@@ -14,6 +18,8 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 ENV = os.path.join(ROOT, "assets", "sprites", "env")
 FX = os.path.join(ROOT, "assets", "sprites", "fx")
 UI = os.path.join(ROOT, "assets", "sprites", "ui")
+with open(os.path.join(ROOT, "assets", "sprites", "hd.json")) as _f:
+    HD = int(json.load(_f)["scale"])
 
 
 def _rng(prefix, n):
@@ -61,7 +67,8 @@ def prop_spec():
             "bathroom_sink", "washing_machine", "shelf_store", "shelf_store_empty", "fridge_display",
             "checkout_counter", "freezer_chest", "metal_locker", "filing_cabinet", "office_desk",
             "medical_cabinet", "school_desk", "teacher_desk", "gun_rack", "jail_bed", "workbench",
-            "toolbox_cabinet", "shelf_metal", "gas_pump", "bench", "workbench_built", "chair_built"]
+            "toolbox_cabinet", "shelf_metal", "gas_pump", "bench", "workbench_built", "chair_built",
+            "clothes_rack", "shoe_shelf", "accessory_case"]
     for n in four:
         s[n] = (4, (1, 1))
     s.update({"sofa": (4, (2, 1)), "bed_single": (4, (1, 2)), "bed_double": (4, (2, 2)),
@@ -85,6 +92,7 @@ def prop_spec():
 VEHICLE_NAMES = ["sedan_red", "sedan_blue", "sedan_white", "sedan_black", "pickup_green",
                  "pickup_gray", "van_white", "police", "wreck_burnt"]
 
+# logical sizes (the PNGs are HD times larger)
 FX_FILES = {**{"blood_%d.png" % i: None for i in range(6)},
             "blood_trail_0.png": None, "blood_trail_1.png": None, "glass_shards.png": None,
             "bullet_casing.png": (4, 2), "muzzle_flash.png": (16, 16),
@@ -94,7 +102,9 @@ FX_FILES = {**{"blood_%d.png" % i: None for i in range(6)},
             "rain_drop.png": (1, 6), **{"splash_%d.png" % i: None for i in range(3)},
             "light_radial.png": (256, 256), "light_cone.png": (512, 512),
             "shadow_blob.png": (24, 12), "footprint.png": (6, 4)}
-ALPHA_OK = ("light_radial", "light_cone", "rain_drop", "smoke_", "shadow_blob")
+# hand-placed pixel sprites keep binary alpha; the drawn ones have smooth edges
+BINARY_FX = ("glass_shards", "bullet_casing", "spark_", "footprint")
+VEHICLE_HEADINGS = 32          # since v0.5.2
 
 
 # --------------------------------------------------------------------------
@@ -119,6 +129,19 @@ def _img(path):
     return np.array(Image.open(path).convert("RGBA"))
 
 
+def _logical(arr):
+    """One RGBA pixel per logical pixel: the mean of each HD x HD block
+    (colour weighted by alpha). Alpha > 0 where any texel of the block is."""
+    h, w = arr.shape[0] // HD, arr.shape[1] // HD
+    f = arr[:h * HD, :w * HD].astype(np.float32).reshape(h, HD, w, HD, 4)
+    al = f[..., 3]
+    asum = al.sum((1, 3))
+    out = np.zeros((h, w, 4), np.uint8)
+    out[..., :3] = np.clip((f[..., :3] * al[..., None]).sum((1, 3)) / np.maximum(asum, 1e-6)[..., None], 0, 255)
+    out[..., 3] = np.where(al.max((1, 3)) > 0, np.clip(np.maximum(asum / (HD * HD), 1), 0, 255), 0)
+    return out
+
+
 def _binary_alpha(R, arr, label):
     a = arr[..., 3]
     bad = ((a != 0) & (a != 255)).sum()
@@ -126,18 +149,22 @@ def _binary_alpha(R, arr, label):
         R.err("%s: %d pixels with partial alpha" % (label, bad))
 
 
-def check_grid(R, js, png, names, fw, fh):
+def check_grid(R, js, png, names, fw, fh, binary=True):
+    """Grid atlas: logical frame fw x fh, stored HD times larger. Returns the
+    JSON and the atlas reduced to logical pixels."""
     d = _load(js)
-    img = _img(os.path.join(ENV, png))
+    hd = _img(os.path.join(ENV, png))
     if d.get("frame_size") != [fw, fh]:
         R.err("%s frame_size %s" % (js, d.get("frame_size")))
     miss = [n for n in names if n not in d["frames"]]
     if miss:
         R.err("%s missing %s" % (js, miss))
     cols = d["columns"]
-    if img.shape[1] != cols * fw or img.shape[0] % fh:
-        R.err("%s atlas size %s not a multiple of the frame" % (png, img.shape))
-    _binary_alpha(R, img, png)
+    if hd.shape[1] != cols * fw * HD or hd.shape[0] % (fh * HD):
+        R.err("%s atlas size %s not a multiple of the HD frame" % (png, hd.shape))
+    if binary:
+        _binary_alpha(R, hd, png)
+    img = _logical(hd)
     for n, i in d["frames"].items():
         r, c = divmod(i, cols)
         fr = img[r * fh:(r + 1) * fh, c * fw:(c + 1) * fw]
@@ -146,10 +173,11 @@ def check_grid(R, js, png, names, fw, fh):
     return d, img
 
 
-def floor_mask():
-    py, px = np.mgrid[0:32, 0:64]
-    sx = px + 0.5 - 32
-    sy = py + 0.5
+def floor_mask(n=1):
+    """The 64x32 floor diamond sampled n times per logical pixel."""
+    py, px = np.mgrid[0:32 * n, 0:64 * n]
+    sx = (px + 0.5) / n - 32
+    sy = (py + 0.5) / n
     x = (sx / 32 + sy / 16) / 2
     y = (sy / 16 - sx / 32) / 2
     return (x >= 0) & (x < 1) & (y >= 0) & (y < 1)
@@ -164,25 +192,59 @@ def _grow(mask):
     return g
 
 
-def check_floors(R):
-    """Each floor covers the 64x32 diamond plus exactly its 1px bleed rim
-    (the rim overlaps the neighbours so zoomed views show no seams)."""
-    d, img = check_grid(R, "floors.json", "floors.png", FLOOR_NAMES, 64, 32)
-    want = _grow(floor_mask())
+def _tile_frames(R, js, png, names):
+    """Floor/roof atlas since v0.6: frames are the 64x32 diamond plus a gutter
+    of `diamond[0]` logical px on every side (frame_size 64+2g x 32+2g)."""
+    d0 = _load(js)
+    g = int(d0.get("diamond", [0])[0])
+    if d0.get("diamond") != [g, g, 64, 32] or g < 1:
+        R.err("%s diamond %s, expected [g, g, 64, 32] with a gutter g >= 1" % (js, d0.get("diamond")))
+    d, img = check_grid(R, js, png, names, 64 + 2 * g, 32 + 2 * g, binary=False)
+    hd = _img(os.path.join(ENV, png))
+    fw, fh = (64 + 2 * g) * HD, (32 + 2 * g) * HD
     for n, i in d["frames"].items():
-        r, c = divmod(i, 8)
-        a = img[r * 32:(r + 1) * 32, c * 64:(c + 1) * 64, 3] > 0
-        if not np.array_equal(a, want):
-            R.err("floor %s does not fill exactly the 64x32 diamond plus its 1px bleed" % n)
-    R.note("floors: %d frames, diamond + 1px bleed masks exact" % len(d["frames"]))
+        r, c = divmod(i, d["columns"])
+        yield n, d, g, hd[r * fh:(r + 1) * fh, c * fw:(c + 1) * fw]
+
+
+def check_floors(R):
+    """Each floor frame is opaque: the diamond and its gutter (the pattern
+    continued) so the smooth filter never reaches a transparent texel."""
+    k = 0
+    for n, d, g, fr in _tile_frames(R, "floors.json", "floors.png", FLOOR_NAMES):
+        k += 1
+        if (fr[..., 3] != 255).any():
+            R.err("floor %s has transparent texels" % n)
+    R.note("floors: %d frames, opaque with a gutter around the diamond" % k)
+
+
+def _frame_diamond(n, g, grow):
+    """Samples (n per logical px) of a gutter-g frame inside the diamond
+    grown by `grow` tile units."""
+    py, px = np.mgrid[0:(32 + 2 * g) * n, 0:(64 + 2 * g) * n]
+    sx = (px + 0.5) / n - g - 32
+    sy = (py + 0.5) / n - g
+    x = (sx / 32 + sy / 16) / 2
+    y = (sy / 16 - sx / 32) / 2
+    return (x >= -grow) & (x < 1 + grow) & (y >= -grow) & (y < 1 + grow)
 
 
 def check_roofs(R):
-    d, img = check_grid(R, "roofs.json", "roofs.png", ROOF_NAMES, 64, 32)
-    R.note("roofs: %d frames" % len(d["frames"]))
+    """A roof frame covers its diamond: alpha 255 inside it, 0 beyond the
+    one-texel anti-seam rim (diamond grown by a few texels in tile units)."""
+    k = 0
+    for n, d, g, fr in _tile_frames(R, "roofs.json", "roofs.png", ROOF_NAMES):
+        k += 1
+        a = fr[..., 3]
+        if (a[_frame_diamond(HD, g, 0.0)] != 255).any():
+            R.err("roof %s does not cover its whole diamond" % n)
+        if a[~_frame_diamond(HD, g, 3.0 / (32 * HD))].any():
+            R.err("roof %s draws outside its diamond" % n)
+    R.note("roofs: %d frames, diamond covered, nothing outside its rim" % k)
 
 
 def wall_frame(d, img, name):
+    """Logical frame of a wall from the logical (reduced) atlas."""
     i = d["frames"][name]
     r, c = divmod(i, d["columns"])
     return img[r * 112:(r + 1) * 112, c * 80:(c + 1) * 80]
@@ -225,11 +287,12 @@ def check_walls(R):
 def check_props(R):
     d = _load("props.json")
     spec = prop_spec()
-    pages = [_img(os.path.join(ENV, p)) for p in d["pages"]]
-    for i, pg in enumerate(pages):
-        if pg.shape[0] > 2048 or pg.shape[1] > 2048:
+    hd_pages = [_img(os.path.join(ENV, p)) for p in d["pages"]]
+    for i, pg in enumerate(hd_pages):
+        if pg.shape[0] > 2048 * HD or pg.shape[1] > 2048 * HD:
             R.err("props_%d too large %s" % (i, pg.shape))
         _binary_alpha(R, pg, "props_%d" % i)
+    pages = [_logical(pg) for pg in hd_pages]
     for n, (rot, foot) in spec.items():
         if n not in d["props"]:
             R.err("props.json missing %s" % n)
@@ -273,21 +336,22 @@ def check_props(R):
 
 def check_vehicles(R):
     d = _load("vehicles.json")
-    pages = [_img(os.path.join(ENV, p)) for p in d["pages"]]
-    for i, pg in enumerate(pages):
+    hd_pages = [_img(os.path.join(ENV, p)) for p in d["pages"]]
+    for i, pg in enumerate(hd_pages):
         _binary_alpha(R, pg, d["pages"][i])
+    pages = [_logical(pg) for pg in hd_pages]
     for n in VEHICLE_NAMES:
         if n not in d["models"]:
             R.err("vehicles.json missing %s" % n)
             continue
         e = d["models"][n]
-        if len(e["frames"]) != 16:
-            R.err("vehicle %s has %d frames" % (n, len(e["frames"])))
+        if len(e["frames"]) != VEHICLE_HEADINGS:
+            R.err("vehicle %s has %d frames, expected %d" % (n, len(e["frames"]), VEHICLE_HEADINGS))
         for k, f in enumerate(e["frames"]):
             x, y, w, h = f["rect"]
             if not (pages[f["page"]][y:y + h, x:x + w, 3] > 0).any():
                 R.err("vehicle %s frame %d empty" % (n, k))
-    R.note("vehicles: %d models x 16 headings" % len(d["models"]))
+    R.note("vehicles: %d models x %d headings" % (len(d["models"]), VEHICLE_HEADINGS))
 
 
 def check_fx(R):
@@ -297,9 +361,11 @@ def check_fx(R):
             R.err("missing fx %s" % n)
             continue
         a = _img(p)
-        if size and (a.shape[1], a.shape[0]) != size:
-            R.err("fx %s size %sx%s expected %s" % (n, a.shape[1], a.shape[0], size))
-        if not any(n.startswith(k) for k in ALPHA_OK):
+        if a.shape[0] % HD or a.shape[1] % HD:
+            R.err("fx %s size %sx%s not a multiple of %d" % (n, a.shape[1], a.shape[0], HD))
+        elif size and (a.shape[1] // HD, a.shape[0] // HD) != size:
+            R.err("fx %s logical size %sx%s expected %s" % (n, a.shape[1] // HD, a.shape[0] // HD, size))
+        if any(n.startswith(k) for k in BINARY_FX):
             _binary_alpha(R, a, n)
     p = os.path.join(UI, "menu_bg.png")
     if not os.path.exists(p):
@@ -369,19 +435,22 @@ class Scene:
 
 def preview(path):
     fl = _load("floors.json")
-    fimg = _img(os.path.join(ENV, "floors.png"))
+    fimg = _logical(_img(os.path.join(ENV, "floors.png")))
     wl = _load("walls.json")
-    wimg = _img(os.path.join(ENV, "walls.png"))
+    wimg = _logical(_img(os.path.join(ENV, "walls.png")))
     pr = _load("props.json")
-    pimgs = [_img(os.path.join(ENV, p)) for p in pr["pages"]]
+    pimgs = [_logical(_img(os.path.join(ENV, p))) for p in pr["pages"]]
     vh = _load("vehicles.json") if os.path.exists(os.path.join(ENV, "vehicles.json")) else None
-    vimgs = [_img(os.path.join(ENV, p)) for p in vh["pages"]] if vh else []
+    vimgs = [_logical(_img(os.path.join(ENV, p))) for p in vh["pages"]] if vh else []
     S = Scene(700, 470, 340, 110)
 
     def floor(name, x, y):
         i = fl["frames"][name]
         r, c = divmod(i, fl["columns"])
-        fr = fimg[r * 32:(r + 1) * 32, c * 64:(c + 1) * 64]
+        fw, fh = fl["frame_size"]
+        g = fl["diamond"][0]
+        fr = fimg[r * fh + g:r * fh + g + 32, c * fw + g:c * fw + g + 64].copy()
+        fr[~floor_mask(), 3] = 0
         sx, sy = S.scr(x, y)
         S.blit(fr, sx - 32, sy)
 

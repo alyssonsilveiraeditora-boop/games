@@ -94,9 +94,26 @@
         "prop": "market_stall"
       },
       "outfit": {
-        "top_style": "jacket",
-        "top": "#6b5d3a",
-        "bottom": "#3a3a3c"
+        "torso": [
+          "longsleeve",
+          6
+        ],
+        "torso_outer": [
+          "jacket",
+          5
+        ],
+        "legs": [
+          "cargo",
+          0
+        ],
+        "feet": [
+          "work_boots",
+          0
+        ],
+        "neck": [
+          "shemagh",
+          0
+        ]
       },
       "stock": [
         "safezone_food",
@@ -256,11 +273,22 @@
         "prop": "campfire"
       },
       "outfit": {
-        "top": "#5d6b45",
-        "top_style": "longsleeve",
-        "bottom": "#3a4250",
-        "cap": true,
-        "cap_color": "#b59a5a"
+        "torso": [
+          "flannel",
+          2
+        ],
+        "legs": [
+          "jeans",
+          0
+        ],
+        "feet": [
+          "work_boots",
+          4
+        ],
+        "head": [
+          "hat_straw",
+          0
+        ]
       },
       "stock": [
         "safezone_food",

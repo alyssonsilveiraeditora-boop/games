@@ -1,0 +1,10 @@
+{
+ "_doc": "Sprite folders drawn as HD art: their PNGs hold `scale` texels per logical pixel (Data.tex). All rects, anchors and sizes in the folders' JSON stay in logical pixels. docs/game/asset-contract.md section 0.",
+ "scale": 2,
+ "dirs": [
+  "env/",
+  "fx/",
+  "characters/",
+  "weapons/"
+ ]
+}

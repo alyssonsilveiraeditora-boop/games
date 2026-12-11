@@ -974,5 +974,145 @@
   "respawn.quit": {
     "en": "Respawn and quit to menu",
     "pt_BR": "Renascer e sair para o menu"
+  },
+  "settings.section_driving": {
+    "en": "Driving",
+    "pt_BR": "Direção do carro"
+  },
+  "settings.drive_mode": {
+    "en": "Steering",
+    "pt_BR": "Como dirigir"
+  },
+  "settings.drive_screen": {
+    "en": "Towards the direction pressed (easy)",
+    "pt_BR": "Para onde você aponta (fácil)"
+  },
+  "settings.drive_classic": {
+    "en": "Classic (W/S throttle and reverse, A/D steer)",
+    "pt_BR": "Clássico (W/S acelera e dá ré, A/D vira)"
+  },
+  "settings.drive_hint": {
+    "en": "Easy: the car turns towards the direction you press on screen (or point the left stick) and drives there; pressing the opposite way brakes, then reverses. Shift brakes hard.",
+    "pt_BR": "Fácil: o carro vira para o lado que você aperta na tela (ou aponta o analógico esquerdo) e anda para lá; apertar para o lado oposto freia e depois dá ré. Shift freia forte."
+  },
+  "char.sex": {
+    "en": "Sex",
+    "pt_BR": "Sexo"
+  },
+  "char.sex_m": {
+    "en": "Male",
+    "pt_BR": "Masculino"
+  },
+  "char.sex_f": {
+    "en": "Female",
+    "pt_BR": "Feminino"
+  },
+  "char.tab_body": {
+    "en": "Body",
+    "pt_BR": "Corpo"
+  },
+  "char.tab_clothes": {
+    "en": "Clothes",
+    "pt_BR": "Roupas"
+  },
+  "char.tab_accessories": {
+    "en": "Accessories",
+    "pt_BR": "Acessórios"
+  },
+  "char.tab_styles": {
+    "en": "Styles",
+    "pt_BR": "Estilos"
+  },
+  "char.beard_color": {
+    "en": "Beard colour",
+    "pt_BR": "Cor da barba"
+  },
+  "char.underwear": {
+    "en": "Underwear",
+    "pt_BR": "Roupa íntima"
+  },
+  "char.color": {
+    "en": "  Colour",
+    "pt_BR": "  Cor"
+  },
+  "char.color_sole": {
+    "en": "  Sole colour",
+    "pt_BR": "  Cor da sola"
+  },
+  "char.none": {
+    "en": "None",
+    "pt_BR": "Nenhum"
+  },
+  "char.slot_torso": {
+    "en": "Top",
+    "pt_BR": "Camisa"
+  },
+  "char.slot_torso_outer": {
+    "en": "Jacket",
+    "pt_BR": "Casaco"
+  },
+  "char.slot_legs": {
+    "en": "Bottoms",
+    "pt_BR": "Calça"
+  },
+  "char.slot_feet": {
+    "en": "Shoes",
+    "pt_BR": "Calçado"
+  },
+  "char.slot_hands": {
+    "en": "Gloves",
+    "pt_BR": "Luvas"
+  },
+  "char.slot_head": {
+    "en": "Head",
+    "pt_BR": "Cabeça"
+  },
+  "char.slot_eyes": {
+    "en": "Eyewear",
+    "pt_BR": "Óculos"
+  },
+  "char.slot_face": {
+    "en": "Face",
+    "pt_BR": "Rosto"
+  },
+  "char.slot_ears": {
+    "en": "Ears",
+    "pt_BR": "Orelhas"
+  },
+  "char.slot_neck": {
+    "en": "Neck",
+    "pt_BR": "Pescoço"
+  },
+  "char.slot_necklace": {
+    "en": "Necklace",
+    "pt_BR": "Colar"
+  },
+  "char.slot_vest": {
+    "en": "Vest",
+    "pt_BR": "Colete"
+  },
+  "char.slot_belt": {
+    "en": "Belt",
+    "pt_BR": "Cinto"
+  },
+  "char.slot_arm_upper": {
+    "en": "Upper arm",
+    "pt_BR": "Braço"
+  },
+  "char.slot_arm_lower": {
+    "en": "Wrist",
+    "pt_BR": "Pulso"
+  },
+  "char.styles_uniform": {
+    "en": "Profession uniform",
+    "pt_BR": "Uniforme da profissão"
+  },
+  "char.styles_hint": {
+    "en": "Pick a ready-made outfit, then adjust it piece by piece in the other tabs. Clothes become your starting clothes (strong protection starts worn); accessories are only for looks.",
+    "pt_BR": "Escolha uma combinação pronta e depois ajuste peça por peça nas outras abas. As roupas viram suas roupas iniciais (proteções fortes começam gastas); acessórios são só visuais."
+  },
+  "char.hair": {
+    "en": "Hair",
+    "pt_BR": "Cabelo"
   }
 }

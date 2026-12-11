@@ -46,8 +46,14 @@ var vehicles_meta: Dictionary = {}
 var item_icons_meta: Dictionary = {}
 var status_icons_meta: Dictionary = {}
 var chars_meta: Dictionary = {}
+## Clothes, accessories, hair and starting looks (assets/data/wardrobe.json).
+var wardrobe: Dictionary = {}
 var weapons_meta: Dictionary = {}
 var audio_meta: Dictionary = {}
+## HD sprite manifest (assets/sprites/hd.json): {"scale": 2, "dirs": [...]}.
+## PNGs under those folders hold `scale` texels per logical pixel; every JSON
+## rect, anchor and size stays in logical pixels.
+var hd_meta: Dictionary = {}
 
 ## Names of tags present on at least one item (filled on load).
 var item_tags: Dictionary = {}
@@ -93,6 +99,7 @@ func load_all() -> void:
 	catalog = _read_json(DATA_DIR + "catalog.json")
 	npcs = _read_json(DATA_DIR + "npcs.json")
 	levels = _read_json(DATA_DIR + "levels.json")
+	wardrobe = _read_json(DATA_DIR + "wardrobe.json")
 	strings = {}
 	_load_strings("res://assets/i18n/")
 
@@ -106,6 +113,8 @@ func load_all() -> void:
 	chars_meta = _read_json(SPRITE_DIR + "characters/characters.json", true)
 	weapons_meta = _read_json(SPRITE_DIR + "weapons/weapons.json", true)
 	audio_meta = _read_json("res://assets/audio/audio.json", true)
+	hd_meta = _read_json(SPRITE_DIR + "hd.json", true)
+	_tex_cache.clear()
 	_loaded = true
 
 
@@ -204,14 +213,41 @@ func bal(path: String, default: Variant = 0.0) -> Variant:
 # --- Textures --------------------------------------------------------------
 
 ## Cached texture load. Returns null when the file does not exist.
+## An HD texture (see [member hd_meta]) comes back at its logical size: it
+## draws exactly where the 1x art did, with [method hd_scale] texels per pixel.
 func tex(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path]
 	var t: Texture2D = null
 	if ResourceLoader.exists(path):
 		t = load(path) as Texture2D
+		var sc := hd_scale(path)
+		if t != null and sc > 1:
+			t = hd_texture(t, sc)
 	_tex_cache[path] = t
 	return t
+
+
+## Texels per logical pixel of the sprite at [param path] (1 = classic art).
+func hd_scale(path: String) -> int:
+	var sc := int(hd_meta.get("scale", 1))
+	if sc <= 1 or not path.begins_with(SPRITE_DIR):
+		return 1
+	var rel := path.substr(SPRITE_DIR.length())
+	for d in hd_meta.get("dirs", []):
+		if rel.begins_with(str(d)):
+			return sc
+	return 1
+
+
+## [param t] shown at 1/[param sc] of its texel size ([HDTexture]: no copy,
+## the import's compression and mipmaps are kept). Returns [param t] when its
+## size is not a multiple of [param sc].
+static func hd_texture(t: Texture2D, sc: int) -> Texture2D:
+	if t.get_width() % sc != 0 or t.get_height() % sc != 0:
+		push_warning("HD texture with a size that is not a multiple of %d" % sc)
+		return t
+	return HDTexture.new(t, sc)
 
 
 ## AtlasTexture for an item icon (32x32) or null.

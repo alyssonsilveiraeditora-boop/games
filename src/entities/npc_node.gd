@@ -9,6 +9,9 @@ var npc: Dictionary
 var _vis := 0.0
 var _target_vis := 0.0
 var _facing := Vector2(0, 1)
+## Where the body faces on screen: turns toward [member _facing] instead of
+## snapping to it.
+var _face := Vector2(0, 1)
 
 
 ## Shows survivor [param n]: a living survivor look from its seed, with its
@@ -18,6 +21,10 @@ func bind(n: Dictionary) -> void:
 	sprite.set_appearance(NpcSystem.appearance_for(n))
 	sprite.set_gore(0.0)
 	world_pos = NpcSystem.pos_of(n)
+	_face = _facing
+	# Survivors breathe out of step with each other.
+	sprite.play("idle", Iso.dir8_from_world(_face), 1.0, true)
+	sprite.frame_f = randf() * float(sprite.anim_meta("idle").get("count", 1))
 	modulate.a = 0.0
 	sync()
 
@@ -34,6 +41,8 @@ func update_visual(delta: float, player_pos: Vector2) -> void:
 		_facing = to_p.normalized()
 	_vis = move_toward(_vis, _target_vis, delta * 3.0)
 	modulate.a = _vis
-	sprite.play("idle", Iso.dir8_from_world(_facing), 1.0, true)
+	var rate := deg_to_rad(float(Data.bal("npc.turn_rate_deg", 300.0)))
+	_face = Locomotion.turn_toward(_face, _facing, rate * delta)
+	sprite.play("idle", Iso.dir8_from_world(_face), 1.0, true)
 	sprite.tick(delta)
 	sync()

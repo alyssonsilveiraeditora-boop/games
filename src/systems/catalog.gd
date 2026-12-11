@@ -53,6 +53,8 @@ static func search(query: String, category: String = "") -> Array[String]:
 	var found: Array = []
 	for id: String in Data.items.keys():
 		var it: Dictionary = Data.items[id]
+		if it.has("retired"):
+			continue
 		if category != "" and str(it.get("category", "")) != category:
 			continue
 		var name := normalize(Data.item_name(id))

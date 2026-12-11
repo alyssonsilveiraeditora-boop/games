@@ -94,30 +94,36 @@ static func pos_of(n: Dictionary) -> Vector2:
 	return Vector2(float(p[0]), float(p[1]))
 
 
-## A living look for survivor [param n] from its seed and its role's outfit.
+## A living look for survivor [param n] from its seed and its role's outfit
+## (an [constant Appearance.OUTFITS] key or {wear slot: [id, colour set]}).
 static func appearance_for(n: Dictionary) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(n.get("seed", 1))
-	var female := str(n.get("g", "m")) == "f"
-	var a := Appearance.default_survivor()
+	var sex := "f" if str(n.get("g", "m")) == "f" else "m"
+	var a := Appearance.default_survivor(sex)
 	a["skin"] = Appearance.SKIN_TONES[rng.randi() % Appearance.SKIN_TONES.size()]
-	var styles := ["long", "curly", "short", "long"] if female else ["short", "buzz", "bald", "curly"]
+	var styles := ["long", "ponytail", "bob", "curly_medium", "bun", "long_wavy"] if sex == "f" \
+		else ["short", "buzz", "bald", "curly", "fade_mid", "side_part"]
 	a["hair"] = styles[rng.randi() % styles.size()]
-	a["hair_color"] = Appearance.HAIR_COLORS[rng.randi() % Appearance.HAIR_COLORS.size()]
-	a["beard"] = not female and rng.randf() < 0.35
-	a["top"] = Appearance.CLOTH_COLORS[rng.randi() % Appearance.CLOTH_COLORS.size()]
-	a["top_style"] = ["tshirt", "longsleeve", "jacket"][rng.randi() % 3]
-	a["bottom"] = Appearance.PANTS_COLORS[rng.randi() % Appearance.PANTS_COLORS.size()]
-	a["shoes"] = Appearance.SHOE_COLORS[rng.randi() % Appearance.SHOE_COLORS.size()]
+	a["hair_color"] = Appearance.HAIR_COLORS[rng.randi() % 8]
+	a["beard_color"] = a["hair_color"]
+	var beards := ["none", "stubble", "short", "full", "goatee"]
+	a["beard"] = beards[rng.randi() % beards.size()] if sex == "m" and rng.randf() < 0.5 else "none"
+	var wear := {}
+	for slot in Appearance.ZOMBIE_CLOTHES.keys():
+		var ids: Array = Appearance.ZOMBIE_CLOTHES[slot]
+		var gid: String = ids[rng.randi() % ids.size()]
+		wear[slot] = Wardrobe.entry(gid, rng.randi() % maxi(Wardrobe.variants(gid).size(), 1))
 	var outfit: Variant = (Data.npcs["roles"][str(n.get("role", ""))] as Dictionary).get("outfit", "")
 	var over: Dictionary = {}
 	if outfit is String and Appearance.OUTFITS.has(outfit):
 		over = Appearance.OUTFITS[outfit]
 	elif outfit is Dictionary:
 		over = outfit
-	for k in over.keys():
-		var v: Variant = over[k]
-		a[k] = Color.html(v) if v is String and str(v).begins_with("#") else v
+	for slot in over.keys():
+		var o: Array = over[slot]
+		wear[slot] = Wardrobe.entry(str(o[0]), int(o[1]))
+	a["wear"] = wear
 	return a
 
 

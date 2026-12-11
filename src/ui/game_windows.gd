@@ -31,10 +31,18 @@ const REFRESH_S := 0.25
 ## How far (tiles) the player may walk away before an opened container closes.
 const LOOT_REACH := 1.9
 ## Wound treatments that need a target part.
-const WOUND_ACTIONS := ["bandage", "rag_bandage", "disinfect", "splint", "suture", "tweezers", "first_aid_kit"]
+const WOUND_ACTIONS := ["bandage", "adhesive_bandage", "rag_bandage", "disinfect", "splint", "suture", "tweezers", "first_aid_kit"]
 const PILL_ACTIONS := ["painkiller", "antibiotic", "vitamins", "cold_meds", "charcoal", "antidepressant", "sleeping_pill"]
 const HAND_SLOTS := ["primary", "secondary"]
 const BANDAGE_DIRTY_H := 20.0
+## Lowest height a list or scroll area shrinks to (see _fit_to_content).
+const FIT_FLOOR := 90.0
+## Width of the band along a window's border that resizes it (its padding).
+const EDGE_GRAB := 12.0
+## Size of the bottom-right corner that resizes both ways.
+const CORNER_GRAB := 20.0
+## Smallest map canvas once the player resizes the map window.
+const MAP_MIN_RESIZED := Vector2(360.0, 220.0)
 
 ## Map colours by floor-name prefix (first match wins).
 const MAP_BUILDING := Color("6b5a48")
@@ -64,6 +72,16 @@ var _sig: Dictionary = {}
 var _refresh_t := 0.0
 var _drag_win: Control = null
 var _drag_off := Vector2.ZERO
+## Window being resized by an edge or corner, the edges held (-1, 0, 1 per
+## axis) and its rect when the drag started.
+var _size_win: String = ""
+var _size_edges := Vector2i.ZERO
+var _size_from := Rect2()
+var _size_mouse := Vector2.ZERO
+## Where the player put each window and how big they made it:
+## name -> {"x", "y", "w", "h"} (w = 0: the window keeps its natural size).
+## Kept in the settings file, so it survives closing the game.
+var _layout: Dictionary = {}
 
 var _ctx_blocker: Control
 var _ctx: PanelContainer
@@ -118,6 +136,7 @@ func setup(g: GameSession) -> void:
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = UITheme.build()
 	add_child(_root)
+	_layout = (Settings.values.get("windows", {}) as Dictionary).duplicate(true)
 	_make_window("inventory", "win_inventory")
 	_make_window("health", "win_health")
 	_make_window("skills", "win_skills")
@@ -159,6 +178,12 @@ func toggle(win_name: String) -> void:
 
 
 ## Shows a window (rebuilding its content) and brings it to the front.
+## Opens the health window on body part [param part] (the HUD body's click).
+func show_health_part(part: String) -> void:
+	_health_part = part
+	open_window("health")
+
+
 func open_window(win_name: String) -> void:
 	var win: Control = _wins[win_name]
 	if win_name == "crafting" and not win.visible and _craft_prop == "":
@@ -166,7 +191,10 @@ func open_window(win_name: String) -> void:
 	_rebuild(win_name)
 	if not win.visible:
 		win.visible = true
+		# hidden until it has been fitted to its content (no flash of empty space)
+		win.modulate.a = 0.0
 		_place(win_name)
+		_fit_window(win_name)
 		UIUtil.sfx("ui_open")
 	_raise(win_name)
 
@@ -358,7 +386,8 @@ func _make_window(win_name: String, title_key: String) -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.mouse_filter = Control.MOUSE_FILTER_STOP
 	title.mouse_default_cursor_shape = Control.CURSOR_MOVE
-	title.gui_input.connect(_on_title_input.bind(win))
+	title.gui_input.connect(_on_title_input.bind(win, win_name))
+	title.tooltip_text = Data.t("win_layout_hint")
 	bar.add_child(title)
 	var key := Label.new()
 	key.theme_type_variation = &"DimLabel"
@@ -378,7 +407,14 @@ func _make_window(win_name: String, title_key: String) -> void:
 	v.add_child(body)
 	win.gui_input.connect(func(e: InputEvent) -> void:
 		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
-			_raise(win_name))
+			_raise(win_name)
+		_on_edge_input(e, win_name))
+	win.mouse_exited.connect(func() -> void:
+		if _size_win == "":
+			win.mouse_default_cursor_shape = Control.CURSOR_ARROW)
+	var grip := ResizeGrip.new()
+	grip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	win.add_child(grip)
 	_wins[win_name] = win
 	_bodies[win_name] = body
 	_titles[win_name] = title
@@ -407,10 +443,16 @@ func refresh_labels() -> void:
 			(n as Label).text = _key_hint(str(n.get_meta("win_name")))
 
 
-func _on_title_input(e: InputEvent, win: Control) -> void:
+func _on_title_input(e: InputEvent, win: Control, win_name: String) -> void:
 	if e is InputEventMouseButton:
 		var mb := e as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed and mb.double_click:
+				reset_layout(win_name)
+				_drag_win = null
+				return
+			if not mb.pressed and _drag_win == win:
+				_remember(win_name)
 			_drag_win = win if mb.pressed else null
 			_drag_off = _root.get_local_mouse_position() - win.position
 	elif e is InputEventMouseMotion and _drag_win == win:
@@ -419,6 +461,174 @@ func _on_title_input(e: InputEvent, win: Control) -> void:
 			win.position = _clamp_pos(p, win.size)
 		else:
 			_drag_win = null
+			_remember(win_name)
+
+
+## Which edges of window [param win] the point [param at] (window-local) is
+## on: -1 left/top, 1 right/bottom, 0 neither, per axis. The grab zone is the
+## window's padding, a little wider in the bottom-right corner.
+func _edges_at(win: Control, at: Vector2) -> Vector2i:
+	var z := EDGE_GRAB
+	var e := Vector2i.ZERO
+	if at.x < z:
+		e.x = -1
+	elif at.x > win.size.x - z:
+		e.x = 1
+	if at.y > win.size.y - z:
+		e.y = 1
+	elif at.y < z * 0.5:
+		e.y = -1
+	if at.x > win.size.x - CORNER_GRAB and at.y > win.size.y - CORNER_GRAB:
+		e = Vector2i(1, 1)
+	return e
+
+
+const _EDGE_CURSORS := {
+	Vector2i(-1, 0): Control.CURSOR_HSIZE, Vector2i(1, 0): Control.CURSOR_HSIZE,
+	Vector2i(0, -1): Control.CURSOR_VSIZE, Vector2i(0, 1): Control.CURSOR_VSIZE,
+	Vector2i(1, 1): Control.CURSOR_FDIAGSIZE, Vector2i(-1, -1): Control.CURSOR_FDIAGSIZE,
+	Vector2i(1, -1): Control.CURSOR_BDIAGSIZE, Vector2i(-1, 1): Control.CURSOR_BDIAGSIZE,
+}
+
+
+func _on_edge_input(e: InputEvent, win_name: String) -> void:
+	var win: Control = _wins[win_name]
+	if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		var mb := e as InputEventMouseButton
+		if mb.pressed:
+			var edges := _edges_at(win, mb.position)
+			if edges != Vector2i.ZERO:
+				begin_resize(win_name, edges, _root.get_local_mouse_position())
+				win.accept_event()
+		elif _size_win == win_name:
+			end_resize()
+			win.accept_event()
+	elif e is InputEventMouseMotion:
+		var mm := e as InputEventMouseMotion
+		if _size_win == win_name:
+			if mm.button_mask & MOUSE_BUTTON_MASK_LEFT:
+				resize_to(_root.get_local_mouse_position())
+			else:
+				end_resize()
+			win.accept_event()
+		else:
+			var edges := _edges_at(win, mm.position)
+			win.mouse_default_cursor_shape = _EDGE_CURSORS.get(edges, Control.CURSOR_ARROW)
+
+
+## Starts resizing window [param win_name] by [param edges] (see
+## [method _edges_at]) from the screen point [param mouse].
+func begin_resize(win_name: String, edges: Vector2i, mouse: Vector2) -> void:
+	var win: Control = _wins[win_name]
+	_size_win = win_name
+	_size_edges = edges
+	_size_from = Rect2(win.position, win.size)
+	_size_mouse = mouse
+	_raise(win_name)
+
+
+## Moves the held edges to follow the screen point [param mouse]. The window
+## never gets smaller than its content allows nor leaves the screen.
+func resize_to(mouse: Vector2) -> void:
+	var win: Control = _wins.get(_size_win)
+	if win == null:
+		return
+	var d := mouse - _size_mouse
+	var r := _size_from
+	var lay: Dictionary = _layout.get(_size_win, {})
+	if float(lay.get("w", 0.0)) <= 0.0:
+		# first resize: let lists shrink and grow with the window from now on
+		_layout[_size_win] = {"x": r.position.x, "y": r.position.y, "w": r.size.x, "h": r.size.y}
+		_apply_user_size(_size_win, win)
+	var mn := win.get_combined_minimum_size()
+	var vs := _root.size
+	var left := r.position.x
+	var top := r.position.y
+	var right := r.end.x
+	var bottom := r.end.y
+	if _size_edges.x > 0:
+		right = clampf(r.end.x + d.x, left + mn.x, vs.x)
+	elif _size_edges.x < 0:
+		left = clampf(r.position.x + d.x, 0.0, right - mn.x)
+	if _size_edges.y > 0:
+		bottom = clampf(r.end.y + d.y, top + mn.y, vs.y)
+	elif _size_edges.y < 0:
+		top = clampf(r.position.y + d.y, 0.0, bottom - mn.y)
+	win.position = Vector2(left, top)
+	win.size = Vector2(right - left, bottom - top)
+	_layout[_size_win] = {"x": left, "y": top, "w": right - left, "h": bottom - top}
+
+
+## Ends a resize and remembers the new size.
+func end_resize() -> void:
+	if _size_win == "":
+		return
+	var n := _size_win
+	_size_win = ""
+	_remember(n)
+	_fit_window(n)
+
+
+## Puts window [param win_name] back to its natural size and place.
+func reset_layout(win_name: String) -> void:
+	_layout.erase(win_name)
+	_save_layout()
+	var win: Control = _wins[win_name]
+	if win.visible:
+		_rebuild(win_name)
+		_place(win_name)
+		_fit_window(win_name)
+
+
+## The size the player gave window [param win_name] (zero when they never
+## resized it).
+func user_size(win_name: String) -> Vector2:
+	var lay: Dictionary = _layout.get(win_name, {})
+	return Vector2(float(lay.get("w", 0.0)), float(lay.get("h", 0.0)))
+
+
+func _remember(win_name: String) -> void:
+	var win: Control = _wins[win_name]
+	var lay: Dictionary = _layout.get(win_name, {"w": 0.0, "h": 0.0})
+	lay["x"] = win.position.x
+	lay["y"] = win.position.y
+	if float(lay.get("w", 0.0)) > 0.0:
+		lay["w"] = win.size.x
+		lay["h"] = win.size.y
+	_layout[win_name] = lay
+	_save_layout()
+
+
+func _save_layout() -> void:
+	Settings.values["windows"] = _layout.duplicate(true)
+	Settings.save_settings()
+
+
+## A resized window: lists and scroll areas stop fitting their content and
+## stretch with the window instead (down to a small floor), and the map
+## canvas does the same.
+func _apply_user_size(win_name: String, win: Control) -> void:
+	var body: Control = _bodies[win_name]
+	for c: Node in win.find_children("*", "Control", true, false):
+		var cc := c as Control
+		if cc.has_meta("fit"):
+			cc.custom_minimum_size.y = (cc.get_meta("fit") as Vector2).x
+			_stretch_up(cc, body, true, false)
+		elif cc.has_meta("grow"):
+			cc.custom_minimum_size = cc.get_meta("grow")
+			_stretch_up(cc, body, true, true)
+
+
+## Sets the expand flag on [param c] and on every container between it and
+## [param body], so extra window space reaches it.
+func _stretch_up(c: Control, body: Control, vertical: bool, horizontal: bool) -> void:
+	var n: Control = c
+	while n != null and n != body:
+		if vertical:
+			n.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		if horizontal:
+			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n = n.get_parent() as Control
 
 
 func _clamp_pos(p: Vector2, sz: Vector2) -> Vector2:
@@ -437,6 +647,9 @@ func _place(win_name: String) -> void:
 			p.x = vs.x - sz.x - 24.0
 		"skills":
 			p.x = 24.0
+	var lay: Dictionary = _layout.get(win_name, {})
+	if lay.has("x"):
+		p = Vector2(float(lay["x"]), float(lay["y"]))
 	win.position = _clamp_pos(p, sz)
 
 
@@ -476,8 +689,57 @@ func _rebuild(win_name: String) -> void:
 	_sig[win_name] = _signature(win_name)
 	var win: Control = _wins[win_name]
 	if win.visible:
-		win.reset_size()
-		win.position = _clamp_pos(win.position, win.size)
+		_fit_window(win_name)
+
+
+## Marks a list or scroll area to shrink to what it shows: its height
+## becomes its content's, between [param floor_h] and [param cap] (then it
+## scrolls). Applied by [method _fit_window].
+func _fit_to_content(c: Control, cap: float, floor_h: float = FIT_FLOOR) -> void:
+	c.set_meta("fit", Vector2(floor_h, cap))
+
+
+## Shrinks window [param win_name] to its content, so no empty band is left
+## under it. Runs once at the end of this frame and again on the next one:
+## wrapped labels only know their real height after the window has laid
+## them out at their final width.
+func _fit_window(win_name: String) -> void:
+	_fit_now.call_deferred(win_name)
+	await get_tree().process_frame
+	_fit_now(win_name)
+
+
+func _fit_now(win_name: String) -> void:
+	var win: Control = _wins.get(win_name)
+	if win == null or not win.visible:
+		return
+	for c: Node in win.find_children("*", "Control", true, false):
+		if not c.has_meta("fit"):
+			continue
+		var f: Vector2 = c.get_meta("fit")
+		var want := f.x
+		if c is ItemList:
+			var il := c as ItemList
+			if il.item_count > 0:
+				il.force_update_list_size()
+				var sb := il.get_theme_stylebox(&"panel")
+				want = il.get_item_rect(il.item_count - 1).end.y + sb.get_minimum_size().y + 4.0
+		elif c is ScrollContainer and c.get_child_count() > 0:
+			want = (c.get_child(0) as Control).get_combined_minimum_size().y + 4.0
+		(c as Control).custom_minimum_size.y = clampf(want, f.x, f.y)
+	var us := user_size(win_name)
+	if us.x > 0.0:
+		_apply_user_size(win_name, win)
+	win.reset_size()
+	if us.x > 0.0:
+		var mn := win.get_combined_minimum_size()
+		win.size = Vector2(minf(maxf(us.x, mn.x), _root.size.x), minf(maxf(us.y, mn.y), _root.size.y))
+	var lay: Dictionary = _layout.get(win_name, {})
+	var at := win.position
+	if lay.has("x") and _size_win != win_name and _drag_win != win:
+		at = Vector2(float(lay["x"]), float(lay["y"]))
+	win.position = _clamp_pos(at, win.size)
+	win.modulate.a = 1.0
 
 
 ## Cheap hash of what a window shows; a change triggers a rebuild.
@@ -585,6 +847,7 @@ func _button(text: String, fn: Callable, disabled: bool = false) -> Button:
 func _scroll(min_size: Vector2) -> ScrollContainer:
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = min_size
+	_fit_to_content(sc, min_size.y)
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -728,7 +991,7 @@ func _build_inventory(body: Control) -> void:
 		wt.text += "  " + Data.t("win_encumbered")
 	left.add_child(wt)
 	var slots := GridContainer.new()
-	slots.columns = Survivor.EQUIP_SLOTS.size()
+	slots.columns = ceili(Survivor.EQUIP_SLOTS.size() / 2.0)
 	slots.add_theme_constant_override("h_separation", 3)
 	left.add_child(slots)
 	for slot: String in Survivor.EQUIP_SLOTS:
@@ -1330,7 +1593,7 @@ func _build_health(body: Control) -> void:
 		parts.add_child(pb)
 
 	var det := _vbox(6)
-	det.custom_minimum_size = Vector2(340.0, 260.0)
+	det.custom_minimum_size = Vector2(340.0, 0.0)
 	h.add_child(det)
 	det.add_child(_label(Data.t("part_" + _health_part), &"HeaderLabel"))
 	var ws2: Array = b.wounds.get(_health_part, [])
@@ -1505,6 +1768,7 @@ func _build_crafting(body: Control) -> void:
 	var lst := ItemList.new()
 	lst.focus_mode = Control.FOCUS_NONE
 	lst.custom_minimum_size = Vector2(300.0, 400.0)
+	_fit_to_content(lst, 400.0)
 	h.add_child(lst)
 	var shown: Array = []
 	for r: Dictionary in Data.recipes:
@@ -1533,7 +1797,7 @@ func _build_crafting(body: Control) -> void:
 		_craft_sel = str(lst.get_item_metadata(i))
 		_rebuild("crafting"))
 	var det := _vbox(4)
-	det.custom_minimum_size = Vector2(380.0, 400.0)
+	det.custom_minimum_size = Vector2(380.0, 0.0)
 	h.add_child(det)
 	var rec: Dictionary = Data.recipes_by_id.get(_craft_sel, {})
 	if rec.is_empty():
@@ -1601,6 +1865,7 @@ func _build_build(body: Control) -> void:
 	var lst := ItemList.new()
 	lst.focus_mode = Control.FOCUS_NONE
 	lst.custom_minimum_size = Vector2(300.0, 420.0)
+	_fit_to_content(lst, 420.0)
 	h.add_child(lst)
 	var mult := BuildSystem.cost_mult(game)
 	var cats: Array = []
@@ -1628,7 +1893,7 @@ func _build_build(body: Control) -> void:
 			_build_sel = str(m)
 			_rebuild("build"))
 	var det := _vbox(4)
-	det.custom_minimum_size = Vector2(380.0, 420.0)
+	det.custom_minimum_size = Vector2(380.0, 0.0)
 	h.add_child(det)
 	var b: Dictionary = Data.buildables_by_id.get(_build_sel, {})
 	if b.is_empty():
@@ -1688,6 +1953,7 @@ func _build_catalog(body: Control) -> void:
 	var lst := ItemList.new()
 	lst.focus_mode = Control.FOCUS_NONE
 	lst.custom_minimum_size = Vector2(300.0, 470.0)
+	_fit_to_content(lst, 470.0)
 	lst.fixed_icon_size = Vector2i(24, 24)
 	h.add_child(lst)
 	var fill := func() -> void:
@@ -1940,6 +2206,7 @@ func _build_map(body: Control) -> void:
 	_refresh_map_tiles()
 	_map_canvas = Control.new()
 	_map_canvas.custom_minimum_size = Vector2(860.0, 520.0)
+	_map_canvas.set_meta("grow", MAP_MIN_RESIZED)
 	_map_canvas.clip_contents = true
 	_map_canvas.mouse_filter = Control.MOUSE_FILTER_STOP
 	_map_canvas.draw.connect(_draw_map)
@@ -1961,7 +2228,11 @@ func _build_map(body: Control) -> void:
 			_map_canvas.queue_redraw()
 			_map_canvas.accept_event())
 	body.add_child(_map_canvas)
-	body.add_child(_label(Data.t("win_map_help"), &"SmallLabel"))
+	var help := _label(Data.t("win_map_help"), &"SmallLabel")
+	# wraps instead of holding the window wide when the player narrows it
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.custom_minimum_size.x = MAP_MIN_RESIZED.x
+	body.add_child(help)
 
 
 ## Rebuilds the 64 x 64 textures of explored sectors that changed since the
@@ -2168,6 +2439,7 @@ func _build_journal(body: Control) -> void:
 	var lst := ItemList.new()
 	lst.focus_mode = Control.FOCUS_NONE
 	lst.custom_minimum_size = Vector2(300.0, 420.0)
+	_fit_to_content(lst, 420.0)
 	h.add_child(lst)
 	for arc: Dictionary in Data.memory_arcs:
 		var frags: Array = arc.get("fragments", [])

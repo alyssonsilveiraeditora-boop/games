@@ -2684,6 +2684,36 @@
       }
     },
     {
+      "id": "adhesive_bandage",
+      "name": {
+        "en": "Adhesive Bandage",
+        "pt_BR": "Curativo Adesivo"
+      },
+      "desc": {
+        "en": "Small sterile adhesive strip. Covers scratches and small cuts; too small for bites or deep wounds.",
+        "pt_BR": "Tira adesiva estéril pequena. Cobre arranhões e cortes pequenos; pequena demais para mordidas ou ferimentos fundos."
+      },
+      "category": "medical",
+      "weight": 0.005,
+      "stack": 20,
+      "value": 1,
+      "tags": [
+        "sterile"
+      ],
+      "icon": {
+        "shape": "bandage_roll",
+        "colors": [
+          "#d8b48a",
+          "#f0ebe0"
+        ]
+      },
+      "medical": {
+        "action": "adhesive_bandage",
+        "power": 0.7,
+        "uses": 1
+      }
+    },
+    {
       "id": "disinfectant",
       "name": {
         "en": "Antiseptic",
@@ -5407,7 +5437,8 @@
         "scratch": 0.2,
         "visual": "boots",
         "tint": "#5a4a3a"
-      }
+      },
+      "retired": "work_boots"
     },
     {
       "id": "work_boots",
@@ -5472,7 +5503,8 @@
         "scratch": 0.15,
         "visual": "boots",
         "tint": "#3a4a3a"
-      }
+      },
+      "retired": "work_boots"
     },
     {
       "id": "flip_flops",
@@ -5504,7 +5536,8 @@
         "scratch": 0.02,
         "visual": "shoes",
         "tint": "#4f6170"
-      }
+      },
+      "retired": "sneakers"
     },
     {
       "id": "combat_boots",
@@ -5537,7 +5570,8 @@
         "scratch": 0.25,
         "visual": "boots",
         "tint": "#2e2e2c"
-      }
+      },
+      "retired": "work_boots"
     },
     {
       "id": "work_gloves",
@@ -5695,6 +5729,358 @@
         "scratch": 0.03,
         "visual": "cap",
         "tint": "#4a4a52"
+      }
+    },
+    {
+      "id": "sun_hat",
+      "name": {
+        "en": "Hat",
+        "pt_BR": "Chapéu"
+      },
+      "desc": {
+        "en": "Cloth or straw hat. Keeps the sun off.",
+        "pt_BR": "Chapéu de pano ou de palha. Protege do sol."
+      },
+      "category": "clothing",
+      "weight": 0.15,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "hat",
+        "colors": [
+          "#c9b48a",
+          "#6a5a40"
+        ]
+      },
+      "clothing": {
+        "slot": "head",
+        "insulation": 0.05,
+        "wind": 0.05,
+        "bite": 0.0,
+        "scratch": 0.02,
+        "visual": "none",
+        "tint": "#c9b48a"
+      }
+    },
+    {
+      "id": "head_bandana",
+      "name": {
+        "en": "Head Bandana",
+        "pt_BR": "Bandana de Cabeça"
+      },
+      "desc": {
+        "en": "A kerchief tied over the head.",
+        "pt_BR": "Lenço amarrado na cabeça."
+      },
+      "category": "clothing",
+      "weight": 0.05,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "bandana",
+        "colors": [
+          "#b02a2e",
+          "#ecebe6"
+        ]
+      },
+      "clothing": {
+        "slot": "head",
+        "insulation": 0.03,
+        "wind": 0.03,
+        "bite": 0.0,
+        "scratch": 0.01,
+        "visual": "none",
+        "tint": "#b02a2e"
+      }
+    },
+    {
+      "id": "loose_hood",
+      "name": {
+        "en": "Hood",
+        "pt_BR": "Capuz"
+      },
+      "desc": {
+        "en": "A loose sweatshirt hood. Blocks some wind.",
+        "pt_BR": "Capuz avulso de moletom. Segura um pouco do vento."
+      },
+      "category": "clothing",
+      "weight": 0.15,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "hat",
+        "colors": [
+          "#4a4a52",
+          "#2b2b2e"
+        ]
+      },
+      "clothing": {
+        "slot": "head",
+        "insulation": 0.1,
+        "wind": 0.15,
+        "bite": 0.0,
+        "scratch": 0.02,
+        "visual": "none",
+        "tint": "#4a4a52"
+      }
+    },
+    {
+      "id": "balaclava",
+      "name": {
+        "en": "Balaclava",
+        "pt_BR": "Balaclava"
+      },
+      "desc": {
+        "en": "Knitted hood that covers head and face. Warm.",
+        "pt_BR": "Touca que cobre a cabeça e o rosto. Quente."
+      },
+      "category": "clothing",
+      "weight": 0.12,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "hat",
+        "colors": [
+          "#1f1f22",
+          "#3a3a3e"
+        ]
+      },
+      "clothing": {
+        "slot": "head",
+        "insulation": 0.25,
+        "wind": 0.25,
+        "bite": 0.0,
+        "scratch": 0.03,
+        "visual": "none",
+        "tint": "#1f1f22"
+      }
+    },
+    {
+      "id": "eyewear",
+      "name": {
+        "en": "Glasses",
+        "pt_BR": "Óculos"
+      },
+      "desc": {
+        "en": "Glasses from a display stand.",
+        "pt_BR": "Óculos encontrados numa vitrine."
+      },
+      "category": "clothing",
+      "weight": 0.05,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "glasses",
+        "colors": [
+          "#1c1c1f",
+          "#3a4a5a"
+        ]
+      },
+      "clothing": {
+        "slot": "eyes",
+        "insulation": 0.0,
+        "wind": 0.0,
+        "bite": 0.0,
+        "scratch": 0.0,
+        "visual": "none",
+        "tint": "#1c1c1f"
+      }
+    },
+    {
+      "id": "face_mask",
+      "name": {
+        "en": "Face Mask",
+        "pt_BR": "Máscara"
+      },
+      "desc": {
+        "en": "Covers mouth and nose against dust and smoke.",
+        "pt_BR": "Cobre a boca e o nariz contra poeira e fumaça."
+      },
+      "category": "clothing",
+      "weight": 0.05,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "mask_cloth",
+        "colors": [
+          "#d9d6cc",
+          "#8a8a80"
+        ]
+      },
+      "clothing": {
+        "slot": "face",
+        "insulation": 0.03,
+        "wind": 0.05,
+        "bite": 0.0,
+        "scratch": 0.04,
+        "visual": "none",
+        "tint": "#d9d6cc"
+      }
+    },
+    {
+      "id": "earrings",
+      "name": {
+        "en": "Earrings",
+        "pt_BR": "Brincos"
+      },
+      "desc": {
+        "en": "Earrings or a piercing. Purely for looks.",
+        "pt_BR": "Brincos ou piercing. Só enfeite."
+      },
+      "category": "clothing",
+      "weight": 0.01,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "earring",
+        "colors": [
+          "#d8b83a",
+          "#8a8a80"
+        ]
+      },
+      "clothing": {
+        "slot": "ears",
+        "insulation": 0.0,
+        "wind": 0.0,
+        "bite": 0.0,
+        "scratch": 0.0,
+        "visual": "none",
+        "tint": "#d8b83a"
+      }
+    },
+    {
+      "id": "scarf",
+      "name": {
+        "en": "Scarf",
+        "pt_BR": "Cachecol"
+      },
+      "desc": {
+        "en": "Scarf, kerchief or neck gaiter. Keeps the neck warm.",
+        "pt_BR": "Cachecol, lenço ou gola. Esquenta o pescoço."
+      },
+      "category": "clothing",
+      "weight": 0.15,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "scarf",
+        "colors": [
+          "#7a2f2a",
+          "#d9d6cc"
+        ]
+      },
+      "clothing": {
+        "slot": "neck",
+        "insulation": 0.12,
+        "wind": 0.15,
+        "bite": 0.0,
+        "scratch": 0.04,
+        "visual": "none",
+        "tint": "#7a2f2a"
+      }
+    },
+    {
+      "id": "necklace",
+      "name": {
+        "en": "Necklace",
+        "pt_BR": "Corrente"
+      },
+      "desc": {
+        "en": "A chain or tags worn around the neck.",
+        "pt_BR": "Corrente ou plaquinhas no pescoço."
+      },
+      "category": "clothing",
+      "weight": 0.05,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "chain",
+        "colors": [
+          "#c8c8c0",
+          "#8a8a80"
+        ]
+      },
+      "clothing": {
+        "slot": "necklace",
+        "insulation": 0.0,
+        "wind": 0.0,
+        "bite": 0.0,
+        "scratch": 0.0,
+        "visual": "none",
+        "tint": "#c8c8c0"
+      }
+    },
+    {
+      "id": "light_vest",
+      "name": {
+        "en": "Vest",
+        "pt_BR": "Colete"
+      },
+      "desc": {
+        "en": "A light vest with pockets. Offers little protection.",
+        "pt_BR": "Colete leve com bolsos. Protege pouco."
+      },
+      "category": "clothing",
+      "weight": 0.4,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "vest",
+        "colors": [
+          "#4f553e",
+          "#3a3e30"
+        ]
+      },
+      "clothing": {
+        "slot": "vest",
+        "insulation": 0.08,
+        "wind": 0.1,
+        "bite": 0.0,
+        "scratch": 0.1,
+        "visual": "none",
+        "tint": "#4f553e"
+      }
+    },
+    {
+      "id": "belt_gear",
+      "name": {
+        "en": "Belt",
+        "pt_BR": "Cinto"
+      },
+      "desc": {
+        "en": "A gear belt or bandolier.",
+        "pt_BR": "Cinto de equipamento ou bandoleira."
+      },
+      "category": "clothing",
+      "weight": 0.25,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "belt",
+        "colors": [
+          "#2b2b2e",
+          "#8a8a80"
+        ]
+      },
+      "clothing": {
+        "slot": "belt",
+        "insulation": 0.0,
+        "wind": 0.0,
+        "bite": 0.0,
+        "scratch": 0.0,
+        "visual": "none",
+        "tint": "#2b2b2e"
       }
     },
     {

@@ -8,6 +8,11 @@ where B > 205. Overlays are tinted (modulate) and drawn over the body; the
 weapon is placed with its grip pixel on the hand grip from characters.json,
 rotated by the hand angle, behind the body when behind == 1.
 
+The sheets are HD (assets/sprites/hd.json); this preview works on the
+logical grid, so it keeps one texel of each HD x HD block. They are packed
+(characters.json "layers": each frame cropped to its picture and placed at
+[x, y, w, h, ox, oy]); the preview puts every crop back into its frame cell.
+
 Usage: python3 tools/asset-pipeline/preview_characters.py OUT.png [--scale 4]
        [--extra OUT2.png]   (extra = remaining anims + all overlays)
 """
@@ -24,6 +29,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 CHAR_DIR = os.path.join(ROOT, "assets", "sprites", "characters")
 WPN_DIR = os.path.join(ROOT, "assets", "sprites", "weapons")
+HD = int(json.load(open(os.path.join(ROOT, "assets", "sprites", "hd.json")))["scale"])
+
+
+def _open_logical(path):
+    """The sheet at one texel per logical pixel (nearest: part ids stay exact)."""
+    return np.array(Image.open(path).convert("RGBA"))[::HD, ::HD]
 
 SURVIVOR = {1: (198, 152, 120), 2: (58, 36, 32), 3: (92, 102, 74), 4: (92, 102, 74), 5: (198, 152, 120),
             6: (198, 152, 120), 7: (70, 82, 104), 8: (70, 82, 104), 9: (70, 82, 104), 10: (84, 66, 50),
@@ -40,14 +51,14 @@ BG2 = (56, 60, 53)
 
 def swap(tile, pal, zombie=False):
     a = tile[..., 3] > 0
-    part = (tile[..., 1].astype(int) - 8) // 16
+    part = tile[..., 1].astype(int) // 16          # G = part * 16 + u (contract 3.2)
     shade = tile[..., 0].astype(float) / 255.0 * 1.08
     out = np.zeros(tile.shape[:2] + (4,), dtype=np.uint8)
     rgb = np.zeros(tile.shape[:2] + (3,))
     for pid, col in pal.items():
         rgb[part == pid] = col
     if zombie:
-        b = tile[..., 2]
+        b = (tile[..., 2].astype(int) & 15) * 17      # B = v * 16 + noise
         cloth = np.isin(part, (3, 4, 7, 8, 9))
         rgb[cloth & (b > 205)] = pal[1]
         rgb[(b < 70) & (part != 11) & (part != 2)] = (96, 20, 18)
@@ -80,28 +91,40 @@ def weapon_layer(size, anchor, hand, wimg, grip):
     pad.paste(w, (R - gx, R - gy))
     rotd = pad.rotate(-ang, resample=Image.NEAREST, center=(R + 0.5, R + 0.5))
     layer = Image.new("RGBA", size)
-    layer.paste(rotd, (anchor[0] + hx - R, anchor[1] + hy - R), rotd)
+    layer.paste(rotd, (int(round(anchor[0] + hx - R)), int(round(anchor[1] + hy - R))), rotd)
     return layer
 
 
 class Sheets:
     def __init__(self):
         self.meta = json.load(open(os.path.join(CHAR_DIR, "characters.json")))
-        self.stand = np.array(Image.open(os.path.join(CHAR_DIR, "body_stand.png")).convert("RGBA"))
-        self.ground = np.array(Image.open(os.path.join(CHAR_DIR, "body_ground.png")).convert("RGBA"))
+        self.stand = _open_logical(os.path.join(CHAR_DIR, "body_stand.png"))
+        self.ground = _open_logical(os.path.join(CHAR_DIR, "body_ground.png"))
         self.ov = {}
         for f in os.listdir(CHAR_DIR):
             if f.endswith(".png") and not f.startswith("body_"):
-                self.ov[f[:-4]] = np.array(Image.open(os.path.join(CHAR_DIR, f)).convert("RGBA"))
+                self.ov[f[:-4]] = _open_logical(os.path.join(CHAR_DIR, f))
         self.wmeta = json.load(open(os.path.join(WPN_DIR, "weapons.json")))
-        self.wimg = {k: Image.open(os.path.join(WPN_DIR, k + ".png")).convert("RGBA") for k in self.wmeta}
+        self.wimg = {k: Image.fromarray(_open_logical(os.path.join(WPN_DIR, k + ".png"))) for k in self.wmeta}
+
+    def tile(self, key, sheet, kind, d, col):
+        """Frame (d, col) of layer [key] as a whole logical frame cell."""
+        m = self.meta[kind]
+        fw, fh = m["frame"]
+        layer = self.meta.get("layers", {}).get(key)
+        if layer is None:  # an unpacked grid sheet
+            return sheet[d * fh:(d + 1) * fh, col * fw:(col + 1) * fw]
+        x, y, w, h, ox, oy = layer["frames"][d * int(m["cols"]) + col]
+        out = np.zeros((fh, fw, 4), dtype=sheet.dtype)
+        out[oy:oy + h, ox:ox + w] = sheet[y:y + h, x:x + w]
+        return out
 
     def cell(self, kind, anim, d, i, pal, zombie=False, overlays=(), weapon=None, bgi=0):
         m = self.meta[kind]
         fw, fh = m["frame"]
         col = m["anims"][anim]["start"] + i
         sheet = self.stand if kind == "stand" else self.ground
-        tile = sheet[d * fh:(d + 1) * fh, col * fw:(col + 1) * fw]
+        tile = self.tile("body_" + kind, sheet, kind, d, col)
         img = Image.new("RGBA", (fw, fh), BG if bgi % 2 == 0 else BG2)
         ax, ay = m["anchor"]
         img.putpixel((ax, ay), (80, 86, 76, 255))
@@ -116,7 +139,7 @@ class Sheets:
         for name, tcol in overlays:
             key = f"{name}_{kind}"
             if key in self.ov:
-                img.alpha_composite(tint(self.ov[key][d * fh:(d + 1) * fh, col * fw:(col + 1) * fw], tcol))
+                img.alpha_composite(tint(self.tile(key, self.ov[key], kind, d, col), tcol))
         if wl is not None and not hand[3]:
             img.alpha_composite(wl)
         return img
@@ -135,20 +158,22 @@ def main():
     # ---- main preview: idle/walk/attack (survivor + bat), zwalk (zombie); ground fall/crawl
     stand_seq = [("idle", 1, SURVIVOR, False, hair, "bat"), ("walk", 6, SURVIVOR, False, hair, "bat"),
                  ("attack", 4, SURVIVOR, False, hair, "bat"), ("zwalk", 6, ZOMBIE, True, zhair, None)]
+    sw, sh = S.meta["stand"]["frame"]
+    gw, gh = S.meta["ground"]["frame"]
     ncol = sum(c for _, c, *_ in stand_seq)
-    W = max(ncol * 48, 8 * 96)
-    canvas = Image.new("RGBA", (W, 8 * 72 + 8 * 72), (30, 32, 30, 255))
+    W = max(ncol * sw, 8 * gw)
+    canvas = Image.new("RGBA", (W, 8 * sh + 8 * gh), (30, 32, 30, 255))
     for d in range(8):
         x = 0
         for anim, cnt, pal, z, ov, wpn in stand_seq:
             for i in range(cnt):
-                canvas.alpha_composite(S.cell("stand", anim, d, i, pal, z, ov, wpn, bgi=x // 48 + d), (x, d * 72))
-                x += 48
+                canvas.alpha_composite(S.cell("stand", anim, d, i, pal, z, ov, wpn, bgi=x // sw + d), (x, d * sh))
+                x += sw
         x = 0
         for anim, pal, z, ov in (("fall", SURVIVOR, False, hair), ("crawl", ZOMBIE, True, zhair)):
             for i in range(4):
-                canvas.alpha_composite(S.cell("ground", anim, d, i, pal, z, ov, bgi=x // 96 + d), (x, 576 + d * 72))
-                x += 96
+                canvas.alpha_composite(S.cell("ground", anim, d, i, pal, z, ov, bgi=x // gw + d), (x, 8 * sh + d * gh))
+                x += gw
     canvas = canvas.resize((canvas.width * args.scale, canvas.height * args.scale), Image.NEAREST)
     canvas.convert("RGB").save(args.out)
 
@@ -161,19 +186,19 @@ def main():
                ("dodge", 2, SURVIVOR, False, [("cap", (110, 40, 34))], "machete"),
                ("zattack", 4, ZOMBIE, True, [("hair_short", (60, 56, 48))], None)]
         ncol = sum(c for _, c, *_ in seq)
-        ex = Image.new("RGBA", (ncol * 48, 8 * 72 + 120), (30, 32, 30, 255))
+        ex = Image.new("RGBA", (ncol * sw, 8 * sh + 120), (30, 32, 30, 255))
         for d in range(8):
             x = 0
             for anim, cnt, pal, z, ov, wpn in seq:
                 for i in range(cnt):
-                    ex.alpha_composite(S.cell("stand", anim, d, i, pal, z, ov, wpn, bgi=x // 48 + d), (x, d * 72))
-                    x += 48
+                    ex.alpha_composite(S.cell("stand", anim, d, i, pal, z, ov, wpn, bgi=x // sw + d), (x, d * sh))
+                    x += sw
         x = 4
         for name in S.wmeta:
             w = S.wimg[name]
             if x + w.width > ex.width:
                 break
-            ex.alpha_composite(w, (x, 8 * 72 + 8 + (0 if x < 99999 else 0)))
+            ex.alpha_composite(w, (x, 8 * sh + 8))
             x += w.width + 4
         ex = ex.resize((ex.width * args.scale, ex.height * args.scale), Image.NEAREST)
         ex.convert("RGB").save(args.extra)

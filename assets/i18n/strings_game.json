@@ -763,6 +763,10 @@
     "en": "Close",
     "pt_BR": "Fechar"
   },
+  "win_layout_hint": {
+    "en": "Drag the title to move · drag an edge or the corner to resize · double-click the title to reset",
+    "pt_BR": "Arraste o título para mover · arraste uma borda ou o canto para mudar o tamanho · clique duplo no título para voltar ao padrão"
+  },
   "win_cond_antibiotic": {
     "en": "On antibiotics",
     "pt_BR": "Sob antibiótico"
@@ -2778,5 +2782,117 @@
   "map_spawn_bed": {
     "en": "Your bed",
     "pt_BR": "Sua cama"
+  },
+  "msg_drive_how": {
+    "en": "Press where you want to go (movement keys or left stick): the car turns and drives there. The opposite way brakes, then reverses. {0} brakes hard.",
+    "pt_BR": "Aperte para onde quer ir (teclas de movimento ou analógico): o carro vira e anda para lá. Para o lado oposto, freia e dá ré. {0} freia forte."
+  },
+  "msg_drive_how_classic": {
+    "en": "Up: throttle. Down: brake, then reverse. Left/right: steer. {0} brakes hard.",
+    "pt_BR": "Cima: acelera. Baixo: freia e dá ré. Esquerda/direita: vira. {0} freia forte."
+  },
+  "slot_eyes": {
+    "en": "Eyes",
+    "pt_BR": "Olhos"
+  },
+  "slot_short_eyes": {
+    "en": "Eyes",
+    "pt_BR": "Olh"
+  },
+  "slot_face": {
+    "en": "Face",
+    "pt_BR": "Rosto"
+  },
+  "slot_short_face": {
+    "en": "Face",
+    "pt_BR": "Rost"
+  },
+  "slot_ears": {
+    "en": "Ears",
+    "pt_BR": "Orelhas"
+  },
+  "slot_short_ears": {
+    "en": "Ears",
+    "pt_BR": "Orel"
+  },
+  "slot_neck": {
+    "en": "Neck",
+    "pt_BR": "Pescoço"
+  },
+  "slot_short_neck": {
+    "en": "Neck",
+    "pt_BR": "Pesc"
+  },
+  "slot_necklace": {
+    "en": "Necklace",
+    "pt_BR": "Colar"
+  },
+  "slot_short_necklace": {
+    "en": "Neckl",
+    "pt_BR": "Colar"
+  },
+  "slot_vest": {
+    "en": "Vest",
+    "pt_BR": "Colete"
+  },
+  "slot_short_vest": {
+    "en": "Vest",
+    "pt_BR": "Colet"
+  },
+  "slot_belt": {
+    "en": "Belt",
+    "pt_BR": "Cinto"
+  },
+  "slot_short_belt": {
+    "en": "Belt",
+    "pt_BR": "Cinto"
+  },
+  "prop_clothes_rack": {
+    "en": "Clothes rack",
+    "pt_BR": "Arara de roupas"
+  },
+  "prop_shoe_shelf": {
+    "en": "Shoe shelf",
+    "pt_BR": "Sapateira"
+  },
+  "prop_accessory_case": {
+    "en": "Accessory counter",
+    "pt_BR": "Balcão de acessórios"
+  },
+  "dress_gauze": {
+    "en": "Bandage",
+    "pt_BR": "Atadura"
+  },
+  "dress_rag": {
+    "en": "Cloth strip",
+    "pt_BR": "Faixa de pano"
+  },
+  "dress_adhesive": {
+    "en": "Adhesive bandage",
+    "pt_BR": "Curativo adesivo"
+  },
+  "dress_dirty": {
+    "en": "dirty",
+    "pt_BR": "suja"
+  },
+  "hud_body_ok": {
+    "en": "no wounds",
+    "pt_BR": "sem ferimentos"
+  },
+  "hud_body_click": {
+    "en": "Click to open Health",
+    "pt_BR": "Clique para abrir a Saúde"
+  },
+  "hud_body_more": {
+    "en": "+{0} more parts",
+    "pt_BR": "+{0} partes"
+  },
+  "hud_body_right": {
+    "en": "R",
+    "pt_BR": "D"
+  },
+  "hud_body_left": {
+    "en": "L",
+    "pt_BR": "E"
   }
 }

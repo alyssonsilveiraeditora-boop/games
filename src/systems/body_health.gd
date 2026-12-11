@@ -24,6 +24,7 @@ const SLOT_COVERS := {
 	"head": ["head"], "torso": ["torso", "abdomen", "arm_l", "arm_r"],
 	"torso_outer": ["torso", "abdomen", "arm_l", "arm_r", "neck"],
 	"legs": ["leg_l", "leg_r"], "feet": ["foot_l", "foot_r"], "hands": ["hand_l", "hand_r"],
+	"neck": ["neck"], "vest": ["torso", "abdomen"],
 }
 ## Defaults (overridable from balance.json medical.<type>).
 const WOUND_DEFAULTS := {
@@ -300,12 +301,30 @@ func _wound(part: String, index: int) -> Dictionary:
 	return arr[index]
 
 
-func bandage(part: String, index: int, sterile: bool) -> bool:
+## Kinds of dressing a wound can carry (shown on the HUD body):
+## "gauze" (bandage roll, gauze, first-aid kit), "rag" (cloth strip) or
+## "adhesive" (small adhesive strip, only on small wounds).
+const DRESSINGS := ["gauze", "rag", "adhesive"]
+## Wounds small enough for an adhesive strip.
+const ADHESIVE_WOUNDS := ["scratch", "glass", "laceration"]
+const ADHESIVE_MAX_SEV := 0.5
+
+
+## True when an adhesive strip can cover wound [param w].
+static func adhesive_fits(w: Dictionary) -> bool:
+	return str(w.get("type", "")) in ADHESIVE_WOUNDS and float(w.get("sev", 1.0)) <= ADHESIVE_MAX_SEV
+
+
+## Dresses a wound. [param kind] is one of [constant DRESSINGS].
+func bandage(part: String, index: int, sterile: bool, kind: String = "gauze") -> bool:
 	var w := _wound(part, index)
 	if w.is_empty() or str(w["type"]) == "fracture":
 		return false
+	if kind == "adhesive" and not adhesive_fits(w):
+		return false
 	w["bandage"] = 1
 	w["band_age"] = 0.0 if sterile else 8.0
+	w["band_kind"] = kind if kind in DRESSINGS else "gauze"
 	return true
 
 

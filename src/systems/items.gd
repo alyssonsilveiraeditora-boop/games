@@ -114,7 +114,7 @@ static func can_stack(a: Dictionary, b: Dictionary) -> bool:
 		return false
 	if str(a.get("ft", "empty")) != str(b.get("ft", "empty")):
 		return false
-	for k in ["ammo", "key", "mem", "inv", "half"]:
+	for k in ["ammo", "key", "mem", "inv", "half", "look"]:
 		if a.has(k) or b.has(k):
 			return false
 	if absf(float(a.get("c", 1.0)) - float(b.get("c", 1.0))) > 0.001:
@@ -150,7 +150,9 @@ static func freshness(it: Dictionary) -> String:
 
 ## Display name including count/condition/freshness hints.
 static func label(it: Dictionary) -> String:
-	var s := Data.item_name(str(it.get("id", "")))
+	var s := Wardrobe.look_name(it)
+	if s == "":
+		s = Data.item_name(str(it.get("id", "")))
 	var n := int(it.get("n", 1))
 	if n > 1:
 		s += " (%d)" % n
