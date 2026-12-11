@@ -4,7 +4,7 @@ Jogo de sobrevivência zumbi isométrico 2.5D para PC (Windows), feito em
 **Godot 4.7.2 + GDScript**. Você é um sobrevivente em Santa Aurora, uma cidade
 fictícia em quarentena, em março de 2004. Não há como vencer, só durar mais.
 
-Versão atual: **0.5.1** (versão jogável de desenvolvimento, não é release
+Versão atual: **0.8.0** (versão jogável de desenvolvimento, não é release
 comercial).
 
 ## Como rodar
@@ -28,6 +28,22 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   por setores conforme você anda: centros, subúrbios, distritos industriais,
   hospitais, fazendas, matas, lagos e, na borda, o litoral. O mapa (tecla M)
   acompanha você enquanto anda.
+- **Gráficos em alta resolução (0.6.0):** cenário, personagens, armas e
+  efeitos desenhados com o dobro de detalhe e mostrados com filtro suave.
+  Dentro de casa, as paredes da frente viram um rodapé baixo; atrás de
+  móveis altos, árvores e prédios, um círculo suave em volta do personagem
+  fica transparente.
+- **Personagem e roupas (0.7–0.8):** sexo masculino ou feminino, cabelos,
+  barbas, roupas, acessórios e a cor do calçado na criação. Lojas de roupas
+  abandonadas pelo mapa com as peças desenhadas.
+- **Corpo com ferimentos na tela (0.8):** no canto inferior direito, mostra
+  cada ferimento e onde está cada atadura, curativo, ponto ou tala.
+- **Janelas como no PC (0.8):** arraste o título para mover, as bordas ou o
+  canto para mudar o tamanho; o jogo lembra onde ficou. Clique duplo no
+  título volta ao padrão.
+- **Movimento:** o personagem acelera e freia aos poucos, vira o corpo para
+  a nova direção e tem animações de respirar parado, andar, correr e andar
+  agachado, tocadas no ritmo dos pés. A câmera olha um pouco à frente.
 - **Chão de cada bairro:** centro, subúrbio, distrito industrial, hospital,
   base militar, zona segura e campo têm calçadas, praças, quintais e
   gramados próprios (53 pisos novos na 0.4.0), sorteados por setor e lote.
@@ -89,10 +105,21 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Atividades:** construção (23 peças), crafting (76 receitas),
   agricultura, pesca, cozinha, gerador, coleta de chuva e armadilhas.
 - **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
+  A direção padrão leva o carro para onde você aponta; a clássica (W acelera,
+  A e D viram) fica em Configurações → Controles.
 - **Fogo:** espalha por paredes de madeira e de toras, é apagado por chuva
   e água, e deixa cinzas.
 - **Personagem:** 10 profissões e 48 traços. As habilidades sobem com a
   prática e com livros.
+- **Criação do personagem:** corpo masculino ou feminino, 8 tons de pele,
+  38 cabelos, 18 barbas e 12 cores de cabelo. São 50 roupas (camisas,
+  casacos, calças, shorts, calçados e luvas) com várias cores cada, 38
+  acessórios (bonés, chapéus, capacetes, óculos, máscaras, cachecóis,
+  coletes, cinto, brincos, correntes) e 6 detalhes no braço (tatuagens,
+  emblema, braçadeira, munhequeira, pulseira). A aba Estilos traz 10
+  combinações prontas e o uniforme de cada profissão, para os dois corpos.
+  As roupas escolhidas viram as roupas iniciais; os acessórios são só
+  visuais.
 - **Ambiente e eventos:**
   - Calendário, estações, clima (chuva, tempestade, neblina) e ciclo dia/noite.
   - Eventos aleatórios: alarmes, incêndios, hordas e helicóptero.

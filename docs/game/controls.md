@@ -139,11 +139,27 @@ ande.
 
 | Ação | Tecla |
 |---|---|
-| Ligar o motor | R ou W (com chave, ou ligação direta) |
-| Dirigir | W A S D |
+| Ligar o motor | R ou qualquer tecla de direção (com chave, ou ligação direta) |
+| Dirigir | W A S D (veja abaixo) |
+| Frear forte | Shift |
 | Buzina | Espaço |
 | Faróis | F |
 | Sair do veículo | E |
+
+- **Direção "Para onde você aponta (fácil)", o padrão:** aperte a direção da
+  tela para onde quer ir (W para cima, D para a direita, W+D na diagonal) ou
+  aponte o analógico esquerdo. O carro vira para lá e acelera. Apertar para o
+  lado oposto freia e, parado, dá ré. Quanto mais o analógico é empurrado,
+  mais rápido o carro vai.
+- **Direção "Clássica":** W acelera, S freia e dá ré, A e D viram o volante,
+  como nas versões até a 0.5.1. Escolha em **Configurações → Controles →
+  Direção do carro**.
+- A câmera olha um pouco à frente do carro, para você ver o que vem.
+- Encostar numa parede, num carro ou numa cerca não para o carro na hora: se
+  a batida é de raspão, ele desliza ao longo dela. Batidas fortes amassam o
+  carro e machucam o motorista.
+- No controle: A entra e sai, o analógico esquerdo dirige, LB / L1 freia
+  forte.
 
 ## Controle (Xbox / PlayStation)
 

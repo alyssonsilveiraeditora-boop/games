@@ -382,6 +382,36 @@ tapes (timestamps, static `[estática]`/`[static]`).
 
 ---
 
+## wardrobe.json (roupas, acessórios e visuais prontos)
+
+- `slots`: cada parte do visual e o tipo dela: `garment` (pintada no corpo:
+  `torso`, `torso_outer`, `legs`, `feet`, `hands`), `accessory` (folha por
+  cima do corpo: `head`, `eyes`, `face`, `ears`, `neck`, `necklace`, `vest`,
+  `belt`) ou `decal` (desenho numa parte do corpo: `arm_upper`, `arm_lower`).
+- `garments.<id>`: `slot`, `name`, `item` (o item que o sobrevivente recebe
+  ao começar vestindo a peça; os números vêm dele), `cover` (lista de
+  `[parte, v inicial, v final, estampa, parâmetro, externa?, cores trocadas?]`,
+  partes e estampas em `asset-contract.md` §3.2) e `variants` (pares de cores
+  `#rrggbb`; `none` deixa ver o que está por baixo).
+- `accessories.<id>`: `slot`, `overlay` (folha de `characters.json`),
+  `colors` (cores por subparte: principal, segunda, detalhe, metal;
+  `#rrggbbaa` para lentes), `hair_clip` (esconde o cabelo acima dessa altura)
+  e `hide_beard`.
+- `decals.<id>`: `slot`, `part`, `rect`, `skin` (só na pele), `ink`
+  (desenho de tatuagem) e `colors`.
+- `hair`, `beards`: estilos com nome; `bald` e `none` não têm folha.
+- `items.<item>`: como uma roupa achada no mundo aparece (`g` peça ou `a`
+  acessório, `v` conjunto de cores; sem `v`, a cor principal é o `tint` do
+  item). Toda roupa de corpo de `items.json` precisa estar aqui.
+- `presets`: combinações prontas (`m` e `f`: `{slot: {"g", "v"}}`).
+- `professions.<id>`: uniforme de cada profissão, para `m` e `f`.
+
+Um item vestido pode ter `look` (`{"g": peça, "c": [cores]}`): a peça e as
+cores escolhidas na criação. O visual salvo no perfil (`appearance`) tem
+`sex`, `skin`, `hair`, `hair_color`, `beard`, `beard_color`, `underwear` e
+`wear` (`{slot: {"g", "c"}}`); visuais salvos antes da 0.7 são convertidos
+ao carregar (`Appearance.normalize`).
+
 ## modes.json, balance.json, buildables.json
 Owned by the gameplay code team (see `src/` and docs/game/architecture.md).
 v0.3 adds `balance.zombie.military_soldier_chance` (0.75): share of the

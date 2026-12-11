@@ -66,6 +66,49 @@ timeout 900 godot --headless --path . -s res://tests/integration/bugfix_run.gd
 timeout 900 godot --headless --path . -s res://tests/integration/respawn_run.gd
 ```
 
+Mais três cobrem as versões seguintes, com o mesmo cuidado com os arquivos
+do usuário: `drive_run.gd` (0.5.2: colisões, alcance através de paredes,
+carros e a direção nova), `move_run.gd` (0.5.3: aceleração, viradas,
+animações e ritmo dos pés) e `look_run.gd` (0.6.0: arte em alta resolução,
+filtro suave, folhas de personagem empacotadas, paredes da frente cortadas
+dentro de casa e o círculo transparente em volta do personagem).
+
+```bash
+timeout 900 godot --headless --path . -s res://tests/integration/drive_run.gd
+timeout 900 godot --headless --path . -s res://tests/integration/move_run.gd
+timeout 900 godot --headless --path . -s res://tests/integration/look_run.gd
+```
+
+`wardrobe_run.gd` (0.7: criação de personagem e roupas) e
+`window_layout_run.gd` (0.8: mover e redimensionar janelas com cliques e
+arrastos de mouse reais, posição e tamanho lembrados) também guardam e
+restauram os arquivos do usuário.
+
+```bash
+timeout 900 godot --headless --path . -s res://tests/integration/wardrobe_run.gd
+timeout 900 godot --headless --path . -s res://tests/integration/window_layout_run.gd
+```
+
+### Regerar a arte
+
+A arte é gerada por scripts em `tools/asset-pipeline/` e fica em alta
+resolução (2 pontos por pixel, veja `docs/game/asset-contract.md`, seção 0).
+
+```bash
+python3 tools/asset-pipeline/gen_env.py
+python3 tools/asset-pipeline/gen_characters.py
+godot --headless --path . --import
+```
+
+`gen_characters.py` leva cerca de 5 minutos e `gen_env.py --only fx` gera só
+os efeitos. A primeira importação depois de mudar as imagens grandes do
+cenário leva cerca de 1 minuto (compressão BPTC). Para conferir as imagens:
+
+```bash
+cd tools/asset-pipeline && python3 -c "import env_checks as c; c.run_all(('floors','walls','roofs','props','vehicles','fx'))"
+python3 tools/asset-pipeline/preview_characters.py /tmp/personagens.png --extra /tmp/personagens_extra.png
+```
+
 ### 4. Capturas de tela
 
 Exigem renderização real. Em servidor sem monitor, use `xvfb-run`. As capturas
