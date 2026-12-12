@@ -81,11 +81,23 @@
       ],
       [
        "katia",
+       "story_c6_katia_x1"
+      ],
+      [
+       "katia",
        "story_c6_katia_1"
       ],
       [
        "ivo",
        "story_c6_ivo_2"
+      ],
+      [
+       "ivo",
+       "story_c6_ivo_x1"
+      ],
+      [
+       "katia",
+       "story_c6_katia_x2"
       ]
      ]
     },
@@ -224,6 +236,10 @@
       [
        "ivo",
        "story_c6_ivo_3"
+      ],
+      [
+       "katia",
+       "story_c6_katia_x3"
       ]
      ]
     }
@@ -306,6 +322,18 @@
           [
            "celia",
            "story_c6_lab_2"
+          ],
+          [
+           "celia",
+           "story_c6_celia_x1"
+          ],
+          [
+           "player",
+           "story_c6_player_x1"
+          ],
+          [
+           "celia",
+           "story_c6_celia_x2"
           ]
          ]
         }
@@ -320,6 +348,18 @@
           [
            "marta",
            "story_c6_lab_2"
+          ],
+          [
+           "marta",
+           "story_c6_marta_x1"
+          ],
+          [
+           "player",
+           "story_c6_player_x1"
+          ],
+          [
+           "marta",
+           "story_c6_marta_x2"
           ]
          ]
         }
@@ -420,6 +460,14 @@
       ],
       [
        "player",
+       "story_c6_player_x2"
+      ],
+      [
+       "luana",
+       "story_c6_luana_x1"
+      ],
+      [
+       "player",
        "story_c6_player_1"
       ],
       [
@@ -475,6 +523,10 @@
       [
        "player",
        "story_c6_player_2"
+      ],
+      [
+       "luana",
+       "story_c6_luana_x2"
       ]
      ]
     }
@@ -545,6 +597,18 @@
       [
        "lauro",
        "story_c6_lauro_2"
+      ],
+      [
+       "luana",
+       "story_c6_luana_x3"
+      ],
+      [
+       "lauro",
+       "story_c6_lauro_x1"
+      ],
+      [
+       "player",
+       "story_c6_player_x3"
       ]
      ]
     },
@@ -592,6 +656,14 @@
       [
        "player",
        "story_c6_triste_2"
+      ],
+      [
+       "luana",
+       "story_c6_luana_x4"
+      ],
+      [
+       "player",
+       "story_c6_player_x4"
       ]
      ]
     },

@@ -3,6 +3,41 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.9.1] - 2026-12-12
+
+### Alterado
+- **W/A/S/D andam reto pela tela** (padrão): W sobe, S desce, A vai para a
+  esquerda e D para a direita, como uma seta, andando ou dirigindo. Quem
+  tinha a 0.9.0 passa para esse modo automaticamente. "Seguir as ruas"
+  continua como opção em Configurações → Controles.
+
+### Adicionado
+- **Modo História: conversar com os personagens.** Chegue perto de qualquer
+  personagem com nome e aperte **E → Conversar**. As conversas mudam conforme
+  o capítulo e o momento da história (133 conversas e 114 falas soltas, do
+  prólogo ao capítulo 7). Conversar de novo traz outra fala.
+- **Modo História: mais falas nas cenas** (103 novas): apresentações,
+  despedidas e momentos que antes passavam sem diálogo.
+- **Modo História: mapa mais cheio.** Os terrenos vazios viraram bairros,
+  ruas e sítios; em volta dos prédios importantes há casas, lojas, pátios e
+  árvores. Os sítios têm casa, celeiro, galpão, poço, pomar, horta e pasto
+  com feno; a subestação tem fileiras de transformadores e postes; na frente
+  do hospital há o acampamento de triagem dos primeiros dias.
+
+### Corrigido
+- **Modo História: as falas não apareciam.** A caixa de diálogo, as escolhas
+  e os títulos de capítulo eram desenhados fora da tela (a camada da história
+  tinha tamanho zero). Agora tudo aparece, com o nome de quem fala.
+- **Modo História:** conversar durante uma pausa da cena não esperava mais a
+  pausa acabar; a dica "(E) …" não aparece por cima das falas e das telas
+  de fim; a escolha do capítulo 1 não é mais atribuída à Marta.
+- **Modo História:** quatro falas e objetivos tratavam o jogador como
+  homem ("o moço da moto", "sem ser visto"); agora servem para qualquer
+  personagem.
+- **Piloto na moto:** o personagem ficava em pé ao lado da moto. Agora ele
+  senta no banco, com as pernas nas pedaleiras e as mãos no guidão, vira
+  junto com a moto e é desenhado por cima dela nas 8 direções.
+
 ## [0.9.0] - 2026-12-12
 
 ### Adicionado

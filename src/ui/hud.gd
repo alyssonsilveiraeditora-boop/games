@@ -615,7 +615,8 @@ func set_sleeping(on: bool) -> void:
 
 
 func _update_hint() -> void:
-	if game.player.state != "normal" or game.windows.blocks_input():
+	var story_screen := game.story_ui != null and (game.story_ui.has_overlay() or (game.story != null and game.story.is_frozen()))
+	if game.player.state != "normal" or game.windows.blocks_input() or story_screen:
 		hint_label.text = ""
 		game.renderer.highlight_target({})
 		return

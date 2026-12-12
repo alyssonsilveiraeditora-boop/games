@@ -102,7 +102,7 @@ var values: Dictionary = {
 	"graphics": {"quality": "high", "view_distance": 3, "rain_density": 1.0,
 		"vegetation_sway": true, "blood": true, "vision_cone": true, "lights": true},
 	"audio": {"master": 0.9, "music": 0.55, "sfx": 0.9, "ambient": 0.7, "ui": 0.8},
-	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true, "drive_mode": "screen", "move_keys": "grid"},
+	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true, "drive_mode": "screen", "move_keys": "screen", "settings_rev": SETTINGS_REV},
 	"controls": {},
 	"gamepad": {"cursor_speed": 1.0, "aim_assist": true},
 	"access": {"colorblind": "off"},
@@ -121,6 +121,10 @@ func _ready() -> void:
 
 
 ## Reads settings from disk, keeping defaults for missing keys.
+## Version of the saved settings layout (see [method migrate]).
+const SETTINGS_REV := 2
+
+
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(PATH) != OK:
@@ -130,6 +134,17 @@ func load_settings() -> void:
 			continue
 		for key in cfg.get_section_keys(section):
 			values[section][key] = cfg.get_value(section, key)
+	migrate(values, int(cfg.get_value("game", "settings_rev", 0)))
+
+
+## Upgrades settings saved by an older version (rev [param from_rev]).
+## Rev 2: 0.9.0 saved "move keys along the streets" for everyone as its
+## default; players asked for W/A/S/D straight across the screen, so that
+## saved default goes back to "screen" (choosing "grid" again later sticks).
+static func migrate(v: Dictionary, from_rev: int) -> void:
+	if from_rev < 2 and str(v.get("game", {}).get("move_keys", "")) == "grid":
+		v["game"]["move_keys"] = "screen"
+	v["game"]["settings_rev"] = SETTINGS_REV
 
 
 ## Writes all settings to disk.

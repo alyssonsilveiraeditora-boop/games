@@ -1,0 +1,344 @@
+{
+ "_doc": "Free conversations: pressing E on a named character with no scripted talk active plays the first unheard entry whose step window contains the current step; when all are heard, one 'idle' line (rotating).",
+ "talk": {
+  "prologue": {
+   "celia": {
+    "entries": [
+     {"from": "moto", "to": "quimica", "lines": [["celia", "story_talk_prologue_celia_1"], ["player", "story_talk_prologue_celia_2"], ["celia", "story_talk_prologue_celia_3"]]},
+     {"from": "moto", "to": "quimica", "lines": [["player", "story_talk_prologue_celia_4"], ["celia", "story_talk_prologue_celia_5"], ["celia", "story_talk_prologue_celia_6"]]},
+     {"from": "arnaldo", "to": "entregas", "lines": [["celia", "story_talk_prologue_celia_7"], ["player", "story_talk_prologue_celia_8"], ["celia", "story_talk_prologue_celia_9"]]},
+     {"from": "jornal", "to": "entregas", "lines": [["celia", "story_talk_prologue_celia_10"], ["player", "story_talk_prologue_celia_11"], ["celia", "story_talk_prologue_celia_12"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["player", "story_talk_prologue_celia_13"], ["celia", "story_talk_prologue_celia_14"], ["celia", "story_talk_prologue_celia_15"]]}
+    ],
+    "idle": [["celia", "story_talk_prologue_celia_idle_1"], ["celia", "story_talk_prologue_celia_idle_2"], ["celia", "story_talk_prologue_celia_idle_3"]]
+   },
+   "gilmar": {
+    "entries": [
+     {"from": "ambulatorio", "to": "arnaldo", "lines": [["gilmar", "story_talk_prologue_gilmar_1"], ["player", "story_talk_prologue_gilmar_2"], ["gilmar", "story_talk_prologue_gilmar_3"]]},
+     {"from": "ambulatorio", "to": "arnaldo", "lines": [["player", "story_talk_prologue_gilmar_4"], ["gilmar", "story_talk_prologue_gilmar_5"], ["gilmar", "story_talk_prologue_gilmar_6"]]},
+     {"from": "arnaldo", "to": "bloco", "lines": [["gilmar", "story_talk_prologue_gilmar_7"], ["player", "story_talk_prologue_gilmar_8"], ["gilmar", "story_talk_prologue_gilmar_9"]]},
+     {"from": "arnaldo", "to": "bloco", "lines": [["gilmar", "story_talk_prologue_gilmar_10"], ["player", "story_talk_prologue_gilmar_11"], ["gilmar", "story_talk_prologue_gilmar_12"]]}
+    ],
+    "idle": [["gilmar", "story_talk_prologue_gilmar_idle_1"], ["gilmar", "story_talk_prologue_gilmar_idle_2"], ["gilmar", "story_talk_prologue_gilmar_idle_3"]]
+   },
+   "rubens": {
+    "entries": [
+     {"from": "ambulatorio", "to": "arnaldo", "lines": [["rubens", "story_talk_prologue_rubens_1"], ["player", "story_talk_prologue_rubens_2"], ["rubens", "story_talk_prologue_rubens_3"]]},
+     {"from": "ambulatorio", "to": "arnaldo", "lines": [["player", "story_talk_prologue_rubens_4"], ["rubens", "story_talk_prologue_rubens_5"], ["rubens", "story_talk_prologue_rubens_6"]]},
+     {"from": "arnaldo", "to": "bloco", "lines": [["rubens", "story_talk_prologue_rubens_7"], ["player", "story_talk_prologue_rubens_8"], ["rubens", "story_talk_prologue_rubens_9"]]}
+    ],
+    "idle": [["rubens", "story_talk_prologue_rubens_idle_1"], ["rubens", "story_talk_prologue_rubens_idle_2"], ["rubens", "story_talk_prologue_rubens_idle_3"]]
+   },
+   "arnaldo": {
+    "entries": [
+     {"from": "jornal", "to": "bloco", "lines": [["arnaldo", "story_talk_prologue_arnaldo_1"], ["player", "story_talk_prologue_arnaldo_2"], ["arnaldo", "story_talk_prologue_arnaldo_3"]]},
+     {"from": "jornal", "to": "bloco", "lines": [["arnaldo", "story_talk_prologue_arnaldo_4"], ["player", "story_talk_prologue_arnaldo_5"], ["arnaldo", "story_talk_prologue_arnaldo_6"]]},
+     {"from": "jornal", "to": "bloco", "lines": [["arnaldo", "story_talk_prologue_arnaldo_7"], ["player", "story_talk_prologue_arnaldo_8"], ["arnaldo", "story_talk_prologue_arnaldo_9"]]}
+    ],
+    "idle": [["arnaldo", "story_talk_prologue_arnaldo_idle_1"], ["arnaldo", "story_talk_prologue_arnaldo_idle_2"], ["arnaldo", "story_talk_prologue_arnaldo_idle_3"]]
+   },
+   "ligia": {
+    "entries": [
+     {"from": "entregas", "to": "bloco", "lines": [["ligia", "story_talk_prologue_ligia_1"], ["player", "story_talk_prologue_ligia_2"], ["ligia", "story_talk_prologue_ligia_3"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["ligia", "story_talk_prologue_ligia_4"], ["ligia", "story_talk_prologue_ligia_5"], ["player", "story_talk_prologue_ligia_6"], ["ligia", "story_talk_prologue_ligia_7"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["ligia", "story_talk_prologue_ligia_8"], ["player", "story_talk_prologue_ligia_9"], ["ligia", "story_talk_prologue_ligia_10"]]}
+    ],
+    "idle": [["ligia", "story_talk_prologue_ligia_idle_1"], ["ligia", "story_talk_prologue_ligia_idle_2"], ["ligia", "story_talk_prologue_ligia_idle_3"]]
+   },
+   "valdir": {
+    "entries": [
+     {"from": "entregas", "to": "bloco", "lines": [["valdir", "story_talk_prologue_valdir_1"], ["player", "story_talk_prologue_valdir_2"], ["valdir", "story_talk_prologue_valdir_3"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["valdir", "story_talk_prologue_valdir_4"], ["player", "story_talk_prologue_valdir_5"], ["valdir", "story_talk_prologue_valdir_6"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["player", "story_talk_prologue_valdir_7"], ["valdir", "story_talk_prologue_valdir_8"], ["valdir", "story_talk_prologue_valdir_9"]]}
+    ],
+    "idle": [["valdir", "story_talk_prologue_valdir_idle_1"], ["valdir", "story_talk_prologue_valdir_idle_2"], ["valdir", "story_talk_prologue_valdir_idle_3"]]
+   },
+   "tonho": {
+    "entries": [
+     {"from": "entregas", "to": "bloco", "lines": [["tonho", "story_talk_prologue_tonho_1"], ["player", "story_talk_prologue_tonho_2"], ["tonho", "story_talk_prologue_tonho_3"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["tonho", "story_talk_prologue_tonho_4"], ["player", "story_talk_prologue_tonho_5"], ["tonho", "story_talk_prologue_tonho_6"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["tonho", "story_talk_prologue_tonho_7"], ["player", "story_talk_prologue_tonho_8"], ["tonho", "story_talk_prologue_tonho_9"]]}
+    ],
+    "idle": [["tonho", "story_talk_prologue_tonho_idle_1"], ["tonho", "story_talk_prologue_tonho_idle_2"], ["tonho", "story_talk_prologue_tonho_idle_3"]]
+   },
+   "marta": {
+    "entries": [
+     {"from": "entregas", "to": "bloco", "lines": [["marta", "story_talk_prologue_marta_1"], ["player", "story_talk_prologue_marta_2"], ["marta", "story_talk_prologue_marta_3"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["player", "story_talk_prologue_marta_4"], ["marta", "story_talk_prologue_marta_5"], ["marta", "story_talk_prologue_marta_6"], ["player", "story_talk_prologue_marta_7"], ["marta", "story_talk_prologue_marta_8"]]},
+     {"from": "entregas", "to": "bloco", "lines": [["marta", "story_talk_prologue_marta_9"], ["marta", "story_talk_prologue_marta_10"], ["player", "story_talk_prologue_marta_11"]]}
+    ],
+    "idle": [["marta", "story_talk_prologue_marta_idle_1"], ["marta", "story_talk_prologue_marta_idle_2"], ["marta", "story_talk_prologue_marta_idle_3"]]
+   },
+   "luana": {
+    "entries": [
+     {"from": "bloco", "to": "fuga", "lines": [["luana", "story_talk_prologue_luana_1"], ["player", "story_talk_prologue_luana_2"], ["luana", "story_talk_prologue_luana_3"]]},
+     {"from": "bloco", "to": "fuga", "lines": [["luana", "story_talk_prologue_luana_4"], ["player", "story_talk_prologue_luana_5"], ["luana", "story_talk_prologue_luana_6"]]},
+     {"from": "bloco", "to": "fuga", "lines": [["luana", "story_talk_prologue_luana_7"], ["player", "story_talk_prologue_luana_8"], ["luana", "story_talk_prologue_luana_9"]]},
+     {"from": "fuga", "to": "", "lines": [["luana", "story_talk_prologue_luana_10"], ["player", "story_talk_prologue_luana_11"], ["luana", "story_talk_prologue_luana_12"]]},
+     {"from": "fuga", "to": "", "lines": [["luana", "story_talk_prologue_luana_13"], ["player", "story_talk_prologue_luana_14"]]}
+    ],
+    "idle": [["luana", "story_talk_prologue_luana_idle_1"], ["luana", "story_talk_prologue_luana_idle_2"], ["luana", "story_talk_prologue_luana_idle_3"]]
+   },
+   "foliao": {
+    "entries": [
+     {"from": "bloco", "to": "fuga", "lines": [["foliao", "story_talk_prologue_foliao_1"], ["player", "story_talk_prologue_foliao_2"], ["foliao", "story_talk_prologue_foliao_3"]]},
+     {"from": "bloco", "to": "fuga", "lines": [["foliao", "story_talk_prologue_foliao_4"], ["player", "story_talk_prologue_foliao_5"], ["foliao", "story_talk_prologue_foliao_6"]]},
+     {"from": "bloco", "to": "fuga", "lines": [["foliao", "story_talk_prologue_foliao_7"], ["player", "story_talk_prologue_foliao_8"], ["foliao", "story_talk_prologue_foliao_9"]]}
+    ],
+    "idle": [["foliao", "story_talk_prologue_foliao_idle_1"], ["foliao", "story_talk_prologue_foliao_idle_2"], ["foliao", "story_talk_prologue_foliao_idle_3"]]
+   }
+  },
+  "ch1": {
+   "celia": {
+    "entries": [
+     {"from": "rua", "to": "marta", "lines": [["celia", "story_talk_ch1_celia_1"], ["player", "story_talk_ch1_celia_2"], ["celia", "story_talk_ch1_celia_3"]]},
+     {"from": "rua", "to": "marta", "lines": [["celia", "story_talk_ch1_celia_4"], ["player", "story_talk_ch1_celia_5"], ["celia", "story_talk_ch1_celia_6"]]},
+     {"from": "rua", "to": "marta", "lines": [["celia", "story_talk_ch1_celia_7"], ["player", "story_talk_ch1_celia_8"], ["celia", "story_talk_ch1_celia_9"]]},
+     {"from": "almoxarifado", "to": "farmacia", "lines": [["celia", "story_talk_ch1_celia_10"], ["player", "story_talk_ch1_celia_11"], ["celia", "story_talk_ch1_celia_12"]]}
+    ],
+    "idle": [["celia", "story_talk_ch1_celia_idle_1"], ["celia", "story_talk_ch1_celia_idle_2"], ["celia", "story_talk_ch1_celia_idle_3"]]
+   },
+   "marta": {
+    "entries": [
+     {"from": "almoxarifado", "to": "entregar", "lines": [["marta", "story_talk_ch1_marta_1"], ["player", "story_talk_ch1_marta_2"], ["marta", "story_talk_ch1_marta_3"]]},
+     {"from": "almoxarifado", "to": "entregar", "lines": [["marta", "story_talk_ch1_marta_4"], ["player", "story_talk_ch1_marta_5"], ["marta", "story_talk_ch1_marta_6"]]},
+     {"from": "almoxarifado", "to": "entregar", "lines": [["marta", "story_talk_ch1_marta_7"], ["player", "story_talk_ch1_marta_8"], ["marta", "story_talk_ch1_marta_9"]]}
+    ],
+    "idle": [["marta", "story_talk_ch1_marta_idle_1"], ["marta", "story_talk_ch1_marta_idle_2"], ["marta", "story_talk_ch1_marta_idle_3"]]
+   },
+   "luana": {
+    "entries": [
+     {"from": "rua", "to": "almoxarifado", "lines": [["luana", "story_talk_ch1_luana_1"], ["player", "story_talk_ch1_luana_2"], ["luana", "story_talk_ch1_luana_3"]]},
+     {"from": "rua", "to": "almoxarifado", "lines": [["luana", "story_talk_ch1_luana_4"], ["player", "story_talk_ch1_luana_5"], ["luana", "story_talk_ch1_luana_6"]]},
+     {"from": "almoxarifado", "to": "farmacia", "lines": [["luana", "story_talk_ch1_luana_7"], ["player", "story_talk_ch1_luana_8"], ["luana", "story_talk_ch1_luana_9"]]},
+     {"from": "almoxarifado", "to": "farmacia", "lines": [["luana", "story_talk_ch1_luana_10"], ["player", "story_talk_ch1_luana_11"], ["luana", "story_talk_ch1_luana_12"]]}
+    ],
+    "idle": [["luana", "story_talk_ch1_luana_idle_1"], ["luana", "story_talk_ch1_luana_idle_2"], ["luana", "story_talk_ch1_luana_idle_3"]]
+   }
+  },
+  "ch2": {
+   "helena": {
+    "entries": [
+     {"from": "oficina", "to": "noite", "lines": [["helena", "story_talk_ch2_helena_1"], ["player", "story_talk_ch2_helena_2"], ["helena", "story_talk_ch2_helena_3"]]},
+     {"from": "oficina", "to": "noite", "lines": [["helena", "story_talk_ch2_helena_4"], ["player", "story_talk_ch2_helena_5"], ["helena", "story_talk_ch2_helena_6"]]},
+     {"from": "oficina", "to": "noite", "lines": [["helena", "story_talk_ch2_helena_7"], ["player", "story_talk_ch2_helena_8"], ["helena", "story_talk_ch2_helena_9"]]}
+    ],
+    "idle": [["helena", "story_talk_ch2_helena_idle_1"], ["helena", "story_talk_ch2_helena_idle_2"], ["helena", "story_talk_ch2_helena_idle_3"]]
+   },
+   "marta": {
+    "entries": [
+     {"from": "", "to": "noite", "lines": [["marta", "story_talk_ch2_marta_1"], ["player", "story_talk_ch2_marta_2"], ["marta", "story_talk_ch2_marta_3"]]},
+     {"from": "", "to": "noite", "lines": [["marta", "story_talk_ch2_marta_4"], ["player", "story_talk_ch2_marta_5"], ["marta", "story_talk_ch2_marta_6"]]},
+     {"from": "", "to": "noite", "lines": [["marta", "story_talk_ch2_marta_7"], ["player", "story_talk_ch2_marta_8"], ["marta", "story_talk_ch2_marta_9"]]}
+    ],
+    "idle": [["marta", "story_talk_ch2_marta_idle_1"], ["marta", "story_talk_ch2_marta_idle_2"], ["marta", "story_talk_ch2_marta_idle_3"]]
+   },
+   "luana": {
+    "entries": [
+     {"from": "", "to": "noite", "lines": [["luana", "story_talk_ch2_luana_1"], ["player", "story_talk_ch2_luana_2"], ["luana", "story_talk_ch2_luana_3"]]},
+     {"from": "", "to": "noite", "lines": [["luana", "story_talk_ch2_luana_4"], ["player", "story_talk_ch2_luana_5"], ["luana", "story_talk_ch2_luana_6"]]},
+     {"from": "", "to": "noite", "lines": [["luana", "story_talk_ch2_luana_7"], ["player", "story_talk_ch2_luana_8"], ["luana", "story_talk_ch2_luana_9"]]}
+    ],
+    "idle": [["luana", "story_talk_ch2_luana_idle_1"], ["luana", "story_talk_ch2_luana_idle_2"], ["luana", "story_talk_ch2_luana_idle_3"]]
+   },
+   "celia": {
+    "entries": [
+     {"from": "", "to": "noite", "lines": [["celia", "story_talk_ch2_celia_1"], ["player", "story_talk_ch2_celia_2"], ["celia", "story_talk_ch2_celia_3"]]},
+     {"from": "", "to": "noite", "lines": [["celia", "story_talk_ch2_celia_4"], ["player", "story_talk_ch2_celia_5"], ["celia", "story_talk_ch2_celia_6"]]},
+     {"from": "", "to": "noite", "lines": [["celia", "story_talk_ch2_celia_7"], ["player", "story_talk_ch2_celia_8"], ["celia", "story_talk_ch2_celia_9"]]}
+    ],
+    "idle": [["celia", "story_talk_ch2_celia_idle_1"], ["celia", "story_talk_ch2_celia_idle_2"], ["celia", "story_talk_ch2_celia_idle_3"]]
+   },
+   "tonho": {
+    "entries": [
+     {"from": "ponte", "to": "partida", "lines": [["tonho", "story_talk_ch2_tonho_1"], ["player", "story_talk_ch2_tonho_2"], ["tonho", "story_talk_ch2_tonho_3"]]},
+     {"from": "ponte", "to": "partida", "lines": [["tonho", "story_talk_ch2_tonho_4"], ["player", "story_talk_ch2_tonho_5"], ["tonho", "story_talk_ch2_tonho_6"]]},
+     {"from": "ponte", "to": "partida", "lines": [["tonho", "story_talk_ch2_tonho_7"], ["player", "story_talk_ch2_tonho_8"], ["tonho", "story_talk_ch2_tonho_9"]]},
+     {"from": "partida", "to": "noite", "lines": [["tonho", "story_talk_ch2_tonho_10"], ["player", "story_talk_ch2_tonho_11"], ["tonho", "story_talk_ch2_tonho_12"]]}
+    ],
+    "idle": [["tonho", "story_talk_ch2_tonho_idle_1"], ["tonho", "story_talk_ch2_tonho_idle_2"], ["tonho", "story_talk_ch2_tonho_idle_3"]]
+   },
+   "tenente": {
+    "entries": [
+     {"from": "ponte", "to": "partida", "lines": [["tenente", "story_talk_ch2_tenente_1"], ["player", "story_talk_ch2_tenente_2"], ["tenente", "story_talk_ch2_tenente_3"]]},
+     {"from": "ponte", "to": "partida", "lines": [["player", "story_talk_ch2_tenente_4"], ["tenente", "story_talk_ch2_tenente_5"], ["tenente", "story_talk_ch2_tenente_6"]]},
+     {"from": "ponte", "to": "partida", "lines": [["tenente", "story_talk_ch2_tenente_7"], ["player", "story_talk_ch2_tenente_8"], ["tenente", "story_talk_ch2_tenente_9"]]},
+     {"from": "partida", "to": "noite", "lines": [["tenente", "story_talk_ch2_tenente_10"], ["player", "story_talk_ch2_tenente_11"], ["tenente", "story_talk_ch2_tenente_12"]]}
+    ],
+    "idle": [["tenente", "story_talk_ch2_tenente_idle_1"], ["tenente", "story_talk_ch2_tenente_idle_2"], ["tenente", "story_talk_ch2_tenente_idle_3"]]
+   },
+   "valter": {
+    "entries": [
+     {"from": "noite", "to": "defesa", "lines": [["valter", "story_talk_ch2_valter_1"], ["player", "story_talk_ch2_valter_2"], ["valter", "story_talk_ch2_valter_3"]]},
+     {"from": "noite", "to": "defesa", "lines": [["valter", "story_talk_ch2_valter_4"], ["player", "story_talk_ch2_valter_5"], ["valter", "story_talk_ch2_valter_6"]]},
+     {"from": "noite", "to": "defesa", "lines": [["valter", "story_talk_ch2_valter_7"], ["player", "story_talk_ch2_valter_8"], ["valter", "story_talk_ch2_valter_9"]]}
+    ],
+    "idle": [["valter", "story_talk_ch2_valter_idle_1"], ["valter", "story_talk_ch2_valter_idle_2"], ["valter", "story_talk_ch2_valter_idle_3"]]
+   }
+  },
+  "ch3": {
+   "quim": {
+    "entries": [
+     {"from": "ribeirao", "to": "chamados", "lines": [["quim", "story_talk_ch3_quim_1"], ["player", "story_talk_ch3_quim_2"], ["quim", "story_talk_ch3_quim_3"]]},
+     {"from": "ribeirao", "to": "chamados", "lines": [["quim", "story_talk_ch3_quim_4"], ["player", "story_talk_ch3_quim_5"], ["quim", "story_talk_ch3_quim_6"]]},
+     {"from": "ribeirao", "to": "chamados", "lines": [["quim", "story_talk_ch3_quim_7"], ["player", "story_talk_ch3_quim_8"], ["quim", "story_talk_ch3_quim_9"]]},
+     {"from": "chamados", "to": "", "lines": [["quim", "story_talk_ch3_quim_10"], ["player", "story_talk_ch3_quim_11"], ["quim", "story_talk_ch3_quim_12"]]}
+    ],
+    "idle": [["quim", "story_talk_ch3_quim_idle_1"], ["quim", "story_talk_ch3_quim_idle_2"], ["quim", "story_talk_ch3_quim_idle_3"]]
+   },
+   "rosa": {
+    "entries": [
+     {"from": "chamados", "to": "", "lines": [["rosa", "story_talk_ch3_rosa_1"], ["player", "story_talk_ch3_rosa_2"], ["rosa", "story_talk_ch3_rosa_3"]]},
+     {"from": "chamados", "to": "", "lines": [["rosa", "story_talk_ch3_rosa_4"], ["player", "story_talk_ch3_rosa_5"], ["rosa", "story_talk_ch3_rosa_6"]]},
+     {"from": "chamados", "to": "", "lines": [["rosa", "story_talk_ch3_rosa_7"], ["player", "story_talk_ch3_rosa_8"], ["rosa", "story_talk_ch3_rosa_9"]]}
+    ],
+    "idle": [["rosa", "story_talk_ch3_rosa_idle_1"], ["rosa", "story_talk_ch3_rosa_idle_2"], ["rosa", "story_talk_ch3_rosa_idle_3"]]
+   },
+   "paulo": {
+    "entries": [
+     {"from": "frigorifico", "to": "chamados", "lines": [["paulo", "story_talk_ch3_paulo_1"], ["player", "story_talk_ch3_paulo_2"]]},
+     {"from": "frigorifico", "to": "chamados", "lines": [["paulo", "story_talk_ch3_paulo_3"], ["player", "story_talk_ch3_paulo_4"]]},
+     {"from": "frigorifico", "to": "chamados", "lines": [["paulo", "story_talk_ch3_paulo_5"], ["player", "story_talk_ch3_paulo_6"]]}
+    ],
+    "idle": [["paulo", "story_talk_ch3_paulo_idle_1"], ["paulo", "story_talk_ch3_paulo_idle_2"], ["paulo", "story_talk_ch3_paulo_idle_3"]]
+   }
+  },
+  "ch4": {
+   "rubens": {
+    "entries": [
+     {"from": "cofre", "to": "fuga", "lines": [["rubens", "story_talk_ch4_rubens_1"], ["player", "story_talk_ch4_rubens_2"], ["rubens", "story_talk_ch4_rubens_3"]]},
+     {"from": "cofre", "to": "fuga", "lines": [["rubens", "story_talk_ch4_rubens_4"], ["player", "story_talk_ch4_rubens_5"], ["rubens", "story_talk_ch4_rubens_6"]]},
+     {"from": "cofre", "to": "fuga", "lines": [["rubens", "story_talk_ch4_rubens_7"], ["rubens", "story_talk_ch4_rubens_8"], ["player", "story_talk_ch4_rubens_9"], ["rubens", "story_talk_ch4_rubens_10"]]},
+     {"from": "cofre", "to": "fuga", "lines": [["rubens", "story_talk_ch4_rubens_11"], ["player", "story_talk_ch4_rubens_12"], ["rubens", "story_talk_ch4_rubens_13"]]}
+    ],
+    "idle": [["rubens", "story_talk_ch4_rubens_idle_1"], ["rubens", "story_talk_ch4_rubens_idle_2"], ["rubens", "story_talk_ch4_rubens_idle_3"]]
+   }
+  },
+  "ch5": {
+   "tonho": {
+    "entries": [
+     {"from": "", "to": "jornal", "lines": [["tonho", "story_talk_ch5_tonho_1"], ["player", "story_talk_ch5_tonho_2"], ["tonho", "story_talk_ch5_tonho_3"]]},
+     {"from": "", "to": "transmissao", "lines": [["tonho", "story_talk_ch5_tonho_4"], ["player", "story_talk_ch5_tonho_5"], ["tonho", "story_talk_ch5_tonho_6"]]},
+     {"from": "jornal", "to": "transmissao", "lines": [["tonho", "story_talk_ch5_tonho_7"], ["player", "story_talk_ch5_tonho_8"], ["tonho", "story_talk_ch5_tonho_9"]]},
+     {"from": "", "to": "transmissao", "lines": [["tonho", "story_talk_ch5_tonho_10"], ["player", "story_talk_ch5_tonho_11"], ["tonho", "story_talk_ch5_tonho_12"]]}
+    ],
+    "idle": [["tonho", "story_talk_ch5_tonho_idle_1"], ["tonho", "story_talk_ch5_tonho_idle_2"], ["tonho", "story_talk_ch5_tonho_idle_3"]]
+   },
+   "valdir": {
+    "entries": [
+     {"from": "radio", "to": "transmissao", "lines": [["valdir", "story_talk_ch5_valdir_1"], ["player", "story_talk_ch5_valdir_2"], ["valdir", "story_talk_ch5_valdir_3"]]},
+     {"from": "radio", "to": "transmissao", "lines": [["valdir", "story_talk_ch5_valdir_4"], ["player", "story_talk_ch5_valdir_5"], ["valdir", "story_talk_ch5_valdir_6"]]},
+     {"from": "radio", "to": "transmissao", "lines": [["valdir", "story_talk_ch5_valdir_7"], ["player", "story_talk_ch5_valdir_8"], ["valdir", "story_talk_ch5_valdir_9"]]},
+     {"from": "radio", "to": "transmissao", "lines": [["valdir", "story_talk_ch5_valdir_10"], ["player", "story_talk_ch5_valdir_11"], ["valdir", "story_talk_ch5_valdir_12"]]}
+    ],
+    "idle": [["valdir", "story_talk_ch5_valdir_idle_1"], ["valdir", "story_talk_ch5_valdir_idle_2"], ["valdir", "story_talk_ch5_valdir_idle_3"]]
+   }
+  },
+  "ch6": {
+   "ivo": {
+    "entries": [
+     {"from": "tambores", "to": "dose", "lines": [["ivo", "story_talk_ch6_ivo_1"], ["player", "story_talk_ch6_ivo_2"], ["ivo", "story_talk_ch6_ivo_3"]]},
+     {"from": "tambores", "to": "dose", "lines": [["ivo", "story_talk_ch6_ivo_4"], ["player", "story_talk_ch6_ivo_5"], ["ivo", "story_talk_ch6_ivo_6"]]},
+     {"from": "tambores", "to": "dose", "lines": [["ivo", "story_talk_ch6_ivo_7"], ["player", "story_talk_ch6_ivo_8"], ["ivo", "story_talk_ch6_ivo_9"]]}
+    ],
+    "idle": [["ivo", "story_talk_ch6_ivo_idle_1"], ["ivo", "story_talk_ch6_ivo_idle_2"], ["ivo", "story_talk_ch6_ivo_idle_3"]]
+   },
+   "katia": {
+    "entries": [
+     {"from": "tambores", "to": "dose", "lines": [["katia", "story_talk_ch6_katia_1"], ["player", "story_talk_ch6_katia_2"], ["katia", "story_talk_ch6_katia_3"]]},
+     {"from": "tambores", "to": "dose", "lines": [["katia", "story_talk_ch6_katia_4"], ["player", "story_talk_ch6_katia_5"], ["katia", "story_talk_ch6_katia_6"]]},
+     {"from": "tambores", "to": "dose", "lines": [["katia", "story_talk_ch6_katia_7"], ["player", "story_talk_ch6_katia_8"], ["katia", "story_talk_ch6_katia_9"]]}
+    ],
+    "idle": [["katia", "story_talk_ch6_katia_idle_1"], ["katia", "story_talk_ch6_katia_idle_2"], ["katia", "story_talk_ch6_katia_idle_3"]]
+   },
+   "celia": {
+    "entries": [
+     {"from": "sitio", "to": "triste", "lines": [["celia", "story_talk_ch6_celia_1"], ["player", "story_talk_ch6_celia_2"], ["celia", "story_talk_ch6_celia_3"]]},
+     {"from": "sitio", "to": "triste", "lines": [["celia", "story_talk_ch6_celia_4"], ["player", "story_talk_ch6_celia_5"], ["celia", "story_talk_ch6_celia_6"]]},
+     {"from": "sitio", "to": "triste", "lines": [["celia", "story_talk_ch6_celia_7"], ["player", "story_talk_ch6_celia_8"], ["celia", "story_talk_ch6_celia_9"]]},
+     {"from": "triste", "to": "", "lines": [["celia", "story_talk_ch6_celia_10"], ["player", "story_talk_ch6_celia_11"], ["celia", "story_talk_ch6_celia_12"]]}
+    ],
+    "idle": [["celia", "story_talk_ch6_celia_idle_1"], ["celia", "story_talk_ch6_celia_idle_2"], ["celia", "story_talk_ch6_celia_idle_3"]]
+   },
+   "marta": {
+    "entries": [
+     {"from": "sitio", "to": "triste", "lines": [["marta", "story_talk_ch6_marta_1"], ["player", "story_talk_ch6_marta_2"], ["marta", "story_talk_ch6_marta_3"]]},
+     {"from": "sitio", "to": "triste", "lines": [["marta", "story_talk_ch6_marta_4"], ["player", "story_talk_ch6_marta_5"], ["marta", "story_talk_ch6_marta_6"]]},
+     {"from": "sitio", "to": "triste", "lines": [["marta", "story_talk_ch6_marta_7"], ["player", "story_talk_ch6_marta_8"], ["marta", "story_talk_ch6_marta_9"]]},
+     {"from": "triste", "to": "", "lines": [["marta", "story_talk_ch6_marta_10"], ["player", "story_talk_ch6_marta_11"], ["marta", "story_talk_ch6_marta_12"]]}
+    ],
+    "idle": [["marta", "story_talk_ch6_marta_idle_1"], ["marta", "story_talk_ch6_marta_idle_2"], ["marta", "story_talk_ch6_marta_idle_3"]]
+   },
+   "luana": {
+    "entries": [
+     {"from": "galpao", "to": "derrubar", "lines": [["luana", "story_talk_ch6_luana_1"], ["player", "story_talk_ch6_luana_2"], ["luana", "story_talk_ch6_luana_3"]]},
+     {"from": "galpao", "to": "derrubar", "lines": [["luana", "story_talk_ch6_luana_4"], ["player", "story_talk_ch6_luana_5"], ["luana", "story_talk_ch6_luana_6"]]},
+     {"from": "galpao", "to": "derrubar", "lines": [["luana", "story_talk_ch6_luana_7"], ["player", "story_talk_ch6_luana_8"], ["luana", "story_talk_ch6_luana_9"]]}
+    ],
+    "idle": [["luana", "story_talk_ch6_luana_idle_1"], ["luana", "story_talk_ch6_luana_idle_2"], ["luana", "story_talk_ch6_luana_idle_3"]]
+   }
+  },
+  "ch7": {
+   "luana": {
+    "entries": [
+     {"from": "", "to": "trio", "lines": [["luana", "story_talk_ch7_luana_1"], ["player", "story_talk_ch7_luana_2"], ["luana", "story_talk_ch7_luana_3"]]},
+     {"from": "", "to": "trio", "lines": [["luana", "story_talk_ch7_luana_4"], ["player", "story_talk_ch7_luana_5"], ["luana", "story_talk_ch7_luana_6"]]},
+     {"from": "trio", "to": "ruim", "lines": [["luana", "story_talk_ch7_luana_7"], ["player", "story_talk_ch7_luana_8"], ["luana", "story_talk_ch7_luana_9"]]},
+     {"from": "ruim", "to": "fim_ruim", "lines": [["luana", "story_talk_ch7_luana_10"], ["player", "story_talk_ch7_luana_11"], ["luana", "story_talk_ch7_luana_12"]]},
+     {"from": "ruim", "to": "fim_ruim", "lines": [["luana", "story_talk_ch7_luana_13"], ["player", "story_talk_ch7_luana_14"], ["luana", "story_talk_ch7_luana_15"]]}
+    ],
+    "idle": [["luana", "story_talk_ch7_luana_idle_1"], ["luana", "story_talk_ch7_luana_idle_2"], ["luana", "story_talk_ch7_luana_idle_3"]]
+   },
+   "helena": {
+    "entries": [
+     {"from": "trio", "to": "ruim", "lines": [["helena", "story_talk_ch7_helena_1"], ["player", "story_talk_ch7_helena_2"], ["helena", "story_talk_ch7_helena_3"]]},
+     {"from": "trio", "to": "ruim", "lines": [["helena", "story_talk_ch7_helena_4"], ["player", "story_talk_ch7_helena_5"], ["helena", "story_talk_ch7_helena_6"]]},
+     {"from": "ruim", "to": "fim_ruim", "lines": [["helena", "story_talk_ch7_helena_7"], ["player", "story_talk_ch7_helena_8"], ["helena", "story_talk_ch7_helena_9"]]}
+    ],
+    "idle": [["helena", "story_talk_ch7_helena_idle_1"], ["helena", "story_talk_ch7_helena_idle_2"], ["helena", "story_talk_ch7_helena_idle_3"]]
+   },
+   "celia": {
+    "entries": [
+     {"from": "", "to": "trio", "lines": [["celia", "story_talk_ch7_celia_1"], ["player", "story_talk_ch7_celia_2"], ["celia", "story_talk_ch7_celia_3"]]},
+     {"from": "", "to": "trio", "lines": [["celia", "story_talk_ch7_celia_4"], ["player", "story_talk_ch7_celia_5"], ["celia", "story_talk_ch7_celia_6"]]},
+     {"from": "trio", "to": "ruim", "lines": [["celia", "story_talk_ch7_celia_7"], ["player", "story_talk_ch7_celia_8"], ["celia", "story_talk_ch7_celia_9"]]},
+     {"from": "ruim", "to": "fim_ruim", "lines": [["celia", "story_talk_ch7_celia_10"], ["player", "story_talk_ch7_celia_11"], ["celia", "story_talk_ch7_celia_12"]]}
+    ],
+    "idle": [["celia", "story_talk_ch7_celia_idle_1"], ["celia", "story_talk_ch7_celia_idle_2"], ["celia", "story_talk_ch7_celia_idle_3"]]
+   },
+   "marta": {
+    "entries": [
+     {"from": "", "to": "trio", "lines": [["marta", "story_talk_ch7_marta_1"], ["player", "story_talk_ch7_marta_2"], ["marta", "story_talk_ch7_marta_3"]]},
+     {"from": "", "to": "trio", "lines": [["marta", "story_talk_ch7_marta_4"], ["player", "story_talk_ch7_marta_5"], ["marta", "story_talk_ch7_marta_6"]]},
+     {"from": "trio", "to": "ruim", "lines": [["marta", "story_talk_ch7_marta_7"], ["player", "story_talk_ch7_marta_8"], ["marta", "story_talk_ch7_marta_9"]]},
+     {"from": "ruim", "to": "fim_ruim", "lines": [["marta", "story_talk_ch7_marta_10"], ["player", "story_talk_ch7_marta_11"], ["marta", "story_talk_ch7_marta_12"]]}
+    ],
+    "idle": [["marta", "story_talk_ch7_marta_idle_1"], ["marta", "story_talk_ch7_marta_idle_2"], ["marta", "story_talk_ch7_marta_idle_3"]]
+   },
+   "tonho": {
+    "entries": [
+     {"from": "dirigir", "to": "religar", "lines": [["tonho", "story_talk_ch7_tonho_1"], ["player", "story_talk_ch7_tonho_2"], ["tonho", "story_talk_ch7_tonho_3"]]},
+     {"from": "dirigir", "to": "religar", "lines": [["tonho", "story_talk_ch7_tonho_4"], ["player", "story_talk_ch7_tonho_5"], ["tonho", "story_talk_ch7_tonho_6"]]},
+     {"from": "dirigir", "to": "religar", "lines": [["tonho", "story_talk_ch7_tonho_7"], ["player", "story_talk_ch7_tonho_8"], ["tonho", "story_talk_ch7_tonho_9"]]}
+    ],
+    "idle": [["tonho", "story_talk_ch7_tonho_idle_1"], ["tonho", "story_talk_ch7_tonho_idle_2"], ["tonho", "story_talk_ch7_tonho_idle_3"]]
+   },
+   "rosa": {
+    "entries": [
+     {"from": "religar", "to": "ruim", "lines": [["rosa", "story_talk_ch7_rosa_1"], ["player", "story_talk_ch7_rosa_2"], ["rosa", "story_talk_ch7_rosa_3"]]},
+     {"from": "religar", "to": "ruim", "lines": [["rosa", "story_talk_ch7_rosa_4"], ["player", "story_talk_ch7_rosa_5"], ["rosa", "story_talk_ch7_rosa_6"]]},
+     {"from": "religar", "to": "ruim", "lines": [["rosa", "story_talk_ch7_rosa_7"], ["player", "story_talk_ch7_rosa_8"], ["rosa", "story_talk_ch7_rosa_9"]]}
+    ],
+    "idle": [["rosa", "story_talk_ch7_rosa_idle_1"], ["rosa", "story_talk_ch7_rosa_idle_2"], ["rosa", "story_talk_ch7_rosa_idle_3"]]
+   },
+   "quim": {
+    "entries": [
+     {"from": "despejar", "to": "ruim", "lines": [["quim", "story_talk_ch7_quim_1"], ["player", "story_talk_ch7_quim_2"], ["quim", "story_talk_ch7_quim_3"]]},
+     {"from": "despejar", "to": "ruim", "lines": [["quim", "story_talk_ch7_quim_4"], ["player", "story_talk_ch7_quim_5"], ["quim", "story_talk_ch7_quim_6"]]},
+     {"from": "despejar", "to": "ruim", "lines": [["quim", "story_talk_ch7_quim_7"], ["player", "story_talk_ch7_quim_8"], ["quim", "story_talk_ch7_quim_9"]]}
+    ],
+    "idle": [["quim", "story_talk_ch7_quim_idle_1"], ["quim", "story_talk_ch7_quim_idle_2"], ["quim", "story_talk_ch7_quim_idle_3"]]
+   }
+  }
+ }
+}

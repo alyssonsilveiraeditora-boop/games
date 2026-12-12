@@ -182,5 +182,61 @@
  "story_c2_helena_tonho": {
   "en": "Tonho didn't come back. The van is still at the bridge.",
   "pt_BR": "O Tonho não voltou. A Kombi ficou na ponte."
+ },
+ "story_c2_player_x1": {
+  "en": "I'll be back.",
+  "pt_BR": "Volto."
+ },
+ "story_c2_helena_x1": {
+  "en": "That wasn't a question. It was an agreement.",
+  "pt_BR": "Isso não foi pergunta. Foi combinado."
+ },
+ "story_c2_player_x2": {
+  "en": "Will the van hold up?",
+  "pt_BR": "E a Kombi aguenta?"
+ },
+ "story_c2_tonho_x1": {
+  "en": "The girl? I changed her belt yesterday. She'll hold up better than me.",
+  "pt_BR": "A menina? Troquei a correia ontem. Ela aguenta mais que eu."
+ },
+ "story_c2_tenente_x1": {
+  "en": "I have no way of knowing who's sick. Nobody does.",
+  "pt_BR": "Eu não tenho como saber quem tá doente. Ninguém tem."
+ },
+ "story_c2_player_x3": {
+  "en": "Start her up, Tonho! I'll hold them off!",
+  "pt_BR": "Dá partida, Tonho! Eu seguro eles!"
+ },
+ "story_c2_player_x4": {
+  "en": "They fired with the van full of people.",
+  "pt_BR": "Eles atiraram com a Kombi cheia."
+ },
+ "story_c2_tonho_x2": {
+  "en": "Into the air. But they fired. With a child inside, {0}. I won't forget that.",
+  "pt_BR": "Pro alto. Mas atiraram. Com criança dentro, {0}. Eu não esqueço isso."
+ },
+ "story_c2_valter_x1": {
+  "en": "You talk about me as if I'd already gone, Marta.",
+  "pt_BR": "A senhora fala de mim como se eu já tivesse ido, dona Marta."
+ },
+ "story_c2_marta_x1": {
+  "en": "Sorry, Mr. Valter. I'm tired.",
+  "pt_BR": "Desculpa, seu Valter. Cansaço."
+ },
+ "story_c2_valter_x2": {
+  "en": "Yes, stay. Dirce always stayed with me. To the end.",
+  "pt_BR": "Fica, sim. A Dirce também ficava comigo. Até o fim."
+ },
+ "story_c2_marta_x2": {
+  "en": "He talked about his wife until the last minute.",
+  "pt_BR": "Ele falou da esposa até o último minuto."
+ },
+ "story_c2_player_x5": {
+  "en": "You need to sleep.",
+  "pt_BR": "Você precisa dormir."
+ },
+ "story_c2_marta_x3": {
+  "en": "Later. From now on, nobody dies in here without someone watching.",
+  "pt_BR": "Depois. Agora ninguém mais morre aqui sem alguém olhando."
  }
 }

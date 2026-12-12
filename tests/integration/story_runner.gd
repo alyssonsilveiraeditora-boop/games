@@ -22,6 +22,11 @@ var _seen_say := {}
 var deaths := 0
 
 
+var _chat_pending := ""
+var _ui_checked := false
+var _chat_t := 0.0
+
+
 func _ready() -> void:
 	shots = "--shots" in OS.get_cmdline_user_args()
 	Events.player_died.connect(func(c: String) -> void: print("STORY: player died: ", c))
@@ -51,6 +56,9 @@ func _run() -> void:
 	_slots_before = _slots()
 	_profile = FileAccess.get_file_as_string(StoryProfile.PATH) if FileAccess.file_exists(StoryProfile.PATH) else ""
 	Engine.time_scale = 1.0 if shots else 3.0
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--speed="):
+			Engine.time_scale = float(arg.substr(8))
 
 	if "--ch7" in OS.get_cmdline_user_args():
 		await _run_ch7_only()
@@ -80,6 +88,7 @@ func _run() -> void:
 	_shot_prefix = "story_c1_"
 	_shot_budget = 10 if shots else 0
 	_seen_say.clear()
+	_chat_pending = "ch1"
 	await _pilot()
 	f = game.story.state.flags
 	_check("ch1_celia_finished", game.story.state.finished, "step %s" % _step_id())
@@ -99,6 +108,7 @@ func _run() -> void:
 		_shot_prefix = "story_%s_" % ch
 		_shot_budget = 5 if shots else 0
 		_seen_say.clear()
+		_chat_pending = ch
 		await _pilot()
 		f = game.story.state.flags
 		_check(ch + "_finished", game.story.state.finished, "step %s" % _step_id())
@@ -279,12 +289,20 @@ func _pilot() -> void:
 			step_t = 0.0
 		step_t += dt
 		_fight()
+		_chat_t += dt
+		if _chat_pending != "" and _chat_t > 0.25:
+			_chat_t = 0.0
+			await _chat_check(_chat_pending)
+			continue
 		if step_t < 0.4:
 			continue
 		await _act()
 		if OS.get_cmdline_user_args().has("--trace") and int(t * 10.0) % 100 == 0:
 			var tv := game.story.target_pos("vehicle:trio")
 			print("STORY: trace %s t=%.0f player=%s trio=%s marker=%s driving=%s" % [_step_id(), t, game.player.world_pos, tv, game.story.marker_pos(), not game.vehicles.driving.is_empty()])
+	if _chat_pending != "":
+		_check(_chat_pending + "_chat_someone", false, "nobody to talk to during the chapter")
+		_chat_pending = ""
 	if not game.story.state.finished:
 		print("STORY: pilot gave up at step %s (%.0f s)" % [_step_id(), t])
 
@@ -312,6 +330,13 @@ func _wait_game() -> void:
 
 func _frozen() -> void:
 	var st := game.story.state
+	if not _ui_checked and (st.blocking.has("choice") or st.blocking.has("card")):
+		await _frames(2)
+		var vp := Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size)
+		var panel: Control = game.story_ui._choice_panel if st.blocking.has("choice") else game.story_ui._card
+		if panel.visible:
+			_ui_checked = st.blocking.has("choice")
+			_check("story_panel_on_screen_" + ("choice" if st.blocking.has("choice") else "card"), vp.encloses(panel.get_global_rect()), "panel %s, screen %s" % [panel.get_global_rect(), vp])
 	if st.blocking.has("choice"):
 		var c: Dictionary = st.blocking["choice"]
 		await _maybe_shot("choice_" + str(c.get("id", "")))
@@ -417,6 +442,86 @@ func _act() -> void:
 		if not game.vehicles.driving.is_empty():
 			game.vehicles.exit_vehicle()
 		_go(mp)
+
+
+## Talks to the first named person standing around (as a player would, via
+## the E menu) and checks the conversation plays real lines, then a second
+## talk gives a different line.
+func _chat_check(tag: String) -> void:
+	await _frames(6)
+	await _unfreeze()
+	var d := game.story
+	var cid := ""
+	var scripted := {}
+	for h: Dictionary in d.state.hotspots.values():
+		scripted[str(h.get("at", ""))] = true
+	for id: String in d.cast.members.keys():
+		if scripted.has("cast:" + id):
+			continue
+		var m: Dictionary = d.cast.members[id]
+		if str(m.get("crowd", "")) == "" and bool(m.get("alive", false)) and not str(m.get("mode", "")) in ["down", "dead"] and not StoryData.cast(id).is_empty() and not StoryData.talk(d.state.chapter, id).is_empty():
+			cid = id
+			break
+	if cid == "":
+		return
+	_chat_pending = ""
+	var back := game.player.world_pos
+	# Walk up from whichever side is free (a car or a wall may block one).
+	for side: Vector2 in [Vector2(1.0, 0.0), Vector2(-1.0, 0.0), Vector2(0.0, 1.0), Vector2(0.0, -1.0)]:
+		game.story_teleport(game.physics.resolve(d.cast.pos(cid) + side, Player.RADIUS))
+		await _frames(2)
+		if game.player.world_pos.distance_to(d.cast.pos(cid)) <= StoryDirector.HOTSPOT_REACH:
+			break
+	# A scene that starts meanwhile (or a new scripted talk) wins: try later.
+	var busy := d.is_frozen()
+	for h: Dictionary in d.state.hotspots.values():
+		busy = busy or str(h.get("at", "")) == "cast:" + cid
+	if busy or game.player.world_pos.distance_to(d.cast.pos(cid)) > StoryDirector.HOTSPOT_REACH:
+		_chat_pending = tag
+		game.story_teleport(back)
+		await _frames(2)
+		return
+	var found := {}
+	for t: Dictionary in d.targets_near(game.player.world_pos):
+		if str(t["id"]) == "chat:" + cid:
+			found = t
+			break
+	_check(tag + "_chat_target", not found.is_empty(), "%s at %s, player %s (%.1f), mode %s" % [cid, d.cast.pos(cid), game.player.world_pos, game.player.world_pos.distance_to(d.cast.pos(cid)), str(d.cast.members[cid].get("mode", ""))])
+	if found.is_empty() or not str(found["id"]).begins_with("chat:"):
+		game.story_teleport(back)
+		return
+	var opts := d.options_for(str(found["id"]))
+	_check(tag + "_chat_option", opts.size() == 1 and str(opts[0]["label"]).length() > 3, str(opts))
+	opts[0]["fn"].call()
+	await _frames(2)
+	var lines: Array = d.state.blocking.get("say", [])
+	_check(tag + "_chat_lines", lines.size() >= 1 and str(lines[0][1]) != "story_chat_none", "%s: %s" % [cid, str(lines)])
+	var first := str(lines)
+	await _frames(2)
+	var vp := Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size)
+	var box: Control = game.story_ui._say_panel
+	_check(tag + "_chat_box_on_screen", box.visible and vp.encloses(box.get_global_rect()), "box %s, screen %s" % [box.get_global_rect(), vp])
+	if shots:
+		await _shot("story_%s_chat_%s" % [tag, cid])
+	await _unfreeze()
+	opts[0]["fn"].call()
+	await _frames(2)
+	var again := str(d.state.blocking.get("say", []))
+	_check(tag + "_chat_varies", again != first, again)
+	await _unfreeze()
+	game.story_teleport(back)
+	await _frames(2)
+
+
+## Plays through whatever blocks the game (lines, cards, choices), capped.
+func _unfreeze() -> void:
+	var n := 0
+	while game.story.is_frozen() and n < 2000:
+		await _frozen()
+		await get_tree().process_frame
+		n += 1
+	if game.story.is_frozen():
+		_check("unfreeze", false, str(game.story.state.blocking.keys()))
 
 
 func _until(st: Dictionary) -> Variant:

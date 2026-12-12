@@ -16,7 +16,10 @@
    "do": [
     {"hotspot": {"id": "talk_celia", "at": "cast:celia", "do": [
      {"say": [["celia", "story_pro_celia_1"], ["celia", "story_pro_celia_2"], ["celia", "story_pro_celia_3"],
-              ["player", "story_pro_player_1"], ["celia", "story_pro_celia_4"], ["celia", "story_pro_celia_5"]]},
+              ["player", "story_pro_player_1"], ["celia", "story_pro_celia_4"],
+                                                ["celia", "story_pro_celia_x1"], ["celia", "story_pro_celia_5"],
+                                                                                 ["player", "story_pro_player_x1"],
+                                                                                 ["celia", "story_pro_celia_x2"]]},
      {"give": "story_encomenda"}
     ]}}
    ],
@@ -35,7 +38,9 @@
    "do": [
     {"hotspot": {"id": "talk_gilmar", "at": "cast:gilmar", "do": [
      {"say": [["gilmar", "story_pro_gilmar_1"], ["gilmar", "story_pro_gilmar_2"], ["player", "story_pro_player_2"],
-              ["gilmar", "story_pro_gilmar_3"]]},
+              ["gilmar", "story_pro_gilmar_3"],
+              ["player", "story_pro_player_x2"],
+              ["gilmar", "story_pro_gilmar_x1"]]},
      {"cast": {"id": "rubens", "at": "ambulatorio_rubens"}},
      {"go": {"id": "gilmar", "to": "ambulatorio_quadro"}}
     ]}}
@@ -49,8 +54,10 @@
       {"hotspot": {"id": "talk_rubens", "at": "cast:rubens", "needs": "story_encomenda",
        "missing": "story_pro_missing_encomenda", "do": [
        {"take": "story_encomenda"},
-       {"say": [["rubens", "story_pro_rubens_1"], ["rubens", "story_pro_rubens_2"], ["player", "story_pro_player_3"],
-                ["rubens", "story_pro_rubens_3"], ["rubens", "story_pro_rubens_4"]]}
+       {"say": [["rubens", "story_pro_rubens_1"], ["rubens", "story_pro_rubens_2"],
+                                                  ["rubens", "story_pro_rubens_x1"], ["player", "story_pro_player_3"],
+                ["rubens", "story_pro_rubens_3"],
+                ["rubens", "story_pro_rubens_x2"], ["rubens", "story_pro_rubens_4"]]}
       ]}}
      ],
      "until": {"event": "used:talk_rubens"}},
@@ -65,7 +72,9 @@
    ],
    "then": [
     {"say": [["gilmar", "story_pro_gilmar_4"], ["gilmar", "story_pro_gilmar_5"], ["gilmar", "story_pro_gilmar_6"],
-             ["player", "story_pro_player_4"], ["gilmar", "story_pro_gilmar_7"]]},
+             ["player", "story_pro_player_4"], ["gilmar", "story_pro_gilmar_7"],
+                                               ["player", "story_pro_player_x3"],
+                                               ["gilmar", "story_pro_gilmar_x2"]]},
     {"give": "story_envelope"},
     {"cast": {"id": "arnaldo", "at": "quimica_portao", "face": "quimica_dentro"}},
     {"go": {"id": "gilmar", "to": "portaria_gilmar"}},
@@ -75,11 +84,13 @@
   {"id": "arnaldo", "obj": "story_pro_obj_sair", "marker": "cast:arnaldo",
    "until": {"at": "cast:arnaldo", "r": 3.5},
    "then": [
-    {"say": [["arnaldo", "story_pro_arnaldo_1"], ["arnaldo", "story_pro_arnaldo_2"]]},
+    {"say": [["arnaldo", "story_pro_arnaldo_1"], ["arnaldo", "story_pro_arnaldo_2"],
+                                                 ["arnaldo", "story_pro_arnaldo_x1"]]},
     {"choice": {"id": "envelope", "who": "arnaldo", "text": "story_pro_arnaldo_ask", "options": [
      {"text": "story_pro_opt_keep", "do": [
       {"flag": {"envelope_kept": true}},
-      {"say": [["arnaldo", "story_pro_arnaldo_keep"]]}
+      {"say": [["arnaldo", "story_pro_arnaldo_keep"],
+               ["arnaldo", "story_pro_arnaldo_x2"]]}
      ]},
      {"text": "story_pro_opt_give", "do": [
       {"take": "story_envelope"},
@@ -96,7 +107,9 @@
     {"hotspot": {"id": "talk_ligia", "at": "cast:ligia", "needs": "story_envelope",
      "missing": "story_pro_missing_envelope", "do": [
      {"say": [["ligia", "story_pro_ligia_1"], ["player", "story_pro_player_5"], ["ligia", "story_pro_ligia_2"],
-              ["ligia", "story_pro_ligia_3"], ["ligia", "story_pro_ligia_4"]]},
+              ["ligia", "story_pro_ligia_3"], ["ligia", "story_pro_ligia_4"],
+                                              ["player", "story_pro_player_x4"],
+                                              ["ligia", "story_pro_ligia_x1"]]},
      {"take": "story_envelope"},
      {"flag": {"envelope_jornal": true}}
     ]}}
@@ -114,17 +127,23 @@
    "all": [
     {"id": "radio", "obj": "story_pro_obj_valdir", "marker": "cast:valdir",
      "do": [{"hotspot": {"id": "talk_valdir", "at": "cast:valdir", "do": [
-      {"say": [["valdir", "story_pro_valdir_1"], ["valdir", "story_pro_valdir_2"], ["valdir", "story_pro_valdir_3"]]}
+      {"say": [["valdir", "story_pro_valdir_1"], ["valdir", "story_pro_valdir_2"],
+                                                 ["player", "story_pro_player_x5"],
+                                                 ["valdir", "story_pro_valdir_x1"], ["valdir", "story_pro_valdir_3"]]}
      ]}}],
      "until": {"event": "used:talk_valdir"}},
     {"id": "oficina", "obj": "story_pro_obj_tonho", "marker": "cast:tonho",
      "do": [{"hotspot": {"id": "talk_tonho", "at": "cast:tonho", "do": [
-      {"say": [["tonho", "story_pro_tonho_1"], ["tonho", "story_pro_tonho_2"], ["tonho", "story_pro_tonho_3"]]}
+      {"say": [["tonho", "story_pro_tonho_1"], ["tonho", "story_pro_tonho_2"], ["tonho", "story_pro_tonho_3"],
+                                                                               ["player", "story_pro_player_x6"],
+                                                                               ["tonho", "story_pro_tonho_x1"]]}
      ]}}],
      "until": {"event": "used:talk_tonho"}},
     {"id": "hospital", "obj": "story_pro_obj_marta", "marker": "cast:marta",
      "do": [{"hotspot": {"id": "talk_marta", "at": "cast:marta", "do": [
-      {"say": [["marta", "story_pro_marta_1"], ["marta", "story_pro_marta_2"], ["marta", "story_pro_marta_3"]]}
+      {"say": [["marta", "story_pro_marta_1"], ["marta", "story_pro_marta_2"],
+                                               ["player", "story_pro_player_x7"],
+                                               ["marta", "story_pro_marta_x1"], ["marta", "story_pro_marta_3"]]}
      ]}}],
      "until": {"event": "used:talk_marta"}}
    ],
@@ -146,7 +165,9 @@
   {"id": "bloco", "obj": "story_pro_obj_bloco", "marker": "cast:marta",
    "do": [{"hotspot": {"id": "talk_bloco", "at": "cast:marta", "do": [
     {"say": [["luana", "story_pro_luana_1"], ["marta", "story_pro_marta_4"], ["luana", "story_pro_luana_2"],
-             ["marta", "story_pro_marta_5"], ["luana", "story_pro_luana_3"]]}
+             ["marta", "story_pro_marta_5"], ["luana", "story_pro_luana_3"],
+                                             ["marta", "story_pro_marta_x2"],
+                                             ["luana", "story_pro_luana_x1"]]}
    ]}}],
    "until": {"event": "used:talk_bloco"},
    "then": [
@@ -160,7 +181,8 @@
     {"music": "none"},
     {"sfx": "zombie_alert", "db": -2.0},
     {"say": [["marta", "story_pro_marta_6"], ["marta", "story_pro_marta_7"], ["luana", "story_pro_luana_4"],
-             ["marta", "story_pro_marta_8"]]}
+             ["marta", "story_pro_marta_8"],
+             ["luana", "story_pro_luana_x2"]]}
    ]},
 
   {"id": "fuga", "obj": "story_pro_obj_fuga", "marker": "place:farmacia_frente",
@@ -181,7 +203,9 @@
     {"cast_off": "marta"},
     {"music": "none"},
     {"say": [["celia", "story_pro_celia_6"], ["luana", "story_pro_luana_5"], ["celia", "story_pro_celia_7"],
-             ["luana", "story_pro_luana_6"], ["celia", "story_pro_celia_8"]]}
+             ["luana", "story_pro_luana_6"], ["celia", "story_pro_celia_8"],
+                                             ["celia", "story_pro_celia_x3"],
+                                             ["luana", "story_pro_luana_x3"]]}
    ]}
  ]
 }

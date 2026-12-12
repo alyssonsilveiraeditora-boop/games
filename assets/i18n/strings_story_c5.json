@@ -118,5 +118,29 @@
  "story_c5_player_ruim": {
   "en": "One in the morning. Less time than I wanted.",
   "pt_BR": "Uma da manhã. Menos tempo do que eu queria."
+ },
+ "story_c5_player_x1": {
+  "en": "Lígia kept it safe. I hope she's all right.",
+  "pt_BR": "A Lígia guardou direitinho. Tomara que ela esteja bem."
+ },
+ "story_c5_player_x2": {
+  "en": "Valdir, listen: the sick are alive. There's a cure, and the Química hid the drums.",
+  "pt_BR": "Valdir, escuta: os doentes estão vivos. Existe cura, e a Química escondeu os tambores."
+ },
+ "story_c5_player_x3": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_c5_valdir_x1": {
+  "en": "I talk. Forty years of talking, {0}. Today is the time it matters.",
+  "pt_BR": "Eu falo. Quarenta anos falando, {0}. Hoje é a vez que importa."
+ },
+ "story_c5_player_x4": {
+  "en": "You did it.",
+  "pt_BR": "Você conseguiu."
+ },
+ "story_c5_valdir_x2": {
+  "en": "We did it. Now let me sit down; this announcer is shaking.",
+  "pt_BR": "A gente conseguiu. Agora me deixa sentar, que o locutor aqui tá tremendo."
  }
 }

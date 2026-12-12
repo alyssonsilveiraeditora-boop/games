@@ -235,6 +235,7 @@ func exit_vehicle() -> void:
 	game.player.state = "normal"
 	game.player.visible = true
 	driving = {}
+	game.player.sort_override = NAN
 	Audio.play_at("car_door", spot, -4.0)
 	Audio.set_ambient("engine", "", 0.0)
 
@@ -378,8 +379,12 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 			Audio.play_at("hit_blunt", z.pos, 0.0)
 	# Player rides along (a rider sits a little behind a motorbike's centre).
 	game.player.world_pos = c
+	game.player.sort_override = NAN
 	if moto:
 		game.player.world_pos = c - dirf * VehicleModels.num(model, "rider_back", 0.25)
+		# Draw the rider over the bike (the bike sorts at its centre + 6; a
+		# margin of +7 still let the bike cover the rider on screen, +10 did not).
+		game.player.sort_override = Iso.sort_key_actor(c) + 12.0
 		_update_grab(v, c, speed, delta)
 		if driving.is_empty():
 			return
@@ -713,6 +718,7 @@ func _throw_rider(v: Dictionary, z: Zombie, speed: float, dirf: Vector2) -> void
 	_yaw = 0.0
 	_grab_t = 0.0
 	driving = {}
+	game.player.sort_override = NAN
 	Audio.set_ambient("engine", "", 0.0)
 	Audio.play_at("car_crash", c, -4.0)
 	game.emit_noise(c, 18.0, "crash")

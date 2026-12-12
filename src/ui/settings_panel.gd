@@ -24,8 +24,8 @@ const QUALITIES: Array[String] = ["low", "medium", "high"]
 ## Supported UI languages.
 const LANGUAGES: Array[String] = ["pt_BR", "en"]
 ## Movement key modes (Settings game.move_keys; strings "settings.move_keys_<id>"):
-## along the streets, or across the screen.
-const MOVE_KEYS: Array[String] = ["grid", "screen"]
+## across the screen (the default), or along the streets.
+const MOVE_KEYS: Array[String] = ["screen", "grid"]
 ## Driving modes (Settings game.drive_mode; strings "settings.drive_<id>").
 const DRIVE_MODES: Array[String] = ["screen", "classic"]
 ## Autosave interval choices in in-game hours.
@@ -290,7 +290,7 @@ func _build_controls() -> Control:
 	vb.add_child(reset)
 	_update_conflicts()
 	_section(vb, "settings.section_movement")
-	var cur_mk := maxi(MOVE_KEYS.find(str(Settings.get_value("game", "move_keys", "grid"))), 0)
+	var cur_mk := maxi(MOVE_KEYS.find(str(Settings.get_value("game", "move_keys", "screen"))), 0)
 	var mk_labels: Array = []
 	for m: String in MOVE_KEYS:
 		mk_labels.append(Data.t("settings.move_keys_" + m))

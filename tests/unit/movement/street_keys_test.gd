@@ -1,5 +1,6 @@
 extends "res://tests/framework/test_case.gd"
-## Movement keys that follow the streets (setting game.move_keys "grid"):
+## Movement keys that follow the streets (setting game.move_keys "grid", an
+## option since 0.9.1; the default is "screen", see screen_keys_test.gd):
 ## one key walks along a street, two keys go straight across the screen.
 
 const EPS := 0.001
@@ -50,13 +51,3 @@ func test_strength_is_kept_and_no_keys_means_no_move() -> void:
 	# Assert
 	assert_near(out.length(), 0.5, EPS, "a half press stays a half press")
 	assert_eq(none, Vector2.ZERO, "no keys")
-
-
-func test_streets_are_the_default_setting() -> void:
-	# Arrange: a fresh settings object, before any settings file is read.
-	var fresh: Node = (load("res://src/autoload/settings.gd") as GDScript).new()
-	# Act
-	var mode := str(fresh.values.get("game", {}).get("move_keys", ""))
-	fresh.free()
-	# Assert
-	assert_eq(mode, "grid", "movement keys follow the streets by default")

@@ -7,6 +7,8 @@ extends RefCounted
 ## - story_map.json: the Vale do Turvo map plan (see [StoryMapGen]): roads,
 ##   landmark buildings and the named places the chapters point at.
 ## - story_ch_<id>.json: one chapter script each (see [StoryDirector]).
+## - story_talk.json: free conversations with the named characters
+##   (see [method StoryLogic.pick_talk]).
 ##
 ## Positions are world tiles: the map sits at "origin_sector" of the
 ## 256 x 256-sector world, so a place [x, y] in sector [sx, sy] is at
@@ -81,6 +83,13 @@ static func next_chapter(id: String) -> String:
 	if i < 0 or i + 1 >= ids.size():
 		return ""
 	return str(ids[i + 1])
+
+
+## Free conversations of cast member [param cast_id] in chapter
+## [param chapter_id]: {"entries": [...], "idle": [...]} ({} when none).
+static func talk(chapter_id: String, cast_id: String) -> Dictionary:
+	var t: Dictionary = _file("story_talk.json").get("talk", {})
+	return (t.get(chapter_id, {}) as Dictionary).get(cast_id, {})
 
 
 static func clue(id: String) -> Dictionary:

@@ -266,3 +266,41 @@ static func epilogue_cast(flags: Dictionary) -> Array:
 			out.append(id)
 	out.append("quim")
 	return out
+
+
+## The conversation to play when the player talks to a character freely.
+## [param talk] is the character's entry in story_talk.json for this
+## chapter ({"entries": [{"from", "to", "lines"}], "idle": [[speaker, key]]}),
+## [param step_ids] the chapter's step ids in order, [param step] the
+## current step index and [param heard] the entry indices already heard.
+## Returns {"entry": index (-1 for an idle line), "lines": [[speaker, key]...]}:
+## the first unheard entry whose window [from, to) holds the current step;
+## otherwise one idle line, rotating with [param chats] (how many times the
+## player has talked to them); {} when there is nothing to say.
+static func pick_talk(talk: Dictionary, step_ids: Array, step: int, heard: Array, chats: int) -> Dictionary:
+	var entries: Array = talk.get("entries", [])
+	for i in entries.size():
+		var e: Dictionary = entries[i]
+		if i in heard or not _in_window(e, step_ids, step):
+			continue
+		var lines: Array = e.get("lines", [])
+		if not lines.is_empty():
+			return {"entry": i, "lines": lines}
+	var idle: Array = talk.get("idle", [])
+	if idle.is_empty():
+		return {}
+	return {"entry": -1, "lines": [idle[posmod(chats, idle.size())]]}
+
+
+static func _in_window(e: Dictionary, step_ids: Array, step: int) -> bool:
+	var from := str(e.get("from", ""))
+	var to := str(e.get("to", ""))
+	if from != "":
+		var fi := step_ids.find(from)
+		if fi < 0 or step < fi:
+			return false
+	if to != "":
+		var ti := step_ids.find(to)
+		if ti >= 0 and step >= ti:
+			return false
+	return true

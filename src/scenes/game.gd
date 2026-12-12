@@ -452,7 +452,7 @@ func _without_move(inp: Dictionary) -> Dictionary:
 
 
 ## True when the movement keys walk along the streets (setting
-## game.move_keys "grid", the default; see [method Iso.street_keys_to_screen])
+## game.move_keys "grid", an option; see [method Iso.street_keys_to_screen])
 ## rather than across the screen. The controller's stick always points on
 ## screen, and the classic steering reads the keys as throttle and wheel.
 func keys_follow_streets() -> bool:
@@ -460,7 +460,7 @@ func keys_follow_streets() -> bool:
 		return false
 	if not vehicles.driving.is_empty() and str(Settings.get_value("game", "drive_mode", "screen")) == "classic":
 		return false
-	return str(Settings.get_value("game", "move_keys", "grid")) == "grid"
+	return str(Settings.get_value("game", "move_keys", "screen")) == "grid"
 
 
 func _gather_input() -> Dictionary:

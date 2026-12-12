@@ -21,16 +21,16 @@
  },
  "grid": [
   "FFFFFFFFFRFF",
-  "FLLCCLCCfRFF",
-  "FLLCCCCCfRFF",
-  "FCCCLULCfRFF",
-  "FCSULLUCLRLF",
-  "FCSLLLUUCRLF",
-  "FCSSULUCCRFF",
-  "FCCSSCCCLRFF",
-  "FLLCCLCCCRFF",
-  "FSSSCCWWCRFF",
-  "FSLSCCLLCRFF",
+  "FLLUSLWWfRFF",
+  "FLLCCSSWfRFF",
+  "FSCULULSfRFF",
+  "FSSULLUSLRLF",
+  "FSSLLLUUSRLF",
+  "FWSSULUSSRFF",
+  "FSSSSUSSLRFF",
+  "FLLSSLWSSRFF",
+  "FSSSSWWWSRFF",
+  "FSLSSWLLWRFF",
   "FFFFFFFFFRFF"
  ],
  "roads": [
@@ -88,6 +88,41 @@
    "v": 9,
    "y0": 5,
    "y1": 8,
+   "w": 3
+  },
+  {
+   "id": "rua_norte",
+   "h": 4,
+   "x0": 1,
+   "x1": 9,
+   "w": 3
+  },
+  {
+   "id": "rua_oeste",
+   "h": 6,
+   "x0": 1,
+   "x1": 6,
+   "w": 3
+  },
+  {
+   "id": "rua_igreja",
+   "h": 8,
+   "x0": 1,
+   "x1": 9,
+   "w": 3
+  },
+  {
+   "id": "rua_escola",
+   "v": 4,
+   "y0": 1,
+   "y1": 11,
+   "w": 3
+  },
+  {
+   "id": "rua_leste",
+   "v": 8,
+   "y0": 1,
+   "y1": 11,
    "w": 3
   }
  ],

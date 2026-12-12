@@ -44,8 +44,8 @@
   "pt_BR": "Leve os antitérmicos ao Hospital Municipal"
  },
  "story_c1_bark_rua": {
-  "en": "Mister… help me… it's so cold…",
-  "pt_BR": "Moço… me ajuda… tá tão frio…"
+  "en": "Hey… help me… it's so cold…",
+  "pt_BR": "Ei… me ajuda… tá tão frio…"
  },
  "story_c1_tip_luta": {
   "en": "He won't stop. Knock him down and run, or fight.",
@@ -68,8 +68,8 @@
   "pt_BR": "Tem gente no corredor que não reconhece mais ninguém. A febre passa de quarenta e depois… para."
  },
  "story_c1_luana_1": {
-  "en": "Mum, the motorbike guy is back.",
-  "pt_BR": "Mãe, o moço da moto voltou."
+  "en": "Mum, the one with the motorbike is back.",
+  "pt_BR": "Mãe, quem trouxe a moto voltou."
  },
  "story_c1_marta_3": {
   "en": "We're out of saline and gauze. The supply room is at the end of the hall. Watch out for bed twelve.",
@@ -218,5 +218,61 @@
  "story_clue_ficha_gilmar_text": {
   "en": "Gilmar R., 41, from the chemical plant, was the first Grey Fever patient. He worked near LP-7.",
   "pt_BR": "Gilmar R., 41, da Química, foi o primeiro paciente com a Febre Cinza. Ele trabalhava perto do LP-7."
+ },
+ "story_c1_player_x1": {
+  "en": "A crowbar, Célia?",
+  "pt_BR": "Um pé de cabra, Célia?"
+ },
+ "story_c1_celia_x1": {
+  "en": "For opening boxes. If you need it for anything else, don't think twice.",
+  "pt_BR": "Pra abrir caixa. Se precisar usar em outra coisa, não pensa duas vezes."
+ },
+ "story_c1_celia_x2": {
+  "en": "Marta came for Luana at six. Looked like she hasn't slept since Tuesday.",
+  "pt_BR": "A Marta veio buscar a Luana às seis. Cara de quem não dorme desde terça."
+ },
+ "story_c1_luana_x1": {
+  "en": "I'm coming too.",
+  "pt_BR": "Eu vou junto."
+ },
+ "story_c1_marta_x1": {
+  "en": "No, you're not. You stay right here by me, where I can see you.",
+  "pt_BR": "Não vai. Você fica aqui do meu lado, onde eu enxergo."
+ },
+ "story_c1_player_x2": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_c1_marta_x2": {
+  "en": "I'm on shift until the end of the world. Go, {0}.",
+  "pt_BR": "Eu tenho plantão até o fim do mundo. Vai, {0}."
+ },
+ "story_c1_luana_x2": {
+  "en": "Mum, we have to go. Now.",
+  "pt_BR": "Mãe, a gente tem que ir. Agora."
+ },
+ "story_c1_luana_x3": {
+  "en": "Be careful. Like, really careful.",
+  "pt_BR": "Toma cuidado. Tipo, cuidado de verdade."
+ },
+ "story_c1_celia_x3": {
+  "en": "They don't talk, {0}. They just push. And they don't stop.",
+  "pt_BR": "Eles não falam, {0}. Só empurram. E não param."
+ },
+ "story_c1_celia_x4": {
+  "en": "Grab that box of gauze. Leave the rest. We'll reopen the pharmacy later.",
+  "pt_BR": "Pega aquela caixa de gaze. O resto fica. Farmácia a gente reabre depois."
+ },
+ "story_c1_helena_x1": {
+  "en": "Wounded to the left, fever at the back, everyone else by the door. I'll take names.",
+  "pt_BR": "Feridos à esquerda, febre ao fundo, o resto perto da porta. Eu anoto os nomes."
+ },
+ "story_c1_luana_x4": {
+  "en": "I know, Mum. I know.",
+  "pt_BR": "Eu sei, mãe. Eu sei."
+ },
+ "story_c1_helena_x2": {
+  "en": "And anyone with a fever goes to row C. No exceptions.",
+  "pt_BR": "E quem tiver febre fica na fileira C. Sem exceção."
  }
 }

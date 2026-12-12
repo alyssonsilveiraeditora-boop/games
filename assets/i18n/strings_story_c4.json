@@ -102,5 +102,25 @@
  "story_c4_card_fim": {
   "en": "March 12, dawn",
   "pt_BR": "12 de março, amanhecer"
+ },
+ "story_c4_player_x1": {
+  "en": "So Mr. Valter... all of them... are alive?",
+  "pt_BR": "Então o seu Valter... todos eles... estão vivos?"
+ },
+ "story_c4_rubens_x1": {
+  "en": "Alive. Trapped inside themselves. And we've been shooting them.",
+  "pt_BR": "Vivos. Presos dentro de si. E nós atirando neles."
+ },
+ "story_c4_rubens_x2": {
+  "en": "Tell Célia I still owe her for order 004417. She'll understand.",
+  "pt_BR": "Diga à Célia que eu fico devendo a nota 004417. Ela vai entender."
+ },
+ "story_c4_player_x2": {
+  "en": "Doctor, come with us.",
+  "pt_BR": "Doutor, vem com a gente."
+ },
+ "story_c4_rubens_x3": {
+  "en": "No. I'm the patient now.",
+  "pt_BR": "Não. Agora eu sou o paciente."
  }
 }

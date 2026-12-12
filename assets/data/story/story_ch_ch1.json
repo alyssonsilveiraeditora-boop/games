@@ -16,10 +16,13 @@
    "do": [
     {"hotspot": {"id": "talk_celia", "at": "cast:celia", "do": [
      {"say": [["celia", "story_c1_celia_1"], ["celia", "story_c1_celia_2"], ["player", "story_c1_player_1"],
-              ["celia", "story_c1_celia_3"]]},
+              ["celia", "story_c1_celia_3"],
+              ["player", "story_c1_player_x1"],
+              ["celia", "story_c1_celia_x1"]]},
      {"give": "story_antitermicos"},
      {"give": "crowbar"},
-     {"say": [["celia", "story_c1_celia_4"]]},
+     {"say": [["celia", "story_c1_celia_4"],
+              ["celia", "story_c1_celia_x2"]]},
      {"give": "walkie_talkie"},
      {"note": "story_c1_tip_crowbar"}
     ]}}
@@ -43,7 +46,9 @@
      "missing": "story_c1_missing_anti", "do": [
      {"take": "story_antitermicos"},
      {"say": [["marta", "story_c1_marta_1"], ["marta", "story_c1_marta_2"], ["luana", "story_c1_luana_1"],
-              ["marta", "story_c1_marta_3"]]}
+              ["marta", "story_c1_marta_3"],
+              ["luana", "story_c1_luana_x1"],
+              ["marta", "story_c1_marta_x1"]]}
     ]}}
    ],
    "until": {"event": "used:talk_marta"}},
@@ -69,7 +74,9 @@
     {"hotspot": {"id": "talk_marta2", "at": "cast:marta", "needs": "story_suprimentos",
      "missing": "story_c1_missing_sup", "do": [
      {"take": "story_suprimentos"},
-     {"say": [["marta", "story_c1_marta_4"]]}
+     {"say": [["marta", "story_c1_marta_4"],
+              ["player", "story_c1_player_x2"],
+              ["marta", "story_c1_marta_x2"]]}
     ]}}
    ],
    "until": {"event": "used:talk_marta2"},
@@ -84,13 +91,15 @@
     {"horde": {"from": "hospital_frente+0,-14", "to": "hospital_frente", "n": 10, "r": 5}},
     {"vehicle": {"id": "kombi", "at": "hospital_frente+8,-1", "model": "perua_azul", "heading": 0, "fuel": 0.6}},
     {"checkpoint": true},
-    {"say": [["marta", "story_c1_marta_5"], ["marta", "story_c1_marta_6"]]},
+    {"say": [["marta", "story_c1_marta_5"], ["marta", "story_c1_marta_6"],
+                                            ["luana", "story_c1_luana_x2"]]},
     {"sfx": "radio_estatica"},
     {"radio": "story_c1_radio_celia_1"},
-    {"choice": {"id": "quem", "who": "marta", "text": "story_c1_ask_quem", "options": [
+    {"choice": {"id": "quem", "text": "story_c1_ask_quem", "options": [
      {"text": "story_c1_opt_celia", "do": [
       {"flag": {"chose": "celia"}},
-      {"say": [["marta", "story_c1_marta_celia"]]},
+      {"say": [["marta", "story_c1_marta_celia"],
+               ["luana", "story_c1_luana_x3"]]},
       {"vehicle_off": "kombi"},
       {"cast_off": "marta"}, {"cast_off": "luana"},
       {"goto": "farmacia"}
@@ -112,7 +121,8 @@
    "until": {"at": "place:farmacia_frente", "r": 6},
    "then": [
     {"protect": "celia"},
-    {"say": [["celia", "story_c1_celia_5"]]},
+    {"say": [["celia", "story_c1_celia_5"],
+             ["celia", "story_c1_celia_x3"]]},
     {"checkpoint": true}
    ]},
 
@@ -135,7 +145,8 @@
     {"countdown_off": true},
     {"unprotect": "celia"},
     {"clear_zombies": {"at": "farmacia_frente", "r": 16}},
-    {"say": [["celia", "story_c1_celia_6"]]},
+    {"say": [["celia", "story_c1_celia_6"],
+             ["celia", "story_c1_celia_x4"]]},
     {"follow": "celia"},
     {"goto": "ginasio"}
    ]},
@@ -154,9 +165,12 @@
     {"cast": {"id": "luana", "at": "ginasio_porta+-3,2"}},
     {"if": {"alive": "celia"}, "then": [{"cast": {"id": "celia", "at": "ginasio_porta+1,1.5"}}]},
     {"music": "explore_night"},
-    {"say": [["helena", "story_c1_helena_1"], ["helena", "story_c1_helena_2"], ["marta", "story_c1_marta_7"]]},
+    {"say": [["helena", "story_c1_helena_1"], ["helena", "story_c1_helena_2"],
+                                              ["helena", "story_c1_helena_x1"], ["marta", "story_c1_marta_7"],
+                                                                                ["luana", "story_c1_luana_x4"]]},
     {"if": {"alive": "celia"}, "then": [{"say": [["celia", "story_c1_celia_7"]]}]},
-    {"say": [["helena", "story_c1_helena_3"]]}
+    {"say": [["helena", "story_c1_helena_3"],
+             ["helena", "story_c1_helena_x2"]]}
    ]}
  ]
 }

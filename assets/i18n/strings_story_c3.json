@@ -69,7 +69,7 @@
  },
  "story_c3_obj_frigo": {
   "en": "Follow the tracks to the old meat plant, unseen",
-  "pt_BR": "Seguir as marcas até o frigorífico velho, sem ser visto"
+  "pt_BR": "Seguir as marcas até o frigorífico velho, sem chamar atenção"
  },
  "story_c3_tip_escondido": {
   "en": "Keep away from the yard. If the soldiers see you, you go back to the last checkpoint.",
@@ -101,7 +101,7 @@
  },
  "story_c3_obj_sair": {
   "en": "Get away without being seen",
-  "pt_BR": "Sair dali sem ser visto"
+  "pt_BR": "Sair dali sem chamar atenção"
  },
  "story_c3_card_noite": {
   "en": "March 10, before dawn",
@@ -186,5 +186,41 @@
  "story_c3_fim_ruim": {
   "en": "The town went dark. And not everything I tried to save is still standing.",
   "pt_BR": "A cidade apagou. E nem tudo que eu tentei salvar ficou de pé."
+ },
+ "story_c3_player_x1": {
+  "en": "And until then? The town drinks this water.",
+  "pt_BR": "E até lá? A cidade bebe essa água."
+ },
+ "story_c3_quim_x1": {
+  "en": "Boil it. A hard boil. Clay filters don't stop it. Sorry, I should have said so sooner.",
+  "pt_BR": "Ferve. Fervura forte. Filtro de barro não segura. Desculpa, devia ter avisado antes."
+ },
+ "story_c3_capitao_x1": {
+  "en": "The convoy collects it all on the 14th. Until then, nobody comes in here.",
+  "pt_BR": "O comboio recolhe tudo no dia 14. Até lá, ninguém entra aqui."
+ },
+ "story_c3_paulo_x1": {
+  "en": "The reports follow protocol, captain. It is a documented contingency.",
+  "pt_BR": "Os laudos seguem o protocolo, capitão. É uma contingência documentada."
+ },
+ "story_c3_rosa_x1": {
+  "en": "Rosa, electrician. My boss ran off on the fifth. That left me and this beast.",
+  "pt_BR": "Rosa, eletricista. Meu chefe fugiu dia cinco. Sobrou eu e esse bicho."
+ },
+ "story_c3_player_x2": {
+  "en": "Beast?",
+  "pt_BR": "Bicho?"
+ },
+ "story_c3_rosa_x2": {
+  "en": "The transformer. Twelve years together. If someone else is calling, go. I've got this.",
+  "pt_BR": "O transformador. Doze anos juntos. Se tem mais alguém chamando, vai. Daqui eu cuido."
+ },
+ "story_c3_player_x3": {
+  "en": "You all right there?",
+  "pt_BR": "Tudo bem aí?"
+ },
+ "story_c3_quim_x2": {
+  "en": "In one piece. Sorry for getting you out of bed. I mean, if you were sleeping.",
+  "pt_BR": "Tô inteiro. Desculpa te tirar da cama. Quer dizer, se você tava dormindo."
  }
 }

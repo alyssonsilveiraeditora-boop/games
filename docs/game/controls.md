@@ -22,16 +22,14 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 | Zoom | Roda do mouse, ou `=` e `-` | |
 | Hotbar | 1 a 9 | Usa ou empunha o item do slot |
 
-**Teclas de movimento.** O padrão é "Seguindo as ruas", porque a cidade é
-vista em diagonal:
-- D anda ao longo da rua, descendo para a direita da tela; A volta por ela.
-- W sobe pela outra rua, para a direita da tela; S desce por ela.
-- Duas teclas juntas andam reto pela tela: W+D para a direita, W+A para
-  cima, S+A para a esquerda e S+D para baixo.
+**Teclas de movimento.** O padrão é "Pela tela": W sobe a tela, S desce,
+A vai para a esquerda e D para a direita, como uma seta. Como as ruas são
+vistas em diagonal, andar só com D cruza a rua na diagonal; W+D e S+D seguem
+as ruas.
 
-Para W subir a tela e D ir para a direita, escolha **Configurações →
-Controles → Movimento → Pela tela**. O analógico do controle sempre aponta
-pela tela.
+Para cada tecla seguir uma rua (D desce a rua para a direita, W sobe a outra
+rua), escolha **Configurações → Controles → Movimento → Seguindo as ruas**.
+O analógico do controle sempre aponta pela tela.
 
 ## Janelas
 

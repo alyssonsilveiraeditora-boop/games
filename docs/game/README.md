@@ -116,8 +116,8 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
 - **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
   A direção padrão leva o carro para onde você aponta; a clássica (W acelera,
   A e D viram) fica em Configurações → Controles. As teclas de andar e de
-  dirigir seguem as ruas: D anda ao longo da rua e W+D vai para a direita da
-  tela (pode voltar ao modo "pela tela" em Configurações → Controles).
+  dirigir vão reto pela tela: W sobe, S desce, A vai para a esquerda e D para
+  a direita (o modo "seguindo as ruas" fica em Configurações → Controles).
 - **Fogo:** espalha por paredes de madeira e de toras, é apagado por chuva
   e água, e deixa cinzas.
 - **Personagem:** 10 profissões e 48 traços. As habilidades sobem com a

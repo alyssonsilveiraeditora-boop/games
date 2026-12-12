@@ -105,6 +105,14 @@
           "story_c4_rubens_3"
          ],
          [
+          "player",
+          "story_c4_player_x1"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_x1"
+         ],
+         [
           "rubens",
           "story_c4_rubens_4"
          ],
@@ -245,6 +253,18 @@
    "do": [
     {
      "say": [
+      [
+       "rubens",
+       "story_c4_rubens_x2"
+      ],
+      [
+       "player",
+       "story_c4_player_x2"
+      ],
+      [
+       "rubens",
+       "story_c4_rubens_x3"
+      ],
       [
        "rubens",
        "story_c4_rubens_7"

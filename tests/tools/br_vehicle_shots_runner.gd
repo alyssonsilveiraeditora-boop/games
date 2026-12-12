@@ -68,11 +68,18 @@ func _ridden_moto() -> void:
 	a["key_in"] = true
 	await _drive(a)
 	game._zoom_i = 4
-	_press(Iso.world_dir_to_screen(Vector2.RIGHT))
-	for i in 50:
-		await get_tree().process_frame
-		game.zombies.despawn_within(_c(a), 30.0)
-	_shot("v090_vehicles_ingame_moto_ridden")
+	# Parked with the rider seated, from all eight headings (a ride along the
+	# field ran into its fence and threw the rider off).
+	for k in 8:
+		a["heading"] = TAU * k / 8.0
+		a["speed"] = 0.0
+		for i in 20:
+			await get_tree().process_frame
+			game.zombies.despawn_within(_c(a), 30.0)
+		print("ride shot %d: state %s anim %s dir %d" % [k, game.player.state, game.player.sprite.anim, game.player.sprite.dir])
+		_shot("v091_moto_ridden_h%d" % k)
+		if k == 1:
+			_shot("v090_vehicles_ingame_moto_ridden")
 	await _leave()
 	_remove(a)
 

@@ -12,6 +12,9 @@ var height := 0.0
 var sprite: CharacterSprite
 ## Screen-space position of the feet (cached each [method sync]).
 var screen_pos := Vector2.ZERO
+## When not NAN, the depth key used instead of the one from [member world_pos]
+## (a rider is drawn just in front of the motorbike it sits on).
+var sort_override := NAN
 
 
 func _init() -> void:
@@ -22,7 +25,7 @@ func _init() -> void:
 ## Places the node for drawing. Call after changing [member world_pos].
 func sync() -> void:
 	screen_pos = Iso.to_screen(world_pos, height)
-	var key := Iso.sort_key_actor(world_pos)
+	var key := Iso.sort_key_actor(world_pos) if is_nan(sort_override) else sort_override
 	position = Vector2(screen_pos.x, key)
 	sprite.position = Vector2(0.0, screen_pos.y - key)
 

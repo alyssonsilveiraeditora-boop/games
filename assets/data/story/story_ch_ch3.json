@@ -70,6 +70,14 @@
          [
           "quim",
           "story_c3_quim_3"
+         ],
+         [
+          "player",
+          "story_c3_player_x1"
+         ],
+         [
+          "quim",
+          "story_c3_quim_x1"
          ]
         ]
        },
@@ -266,6 +274,10 @@
       ],
       [
        "capitao",
+       "story_c3_capitao_x1"
+      ],
+      [
+       "capitao",
        "story_c3_capitao_1"
       ],
       [
@@ -275,6 +287,10 @@
       [
        "capitao",
        "story_c3_capitao_2"
+      ],
+      [
+       "paulo",
+       "story_c3_paulo_x1"
       ],
       [
        "paulo",
@@ -421,6 +437,18 @@
            [
             "rosa",
             "story_c3_rosa_1"
+           ],
+           [
+            "rosa",
+            "story_c3_rosa_x1"
+           ],
+           [
+            "player",
+            "story_c3_player_x2"
+           ],
+           [
+            "rosa",
+            "story_c3_rosa_x2"
            ]
           ]
          }
@@ -484,6 +512,14 @@
            [
             "quim",
             "story_c3_quim_4"
+           ],
+           [
+            "player",
+            "story_c3_player_x3"
+           ],
+           [
+            "quim",
+            "story_c3_quim_x2"
            ]
           ]
          }

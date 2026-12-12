@@ -1,0 +1,2054 @@
+{
+ "story_talk_prologue_celia_1": {
+  "en": "The Química is up the hill, where the creek starts. If you get lost, follow the smell.",
+  "pt_BR": "A Química fica lá no alto, onde nasce o Ribeirão. Se perder, segue o cheiro."
+ },
+ "story_talk_prologue_celia_2": {
+  "en": "And if nobody answers at the gatehouse?",
+  "pt_BR": "E se ninguém atender na portaria?"
+ },
+ "story_talk_prologue_celia_3": {
+  "en": "There's always someone. Factories don't sleep. Not even at Carnival.",
+  "pt_BR": "Lá sempre tem alguém. Fábrica não dorme. Nem no Carnaval."
+ },
+ "story_talk_prologue_celia_4": {
+  "en": "Célia, how much is this order worth?",
+  "pt_BR": "Célia, quanto dá essa nota?"
+ },
+ "story_talk_prologue_celia_5": {
+  "en": "March's rent. So be careful with that box.",
+  "pt_BR": "O aluguel de março. Por isso, cuidado com a caixa."
+ },
+ "story_talk_prologue_celia_6": {
+  "en": "And nobody opens it before Dr. Rubens. A sealed order is delivered sealed.",
+  "pt_BR": "E ninguém abre antes do Dr. Rubens. Nota fechada se entrega fechada."
+ },
+ "story_talk_prologue_celia_7": {
+  "en": "Back already? Did Dr. Rubens sign?",
+  "pt_BR": "Já de volta? O Dr. Rubens assinou?"
+ },
+ "story_talk_prologue_celia_8": {
+  "en": "He signed. He was nervous. Says he'll pay Monday.",
+  "pt_BR": "Assinou. Tava nervoso. Disse que paga segunda."
+ },
+ "story_talk_prologue_celia_9": {
+  "en": "Monday. Hm. I'll write it in the ledger. In pencil.",
+  "pt_BR": "Segunda. Hum. Vou anotar na caderneta, a lápis."
+ },
+ "story_talk_prologue_celia_10": {
+  "en": "What's that envelope under your arm?",
+  "pt_BR": "Que envelope é esse debaixo do braço?"
+ },
+ "story_talk_prologue_celia_11": {
+  "en": "Something for the paper. I was asked to deliver it.",
+  "pt_BR": "Coisa pro jornal. Me pediram pra entregar."
+ },
+ "story_talk_prologue_celia_12": {
+  "en": "Then deliver it. I didn't see a thing. A pharmacy sees a lot and says nothing.",
+  "pt_BR": "Então entrega. Eu não vi nada. Farmácia vê muita coisa e não comenta."
+ },
+ "story_talk_prologue_celia_13": {
+  "en": "Célia, is the Química really a fertiliser plant?",
+  "pt_BR": "Célia, a Química é fábrica de adubo mesmo?"
+ },
+ "story_talk_prologue_celia_14": {
+  "en": "Fertiliser, and a few things nobody explains.",
+  "pt_BR": "Adubo e mais umas coisas que ninguém explica."
+ },
+ "story_talk_prologue_celia_15": {
+  "en": "Some weeks the creek smells odd. Nobody complains: half the town works there.",
+  "pt_BR": "Tem semana que o Ribeirão cheira esquisito. Ninguém reclama: metade da cidade trabalha lá."
+ },
+ "story_talk_prologue_celia_idle_1": {
+  "en": "I can read a doctor's handwriting. A doctor in a hurry, no.",
+  "pt_BR": "Letra de médico eu leio. Letra de médico com pressa, não."
+ },
+ "story_talk_prologue_celia_idle_2": {
+  "en": "Carnival Saturday and the pharmacy is open. Someone has to work.",
+  "pt_BR": "Sábado de Carnaval e a farmácia aberta. Alguém tem que trabalhar."
+ },
+ "story_talk_prologue_celia_idle_3": {
+  "en": "No credit. Not even for people I like.",
+  "pt_BR": "Não vendo fiado. Nem pra quem eu gosto."
+ },
+ "story_talk_prologue_gilmar_1": {
+  "en": "Deliver and go. Don't look at things too much in here.",
+  "pt_BR": "Entrega e sai. Não fica olhando muito as coisas aqui dentro."
+ },
+ "story_talk_prologue_gilmar_2": {
+  "en": "What's that whiteboard?",
+  "pt_BR": "Que quadro é aquele?"
+ },
+ "story_talk_prologue_gilmar_3": {
+  "en": "Pilot line stuff. It's not... it's not for you.",
+  "pt_BR": "Coisa da linha piloto. Não é... não é pra você."
+ },
+ "story_talk_prologue_gilmar_4": {
+  "en": "You should be at home, Gilmar.",
+  "pt_BR": "Você devia estar em casa, Gilmar."
+ },
+ "story_talk_prologue_gilmar_5": {
+  "en": "Eleven names on that board. I wrote every one.",
+  "pt_BR": "Onze nomes naquele quadro. Eu escrevi todos."
+ },
+ "story_talk_prologue_gilmar_6": {
+  "en": "If I go home, someone wipes the rest.",
+  "pt_BR": "Se eu for pra casa, alguém apaga o resto."
+ },
+ "story_talk_prologue_gilmar_7": {
+  "en": "Don't stop here. Arnaldo is watching.",
+  "pt_BR": "Não para aqui. O Arnaldo tá olhando."
+ },
+ "story_talk_prologue_gilmar_8": {
+  "en": "Are you all right?",
+  "pt_BR": "Tá tudo bem?"
+ },
+ "story_talk_prologue_gilmar_9": {
+  "en": "It will be. If that gets where it needs to go.",
+  "pt_BR": "Vai ficar. Se aquilo chegar onde tem que chegar."
+ },
+ "story_talk_prologue_gilmar_10": {
+  "en": "My fingers? Started yesterday. They tingle, then they go this colour.",
+  "pt_BR": "Os dedos? Começou ontem. Formiga, depois fica dessa cor."
+ },
+ "story_talk_prologue_gilmar_11": {
+  "en": "Go to the hospital. Nurse Marta is good.",
+  "pt_BR": "Procura o hospital. A enfermeira Marta é boa."
+ },
+ "story_talk_prologue_gilmar_12": {
+  "en": "I told you: tomorrow. Now go.",
+  "pt_BR": "Já falei: amanhã. Agora vai."
+ },
+ "story_talk_prologue_gilmar_idle_1": {
+  "en": "(coughs) Go. Walk normally.",
+  "pt_BR": "(tosse) Vai. Anda normal."
+ },
+ "story_talk_prologue_gilmar_idle_2": {
+  "en": "Don't talk to me in front of the others.",
+  "pt_BR": "Não fala comigo na frente dos outros."
+ },
+ "story_talk_prologue_gilmar_idle_3": {
+  "en": "Flu. It's just flu. That's what we're told to say.",
+  "pt_BR": "Gripe. É só gripe. É o que mandam dizer."
+ },
+ "story_talk_prologue_rubens_1": {
+  "en": "Itraconazole, two hundred milligrams, twice a day. For the... for the staff.",
+  "pt_BR": "Itraconazol, duzentos miligramas, duas vezes ao dia. Para os... para os funcionários."
+ },
+ "story_talk_prologue_rubens_2": {
+  "en": "All that for a fungal rash, doctor?",
+  "pt_BR": "Tudo isso pra micose, doutor?"
+ },
+ "story_talk_prologue_rubens_3": {
+  "en": "Precaution. Medicine is precaution.",
+  "pt_BR": "Precaução. Medicina é precaução."
+ },
+ "story_talk_prologue_rubens_4": {
+  "en": "Gilmar's fingertips are grey.",
+  "pt_BR": "O Gilmar tá com os dedos cinza."
+ },
+ "story_talk_prologue_rubens_5": {
+  "en": "I know. I've seen. I am... dealing with it.",
+  "pt_BR": "Eu sei. Eu vi. Eu estou... cuidando disso."
+ },
+ "story_talk_prologue_rubens_6": {
+  "en": "Please don't mention it to Célia. Or anyone.",
+  "pt_BR": "Por favor, não comente com a Célia. Nem com ninguém."
+ },
+ "story_talk_prologue_rubens_7": {
+  "en": "Still here? The gate is that way. No rush, out the front.",
+  "pt_BR": "Ainda aqui? A portaria é por ali. Sem pressa, pela frente."
+ },
+ "story_talk_prologue_rubens_8": {
+  "en": "Doctor, if it gets worse, will you call the hospital?",
+  "pt_BR": "Doutor, se piorar, o senhor chama o hospital?"
+ },
+ "story_talk_prologue_rubens_9": {
+  "en": "If it gets worse, I'll call. I promise.",
+  "pt_BR": "Se piorar, eu chamo. Prometo."
+ },
+ "story_talk_prologue_rubens_idle_1": {
+  "en": "Fever, myalgia, greyish extremities... Sorry. Thinking aloud.",
+  "pt_BR": "Febre, mialgia, extremidades acinzentadas... Desculpe. Pensando alto."
+ },
+ "story_talk_prologue_rubens_idle_2": {
+  "en": "The order is correct. You can go.",
+  "pt_BR": "A encomenda está certa. Pode ir."
+ },
+ "story_talk_prologue_rubens_idle_3": {
+  "en": "The clinic isn't taking visitors today.",
+  "pt_BR": "Hoje não é dia de visita no ambulatório."
+ },
+ "story_talk_prologue_arnaldo_1": {
+  "en": "Back again? Forget something at the plant?",
+  "pt_BR": "Voltou? Esqueceu alguma coisa na fábrica?"
+ },
+ "story_talk_prologue_arnaldo_2": {
+  "en": "Just passing.",
+  "pt_BR": "Só passando."
+ },
+ "story_talk_prologue_arnaldo_3": {
+  "en": "Nobody 'just passes' here. But that's fine. It's Carnival.",
+  "pt_BR": "Aqui ninguém 'só passa'. Mas tudo bem. Hoje é Carnaval."
+ },
+ "story_talk_prologue_arnaldo_4": {
+  "en": "You've worked for Célia a while, right? Good woman. Discreet.",
+  "pt_BR": "Você trabalha pra dona Célia faz tempo, né? Boa senhora. Discreta."
+ },
+ "story_talk_prologue_arnaldo_5": {
+  "en": "She is.",
+  "pt_BR": "Ela é."
+ },
+ "story_talk_prologue_arnaldo_6": {
+  "en": "Discretion is rare. We value it highly here.",
+  "pt_BR": "Discrição é coisa rara. A gente valoriza muito aqui."
+ },
+ "story_talk_prologue_arnaldo_7": {
+  "en": "The Química employs half the town. Did you know?",
+  "pt_BR": "A Química dá emprego pra meia cidade. Você sabia?"
+ },
+ "story_talk_prologue_arnaldo_8": {
+  "en": "I knew.",
+  "pt_BR": "Sabia."
+ },
+ "story_talk_prologue_arnaldo_9": {
+  "en": "Then you know what's good for the plant is good for Santa Aurora.",
+  "pt_BR": "Então sabe que o que é bom pra fábrica é bom pra Santa Aurora."
+ },
+ "story_talk_prologue_arnaldo_idle_1": {
+  "en": "Have a good Carnival. Behave, eh.",
+  "pt_BR": "Bom Carnaval. Juízo, hein."
+ },
+ "story_talk_prologue_arnaldo_idle_2": {
+  "en": "Gate closed to visitors. Management's orders.",
+  "pt_BR": "Portaria fechada pra visita. Ordem da gerência."
+ },
+ "story_talk_prologue_arnaldo_idle_3": {
+  "en": "Mr. Paulo, the engineer, doesn't like traffic at the gate.",
+  "pt_BR": "O engenheiro Paulo não gosta de movimento no portão."
+ },
+ "story_talk_prologue_ligia_1": {
+  "en": "You again. Didn't I tell you to forget you came here?",
+  "pt_BR": "Você de novo. Não falei pra esquecer que veio aqui?"
+ },
+ "story_talk_prologue_ligia_2": {
+  "en": "I just wanted to know if it'll run in the paper.",
+  "pt_BR": "Só queria saber se vai sair no jornal."
+ },
+ "story_talk_prologue_ligia_3": {
+  "en": "A small paper has no right to be wrong. Wrong once, it folds.",
+  "pt_BR": "Jornal pequeno não tem direito de errar. Errou uma vez, fecha."
+ },
+ "story_talk_prologue_ligia_4": {
+  "en": "A technical page and a letter. Unsigned, but written by someone who knows.",
+  "pt_BR": "Uma página técnica e uma carta. Sem assinatura, mas escrita por quem sabe."
+ },
+ "story_talk_prologue_ligia_5": {
+  "en": "I need another source. A doctor, an employee, a report. Anyone.",
+  "pt_BR": "Preciso de outra fonte. Um médico, um funcionário, um laudo. Qualquer um."
+ },
+ "story_talk_prologue_ligia_6": {
+  "en": "And if nobody talks?",
+  "pt_BR": "E se ninguém falar?"
+ },
+ "story_talk_prologue_ligia_7": {
+  "en": "Then I wait. The safe is in no hurry.",
+  "pt_BR": "Aí eu espero. O cofre não tem pressa."
+ },
+ "story_talk_prologue_ligia_8": {
+  "en": "I've been offered money not to publish. Never to publish.",
+  "pt_BR": "Já me ofereceram dinheiro pra não publicar. Nunca pra publicar."
+ },
+ "story_talk_prologue_ligia_9": {
+  "en": "And the Química?",
+  "pt_BR": "E a Química?"
+ },
+ "story_talk_prologue_ligia_10": {
+  "en": "It pays for half the paper in ads. That's why I check twice.",
+  "pt_BR": "Paga meio jornal em anúncio. Por isso eu confiro duas vezes."
+ },
+ "story_talk_prologue_ligia_idle_1": {
+  "en": "Wednesday's edition closes, Carnival or not.",
+  "pt_BR": "Fecho a edição de quarta com ou sem Carnaval."
+ },
+ "story_talk_prologue_ligia_idle_2": {
+  "en": "A good source is a protected source. Don't ask the name, don't say the name.",
+  "pt_BR": "Fonte boa é fonte protegida. Não pergunta o nome, não fala o nome."
+ },
+ "story_talk_prologue_ligia_idle_3": {
+  "en": "O Aurorense, good afternoon. Oh, it's you.",
+  "pt_BR": "O Aurorense, boa tarde. Ah, é você."
+ },
+ "story_talk_prologue_valdir_1": {
+  "en": "Know how many Carnivals I've called? Forty. The first one on a borrowed microphone.",
+  "pt_BR": "Sabe quantos Carnavais eu narrei? Quarenta. O primeiro, com microfone emprestado."
+ },
+ "story_talk_prologue_valdir_2": {
+  "en": "And your blood pressure, Valdir?",
+  "pt_BR": "E a pressão, seu Valdir?"
+ },
+ "story_talk_prologue_valdir_3": {
+  "en": "Twelve over eight, God and the pills willing.",
+  "pt_BR": "Doze por oito, se Deus quiser e o remédio ajudar."
+ },
+ "story_talk_prologue_valdir_4": {
+  "en": "The station reaches the whole valley. And a bit across the river, on a clear night.",
+  "pt_BR": "A rádio pega no vale inteiro. E um pouco do outro lado do rio, em noite limpa."
+ },
+ "story_talk_prologue_valdir_5": {
+  "en": "Across the river too?",
+  "pt_BR": "Do outro lado também?"
+ },
+ "story_talk_prologue_valdir_6": {
+  "en": "Ten-forty, medium wave. At night the signal carries far.",
+  "pt_BR": "Mil e quarenta, onda média. De noite, o sinal vai longe."
+ },
+ "story_talk_prologue_valdir_7": {
+  "en": "Rehearsing for Tuesday already?",
+  "pt_BR": "Já tá ensaiando pra terça?"
+ },
+ "story_talk_prologue_valdir_8": {
+  "en": "'Good morning, Santa Aurora!' ...No, Tuesday is at night. 'Good evening, Santa Aurora!'",
+  "pt_BR": "'Bom dia, Santa Aurora!' ...Não, terça é de noite. 'Boa noite, Santa Aurora!'"
+ },
+ "story_talk_prologue_valdir_9": {
+  "en": "Forty years and I still fluff the opening. Don't tell anyone.",
+  "pt_BR": "Quarenta anos e ainda erro a abertura. Não conta pra ninguém."
+ },
+ "story_talk_prologue_valdir_idle_1": {
+  "en": "Rádio Aurora, the Voice of the Plateau! ...Sorry, habit.",
+  "pt_BR": "Rádio Aurora, a Voz do Planalto! ...Desculpa, é costume."
+ },
+ "story_talk_prologue_valdir_idle_2": {
+  "en": "The station's generator is old, but it's never let me down.",
+  "pt_BR": "O gerador da rádio é velho, mas nunca me deixou na mão."
+ },
+ "story_talk_prologue_valdir_idle_3": {
+  "en": "Tune in Tuesday. Live from the bloco.",
+  "pt_BR": "Ouve a gente terça. Ao vivo do bloco."
+ },
+ "story_talk_prologue_tonho_1": {
+  "en": "That bike is Célia's, right? Good girl, badly treated.",
+  "pt_BR": "Essa moto é da Célia, né? Menina boa, mas maltratada."
+ },
+ "story_talk_prologue_tonho_2": {
+  "en": "I look after her.",
+  "pt_BR": "Eu cuido bem dela."
+ },
+ "story_talk_prologue_tonho_3": {
+  "en": "You do not. Squeaky brakes are a cry for help.",
+  "pt_BR": "Cuida nada. Freio chiando é grito de socorro."
+ },
+ "story_talk_prologue_tonho_4": {
+  "en": "I'm fixing Mr. Silva's blue van. Stubborn girl, she stalls on hills.",
+  "pt_BR": "Tô arrumando a Kombi azul do seu Silva. Menina teimosa, afoga em subida."
+ },
+ "story_talk_prologue_tonho_5": {
+  "en": "When's he picking her up?",
+  "pt_BR": "E ele vem buscar quando?"
+ },
+ "story_talk_prologue_tonho_6": {
+  "en": "When the baby lets him sleep, he says. In other words: never.",
+  "pt_BR": "Quando o bebê deixar ele dormir, diz ele. Ou seja: nunca."
+ },
+ "story_talk_prologue_tonho_7": {
+  "en": "Pirate, eye patch and a stuffed parrot. This year the parrot talks.",
+  "pt_BR": "Pirata, tapa-olho e papagaio de pelúcia. Esse ano o papagaio fala."
+ },
+ "story_talk_prologue_tonho_8": {
+  "en": "What do you mean, talks?",
+  "pt_BR": "Como assim, fala?"
+ },
+ "story_talk_prologue_tonho_9": {
+  "en": "I put a tape recorder inside. Mechanics are artists too.",
+  "pt_BR": "Botei um gravador dentro. Mecânico também é artista."
+ },
+ "story_talk_prologue_tonho_idle_1": {
+  "en": "If the girl chokes, bring her here. Engines I understand; people, not so much.",
+  "pt_BR": "Se a menina engasgar, traz aqui. Motor eu entendo; gente, nem tanto."
+ },
+ "story_talk_prologue_tonho_idle_2": {
+  "en": "My back thanks you for the ointment.",
+  "pt_BR": "Minhas costas agradecem a pomada."
+ },
+ "story_talk_prologue_tonho_idle_3": {
+  "en": "Ferraz Garage: if it has wheels, we fix it.",
+  "pt_BR": "Oficina Ferraz: se tem roda, a gente conserta."
+ },
+ "story_talk_prologue_marta_1": {
+  "en": "A twelve-hour shift and Lu calling me every half hour about her costume.",
+  "pt_BR": "Plantão de doze horas e a Lu me ligando de meia em meia hora por causa da fantasia."
+ },
+ "story_talk_prologue_marta_2": {
+  "en": "What's the costume?",
+  "pt_BR": "Qual é a fantasia?"
+ },
+ "story_talk_prologue_marta_3": {
+  "en": "A secret, she says. I think it's a cut-up T-shirt.",
+  "pt_BR": "Segredo, diz ela. Eu acho que é uma camiseta cortada."
+ },
+ "story_talk_prologue_marta_4": {
+  "en": "Those three from the Química... is it serious?",
+  "pt_BR": "Esses três da Química... é grave?"
+ },
+ "story_talk_prologue_marta_5": {
+  "en": "High fever that won't break. And the fingers... I've never seen a fungal rash do that.",
+  "pt_BR": "Febre alta que não cede com nada. E os dedos... nunca vi micose fazer isso."
+ },
+ "story_talk_prologue_marta_6": {
+  "en": "The doctor on duty thinks I worry too much.",
+  "pt_BR": "O plantonista acha que eu me preocupo demais."
+ },
+ "story_talk_prologue_marta_7": {
+  "en": "And do you?",
+  "pt_BR": "E você se preocupa demais?"
+ },
+ "story_talk_prologue_marta_8": {
+  "en": "Always. It's my job and my nature.",
+  "pt_BR": "Sempre. É meu trabalho e meu jeito."
+ },
+ "story_talk_prologue_marta_9": {
+  "en": "Lu is sixteen and thinks she owns the world.",
+  "pt_BR": "A Lu tem dezesseis e acha que é dona do mundo."
+ },
+ "story_talk_prologue_marta_10": {
+  "en": "If you see her at the bloco Tuesday, keep an eye on her. She'll hate it.",
+  "pt_BR": "Se ver ela no bloco terça, fica de olho. Ela não vai gostar."
+ },
+ "story_talk_prologue_marta_11": {
+  "en": "Leave it to me.",
+  "pt_BR": "Pode deixar."
+ },
+ "story_talk_prologue_marta_idle_1": {
+  "en": "Gauze, tape, patience. Only patience doesn't come by delivery.",
+  "pt_BR": "Gaze, esparadrapo, paciência. Só a paciência não chega por entrega."
+ },
+ "story_talk_prologue_marta_idle_2": {
+  "en": "Wash your hands before you go. Nurse's habit.",
+  "pt_BR": "Lava as mãos antes de sair. Mania de enfermeira."
+ },
+ "story_talk_prologue_marta_idle_3": {
+  "en": "Tuesday I'll stop by the bloco, even if just for half an hour.",
+  "pt_BR": "Terça eu passo no bloco nem que seja meia hora."
+ },
+ "story_talk_prologue_luana_1": {
+  "en": "Where's your costume? Like, what did you come as?",
+  "pt_BR": "Cadê sua fantasia? Tipo, você veio de quê?"
+ },
+ "story_talk_prologue_luana_2": {
+  "en": "As the pharmacy delivery.",
+  "pt_BR": "De entrega da farmácia."
+ },
+ "story_talk_prologue_luana_3": {
+  "en": "Super creative costume. Nobody will guess.",
+  "pt_BR": "Mó fantasia criativa. Ninguém vai adivinhar."
+ },
+ "story_talk_prologue_luana_4": {
+  "en": "My mum came to the bloco in her hospital scrubs. In front of everyone.",
+  "pt_BR": "Minha mãe veio pro bloco de uniforme do hospital. Na frente de todo mundo."
+ },
+ "story_talk_prologue_luana_5": {
+  "en": "She worries.",
+  "pt_BR": "Ela se preocupa."
+ },
+ "story_talk_prologue_luana_6": {
+  "en": "I know. That's why I let her come. But don't tell her.",
+  "pt_BR": "Eu sei. Por isso eu deixo ela vir. Mas não conta pra ela."
+ },
+ "story_talk_prologue_luana_7": {
+  "en": "That guy in the abadá is weird. Standing still, staring at nothing.",
+  "pt_BR": "Aquele cara de abadá tá esquisito. Parado, olhando pro nada."
+ },
+ "story_talk_prologue_luana_8": {
+  "en": "Probably had too much to drink.",
+  "pt_BR": "Deve ter bebido demais."
+ },
+ "story_talk_prologue_luana_9": {
+  "en": "Maybe. But he's in a cold sweat. In this heat.",
+  "pt_BR": "Pode ser. Mas ele tá suando frio. Nesse calor."
+ },
+ "story_talk_prologue_luana_10": {
+  "en": "Don't stop! They're coming!",
+  "pt_BR": "Não para! Eles tão vindo!"
+ },
+ "story_talk_prologue_luana_11": {
+  "en": "Stay by me. The pharmacy is just there.",
+  "pt_BR": "Fica do meu lado. A farmácia é logo ali."
+ },
+ "story_talk_prologue_luana_12": {
+  "en": "I am by you. I'm... I'm scared.",
+  "pt_BR": "Eu tô do seu lado. Eu tô... eu tô com medo."
+ },
+ "story_talk_prologue_luana_13": {
+  "en": "He bit that guy. Really bit him.",
+  "pt_BR": "Ele mordeu o cara. Mordeu de verdade."
+ },
+ "story_talk_prologue_luana_14": {
+  "en": "Breathe. Look ahead.",
+  "pt_BR": "Respira. Olha pra frente."
+ },
+ "story_talk_prologue_luana_idle_1": {
+  "en": "Don't let go of me in this crowd.",
+  "pt_BR": "Não solta de mim no meio desse povo."
+ },
+ "story_talk_prologue_luana_idle_2": {
+  "en": "It's so loud. I can barely hear.",
+  "pt_BR": "Tá muito barulho. Mal dá pra ouvir."
+ },
+ "story_talk_prologue_luana_idle_3": {
+  "en": "Stay close, okay?",
+  "pt_BR": "Fica perto, tá?"
+ },
+ "story_talk_prologue_foliao_1": {
+  "en": "It's cold... is anyone else cold?",
+  "pt_BR": "Tá frio... alguém mais tá com frio?"
+ },
+ "story_talk_prologue_foliao_2": {
+  "en": "Cold? It's about thirty degrees here.",
+  "pt_BR": "Frio? Tá uns trinta graus aqui."
+ },
+ "story_talk_prologue_foliao_3": {
+  "en": "...Cold.",
+  "pt_BR": "...Frio."
+ },
+ "story_talk_prologue_foliao_4": {
+  "en": "Friday... in Building 7... everything got wet... my boots...",
+  "pt_BR": "Sexta... no Prédio 7... molhou tudo... a bota..."
+ },
+ "story_talk_prologue_foliao_5": {
+  "en": "Building 7? At the Química?",
+  "pt_BR": "Prédio 7? Da Química?"
+ },
+ "story_talk_prologue_foliao_6": {
+  "en": "Hm.",
+  "pt_BR": "Hm."
+ },
+ "story_talk_prologue_foliao_7": {
+  "en": "My fingers... look at my fingers.",
+  "pt_BR": "Os dedos... olha meus dedos."
+ },
+ "story_talk_prologue_foliao_8": {
+  "en": "They're grey. You need a doctor.",
+  "pt_BR": "Tão cinza. Você precisa de um médico."
+ },
+ "story_talk_prologue_foliao_9": {
+  "en": "The plant doctor said... flu.",
+  "pt_BR": "O médico da fábrica disse... gripe."
+ },
+ "story_talk_prologue_foliao_idle_1": {
+  "en": "Hmm...",
+  "pt_BR": "Hmm..."
+ },
+ "story_talk_prologue_foliao_idle_2": {
+  "en": "...cold...",
+  "pt_BR": "...frio..."
+ },
+ "story_talk_prologue_foliao_idle_3": {
+  "en": "...flu...",
+  "pt_BR": "...gripe..."
+ },
+ "story_talk_ch1_celia_1": {
+  "en": "The hospital is north. Take the avenue, don't cut through alleys.",
+  "pt_BR": "O hospital fica pro norte. Vai pela avenida, não corta por beco."
+ },
+ "story_talk_ch1_celia_2": {
+  "en": "Why?",
+  "pt_BR": "Por quê?"
+ },
+ "story_talk_ch1_celia_3": {
+  "en": "Because I'm asking. And because alleys are where people get cornered.",
+  "pt_BR": "Porque eu tô pedindo. E porque beco é onde se encurrala gente."
+ },
+ "story_talk_ch1_celia_4": {
+  "en": "Luana slept on the sofa in the back. She asked about you before she fell asleep.",
+  "pt_BR": "A Luana dormiu no sofá dos fundos. Perguntou de você antes de dormir."
+ },
+ "story_talk_ch1_celia_5": {
+  "en": "About me?",
+  "pt_BR": "De mim?"
+ },
+ "story_talk_ch1_celia_6": {
+  "en": "She wanted to know if you always run that badly or only when people are biting.",
+  "pt_BR": "Queria saber se você corre sempre mal ou só quando tem gente mordendo."
+ },
+ "story_talk_ch1_celia_7": {
+  "en": "When you go out, look both ways. Not because of cars.",
+  "pt_BR": "Quando sair, olha pros dois lados. Não por causa de carro."
+ },
+ "story_talk_ch1_celia_8": {
+  "en": "Célia, what do you think this is?",
+  "pt_BR": "Célia, o que você acha que é isso?"
+ },
+ "story_talk_ch1_celia_9": {
+  "en": "I think antifungals don't cure it. The rest I don't know. And I hate not knowing.",
+  "pt_BR": "Acho que antifúngico não cura. O resto eu não sei. E não gosto de não saber."
+ },
+ "story_talk_ch1_celia_10": {
+  "en": "Already? Did Marta get it?",
+  "pt_BR": "Já? A Marta recebeu?"
+ },
+ "story_talk_ch1_celia_11": {
+  "en": "She did. The hospital is packed out into the hallway.",
+  "pt_BR": "Recebeu. O hospital tá cheio até o corredor."
+ },
+ "story_talk_ch1_celia_12": {
+  "en": "The line here doesn't stop either. The fever pills are gone. All I have left is advice.",
+  "pt_BR": "Aqui a fila também não para. Acabou o antitérmico. Agora só tenho conselho."
+ },
+ "story_talk_ch1_celia_idle_1": {
+  "en": "Next! ...No, not you. You're family.",
+  "pt_BR": "Próximo! ...Não, você não. Você é da casa."
+ },
+ "story_talk_ch1_celia_idle_2": {
+  "en": "Keep your voice down. There are feverish customers in line.",
+  "pt_BR": "Fala baixo. Tem cliente com febre na fila."
+ },
+ "story_talk_ch1_celia_idle_3": {
+  "en": "Boiled water, rest and patience. That's what I'm telling everyone today.",
+  "pt_BR": "Água fervida, repouso e paciência. É o que eu digo pra todo mundo hoje."
+ },
+ "story_talk_ch1_marta_1": {
+  "en": "Bed twelve was Mr. Jairo, the butcher. Until yesterday he called me 'my girl'.",
+  "pt_BR": "O leito doze era o seu Jairo, do açougue. Até ontem me chamava de 'minha filha'."
+ },
+ "story_talk_ch1_marta_2": {
+  "en": "And now?",
+  "pt_BR": "E agora?"
+ },
+ "story_talk_ch1_marta_3": {
+  "en": "Now he recognises no one. Keep well away from him, okay?",
+  "pt_BR": "Agora não reconhece ninguém. Passa longe dele, tá?"
+ },
+ "story_talk_ch1_marta_4": {
+  "en": "The first one with this fever was a man from the Química. Sunday, alone, shaking.",
+  "pt_BR": "O primeiro que chegou com essa febre foi um rapaz da Química. Domingo, sozinho, tremendo."
+ },
+ "story_talk_ch1_marta_5": {
+  "en": "Gilmar?",
+  "pt_BR": "O Gilmar?"
+ },
+ "story_talk_ch1_marta_6": {
+  "en": "You know him? He asked us not to tell the company. I found that strange.",
+  "pt_BR": "Você conhece? Ele pediu pra não avisarem a empresa. Achei estranho."
+ },
+ "story_talk_ch1_marta_7": {
+  "en": "Lu won't leave my side. And I don't want her here.",
+  "pt_BR": "A Lu não sai do meu lado. E eu não quero ela aqui."
+ },
+ "story_talk_ch1_marta_8": {
+  "en": "She could stay with Célia.",
+  "pt_BR": "Ela pode ficar com a Célia."
+ },
+ "story_talk_ch1_marta_9": {
+  "en": "She already did, one night. Now she wants to help. Takes after her mother, sadly.",
+  "pt_BR": "Já ficou uma noite. Agora quer ser útil. Puxou a mãe, infelizmente."
+ },
+ "story_talk_ch1_marta_idle_1": {
+  "en": "Saline and gauze. End of the hall. Watch out for bed twelve.",
+  "pt_BR": "Soro e gaze. Fim do corredor. Cuidado com o leito doze."
+ },
+ "story_talk_ch1_marta_idle_2": {
+  "en": "Don't touch anyone with grey fingers without gloves.",
+  "pt_BR": "Não encosta em ninguém de dedo cinza sem luva."
+ },
+ "story_talk_ch1_marta_idle_3": {
+  "en": "Breathe. I'm trying too.",
+  "pt_BR": "Respira. Eu também tô tentando."
+ },
+ "story_talk_ch1_luana_1": {
+  "en": "My mum hasn't slept in thirty hours. Like, thirty.",
+  "pt_BR": "Minha mãe tá há trinta horas sem dormir. Tipo, trinta."
+ },
+ "story_talk_ch1_luana_2": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_talk_ch1_luana_3": {
+  "en": "I slept at the pharmacy. Among the medicine. Total alcohol smell.",
+  "pt_BR": "Eu dormi na farmácia. No meio dos remédios. Mó cheiro de álcool."
+ },
+ "story_talk_ch1_luana_4": {
+  "en": "Last night... that guy at the bloco. You saw it too. It wasn't a fight.",
+  "pt_BR": "Ontem... aquele cara do bloco. Você viu também. Não foi briga."
+ },
+ "story_talk_ch1_luana_5": {
+  "en": "It wasn't a fight.",
+  "pt_BR": "Não foi briga."
+ },
+ "story_talk_ch1_luana_6": {
+  "en": "Thanks. Everyone talks to me like I'm five.",
+  "pt_BR": "Valeu. Todo mundo fala comigo como se eu tivesse cinco anos."
+ },
+ "story_talk_ch1_luana_7": {
+  "en": "There's an old man in the hallway talking to the wall. He doesn't blink.",
+  "pt_BR": "Tem um velho no corredor falando com a parede. Ele não pisca."
+ },
+ "story_talk_ch1_luana_8": {
+  "en": "Stay away from the hallway, Lu.",
+  "pt_BR": "Fica longe do corredor, Lu."
+ },
+ "story_talk_ch1_luana_9": {
+  "en": "I know. I'm not stupid. ...But you be careful too.",
+  "pt_BR": "Eu sei. Não sou burra. ...Mas toma cuidado você também."
+ },
+ "story_talk_ch1_luana_10": {
+  "en": "Mum says the grey starts at the nails. I keep checking mine.",
+  "pt_BR": "Minha mãe disse que o cinza começa pelas unhas. Eu fico olhando as minhas."
+ },
+ "story_talk_ch1_luana_11": {
+  "en": "And?",
+  "pt_BR": "E aí?"
+ },
+ "story_talk_ch1_luana_12": {
+  "en": "Normal. But I check again. Like, every five minutes.",
+  "pt_BR": "Normais. Mas eu olho de novo. Tipo, de cinco em cinco minutos."
+ },
+ "story_talk_ch1_luana_idle_1": {
+  "en": "I'm not leaving my mum's side.",
+  "pt_BR": "Não vou sair do lado da minha mãe."
+ },
+ "story_talk_ch1_luana_idle_2": {
+  "en": "Like, does anyone know what's going on?",
+  "pt_BR": "Tipo, alguém sabe o que tá acontecendo?"
+ },
+ "story_talk_ch1_luana_idle_3": {
+  "en": "Total hospital smell. I hate it.",
+  "pt_BR": "Mó cheiro de hospital. Odeio."
+ },
+ "story_talk_ch2_helena_1": {
+  "en": "Three rules: don't stop, don't argue with soldiers, be back before dark.",
+  "pt_BR": "Três regras: não para, não discute com soldado, volta antes de escurecer."
+ },
+ "story_talk_ch2_helena_2": {
+  "en": "Only three?",
+  "pt_BR": "Só três?"
+ },
+ "story_talk_ch2_helena_3": {
+  "en": "A class of thirty learns with three. Adults, with one, if you're lucky.",
+  "pt_BR": "Uma turma de trinta aprende com três. Adulto, com uma, se tiver sorte."
+ },
+ "story_talk_ch2_helena_4": {
+  "en": "I counted today: forty-two people, eleven with fever. Water for four days.",
+  "pt_BR": "Contei hoje: quarenta e duas pessoas, onze com febre. Água pra quatro dias."
+ },
+ "story_talk_ch2_helena_5": {
+  "en": "And after that?",
+  "pt_BR": "E depois?"
+ },
+ "story_talk_ch2_helena_6": {
+  "en": "Then we boil the water from the school tank. I've already listed what we're missing.",
+  "pt_BR": "Depois a gente ferve a da caixa d'água da escola. Já fiz a lista do que falta."
+ },
+ "story_talk_ch2_helena_7": {
+  "en": "A pupil asked me if the fever spreads through the air. I said I didn't know.",
+  "pt_BR": "Uma aluna me perguntou se a febre pega pelo ar. Eu disse que não sabia."
+ },
+ "story_talk_ch2_helena_8": {
+  "en": "Does it?",
+  "pt_BR": "E pega?"
+ },
+ "story_talk_ch2_helena_9": {
+  "en": "Marta thinks not. That it's bites, or something in the water. Nobody is sure.",
+  "pt_BR": "A Marta acha que não. Que é mordida, ou alguma coisa na água. Ninguém tem certeza."
+ },
+ "story_talk_ch2_helena_idle_1": {
+  "en": "Row A, the healthy. B, the wounded. C, the feverish. Simple.",
+  "pt_BR": "Fileira A, os sadios. B, os feridos. C, os com febre. Simples."
+ },
+ "story_talk_ch2_helena_idle_2": {
+  "en": "Close the door when you leave. Always.",
+  "pt_BR": "Fecha a porta quando sair. Sempre."
+ },
+ "story_talk_ch2_helena_idle_3": {
+  "en": "Be back before dark.",
+  "pt_BR": "Volta antes de escurecer."
+ },
+ "story_talk_ch2_marta_1": {
+  "en": "I've been in row C since five. Anyone with fever stays there, apart.",
+  "pt_BR": "Tô na fileira C desde as cinco. Quem tem febre fica lá, separado."
+ },
+ "story_talk_ch2_marta_2": {
+  "en": "Did you sleep?",
+  "pt_BR": "Você dormiu?"
+ },
+ "story_talk_ch2_marta_3": {
+  "en": "Two hours. Lu covered me with her jacket. I pretended not to notice.",
+  "pt_BR": "Duas horas. A Lu me cobriu com o casaco dela. Fingi que não vi."
+ },
+ "story_talk_ch2_marta_4": {
+  "en": "Mr. Valter, in row C, asks after you. He likes people who listen.",
+  "pt_BR": "O seu Valter, da fileira C, pergunta de você. Ele gosta de quem escuta."
+ },
+ "story_talk_ch2_marta_5": {
+  "en": "Mr. Valter?",
+  "pt_BR": "Seu Valter?"
+ },
+ "story_talk_ch2_marta_6": {
+  "en": "Eighty, talks about his wife all the time. His fever won't come down.",
+  "pt_BR": "Oitenta anos, fala da esposa o tempo todo. A febre dele não baixa."
+ },
+ "story_talk_ch2_marta_7": {
+  "en": "If you go to the bridge with Tonho, come back. Lu has lost too many people this month.",
+  "pt_BR": "Se for pra ponte com o Tonho, volta. A Lu já perdeu gente demais esse mês."
+ },
+ "story_talk_ch2_marta_8": {
+  "en": "I'll come back.",
+  "pt_BR": "Eu volto."
+ },
+ "story_talk_ch2_marta_9": {
+  "en": "Fine. I'll believe you. I don't have time to doubt.",
+  "pt_BR": "Tá. Vou acreditar. Não tenho tempo de duvidar."
+ },
+ "story_talk_ch2_marta_idle_1": {
+  "en": "Wash your hands. With soap. Boiled water, if there is any.",
+  "pt_BR": "Lava a mão. Com sabão. Água fervida, se tiver."
+ },
+ "story_talk_ch2_marta_idle_2": {
+  "en": "Row C, if you need me.",
+  "pt_BR": "Fileira C, se precisar de mim."
+ },
+ "story_talk_ch2_marta_idle_3": {
+  "en": "I'm fine. Tired, but fine.",
+  "pt_BR": "Tô bem. Cansada, mas bem."
+ },
+ "story_talk_ch2_luana_1": {
+  "en": "Helena put me in charge of logging arrivals. I have a clipboard now. Like, authority.",
+  "pt_BR": "A Helena me botou pra anotar quem chega. Tenho prancheta agora. Tipo, autoridade."
+ },
+ "story_talk_ch2_luana_2": {
+  "en": "Suits you.",
+  "pt_BR": "Combina com você."
+ },
+ "story_talk_ch2_luana_3": {
+  "en": "I know. I already made two guys take their boots off the mats.",
+  "pt_BR": "Eu sei. Já mandei dois caras tirarem a bota do colchonete."
+ },
+ "story_talk_ch2_luana_4": {
+  "en": "The radio said fourteen days. Fourteen days of what? Nobody explains.",
+  "pt_BR": "A rádio falou quatorze dias. Quatorze dias de quê? Ninguém explica."
+ },
+ "story_talk_ch2_luana_5": {
+  "en": "Nobody knows yet.",
+  "pt_BR": "Ninguém sabe ainda."
+ },
+ "story_talk_ch2_luana_6": {
+  "en": "Someone knows. There's always someone who knows and won't say.",
+  "pt_BR": "Alguém sabe. Sempre tem alguém que sabe e não fala."
+ },
+ "story_talk_ch2_luana_7": {
+  "en": "My grandparents live at Boa Vista farm, past the cemetery. Their phone doesn't answer.",
+  "pt_BR": "Meus avós moram no Sítio Boa Vista, depois do cemitério. O telefone de lá não atende."
+ },
+ "story_talk_ch2_luana_8": {
+  "en": "The phones are bad all over town.",
+  "pt_BR": "O telefone tá ruim na cidade toda."
+ },
+ "story_talk_ch2_luana_9": {
+  "en": "I know. But Grandpa always picks up on the second ring. Always.",
+  "pt_BR": "Eu sei. Mas o vô sempre atende no segundo toque. Sempre."
+ },
+ "story_talk_ch2_luana_idle_1": {
+  "en": "Clipboard in hand, nobody argues with me.",
+  "pt_BR": "Prancheta na mão, ninguém discute comigo."
+ },
+ "story_talk_ch2_luana_idle_2": {
+  "en": "I'm hungry. Seriously hungry.",
+  "pt_BR": "Tô com fome. Mó fome."
+ },
+ "story_talk_ch2_luana_idle_3": {
+  "en": "Helena is watching. Pretend we're working.",
+  "pt_BR": "A Helena tá olhando. Finge que a gente tá trabalhando."
+ },
+ "story_talk_ch2_celia_1": {
+  "en": "I set up a tabletop pharmacy in the school lab. Plenty of test tubes, no medicine.",
+  "pt_BR": "Montei uma farmácia de mesa no laboratório da escola. Sobra tubo de ensaio, falta remédio."
+ },
+ "story_talk_ch2_celia_2": {
+  "en": "What do you need?",
+  "pt_BR": "Do que você precisa?"
+ },
+ "story_talk_ch2_celia_3": {
+  "en": "Everything. Fever pills, saline, gloves. And an explanation nobody has.",
+  "pt_BR": "De tudo. Antitérmico, soro, luva. E de uma explicação que ninguém tem."
+ },
+ "story_talk_ch2_celia_4": {
+  "en": "They closed the bridge and call it quarantine. Quarantine has doctors. That has rifles.",
+  "pt_BR": "Fecharam a ponte e chamam de quarentena. Quarentena tem médico. Ali só tem fuzil."
+ },
+ "story_talk_ch2_celia_5": {
+  "en": "Tonho is going to try to cross with the Silvas.",
+  "pt_BR": "O Tonho vai tentar passar com os Silva."
+ },
+ "story_talk_ch2_celia_6": {
+  "en": "Tonho is as stubborn as an old engine. Go with him. And bring him back.",
+  "pt_BR": "O Tonho é teimoso que nem motor velho. Vai com ele. E traz ele de volta."
+ },
+ "story_talk_ch2_celia_7": {
+  "en": "Dr. Rubens never paid that order. Funny what you remember at a time like this.",
+  "pt_BR": "O Dr. Rubens nunca pagou aquela nota. Engraçado o que a gente lembra numa hora dessas."
+ },
+ "story_talk_ch2_celia_8": {
+  "en": "He knew something, Célia.",
+  "pt_BR": "Ele sabia de alguma coisa, Célia."
+ },
+ "story_talk_ch2_celia_9": {
+  "en": "He did. Bought far too many antifungals and thanked me for my discretion. I should have asked.",
+  "pt_BR": "Sabia. Comprou antifúngico demais e agradeceu a discrição. Eu devia ter perguntado."
+ },
+ "story_talk_ch2_celia_idle_1": {
+  "en": "Test tubes cure nobody, but they keep things tidy.",
+  "pt_BR": "Tubo de ensaio não cura ninguém, mas organiza."
+ },
+ "story_talk_ch2_celia_idle_2": {
+  "en": "If you get a fever, don't hide it from me. I'll notice.",
+  "pt_BR": "Se tiver febre, não me esconde. Eu vejo."
+ },
+ "story_talk_ch2_celia_idle_3": {
+  "en": "Boil the water. Always. It costs nothing.",
+  "pt_BR": "Ferve a água. Sempre. Não custa nada."
+ },
+ "story_talk_ch2_tonho_1": {
+  "en": "The girl will hold. I cleaned the carburettor. She just hates idling with a hot engine.",
+  "pt_BR": "A menina aguenta. Limpei o carburador. Só não gosta de ficar parada com motor quente."
+ },
+ "story_talk_ch2_tonho_2": {
+  "en": "The bridge is flat.",
+  "pt_BR": "A ponte é plana."
+ },
+ "story_talk_ch2_tonho_3": {
+  "en": "Then we're fine. If she stalls, just keep calm. Calm is a tool.",
+  "pt_BR": "Então tá ótimo. Se ela afogar, é só ter calma. Calma é ferramenta."
+ },
+ "story_talk_ch2_tonho_4": {
+  "en": "Mr. Silva hasn't spoken since yesterday. His wife prays. The baby sleeps. The only calm one.",
+  "pt_BR": "O seu Silva não fala desde ontem. A mulher reza. O bebê dorme. O único tranquilo."
+ },
+ "story_talk_ch2_tonho_5": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_talk_ch2_tonho_6": {
+  "en": "I crack jokes. It's what I do when my hands shake.",
+  "pt_BR": "Eu faço piada. É o que eu sei fazer quando a mão treme."
+ },
+ "story_talk_ch2_tonho_7": {
+  "en": "If the lieutenant is decent, we talk. If not, we talk louder.",
+  "pt_BR": "Se o tenente for gente boa, a gente conversa. Se não for, conversa mais alto."
+ },
+ "story_talk_ch2_tonho_8": {
+  "en": "Tonho, they have rifles.",
+  "pt_BR": "Tonho, eles têm fuzil."
+ },
+ "story_talk_ch2_tonho_9": {
+  "en": "And I have a van with a baby in it. Let's see who has the better argument.",
+  "pt_BR": "E eu tenho uma Kombi com um bebê dentro. Vamos ver quem tem mais argumento."
+ },
+ "story_talk_ch2_tonho_10": {
+  "en": "Almost! She's coughing, that's a good sign!",
+  "pt_BR": "Quase! Ela tá tossindo, isso é bom sinal!"
+ },
+ "story_talk_ch2_tonho_11": {
+  "en": "Hurry, Tonho!",
+  "pt_BR": "Rápido, Tonho!"
+ },
+ "story_talk_ch2_tonho_12": {
+  "en": "A mechanic in a hurry floods the engine twice! Hold them a bit longer!",
+  "pt_BR": "Mecânico apressado afoga o motor duas vezes! Segura eles mais um pouco!"
+ },
+ "story_talk_ch2_tonho_idle_1": {
+  "en": "Ask me how I am tomorrow. Today I don't know.",
+  "pt_BR": "Pergunta como eu tô amanhã. Hoje eu não sei."
+ },
+ "story_talk_ch2_tonho_idle_2": {
+  "en": "If you need an engine, I'm your man.",
+  "pt_BR": "Se precisar de motor, é comigo."
+ },
+ "story_talk_ch2_tonho_idle_3": {
+  "en": "Calm. Calm. I'm calm. Look at my hand.",
+  "pt_BR": "Calma. Calma. Eu tô calmo. Olha a minha mão."
+ },
+ "story_talk_ch2_tenente_1": {
+  "en": "Civilian, stop there. Nobody gets past here.",
+  "pt_BR": "Civil, para aí. Daqui não passa ninguém."
+ },
+ "story_talk_ch2_tenente_2": {
+  "en": "There are healthy people in town. Children.",
+  "pt_BR": "Tem gente sadia na cidade. Criança."
+ },
+ "story_talk_ch2_tenente_3": {
+  "en": "My orders are the barrier. The rest isn't my business.",
+  "pt_BR": "Minha ordem é a barreira. O resto não é comigo."
+ },
+ "story_talk_ch2_tenente_4": {
+  "en": "Who gave the order?",
+  "pt_BR": "Quem deu a ordem?"
+ },
+ "story_talk_ch2_tenente_5": {
+  "en": "Turvo Operational Command. Fourteen days of quarantine. That's what I know.",
+  "pt_BR": "Comando Operacional Turvo. Quatorze dias de quarentena. É o que eu sei."
+ },
+ "story_talk_ch2_tenente_6": {
+  "en": "...It's what I've been told to know.",
+  "pt_BR": "...É o que me mandaram saber."
+ },
+ "story_talk_ch2_tenente_7": {
+  "en": "Go home. Shut the door. Boil the water. Those are the instructions.",
+  "pt_BR": "Volta pra casa. Fecha a porta. Ferve a água. É a orientação."
+ },
+ "story_talk_ch2_tenente_8": {
+  "en": "And after the fourteen days?",
+  "pt_BR": "E depois dos quatorze dias?"
+ },
+ "story_talk_ch2_tenente_9": {
+  "en": "After that, new orders. There are always new orders.",
+  "pt_BR": "Depois, novas ordens. Sempre tem novas ordens."
+ },
+ "story_talk_ch2_tenente_10": {
+  "en": "I can't leave the line! The order is not to cross!",
+  "pt_BR": "Não posso sair da linha! A ordem é não cruzar!"
+ },
+ "story_talk_ch2_tenente_11": {
+  "en": "People are dying on your side of the bridge!",
+  "pt_BR": "Tem gente morrendo do seu lado da ponte!"
+ },
+ "story_talk_ch2_tenente_12": {
+  "en": "I know! ...I know.",
+  "pt_BR": "Eu sei! ...Eu sei."
+ },
+ "story_talk_ch2_tenente_idle_1": {
+  "en": "Keep your distance from the barrier.",
+  "pt_BR": "Mantenha distância da barreira."
+ },
+ "story_talk_ch2_tenente_idle_2": {
+  "en": "Command's orders.",
+  "pt_BR": "Ordem do Comando."
+ },
+ "story_talk_ch2_tenente_idle_3": {
+  "en": "Don't ask me. I don't know any more than you do.",
+  "pt_BR": "Não me pergunte. Eu não sei mais que você."
+ },
+ "story_talk_ch2_valter_1": {
+  "en": "Good evening. Forgive me for not getting up. My legs don't obey any more.",
+  "pt_BR": "Boa noite. Desculpa não levantar. As pernas não obedecem mais."
+ },
+ "story_talk_ch2_valter_2": {
+  "en": "Stay lying down, Mr. Valter.",
+  "pt_BR": "Fica deitado, seu Valter."
+ },
+ "story_talk_ch2_valter_3": {
+  "en": "Dirce used to say I only obeyed her. Forty-nine years married.",
+  "pt_BR": "A Dirce dizia que eu só obedecia ela. Quarenta e nove anos de casados."
+ },
+ "story_talk_ch2_valter_4": {
+  "en": "Is it cold in here, or is it me?",
+  "pt_BR": "Tá frio aqui, ou sou eu?"
+ },
+ "story_talk_ch2_valter_5": {
+  "en": "It's the fever. Marta is right here.",
+  "pt_BR": "É a febre. A Marta tá aqui do lado."
+ },
+ "story_talk_ch2_valter_6": {
+  "en": "Good girl, Marta. Reminds me of Dirce when she's cross.",
+  "pt_BR": "Moça boa, a Marta. Parece a Dirce quando brava."
+ },
+ "story_talk_ch2_valter_7": {
+  "en": "If I fall asleep and don't wake, tell someone I didn't complain.",
+  "pt_BR": "Se eu dormir e não acordar, fala pra alguém que eu não reclamei."
+ },
+ "story_talk_ch2_valter_8": {
+  "en": "You'll wake up.",
+  "pt_BR": "O senhor vai acordar."
+ },
+ "story_talk_ch2_valter_9": {
+  "en": "Oh, I know. We always wake up. I just don't know where.",
+  "pt_BR": "Ah, eu sei. A gente sempre acorda. Só não sei onde."
+ },
+ "story_talk_ch2_valter_idle_1": {
+  "en": "Dirce loved a waltz.",
+  "pt_BR": "A Dirce gostava de valsa."
+ },
+ "story_talk_ch2_valter_idle_2": {
+  "en": "Thank you for the company.",
+  "pt_BR": "Obrigado pela companhia."
+ },
+ "story_talk_ch2_valter_idle_3": {
+  "en": "Cold... it's cold.",
+  "pt_BR": "Frio... tá frio."
+ },
+ "story_talk_ch3_quim_1": {
+  "en": "Sorry for calling on the radio. I didn't know who else to ask.",
+  "pt_BR": "Desculpa ter chamado pelo rádio. Não sabia pra quem mais pedir."
+ },
+ "story_talk_ch3_quim_2": {
+  "en": "You did right.",
+  "pt_BR": "Fez bem."
+ },
+ "story_talk_ch3_quim_3": {
+  "en": "Turbidity forty-two. Normal is five. I measured three times. Sorry, four.",
+  "pt_BR": "Turbidez quarenta e dois. O normal é cinco. Medi três vezes. Desculpa, quatro."
+ },
+ "story_talk_ch3_quim_4": {
+  "en": "The intake is on the Rio Turvo. The creek flows in about two kilometres upstream.",
+  "pt_BR": "A captação fica no Rio Turvo. O Ribeirão Velho deságua uns dois quilômetros acima."
+ },
+ "story_talk_ch3_quim_5": {
+  "en": "So everything the plant dumps in the creek...",
+  "pt_BR": "Então tudo que a fábrica joga no Ribeirão..."
+ },
+ "story_talk_ch3_quim_6": {
+  "en": "...ends up in everyone's tap. Yes. Sorry. It's not your fault. Nor mine, I think.",
+  "pt_BR": "...chega na torneira de todo mundo. É. Desculpa. Não é culpa sua. Nem minha, eu acho."
+ },
+ "story_talk_ch3_quim_7": {
+  "en": "I called the town hall eleven times. Nobody has answered since the fourth.",
+  "pt_BR": "Liguei pra prefeitura onze vezes. Ninguém atende desde o dia quatro."
+ },
+ "story_talk_ch3_quim_8": {
+  "en": "Nobody answers anything any more.",
+  "pt_BR": "Ninguém mais atende nada."
+ },
+ "story_talk_ch3_quim_9": {
+  "en": "Right. Sorry. I know it's not your fault.",
+  "pt_BR": "Pois é. Desculpa. Eu sei que não é culpa sua."
+ },
+ "story_talk_ch3_quim_10": {
+  "en": "They come along the riverbank! Always the riverbank, I don't know why!",
+  "pt_BR": "Eles vêm pela beira do rio! Sempre pela beira do rio, não sei por quê!"
+ },
+ "story_talk_ch3_quim_11": {
+  "en": "Stay away from the bank, Quim.",
+  "pt_BR": "Fica longe da margem, Quim."
+ },
+ "story_talk_ch3_quim_12": {
+  "en": "Away? I work on the bank! Sorry. I'm nervous.",
+  "pt_BR": "Longe? Eu trabalho na margem! Desculpa. Tô nervoso."
+ },
+ "story_talk_ch3_quim_idle_1": {
+  "en": "Two pumps running, one down. Seventy percent. We can manage.",
+  "pt_BR": "Duas bombas rodando, uma parada. Setenta por cento. Dá pra levar."
+ },
+ "story_talk_ch3_quim_idle_2": {
+  "en": "Sorry, were you talking to me? I was counting filters.",
+  "pt_BR": "Desculpa, falou comigo? Tava contando os filtros."
+ },
+ "story_talk_ch3_quim_idle_3": {
+  "en": "Don't drink creek water. Not even boiled, if you can help it.",
+  "pt_BR": "Não bebe água do Ribeirão. Nem fervida, se puder evitar."
+ },
+ "story_talk_ch3_rosa_1": {
+  "en": "Never saw a boss set foot in this yard. Now there's no boss at all.",
+  "pt_BR": "Nunca vi chefe pisar nesse pátio. Agora nem chefe tem."
+ },
+ "story_talk_ch3_rosa_2": {
+  "en": "Ran off?",
+  "pt_BR": "Fugiu?"
+ },
+ "story_talk_ch3_rosa_3": {
+  "en": "Took the company car and vanished. With the storeroom key in his pocket. Damn the man.",
+  "pt_BR": "Pegou o carro da empresa e sumiu. Com a chave do almoxarifado no bolso. Droga de homem."
+ },
+ "story_talk_ch3_rosa_4": {
+  "en": "This transformer feeds the hospital, the water plant and half the town.",
+  "pt_BR": "Esse transformador alimenta o hospital, a Estação de Água e meia cidade."
+ },
+ "story_talk_ch3_rosa_5": {
+  "en": "The hospital is empty, Rosa.",
+  "pt_BR": "O hospital tá vazio, Rosa."
+ },
+ "story_talk_ch3_rosa_6": {
+  "en": "Then it feeds the water. Water without pumps is just a pretty river.",
+  "pt_BR": "Então alimenta a água. Água sem bomba é só um rio bonito."
+ },
+ "story_talk_ch3_rosa_7": {
+  "en": "You're the one with the bike, right? From the pharmacy. Quim mentioned you.",
+  "pt_BR": "Você é a pessoa da moto, né? Da farmácia. O Quim falou de você."
+ },
+ "story_talk_ch3_rosa_8": {
+  "en": "What did he say?",
+  "pt_BR": "Falou o quê?"
+ },
+ "story_talk_ch3_rosa_9": {
+  "en": "That you answer calls. These days that's rarer than copper wire.",
+  "pt_BR": "Que você atende chamado. Hoje em dia isso é mais raro que fio de cobre."
+ },
+ "story_talk_ch3_rosa_idle_1": {
+  "en": "Don't touch anything that hums.",
+  "pt_BR": "Não encosta em nada que zumbe."
+ },
+ "story_talk_ch3_rosa_idle_2": {
+  "en": "Damn smoke. Damn night.",
+  "pt_BR": "Droga de fumaça. Droga de noite."
+ },
+ "story_talk_ch3_rosa_idle_3": {
+  "en": "If the power goes, it's not my fault. It's whoever left.",
+  "pt_BR": "Se faltar luz, não é culpa minha. É de quem foi embora."
+ },
+ "story_talk_ch3_paulo_1": {
+  "en": "(into the radio) No, it is not a leak. It is an operational contingency. Write it that way.",
+  "pt_BR": "(ao rádio) Não, não é vazamento. É uma contingência operacional. Escreve assim."
+ },
+ "story_talk_ch3_paulo_2": {
+  "en": "(whispering) The Química's manager. Here, with the Army.",
+  "pt_BR": "(baixinho) O gerente da Química. Aqui, com o Exército."
+ },
+ "story_talk_ch3_paulo_3": {
+  "en": "(into the radio) Dr. Rubens isn't answering? Write: on medical leave.",
+  "pt_BR": "(ao rádio) O Dr. Rubens não atende? Anota: afastado por motivo de saúde."
+ },
+ "story_talk_ch3_paulo_4": {
+  "en": "(whispering) Rubens... is he still inside the plant?",
+  "pt_BR": "(baixinho) O Rubens... ainda tá lá dentro da fábrica?"
+ },
+ "story_talk_ch3_paulo_5": {
+  "en": "(to himself) Residue and inducer. All here. None of it ever existed.",
+  "pt_BR": "(para si) Resíduo e indutor. Tudo aqui. Nada disso existiu."
+ },
+ "story_talk_ch3_paulo_6": {
+  "en": "(whispering) If it never existed, why didn't he throw it away?",
+  "pt_BR": "(baixinho) Se não existiu, por que ele não jogou fora?"
+ },
+ "story_talk_ch3_paulo_idle_1": {
+  "en": "(into the radio) Clean-up on the 18th. Confirmed.",
+  "pt_BR": "(ao rádio) Limpeza no dia 18. Confirmado."
+ },
+ "story_talk_ch3_paulo_idle_2": {
+  "en": "(to himself) Nobody needs to know anything.",
+  "pt_BR": "(para si) Ninguém precisa saber de nada."
+ },
+ "story_talk_ch3_paulo_idle_3": {
+  "en": "(into the radio) The reports are signed. All deceased.",
+  "pt_BR": "(ao rádio) Os laudos estão assinados. Todos em óbito."
+ },
+ "story_talk_ch4_rubens_1": {
+  "en": "The safe code is on the tape. I said it twice. In case I forgot.",
+  "pt_BR": "O código do cofre está na fita. Repeti duas vezes. Por medo de esquecer."
+ },
+ "story_talk_ch4_rubens_2": {
+  "en": "I heard it. I'm going down.",
+  "pt_BR": "Já ouvi. Vou descer."
+ },
+ "story_talk_ch4_rubens_3": {
+  "en": "The water down there comes from the creek. Don't let it get in your mouth.",
+  "pt_BR": "A água lá embaixo vem do Ribeirão. Não deixe entrar na boca."
+ },
+ "story_talk_ch4_rubens_4": {
+  "en": "Why didn't I tell anyone? Because Paulo, the engineer, said the river would dilute it.",
+  "pt_BR": "Por que eu não contei? Porque o engenheiro Paulo disse que o rio diluiria."
+ },
+ "story_talk_ch4_rubens_5": {
+  "en": "And you believed him?",
+  "pt_BR": "E você acreditou?"
+ },
+ "story_talk_ch4_rubens_6": {
+  "en": "I wanted to believe him. That's different. And worse.",
+  "pt_BR": "Eu quis acreditar. É diferente. E é pior."
+ },
+ "story_talk_ch4_rubens_7": {
+  "en": "Extreme bradycardia. Two beats a minute. I measured for ten minutes, not one.",
+  "pt_BR": "Bradicardia extrema. Dois batimentos por minuto. Eu medi por dez minutos, não por um."
+ },
+ "story_talk_ch4_rubens_8": {
+  "en": "Nobody measures a body that looks dead for ten minutes. Hence the reports.",
+  "pt_BR": "Ninguém mede dez minutos um corpo que parece morto. Por isso os laudos."
+ },
+ "story_talk_ch4_rubens_9": {
+  "en": "And the Army believed them.",
+  "pt_BR": "E o Exército acreditou."
+ },
+ "story_talk_ch4_rubens_10": {
+  "en": "The Army wanted to believe. Everyone did.",
+  "pt_BR": "O Exército queria acreditar. Todo mundo queria."
+ },
+ "story_talk_ch4_rubens_11": {
+  "en": "My fingers are already grey. I'd say two hours.",
+  "pt_BR": "Meus dedos já estão cinza. Calculo umas duas horas."
+ },
+ "story_talk_ch4_rubens_12": {
+  "en": "Doctor...",
+  "pt_BR": "Doutor..."
+ },
+ "story_talk_ch4_rubens_13": {
+  "en": "Don't make that face. Every doctor becomes a patient one day.",
+  "pt_BR": "Não faça essa cara. Todo médico vira paciente um dia."
+ },
+ "story_talk_ch4_rubens_idle_1": {
+  "en": "Thirty-nine point eight. Still lucid.",
+  "pt_BR": "Trinta e nove e oito. Ainda lúcido."
+ },
+ "story_talk_ch4_rubens_idle_2": {
+  "en": "Go. Go down and come back. I'll wait.",
+  "pt_BR": "Vá. Desça e volte. Eu espero."
+ },
+ "story_talk_ch4_rubens_idle_3": {
+  "en": "I'm sorry. I apologise to everyone who comes in here.",
+  "pt_BR": "Desculpe. Eu peço desculpas a cada um que entra aqui."
+ },
+ "story_talk_ch5_tonho_1": {
+  "en": "Dig on the wall side. I buried them deep; looters are lazy.",
+  "pt_BR": "Cava do lado da parede. Enterrei fundo, que saqueador tem preguiça."
+ },
+ "story_talk_ch5_tonho_2": {
+  "en": "Two cans?",
+  "pt_BR": "Dois galões?"
+ },
+ "story_talk_ch5_tonho_3": {
+  "en": "Two. Good truck diesel. The station's generator will love it.",
+  "pt_BR": "Dois. Diesel bom, de caminhão. O gerador da rádio vai gostar."
+ },
+ "story_talk_ch5_tonho_4": {
+  "en": "I haven't slept right since the bridge. I close my eyes and see the riverbank walking.",
+  "pt_BR": "Desde a ponte eu não durmo direito. Fecho o olho e vejo a beira do rio andando."
+ },
+ "story_talk_ch5_tonho_5": {
+  "en": "Are the Silvas all right?",
+  "pt_BR": "Os Silva tão bem?"
+ },
+ "story_talk_ch5_tonho_6": {
+  "en": "At the gym, with the teacher. The baby laughs again. That was worth the bridge.",
+  "pt_BR": "No ginásio, com a professora. O bebê já ri de novo. Isso vale a ponte."
+ },
+ "story_talk_ch5_tonho_7": {
+  "en": "Off to the station? Valdir's generator is from my grandpa's day. But it starts.",
+  "pt_BR": "Vai pra rádio? O gerador do Valdir é do tempo do meu avô. Mas pega."
+ },
+ "story_talk_ch5_tonho_8": {
+  "en": "Have you worked on it?",
+  "pt_BR": "Você já mexeu nele?"
+ },
+ "story_talk_ch5_tonho_9": {
+  "en": "Last year. Changed the filter and got a free ad on air.",
+  "pt_BR": "Ano passado. Troquei o filtro e ganhei propaganda grátis no ar."
+ },
+ "story_talk_ch5_tonho_10": {
+  "en": "If there's a way to wake these people, I want to help. With engines, with hands, whatever.",
+  "pt_BR": "Se tem jeito de acordar essa gente, eu quero ajudar. Com motor, com mão, com o que for."
+ },
+ "story_talk_ch5_tonho_11": {
+  "en": "We might need you.",
+  "pt_BR": "Talvez a gente precise de você."
+ },
+ "story_talk_ch5_tonho_12": {
+  "en": "There's a mosquito fogger sitting at the health post. No idea why I thought of that now.",
+  "pt_BR": "Tem um fumacê de dengue encostado no Posto de Saúde. Sei lá por que lembrei disso agora."
+ },
+ "story_talk_ch5_tonho_idle_1": {
+  "en": "The girl is locked in the garage. Nobody touches her.",
+  "pt_BR": "A menina tá fechada na oficina. Ninguém mexe."
+ },
+ "story_talk_ch5_tonho_idle_2": {
+  "en": "Diesel in the sand, beer in the fridge. Only one survived.",
+  "pt_BR": "Diesel na areia, cerveja na geladeira. Só um dos dois sobreviveu."
+ },
+ "story_talk_ch5_tonho_idle_3": {
+  "en": "Come back and tell me how it went.",
+  "pt_BR": "Volta pra contar como foi."
+ },
+ "story_talk_ch5_valdir_1": {
+  "en": "You brought the diesel? God bless you. I was talking to a dead microphone.",
+  "pt_BR": "Trouxe o diesel? Deus te abençoe. Eu tava falando com o microfone desligado."
+ },
+ "story_talk_ch5_valdir_2": {
+  "en": "Where's the generator?",
+  "pt_BR": "O gerador fica onde?"
+ },
+ "story_talk_ch5_valdir_3": {
+  "en": "Out back, under the stairs. Old and grumpy. Like me.",
+  "pt_BR": "Atrás, debaixo da escada. Velho e mal-humorado. Igual a mim."
+ },
+ "story_talk_ch5_valdir_4": {
+  "en": "Off air I'm just a scared old man. On air, I'm the Voice of the Plateau.",
+  "pt_BR": "Fora do ar eu sou só um velho com medo. No ar, eu sou a Voz do Planalto."
+ },
+ "story_talk_ch5_valdir_5": {
+  "en": "The town needs the Voice of the Plateau now.",
+  "pt_BR": "A cidade precisa da Voz do Planalto agora."
+ },
+ "story_talk_ch5_valdir_6": {
+  "en": "Then lend me some courage until the mic is on. After that it comes by itself.",
+  "pt_BR": "Então me empresta coragem até eu ligar o microfone. Depois ela vem sozinha."
+ },
+ "story_talk_ch5_valdir_7": {
+  "en": "Ten-forty, medium wave. It reaches across the river, if the weather helps.",
+  "pt_BR": "Mil e quarenta, onda média. Pega até do outro lado do rio, se o tempo ajudar."
+ },
+ "story_talk_ch5_valdir_8": {
+  "en": "The Army has a radio at the bridge post.",
+  "pt_BR": "O Exército tem rádio no posto da ponte."
+ },
+ "story_talk_ch5_valdir_9": {
+  "en": "Then they'll hear it. Let's see them pretend they didn't.",
+  "pt_BR": "Então vão ouvir. Quero ver fingirem que não."
+ },
+ "story_talk_ch5_valdir_10": {
+  "en": "My blood pressure pills ran out a week ago. If I go red, pretend it's emotion.",
+  "pt_BR": "O remédio da pressão acabou faz uma semana. Se eu ficar vermelho, finge que é emoção."
+ },
+ "story_talk_ch5_valdir_11": {
+  "en": "Valdir...",
+  "pt_BR": "Valdir..."
+ },
+ "story_talk_ch5_valdir_12": {
+  "en": "Just kidding. Half of it really is emotion.",
+  "pt_BR": "Brincadeira. Metade é emoção mesmo."
+ },
+ "story_talk_ch5_valdir_idle_1": {
+  "en": "Rádio Aurora, ten-forty... rehearsing.",
+  "pt_BR": "Rádio Aurora, mil e quarenta... ensaiando."
+ },
+ "story_talk_ch5_valdir_idle_2": {
+  "en": "Shut the back door. They like noise.",
+  "pt_BR": "Fecha a porta dos fundos. Eles gostam de barulho."
+ },
+ "story_talk_ch5_valdir_idle_3": {
+  "en": "Good morning, Santa Aurora... is it still morning? Yes. Good morning.",
+  "pt_BR": "Bom dia, Santa Aurora... ainda é dia? É. Bom dia."
+ },
+ "story_talk_ch6_ivo_1": {
+  "en": "At the quarry they put civilians and soldiers in one yard. When the first one turned, nobody knew who to shoot.",
+  "pt_BR": "Na pedreira juntaram civil e soldado no mesmo pátio. Quando o primeiro virou, ninguém sabia em quem atirar."
+ },
+ "story_talk_ch6_ivo_2": {
+  "en": "And you got out.",
+  "pt_BR": "E vocês saíram."
+ },
+ "story_talk_ch6_ivo_3": {
+  "en": "We did. Me, Kátia and a pickup. The rest I won't tell.",
+  "pt_BR": "Saímos. Eu, a Kátia e uma caminhonete. O resto eu não conto."
+ },
+ "story_talk_ch6_ivo_4": {
+  "en": "Twenty-eight years a cop. Never had an order as stupid as 'hold the town until the 18th'.",
+  "pt_BR": "Vinte e oito anos de polícia. Nunca recebi ordem tão burra quanto 'segurem a cidade até o dia 18'."
+ },
+ "story_talk_ch6_ivo_5": {
+  "en": "Will you follow it?",
+  "pt_BR": "E vai cumprir?"
+ },
+ "story_talk_ch6_ivo_6": {
+  "en": "I'm here loading drums with you. You tell me.",
+  "pt_BR": "Tô aqui carregando tambor com você. Responde você."
+ },
+ "story_talk_ch6_ivo_7": {
+  "en": "The drums are heavy. Take one at a time and don't stop in the middle of the yard.",
+  "pt_BR": "Tambor é pesado. Leva um de cada vez e não para no meio do pátio."
+ },
+ "story_talk_ch6_ivo_8": {
+  "en": "How many can we take?",
+  "pt_BR": "Quantos dá pra levar?"
+ },
+ "story_talk_ch6_ivo_9": {
+  "en": "As many as the convoy allows. One makes the trip worth it. Four is worth a town.",
+  "pt_BR": "O que o comboio deixar. Um já vale a viagem. Quatro vale uma cidade."
+ },
+ "story_talk_ch6_ivo_idle_1": {
+  "en": "Move. The convoy won't wait.",
+  "pt_BR": "Anda. O comboio não espera."
+ },
+ "story_talk_ch6_ivo_idle_2": {
+  "en": "I don't trust anyone. Nothing personal.",
+  "pt_BR": "Não confio em ninguém. Nada pessoal."
+ },
+ "story_talk_ch6_ivo_idle_3": {
+  "en": "If you hear an engine, drop everything and tell me.",
+  "pt_BR": "Se ouvir motor, larga tudo e me avisa."
+ },
+ "story_talk_ch6_katia_1": {
+  "en": "The sarge growls, but he's decent. It takes him a day to trust anyone.",
+  "pt_BR": "O sargento rosna, mas é gente boa. Ele leva um dia pra confiar em alguém."
+ },
+ "story_talk_ch6_katia_2": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_talk_ch6_katia_3": {
+  "en": "Takes me a minute. Nobody comes to a meat plant like this for fun.",
+  "pt_BR": "Eu levo um minuto. Ninguém vem num frigorífico desses por esporte."
+ },
+ "story_talk_ch6_katia_4": {
+  "en": "I heard the radio at the quarry. Two soldiers laughed. I didn't.",
+  "pt_BR": "Ouvi a rádio na pedreira. Dois soldados riram. Eu não ri."
+ },
+ "story_talk_ch6_katia_5": {
+  "en": "Why not?",
+  "pt_BR": "Por quê?"
+ },
+ "story_talk_ch6_katia_6": {
+  "en": "Because the captain switched it off fast. Liars don't let the truth play.",
+  "pt_BR": "Porque o capitão desligou rapidinho. Quem mente não deixa a verdade tocar."
+ },
+ "story_talk_ch6_katia_7": {
+  "en": "Cop joke: how many zombies fit in a pickup? None, if you drive fast.",
+  "pt_BR": "Piada de polícia: quantos zumbis cabem numa caminhonete? Nenhum, se você correr."
+ },
+ "story_talk_ch6_katia_8": {
+  "en": "That was bad, Kátia.",
+  "pt_BR": "Essa foi ruim, Kátia."
+ },
+ "story_talk_ch6_katia_9": {
+  "en": "I know. I'm nervous. Load the drum.",
+  "pt_BR": "Eu sei. Tô nervosa. Carrega o tambor."
+ },
+ "story_talk_ch6_katia_idle_1": {
+  "en": "I'm watching the yard. Go.",
+  "pt_BR": "Tô de olho no pátio. Vai."
+ },
+ "story_talk_ch6_katia_idle_2": {
+  "en": "One drum, one town. I'm doing the maths.",
+  "pt_BR": "Um tambor, uma cidade. Tô fazendo a conta."
+ },
+ "story_talk_ch6_katia_idle_3": {
+  "en": "If the sarge shouts, it's affection.",
+  "pt_BR": "Se o sargento gritar, é carinho."
+ },
+ "story_talk_ch6_celia_1": {
+  "en": "The dose is in the cool box. Don't shake it, don't warm it, don't drop it.",
+  "pt_BR": "A dose tá na caixa térmica. Não sacode, não esquenta, não derruba."
+ },
+ "story_talk_ch6_celia_2": {
+  "en": "Does it work?",
+  "pt_BR": "Funciona?"
+ },
+ "story_talk_ch6_celia_3": {
+  "en": "In theory. You'll tell me about the practice.",
+  "pt_BR": "Na teoria. A prática você vai me contar."
+ },
+ "story_talk_ch6_celia_4": {
+  "en": "One part in four hundred. I redid the sum three times. I stopped at four; it's bad luck.",
+  "pt_BR": "Uma parte em quatrocentas. Refiz a conta três vezes. Na quarta eu parei, que dá azar."
+ },
+ "story_talk_ch6_celia_5": {
+  "en": "Since when are you superstitious?",
+  "pt_BR": "Desde quando você é supersticiosa?"
+ },
+ "story_talk_ch6_celia_6": {
+  "en": "Since Carnival.",
+  "pt_BR": "Desde o Carnaval."
+ },
+ "story_talk_ch6_celia_7": {
+  "en": "If it works, the person drops and sleeps a few minutes. Don't panic. Let them wake in their own time.",
+  "pt_BR": "Se der certo, a pessoa cai e dorme uns minutos. Não se assusta. Deixa acordar no tempo dela."
+ },
+ "story_talk_ch6_celia_8": {
+  "en": "And if it doesn't?",
+  "pt_BR": "E se não der?"
+ },
+ "story_talk_ch6_celia_9": {
+  "en": "Then you come back and we think again. Come back, you hear?",
+  "pt_BR": "Aí você volta e a gente pensa de novo. Volta, ouviu?"
+ },
+ "story_talk_ch6_celia_10": {
+  "en": "Without the table I won't prepare it. Pure TR-7 burns the lungs. I won't poison anyone.",
+  "pt_BR": "Sem a tabela eu não preparo. Puro, o TR-7 queima o pulmão. Não vou envenenar ninguém."
+ },
+ "story_talk_ch6_celia_11": {
+  "en": "It's not your fault, Célia.",
+  "pt_BR": "Não é culpa sua, Célia."
+ },
+ "story_talk_ch6_celia_12": {
+  "en": "I know whose fault it is. I just don't know what to do with it.",
+  "pt_BR": "Eu sei de quem é a culpa. Só não sei o que fazer com ela."
+ },
+ "story_talk_ch6_celia_idle_1": {
+  "en": "Test tubes, scales and patience.",
+  "pt_BR": "Tubo de ensaio, balança e paciência."
+ },
+ "story_talk_ch6_celia_idle_2": {
+  "en": "Keep your voice down. People are sleeping on the mats.",
+  "pt_BR": "Fala baixo. Tem gente dormindo nos colchonetes."
+ },
+ "story_talk_ch6_celia_idle_3": {
+  "en": "Go and come back. Same deal as always.",
+  "pt_BR": "Vai e volta. O combinado de sempre."
+ },
+ "story_talk_ch6_marta_1": {
+  "en": "Down the cemetery road, past the bend. If you see a well, you're there.",
+  "pt_BR": "Pela estrada do cemitério, depois da curva. Se vir um poço, chegou."
+ },
+ "story_talk_ch6_marta_2": {
+  "en": "I'll find it.",
+  "pt_BR": "Eu acho."
+ },
+ "story_talk_ch6_marta_3": {
+  "en": "Find it and bring her back. Whatever it takes.",
+  "pt_BR": "Acha e traz ela de volta. Do jeito que for."
+ },
+ "story_talk_ch6_marta_4": {
+  "en": "Célia would have done this better. I know how to give a dose, not prepare one.",
+  "pt_BR": "A Célia teria feito isso melhor. Eu sei aplicar, não preparar."
+ },
+ "story_talk_ch6_marta_5": {
+  "en": "You prepared it.",
+  "pt_BR": "Você preparou."
+ },
+ "story_talk_ch6_marta_6": {
+  "en": "With shaking hands and the table beside me. Pray the maths is right.",
+  "pt_BR": "Com a mão tremendo e a tabela do lado. Reza pra conta estar certa."
+ },
+ "story_talk_ch6_marta_7": {
+  "en": "When he wakes, he'll be weak. Speak softly. Don't let Lu cry all over him.",
+  "pt_BR": "Quando ele acordar, vai estar fraco. Fala baixo. Não deixa a Lu chorar em cima dele."
+ },
+ "story_talk_ch6_marta_8": {
+  "en": "And if he doesn't wake?",
+  "pt_BR": "E se ele não acordar?"
+ },
+ "story_talk_ch6_marta_9": {
+  "en": "Then you hold my daughter. In that order.",
+  "pt_BR": "Então você abraça minha filha. Nessa ordem."
+ },
+ "story_talk_ch6_marta_10": {
+  "en": "Without the table, I'd kill whoever I tried to cure. I won't do it.",
+  "pt_BR": "Sem a tabela, eu mato quem eu tentar curar. Não vou fazer isso."
+ },
+ "story_talk_ch6_marta_11": {
+  "en": "I know.",
+  "pt_BR": "Eu sei."
+ },
+ "story_talk_ch6_marta_12": {
+  "en": "Go to Lu. She needs someone now. And I can't leave here.",
+  "pt_BR": "Vai ver a Lu. Ela precisa de alguém agora. E eu não posso sair daqui."
+ },
+ "story_talk_ch6_marta_idle_1": {
+  "en": "Wash your hands. Still my rule.",
+  "pt_BR": "Lava a mão. Ainda é a minha regra."
+ },
+ "story_talk_ch6_marta_idle_2": {
+  "en": "Lu has her grandpa's temper. Stubborn.",
+  "pt_BR": "A Lu tem o gênio do avô. Teimosa."
+ },
+ "story_talk_ch6_marta_idle_3": {
+  "en": "I'm here. Always here.",
+  "pt_BR": "Tô aqui. Sempre aqui."
+ },
+ "story_talk_ch6_luana_1": {
+  "en": "At night he bangs harder on the door. In the day he's quiet.",
+  "pt_BR": "De noite ele bate mais forte na porta. De dia fica quieto."
+ },
+ "story_talk_ch6_luana_2": {
+  "en": "Did you sleep?",
+  "pt_BR": "Você dormiu?"
+ },
+ "story_talk_ch6_luana_3": {
+  "en": "Like, ten minutes. On the porch bench, with my trainers on.",
+  "pt_BR": "Tipo, dez minutos. No banco da varanda, de tênis."
+ },
+ "story_talk_ch6_luana_4": {
+  "en": "Grandma wrote 'don't open the shed' in the shakiest handwriting I've ever seen.",
+  "pt_BR": "A vó escreveu 'não abra o galpão' com a letra mais tremida que eu já vi."
+ },
+ "story_talk_ch6_luana_5": {
+  "en": "She wanted to protect you.",
+  "pt_BR": "Ela queria te proteger."
+ },
+ "story_talk_ch6_luana_6": {
+  "en": "I know. But he's my grandpa. He's the one who taught me to ride a bike.",
+  "pt_BR": "Eu sei. Mas ele é meu vô. Foi ele que me ensinou a andar de bicicleta."
+ },
+ "story_talk_ch6_luana_7": {
+  "en": "If it doesn't work... no. Forget it. It'll work.",
+  "pt_BR": "Se não funcionar... não. Esquece. Vai funcionar."
+ },
+ "story_talk_ch6_luana_8": {
+  "en": "Lu...",
+  "pt_BR": "Lu..."
+ },
+ "story_talk_ch6_luana_9": {
+  "en": "It'll work. Say it will.",
+  "pt_BR": "Vai funcionar. Fala que vai."
+ },
+ "story_talk_ch6_luana_idle_1": {
+  "en": "I'm right behind you. I won't look. Maybe.",
+  "pt_BR": "Tô aqui atrás. Não vou olhar. Talvez."
+ },
+ "story_talk_ch6_luana_idle_2": {
+  "en": "Hold on, Grandpa. We're coming.",
+  "pt_BR": "Vô, aguenta. A gente tá chegando."
+ },
+ "story_talk_ch6_luana_idle_3": {
+  "en": "I'm fine. I'm fine. Stop asking.",
+  "pt_BR": "Tô bem. Tô bem. Para de perguntar."
+ },
+ "story_talk_ch7_luana_1": {
+  "en": "Helena made a list with your name at the top. Like, you're item number one.",
+  "pt_BR": "A Helena fez uma lista com o seu nome em cima. Tipo, você é o primeiro item."
+ },
+ "story_talk_ch7_luana_2": {
+  "en": "No pressure.",
+  "pt_BR": "Que pressão."
+ },
+ "story_talk_ch7_luana_3": {
+  "en": "Relax. Item two is 'water'. You're in good company.",
+  "pt_BR": "Relaxa. O segundo item é 'água'. Você tá em boa companhia."
+ },
+ "story_talk_ch7_luana_4": {
+  "en": "If this works, I want to see the bloco again. With nobody biting anybody.",
+  "pt_BR": "Se der certo, eu quero ver o bloco de novo. Sem ninguém mordendo ninguém."
+ },
+ "story_talk_ch7_luana_5": {
+  "en": "Deal.",
+  "pt_BR": "Combinado."
+ },
+ "story_talk_ch7_luana_6": {
+  "en": "Promise? Like, a real promise?",
+  "pt_BR": "Promete? Tipo, promessa de verdade?"
+ },
+ "story_talk_ch7_luana_7": {
+  "en": "Why did you come back? Go! Everyone's counting on you!",
+  "pt_BR": "Por que você voltou? Vai! Tá todo mundo contando com você!"
+ },
+ "story_talk_ch7_luana_8": {
+  "en": "Just checking everything's okay.",
+  "pt_BR": "Só vim ver se tá tudo bem."
+ },
+ "story_talk_ch7_luana_9": {
+  "en": "Everything's fine. Now go, before I cry and ruin my reputation.",
+  "pt_BR": "Tá tudo bem. Agora vai, antes que eu chore e estrague minha reputação."
+ },
+ "story_talk_ch7_luana_10": {
+  "en": "At the bridge they fired into the air. Next time, I don't know.",
+  "pt_BR": "Na ponte eles atiraram pro alto. Da próxima vez, não sei."
+ },
+ "story_talk_ch7_luana_11": {
+  "en": "Stay behind me.",
+  "pt_BR": "Fica atrás de mim."
+ },
+ "story_talk_ch7_luana_12": {
+  "en": "Always behind you. It's a habit by now.",
+  "pt_BR": "Sempre atrás de você. Já virou costume."
+ },
+ "story_talk_ch7_luana_13": {
+  "en": "You know what's weird? I'm more angry than scared.",
+  "pt_BR": "Sabe o que é estranho? Tô com mais raiva do que medo."
+ },
+ "story_talk_ch7_luana_14": {
+  "en": "Anger is good. It keeps us walking.",
+  "pt_BR": "Raiva é bom. Mantém a gente andando."
+ },
+ "story_talk_ch7_luana_15": {
+  "en": "Then I'll go far. Like, really far.",
+  "pt_BR": "Então eu vou longe. Tipo, muito longe."
+ },
+ "story_talk_ch7_luana_idle_1": {
+  "en": "Like, what a night.",
+  "pt_BR": "Tipo, que noite."
+ },
+ "story_talk_ch7_luana_idle_2": {
+  "en": "Don't forget to come back.",
+  "pt_BR": "Não esquece de voltar."
+ },
+ "story_talk_ch7_luana_idle_3": {
+  "en": "I'm counting the minutes. It doesn't help, but I count.",
+  "pt_BR": "Tô contando os minutos. Não ajuda, mas eu conto."
+ },
+ "story_talk_ch7_helena_1": {
+  "en": "The plan has been discussed. Now we carry it out. I'll look after the gym.",
+  "pt_BR": "O plano já foi discutido. Agora é executar. Eu cuido do ginásio."
+ },
+ "story_talk_ch7_helena_2": {
+  "en": "And if we run out of time?",
+  "pt_BR": "E se não der tempo?"
+ },
+ "story_talk_ch7_helena_3": {
+  "en": "Then let it be said we tried methodically. Go.",
+  "pt_BR": "Então que a gente tenha tentado com método. Vai."
+ },
+ "story_talk_ch7_helena_4": {
+  "en": "Whoever is cured will wake up hungry and with no memory. I've set aside blankets and soup.",
+  "pt_BR": "Quem for curado vai acordar com fome e sem memória. Já separei cobertor e sopa."
+ },
+ "story_talk_ch7_helena_5": {
+  "en": "You think of everything.",
+  "pt_BR": "Você pensa em tudo."
+ },
+ "story_talk_ch7_helena_6": {
+  "en": "I think in lists. Everything is a lot.",
+  "pt_BR": "Eu penso em listas. Tudo é muita coisa."
+ },
+ "story_talk_ch7_helena_7": {
+  "en": "The bridge is east, past the petrol station. Take the road, not the riverbank.",
+  "pt_BR": "A ponte fica a leste, depois do posto de gasolina. Vai pela estrada, não pela beira do rio."
+ },
+ "story_talk_ch7_helena_8": {
+  "en": "And if they won't let us through?",
+  "pt_BR": "E se não deixarem passar?"
+ },
+ "story_talk_ch7_helena_9": {
+  "en": "Then stay with her. To the end. That's all I ask.",
+  "pt_BR": "Então fica com ela. Até o fim. É a única coisa que eu peço."
+ },
+ "story_talk_ch7_helena_idle_1": {
+  "en": "Forty-two people. I count them every hour.",
+  "pt_BR": "Quarenta e duas pessoas. Eu conto de hora em hora."
+ },
+ "story_talk_ch7_helena_idle_2": {
+  "en": "Attention, class... sorry. Habit.",
+  "pt_BR": "Atenção, turma... desculpa. Costume."
+ },
+ "story_talk_ch7_helena_idle_3": {
+  "en": "One thing at a time.",
+  "pt_BR": "Uma coisa de cada vez."
+ },
+ "story_talk_ch7_celia_1": {
+  "en": "Today is the 17th. Tomorrow, one way or another, it ends.",
+  "pt_BR": "Hoje é dia 17. Amanhã, de um jeito ou de outro, acaba."
+ },
+ "story_talk_ch7_celia_2": {
+  "en": "One way or another.",
+  "pt_BR": "De um jeito ou de outro."
+ },
+ "story_talk_ch7_celia_3": {
+  "en": "I prefer the way where we walk out.",
+  "pt_BR": "Prefiro o jeito em que a gente sai andando."
+ },
+ "story_talk_ch7_celia_4": {
+  "en": "I've done sums my whole life: change, doses, rent. Tonight I can't.",
+  "pt_BR": "Fiz conta a vida inteira: troco, dose, aluguel. Essa noite eu não consigo."
+ },
+ "story_talk_ch7_celia_5": {
+  "en": "Then don't count. Just wait.",
+  "pt_BR": "Então não conta. Só espera."
+ },
+ "story_talk_ch7_celia_6": {
+  "en": "Waiting I know. Thirty years behind a counter.",
+  "pt_BR": "Esperar eu sei. Trinta anos de balcão."
+ },
+ "story_talk_ch7_celia_7": {
+  "en": "If the mist catches someone you know, don't stop. Cure first, hugs later.",
+  "pt_BR": "Se a névoa pegar alguém conhecido, não para. Cura primeiro, abraço depois."
+ },
+ "story_talk_ch7_celia_8": {
+  "en": "Leave it to me.",
+  "pt_BR": "Pode deixar."
+ },
+ "story_talk_ch7_celia_9": {
+  "en": "And come back to tell me. I'm too old to hear the news on the radio.",
+  "pt_BR": "E volta pra contar. Sou velha demais pra ouvir notícia pelo rádio."
+ },
+ "story_talk_ch7_celia_10": {
+  "en": "It didn't work out. I know. You don't need to explain.",
+  "pt_BR": "Não deu. Eu sei. Não precisa explicar."
+ },
+ "story_talk_ch7_celia_11": {
+  "en": "Célia, come with us to the bridge.",
+  "pt_BR": "Célia, vem com a gente até a ponte."
+ },
+ "story_talk_ch7_celia_12": {
+  "en": "No. Someone stays with the sick. A pharmacy doesn't close with customers inside.",
+  "pt_BR": "Não. Alguém fica com os doentes. Farmácia não fecha com cliente lá dentro."
+ },
+ "story_talk_ch7_celia_idle_1": {
+  "en": "Keep your voice down. People are sleeping.",
+  "pt_BR": "Fala baixo. Tem gente dormindo."
+ },
+ "story_talk_ch7_celia_idle_2": {
+  "en": "Go and come back. Same deal as always.",
+  "pt_BR": "Vai e volta. O combinado de sempre."
+ },
+ "story_talk_ch7_celia_idle_3": {
+  "en": "I'm fine. Old, but fine.",
+  "pt_BR": "Tô bem. Velha, mas bem."
+ },
+ "story_talk_ch7_marta_1": {
+  "en": "Lu won't sleep. She sits by the door with her clipboard, counting who comes in.",
+  "pt_BR": "A Lu não dorme. Fica sentada na porta com a prancheta, contando quem entra."
+ },
+ "story_talk_ch7_marta_2": {
+  "en": "She's just like you.",
+  "pt_BR": "Ela é igual a você."
+ },
+ "story_talk_ch7_marta_3": {
+  "en": "God forbid. ...Yes. She is.",
+  "pt_BR": "Deus me livre. ...É. É igual."
+ },
+ "story_talk_ch7_marta_4": {
+  "en": "Twenty years of nursing and I've never been so afraid of a night.",
+  "pt_BR": "Vinte anos de enfermagem e eu nunca tive tanto medo de uma noite."
+ },
+ "story_talk_ch7_marta_5": {
+  "en": "Tomorrow is another day.",
+  "pt_BR": "Amanhã é outro dia."
+ },
+ "story_talk_ch7_marta_6": {
+  "en": "Tomorrow is the 18th. That's why I'm afraid.",
+  "pt_BR": "Amanhã é dia 18. Por isso o medo."
+ },
+ "story_talk_ch7_marta_7": {
+  "en": "Whoever wakes will be weak and confused. Speak calmly. Say their name, if you know it.",
+  "pt_BR": "Quem acordar vai estar fraco e confuso. Fala com calma. Diz o nome da pessoa, se souber."
+ },
+ "story_talk_ch7_marta_8": {
+  "en": "Leave it to me.",
+  "pt_BR": "Pode deixar."
+ },
+ "story_talk_ch7_marta_9": {
+  "en": "And come back. Lu can't take one more person not coming back.",
+  "pt_BR": "E volta. A Lu não aguenta mais ninguém que não volta."
+ },
+ "story_talk_ch7_marta_10": {
+  "en": "Take Lu. Don't argue with me.",
+  "pt_BR": "Leva a Lu. Não discute comigo."
+ },
+ "story_talk_ch7_marta_11": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_talk_ch7_marta_12": {
+  "en": "I stay with the patients. A nurse doesn't leave a bedside. Look after her. Please.",
+  "pt_BR": "Eu fico com os pacientes. Enfermeira não abandona leito. Cuida dela. Por favor."
+ },
+ "story_talk_ch7_marta_idle_1": {
+  "en": "Wash your hands. Even today.",
+  "pt_BR": "Lava a mão. Até hoje."
+ },
+ "story_talk_ch7_marta_idle_2": {
+  "en": "I'm here with the patients.",
+  "pt_BR": "Tô aqui com os pacientes."
+ },
+ "story_talk_ch7_marta_idle_3": {
+  "en": "Breathe. I'm trying too.",
+  "pt_BR": "Respira. Eu também tô tentando."
+ },
+ "story_talk_ch7_tonho_1": {
+  "en": "The trio is heavy. Brake early, take the corners wide and don't turn the sound down.",
+  "pt_BR": "O trio é pesado. Freia cedo, faz a curva aberta e não abaixa o som."
+ },
+ "story_talk_ch7_tonho_2": {
+  "en": "And if they surround it?",
+  "pt_BR": "E se eles cercarem?"
+ },
+ "story_talk_ch7_tonho_3": {
+  "en": "Ease on the gas. She'll push through. A big girl doesn't scare easily.",
+  "pt_BR": "Acelera devagar. Ela empurra. Menina grande não se assusta à toa."
+ },
+ "story_talk_ch7_tonho_4": {
+  "en": "Did you know this is the bloco's trio? I tuned its engine myself for Carnival.",
+  "pt_BR": "Sabia que esse trio é o do bloco? Eu mesmo regulei o motor dele no Carnaval."
+ },
+ "story_talk_ch7_tonho_5": {
+  "en": "The same one?",
+  "pt_BR": "O mesmo do bloco?"
+ },
+ "story_talk_ch7_tonho_6": {
+  "en": "The same. It started here, it ends here. Some things come full circle.",
+  "pt_BR": "O mesmo. Começou aqui, termina aqui. Tem coisa que fecha o círculo."
+ },
+ "story_talk_ch7_tonho_7": {
+  "en": "Remember the bridge? I said I owed you one. Today I pay.",
+  "pt_BR": "Lembra da ponte? Eu falei que ficava devendo. Hoje eu pago."
+ },
+ "story_talk_ch7_tonho_8": {
+  "en": "You don't owe me anything, Tonho.",
+  "pt_BR": "Você não me deve nada, Tonho."
+ },
+ "story_talk_ch7_tonho_9": {
+  "en": "I do. And an honest mechanic pays up. Now get on the girl!",
+  "pt_BR": "Devo, sim. E mecânico honesto paga. Agora sobe na menina!"
+ },
+ "story_talk_ch7_tonho_idle_1": {
+  "en": "Get on the girl! The clock is running!",
+  "pt_BR": "Sobe na menina! O relógio tá andando!"
+ },
+ "story_talk_ch7_tonho_idle_2": {
+  "en": "Sound all the way up, eh.",
+  "pt_BR": "Som no máximo, hein."
+ },
+ "story_talk_ch7_tonho_idle_3": {
+  "en": "I'm here. Go.",
+  "pt_BR": "Tô aqui. Vai."
+ },
+ "story_talk_ch7_rosa_1": {
+  "en": "I slept next to the transformer in a deck chair. Nobody was touching my beast.",
+  "pt_BR": "Dormi do lado do transformador numa cadeira de praia. Ninguém ia mexer no meu bicho."
+ },
+ "story_talk_ch7_rosa_2": {
+  "en": "Will it hold?",
+  "pt_BR": "E ele aguenta?"
+ },
+ "story_talk_ch7_rosa_3": {
+  "en": "It'll hold one night. One. Don't ask me for two.",
+  "pt_BR": "Aguenta uma noite. Uma. Não me pede duas."
+ },
+ "story_talk_ch7_rosa_4": {
+  "en": "The switch is that lever. When it goes up, the water plant wakes.",
+  "pt_BR": "A chave é aquela alavanca. Quando subir, a Estação acorda."
+ },
+ "story_talk_ch7_rosa_5": {
+  "en": "That's it?",
+  "pt_BR": "Só isso?"
+ },
+ "story_talk_ch7_rosa_6": {
+  "en": "'That's it', says someone who's never had a shock. Pull firmly and don't touch anything else.",
+  "pt_BR": "Só isso, diz quem nunca tomou choque. Puxa firme e não encosta no resto."
+ },
+ "story_talk_ch7_rosa_7": {
+  "en": "If this mist business works, I want to see my boss's face.",
+  "pt_BR": "Se essa história de névoa funcionar, eu quero ver a cara do meu chefe."
+ },
+ "story_talk_ch7_rosa_8": {
+  "en": "Is he still alive?",
+  "pt_BR": "Ele ainda tá vivo?"
+ },
+ "story_talk_ch7_rosa_9": {
+  "en": "No idea. If he is, he'll wake up cured and remember nothing. Damn, I won't even get to tell him off.",
+  "pt_BR": "Sei lá. Se tiver, vai acordar curado e sem lembrar de nada. Droga, nem cobrar eu vou poder."
+ },
+ "story_talk_ch7_rosa_idle_1": {
+  "en": "Don't touch the cables.",
+  "pt_BR": "Não encosta nos cabos."
+ },
+ "story_talk_ch7_rosa_idle_2": {
+  "en": "Move, damn it. The clock doesn't stop.",
+  "pt_BR": "Anda, droga. O relógio não para."
+ },
+ "story_talk_ch7_rosa_idle_3": {
+  "en": "I'll handle the line. You handle the rest.",
+  "pt_BR": "Eu cuido da linha. Você cuida do resto."
+ },
+ "story_talk_ch7_quim_1": {
+  "en": "The aeration tower lets off vapour when the pumps run hard. I never thought of using it for this.",
+  "pt_BR": "A torre de aeração solta vapor quando as bombas rodam forte. Nunca pensei em usar pra isso."
+ },
+ "story_talk_ch7_quim_2": {
+  "en": "Will it reach the town?",
+  "pt_BR": "E vai chegar na cidade?"
+ },
+ "story_talk_ch7_quim_3": {
+  "en": "Before dawn the wind blows from the river to the centre. Ninety percent of nights. Sorry, eighty-seven.",
+  "pt_BR": "Na madrugada o vento sopra do rio pro centro. Noventa por cento das noites. Desculpa, oitenta e sete."
+ },
+ "story_talk_ch7_quim_4": {
+  "en": "Sorry I asked for that sample. I sent you near the plant.",
+  "pt_BR": "Desculpa ter pedido aquela amostra. Mandei você pra perto da fábrica."
+ },
+ "story_talk_ch7_quim_5": {
+  "en": "That sample showed where it came from.",
+  "pt_BR": "Foi a amostra que mostrou de onde vinha."
+ },
+ "story_talk_ch7_quim_6": {
+  "en": "Yes. It did. But I'm sorry anyway. I can't help it.",
+  "pt_BR": "É. Foi. Mas eu peço desculpa mesmo assim. É mais forte que eu."
+ },
+ "story_talk_ch7_quim_7": {
+  "en": "The drum goes into the top of the tower. Careful: pure, it burns. Don't breathe over it.",
+  "pt_BR": "O tambor vai na boca da torre. Cuidado: puro, ele queima. Não respira em cima."
+ },
+ "story_talk_ch7_quim_8": {
+  "en": "Got it.",
+  "pt_BR": "Entendi."
+ },
+ "story_talk_ch7_quim_9": {
+  "en": "Once it's poured, they'll come for the pump noise. They always do.",
+  "pt_BR": "Depois de despejar, eles vêm pelo barulho das bombas. Sempre vêm."
+ },
+ "story_talk_ch7_quim_idle_1": {
+  "en": "Three pumps running. A hundred percent. Never seen that.",
+  "pt_BR": "Três bombas rodando. Cem por cento. Nunca vi isso."
+ },
+ "story_talk_ch7_quim_idle_2": {
+  "en": "Sorry, I'm nervous. I'm always nervous.",
+  "pt_BR": "Desculpa, tô nervoso. Tô sempre nervoso."
+ },
+ "story_talk_ch7_quim_idle_3": {
+  "en": "Stay away from the bank.",
+  "pt_BR": "Fica longe da margem."
+ }
+}

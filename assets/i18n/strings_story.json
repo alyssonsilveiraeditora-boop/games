@@ -106,5 +106,9 @@
  "story_radio_name": {
   "en": "Rádio Aurora 1040 AM",
   "pt_BR": "Rádio Aurora 1040 AM"
+ },
+ "story_chat_none": {
+  "pt_BR": "Agora não dá. Depois a gente conversa.",
+  "en": "Not now. We'll talk later."
  }
 }

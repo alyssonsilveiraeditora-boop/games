@@ -130,6 +130,9 @@ func update(delta: float, inp: Dictionary) -> void:
 				state = "normal"
 		"sleep", "drive":
 			velocity = Vector2.ZERO
+			if state == "drive":
+				# Face where the vehicle points (the vehicle sets facing).
+				dir8 = Iso.dir8_from_world(facing)
 	if state != "drive":
 		world_pos = game.physics.resolve(world_pos, RADIUS)
 	var moved := world_pos.distance_to(_last_pos)
@@ -471,6 +474,10 @@ func _animate(delta: float) -> void:
 		"climb":
 			a = "dodge"
 			loop = false
+		"drive":
+			# Seated on a motorbike (the only vehicle that shows its rider);
+			# sheets made before the riding pose existed fall back to idle.
+			a = "ride" if (Data.chars_meta.get("stand", {}).get("anims", {}) as Dictionary).has("ride") else "idle"
 		"sleep":
 			a = "dead"
 		"dead":

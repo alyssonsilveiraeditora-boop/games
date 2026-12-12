@@ -114,6 +114,21 @@ func _ride_moto() -> void:
 		if i == 59:
 			t1 = float(a["speed"])
 	_release()
+	_check("moto: the rider sits in the riding pose", game.player.sprite.anim == "ride", game.player.sprite.anim)
+	# The rider is drawn over the bike from every heading.
+	var over := true
+	var turned := true
+	var bike: Node2D = game.vehicles._nodes.get(int(a["vid"]))
+	for k in 8:
+		a["heading"] = TAU * k / 8.0
+		await get_tree().process_frame
+		if bike == null or game.player.position.y < bike.position.y + 4.0:
+			over = false
+		if game.player.sprite.dir != Iso.dir8_from_world(Vector2.from_angle(a["heading"])):
+			turned = false
+	_check("moto: the rider draws in front of the bike", over)
+	_check("moto: the rider faces where the bike points", turned)
+	a["heading"] = 0.0
 	var on := game.player.world_pos.distance_to(_c(a)) < 0.5
 	_check("moto: quick off the mark", t1 > 4.5, "%.1f tiles/s after 1 s" % t1)
 	_check("moto: the rider moves with the bike", on and float(a["x"]) - (r.position.x + 3.0) > 3.0,

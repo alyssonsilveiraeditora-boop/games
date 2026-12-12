@@ -82,7 +82,8 @@ N_DIRS = 8
 # columns from characters.json ("start", "count"), so counts can change.
 STAND_ANIMS = [("idle", 6, 4), ("walk", 8, 12), ("sneak", 6, 9), ("attack", 4, 10),
                ("aim", 2, 8), ("reload", 2, 3), ("push", 3, 10), ("hit", 2, 8),
-               ("dodge", 2, 8), ("zwalk", 8, 8), ("zattack", 4, 8), ("run", 8, 14)]
+               ("dodge", 2, 8), ("zwalk", 8, 8), ("zattack", 4, 8), ("run", 8, 14),
+               ("ride", 2, 2)]
 
 # Stride of the locomotion cycles (metres the stance foot travels under the
 # body, per foot): the game plays each cycle at (ground speed / "speed") so
@@ -1259,10 +1260,29 @@ def anim_crawl():
     return out
 
 
+def anim_ride(n=2):
+    """Seated on a motorbike: hips on the saddle (about 0.8 m up), knees bent
+    forward round the tank, feet on the footpegs and both hands forward on
+    the handlebars, the back leaning in a little. The legs hang in the air:
+    the bike, drawn with the rider, fills the space below. Two frames: a
+    slight bob from the engine."""
+    out = []
+    for i in range(n):
+        bob = 0.006 * i
+        out.append(make_pose(
+            pelvis=(-0.06, 0.0, 0.80 + bob), prot=(0.0, 16.0, 0.0), spine=(0.0, 8.0, 0.0),
+            neck=(0.0, -20.0, 0.0),
+            feet={"R": {"p": (0.12, 0.15), "lift": 0.34, "pitch": 0.0, "knee": (1.0, 0.15, 0.4)},
+                  "L": {"p": (0.12, 0.15), "lift": 0.34, "pitch": 0.0, "knee": (1.0, 0.15, 0.4)}},
+            hands={"R": {"p": (0.44, 0.12, -0.10), "pole": (-0.2, 0.9, -0.5)},
+                   "L": {"p": (0.44, 0.12, -0.10), "pole": (-0.2, 0.9, -0.5)}}))
+    return out
+
+
 ANIMS = {"idle": anim_idle, "walk": anim_walk, "run": anim_run, "sneak": anim_sneak, "attack": anim_attack,
          "aim": anim_aim,
          "reload": anim_reload, "push": anim_push, "hit": anim_hit, "dodge": anim_dodge, "zwalk": anim_zwalk,
-         "zattack": anim_zattack, "fall": anim_fall, "crawl": anim_crawl}
+         "zattack": anim_zattack, "fall": anim_fall, "crawl": anim_crawl, "ride": anim_ride}
 
 
 # --------------------------------------------------------------------------

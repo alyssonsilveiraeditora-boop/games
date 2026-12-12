@@ -88,6 +88,14 @@
          [
           "helena",
           "story_c7_helena_1"
+         ],
+         [
+          "helena",
+          "story_c7_helena_x1"
+         ],
+         [
+          "player",
+          "story_c7_player_x1"
          ]
         ]
        }
@@ -214,6 +222,18 @@
          [
           "tonho",
           "story_c7_tonho_2"
+         ],
+         [
+          "tonho",
+          "story_c7_tonho_x1"
+         ],
+         [
+          "player",
+          "story_c7_player_x2"
+         ],
+         [
+          "tonho",
+          "story_c7_tonho_x2"
          ]
         ]
        },
@@ -479,6 +499,14 @@
          [
           "rosa",
           "story_c7_rosa_1"
+         ],
+         [
+          "rosa",
+          "story_c7_rosa_x1"
+         ],
+         [
+          "player",
+          "story_c7_player_x3"
          ]
         ]
        }
@@ -529,6 +557,14 @@
          [
           "quim",
           "story_c7_quim_1"
+         ],
+         [
+          "player",
+          "story_c7_player_x4"
+         ],
+         [
+          "quim",
+          "story_c7_quim_x1"
          ]
         ]
        }
@@ -615,6 +651,10 @@
       [
        "quim",
        "story_c7_quim_2"
+      ],
+      [
+       "quim",
+       "story_c7_quim_x2"
       ]
      ]
     },
@@ -665,6 +705,14 @@
       [
        "helena",
        "story_c7_helena_ponte"
+      ],
+      [
+       "luana",
+       "story_c7_luana_x1"
+      ],
+      [
+       "helena",
+       "story_c7_helena_x2"
       ]
      ]
     },
@@ -701,6 +749,10 @@
       [
        "luana",
        "story_c7_luana_ponte"
+      ],
+      [
+       "player",
+       "story_c7_player_x5"
       ]
      ]
     },

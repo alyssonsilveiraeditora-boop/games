@@ -46,7 +46,9 @@ var _overlay: Control
 func setup(g: GameSession) -> void:
 	game = g
 	theme = UITheme.build()
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	# Anchors alone leave a 0×0 box under a CanvasLayer: the offsets must go
+	# too, or every centred panel (lines, choices, cards) sits off the screen.
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_saturation()
 	_build_objectives()
@@ -65,7 +67,7 @@ func _build_saturation() -> void:
 	layer.layer = 1
 	game.add_child(layer)
 	_sat_rect = ColorRect.new()
-	_sat_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_sat_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_sat_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var sh := Shader.new()
 	sh.code = SATURATION_SHADER
@@ -168,12 +170,12 @@ func _build_choice() -> void:
 func _build_card() -> void:
 	_card = ColorRect.new()
 	_card.color = Color(0, 0, 0, 0.9)
-	_card.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_card.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_card.visible = false
 	add_child(_card)
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	_card.add_child(v)
 	_card_title = Label.new()
@@ -344,7 +346,7 @@ func _open_overlay(title: String, sub: String, body: String, buttons: Array) -> 
 	_close_overlay()
 	var o := ColorRect.new()
 	o.color = Color(0, 0, 0, 0.82)
-	o.set_anchors_preset(Control.PRESET_FULL_RECT)
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	o.mouse_filter = Control.MOUSE_FILTER_STOP
 	o.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(o)

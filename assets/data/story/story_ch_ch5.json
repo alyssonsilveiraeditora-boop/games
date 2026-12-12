@@ -160,6 +160,10 @@
          [
           "player",
           "story_c5_envelope_2"
+         ],
+         [
+          "player",
+          "story_c5_player_x1"
          ]
         ]
        }
@@ -204,6 +208,10 @@
           "story_c5_valdir_1"
          ],
          [
+          "player",
+          "story_c5_player_x2"
+         ],
+         [
           "valdir",
           "story_c5_valdir_2"
          ],
@@ -214,6 +222,14 @@
          [
           "valdir",
           "story_c5_valdir_3"
+         ],
+         [
+          "player",
+          "story_c5_player_x3"
+         ],
+         [
+          "valdir",
+          "story_c5_valdir_x1"
          ]
         ]
        }
@@ -333,6 +349,14 @@
       [
        "valdir",
        "story_c5_valdir_4"
+      ],
+      [
+       "player",
+       "story_c5_player_x4"
+      ],
+      [
+       "valdir",
+       "story_c5_valdir_x2"
       ]
      ]
     }

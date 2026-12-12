@@ -836,11 +836,60 @@ func targets_near(p: Vector2) -> Array:
 			continue
 		if hp.distance_to(p) <= float(h.get("r", HOTSPOT_REACH)):
 			out.append({"type": "story", "id": id, "pos": hp})
+	# Anyone named can be talked to when no scripted talk is waiting on them.
+	var scripted := {}
+	for h: Dictionary in state.hotspots.values():
+		scripted[str(h.get("at", ""))] = true
+	for cid: String in cast.members.keys():
+		var m: Dictionary = cast.members[cid]
+		if str(m.get("crowd", "")) != "" or not bool(m.get("alive", false)) or str(m.get("mode", "")) in ["down", "dead"]:
+			continue
+		if scripted.has("cast:" + cid) or StoryData.cast(cid).is_empty():
+			continue
+		var cp := StoryCast.pos_of(m)
+		if cp.distance_to(p) <= HOTSPOT_REACH:
+			out.append({"type": "story", "id": "chat:" + cid, "pos": cp})
 	return out
+
+
+## Talks freely with cast member [param cid] (see [method StoryLogic.pick_talk]).
+func chat(cid: String) -> void:
+	if is_frozen() or not cast.alive(cid):
+		return
+	var heard: Array = []
+	var prefix := "talk:%s:" % cid
+	for e: String in state.events.keys():
+		if e.begins_with(prefix):
+			heard.append(int(e.substr(prefix.length())))
+	var chats := int(state.events.get("chats:" + cid, 0))
+	var ids: Array = []
+	for st: Dictionary in steps():
+		ids.append(str(st.get("id", "")))
+	var pick := StoryLogic.pick_talk(StoryData.talk(state.chapter, cid), ids, state.step, heard, chats)
+	var lines: Array = pick.get("lines", [])
+	if lines.is_empty():
+		lines = [[cid, "story_chat_none"]]
+	elif int(pick["entry"]) >= 0:
+		state.events[prefix + str(pick["entry"])] = true
+	state.events["chats:" + cid] = chats + 1
+	state.events["talked:" + cid] = true
+	cast.face(cid, player_pos())
+	var talk: Array = [{"say": lines}]
+	if state.blocking.has("wait"):
+		# A timed pause of the script: talk now, then sit out what was left.
+		talk.append({"wait": maxf(0.0, float(state.blocking["wait"]) - _wait_t)})
+		_unblock()
+	_push_front(talk)
+	_touch()
+	_run_queue()
 
 
 ## The E-menu entries of story hotspot [param id].
 func options_for(id: String) -> Array:
+	if id.begins_with("chat:"):
+		var cid := id.substr(5)
+		return [{"label": Data.t("story_act_talk", [StoryData.speaker_name(cid)]), "story": true,
+			"fn": func() -> void: chat(cid)}]
 	var h: Dictionary = state.hotspots.get(id, {})
 	if h.is_empty():
 		return []

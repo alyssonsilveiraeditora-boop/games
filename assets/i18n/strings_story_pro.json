@@ -342,5 +342,101 @@
  "story_clue_quadro_lp7_text": {
   "en": "\"LP-7 — F-2 — seal. Exposed: 11. Antifungal?\" Half wiped. \"DO NOT DISCUSS.\"",
   "pt_BR": "\"LP-7 — F-2 — vedação. Expostos: 11. Antifúngico?\" Metade apagada. \"NÃO COMENTAR.\""
+ },
+ "story_pro_celia_x1": {
+  "en": "He asked for an invoice without the product name. I put the name. A proper pharmacy does.",
+  "pt_BR": "Ele pediu nota sem o nome do produto. Eu pus o nome. Farmácia séria põe."
+ },
+ "story_pro_player_x1": {
+  "en": "I'll be back for lunch.",
+  "pt_BR": "Volto pro almoço."
+ },
+ "story_pro_celia_x2": {
+  "en": "And wear the helmet, {0}. I don't want to visit you in hospital.",
+  "pt_BR": "E capacete, {0}. Não quero ter que te visitar no hospital."
+ },
+ "story_pro_player_x2": {
+  "en": "Your fingertips are grey.",
+  "pt_BR": "Seus dedos tão cinza."
+ },
+ "story_pro_gilmar_x1": {
+  "en": "Grease. Don't stare. Come on.",
+  "pt_BR": "Graxa. Não fica olhando. Vem."
+ },
+ "story_pro_rubens_x1": {
+  "en": "If anyone asks, it's for a fungal rash. Locker-room rash.",
+  "pt_BR": "Se alguém perguntar, é para micose. Micose de vestiário."
+ },
+ "story_pro_rubens_x2": {
+  "en": "I'm sorry. I haven't slept in three nights.",
+  "pt_BR": "Desculpe. Faz três noites que eu não durmo."
+ },
+ "story_pro_player_x3": {
+  "en": "And you?",
+  "pt_BR": "E você?"
+ },
+ "story_pro_gilmar_x2": {
+  "en": "Tomorrow I'll go to the hospital. Today I still have to be here.",
+  "pt_BR": "Amanhã eu procuro o hospital. Hoje eu ainda tenho que estar aqui."
+ },
+ "story_pro_arnaldo_x1": {
+  "en": "We're looking after him. The Química looks after its own.",
+  "pt_BR": "A gente cuida dele. A Química cuida dos seus."
+ },
+ "story_pro_arnaldo_x2": {
+  "en": "Oh, and if he looks you up, let me know. For his own good.",
+  "pt_BR": "Ah, e se ele te procurar, me avisa. Pelo bem dele."
+ },
+ "story_pro_player_x4": {
+  "en": "And if it's true?",
+  "pt_BR": "E se for verdade?"
+ },
+ "story_pro_ligia_x1": {
+  "en": "If it is, it goes on the front page. But not before I'm sure.",
+  "pt_BR": "Se for, sai na primeira página. Mas não antes de eu ter certeza."
+ },
+ "story_pro_player_x5": {
+  "en": "I'll be there.",
+  "pt_BR": "Vou estar lá."
+ },
+ "story_pro_valdir_x1": {
+  "en": "Tell your friends: 1040 AM, the valley's favourite! ...Its only one, but that's a detail.",
+  "pt_BR": "Fala pros amigos: 1040 AM, a mais ouvida do vale! ...A única, mas é detalhe."
+ },
+ "story_pro_player_x6": {
+  "en": "Same every year?",
+  "pt_BR": "Todo ano o mesmo?"
+ },
+ "story_pro_tonho_x1": {
+  "en": "You don't change a good costume. Like an engine: if it starts first time, leave it alone.",
+  "pt_BR": "Fantasia boa não se troca. Igual motor: se pega de primeira, não mexe."
+ },
+ "story_pro_player_x7": {
+  "en": "There are people with flu at the Química too.",
+  "pt_BR": "Lá na Química tem gente gripada também."
+ },
+ "story_pro_marta_x1": {
+  "en": "Flu doesn't turn fingers grey. But the doctor on duty said not to make a fuss.",
+  "pt_BR": "Gripe não deixa dedo cinza. Mas o plantonista mandou não fazer alarde."
+ },
+ "story_pro_marta_x2": {
+  "en": "Very funny. Half an hour and we're going home.",
+  "pt_BR": "Engraçadinha. Meia hora e a gente vai embora."
+ },
+ "story_pro_luana_x1": {
+  "en": "An hour. The trio hasn't even come by yet.",
+  "pt_BR": "Uma hora. O trio nem passou ainda."
+ },
+ "story_pro_luana_x2": {
+  "en": "Go, Mum. But come back.",
+  "pt_BR": "Vai, mãe. Mas volta."
+ },
+ "story_pro_celia_x3": {
+  "en": "Tonight you sleep here. First thing tomorrow we'll find your mum.",
+  "pt_BR": "Hoje você dorme aqui. Amanhã cedo a gente acha sua mãe."
+ },
+ "story_pro_luana_x3": {
+  "en": "...Okay. Thanks, Célia.",
+  "pt_BR": "...Tá. Valeu, dona Célia."
  }
 }
