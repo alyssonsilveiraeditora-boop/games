@@ -1134,5 +1134,9 @@
   "char.hair": {
     "en": "Hair",
     "pt_BR": "Cabelo"
+  },
+  "menu.story": {
+    "en": "Story mode",
+    "pt_BR": "Modo História"
   }
 }

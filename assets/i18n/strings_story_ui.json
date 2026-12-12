@@ -38,5 +38,37 @@
  "story_ui_credits": {
   "en": "DEAD CITY — Story Mode\nA Santa Aurora story, 2004.\nThank you for playing.",
   "pt_BR": "DEAD CITY — Modo História\nUma história de Santa Aurora, 2004.\nObrigado por jogar."
+ },
+ "story_menu_title": {
+  "en": "Story mode: Fourteen Days",
+  "pt_BR": "Modo História: Quatorze Dias"
+ },
+ "story_menu_intro": {
+  "en": "A prologue and seven chapters in the Vale do Turvo. What you do decides the ending.",
+  "pt_BR": "Um prólogo e sete capítulos no Vale do Turvo. O que você faz decide o final."
+ },
+ "story_menu_play": {
+  "en": "Play",
+  "pt_BR": "Jogar"
+ },
+ "story_menu_replay": {
+  "en": "Play again",
+  "pt_BR": "Jogar de novo"
+ },
+ "story_menu_done": {
+  "en": "Finished",
+  "pt_BR": "Terminado"
+ },
+ "story_menu_open": {
+  "en": "Available",
+  "pt_BR": "Disponível"
+ },
+ "story_menu_locked": {
+  "en": "Locked: finish the chapter before",
+  "pt_BR": "Bloqueado: termine o capítulo anterior"
+ },
+ "story_menu_endings": {
+  "en": "Endings seen: cure {0} · everyone dies {1}",
+  "pt_BR": "Finais vistos: cura {0} · todos morrem {1}"
  }
 }

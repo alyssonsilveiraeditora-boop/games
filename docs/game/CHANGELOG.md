@@ -6,7 +6,7 @@ Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 ## [0.9.0] - 2026-12-12
 
 ### Adicionado
-- **Modo História "Quatorze Dias"** (Novo Jogo → História). Um prólogo e sete
+- **Modo História "Quatorze Dias"** (menu principal → Modo História). Um prólogo e sete
   capítulos num mapa próprio, o Vale do Turvo (12 × 12 setores, feito à mão,
   diferente do mundo aberto): o vazamento da Química Ribeirão Velho, a Febre
   Cinza, a quarentena de 14 dias e a cura.

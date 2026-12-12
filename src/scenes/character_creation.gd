@@ -866,7 +866,8 @@ func _on_back() -> void:
 		traits.append(t)
 	Router.pending_character = {"name": _name_edit.text.strip_edges(), "profession": _profession,
 		"traits": traits, "appearance": Appearance.to_save(_app)}
-	Router.go("new_game")
+	# The story mode comes here from the main menu, not from New Game.
+	Router.go("menu" if str(Router.pending_world.get("mode", "")) == "story" else "new_game")
 
 
 func _unhandled_input(event: InputEvent) -> void:

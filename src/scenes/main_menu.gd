@@ -98,6 +98,7 @@ func _build() -> void:
 	var new_btn := _entry(menu, "menu.new_game", func() -> void: Router.go("new_game"))
 	if _first_focus == null:
 		_first_focus = new_btn
+	_entry(menu, "menu.story", _open_story)
 	var load_btn := _entry(menu, "menu.load_game", _open_load)
 	load_btn.disabled = slots.is_empty()
 	_entry(menu, "menu.settings", _open_settings)
@@ -177,6 +178,10 @@ func _on_overlay_closed() -> void:
 
 func _open_settings() -> void:
 	_open_overlay(SettingsPanel.new())
+
+
+func _open_story() -> void:
+	_open_overlay(StoryPanel.new())
 
 
 func _open_load() -> void:

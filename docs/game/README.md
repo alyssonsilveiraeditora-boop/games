@@ -141,7 +141,8 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   perdendo tudo.
 - **Modo História "Quatorze Dias":** prólogo e sete capítulos num mapa
   próprio (o Vale do Turvo), com personagens, falas, escolhas e dois finais
-  decididos pelas suas ações. O roteiro e as regras estão em
+  decididos pelas suas ações. Abre pelo menu principal (Modo História), que
+  lista os capítulos e deixa jogar de novo os já terminados. O roteiro e as regras estão em
   `design/narrative/modo-historia.md`.
 - **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
   contêineres. São 14 arcos, com 71 fragmentos.
