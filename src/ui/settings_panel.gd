@@ -23,6 +23,9 @@ const UI_SCALES: Array[float] = [0.75, 0.85, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0]
 const QUALITIES: Array[String] = ["low", "medium", "high"]
 ## Supported UI languages.
 const LANGUAGES: Array[String] = ["pt_BR", "en"]
+## Movement key modes (Settings game.move_keys; strings "settings.move_keys_<id>"):
+## along the streets, or across the screen.
+const MOVE_KEYS: Array[String] = ["grid", "screen"]
 ## Driving modes (Settings game.drive_mode; strings "settings.drive_<id>").
 const DRIVE_MODES: Array[String] = ["screen", "classic"]
 ## Autosave interval choices in in-game hours.
@@ -286,6 +289,14 @@ func _build_controls() -> Control:
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_END
 	vb.add_child(reset)
 	_update_conflicts()
+	_section(vb, "settings.section_movement")
+	var cur_mk := maxi(MOVE_KEYS.find(str(Settings.get_value("game", "move_keys", "grid"))), 0)
+	var mk_labels: Array = []
+	for m: String in MOVE_KEYS:
+		mk_labels.append(Data.t("settings.move_keys_" + m))
+	_row(vb, "settings.move_keys", _options(mk_labels, cur_mk,
+		func(i: int) -> void: _apply_setting("game", "move_keys", MOVE_KEYS[i], true)))
+	vb.add_child(UITheme.label(Data.t("settings.move_keys_hint"), &"SmallLabel", true))
 	_section(vb, "settings.section_driving")
 	var cur_dm := maxi(DRIVE_MODES.find(str(Settings.get_value("game", "drive_mode", "screen"))), 0)
 	var dm_labels: Array = []

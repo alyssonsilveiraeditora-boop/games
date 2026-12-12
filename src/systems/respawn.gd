@@ -16,7 +16,9 @@ extends RefCounted
 
 const MODES := ["permadeath", "keep", "drop", "lose"]
 ## Props that set the respawn point when slept in (not sofas).
-const BEDS := ["bed_single", "bed_double", "bed_bunk", "hospital_bed", "bed_built", "cot", "bedroll"]
+## "hammock_placed": a hammock the player set up (v0.9, BrItems.HAMMOCK_PROP).
+const BEDS := ["bed_single", "bed_double", "bed_bunk", "hospital_bed", "bed_built", "cot", "bedroll",
+	"hammock_placed"]
 
 
 static func _b(key: String, def: float) -> float:

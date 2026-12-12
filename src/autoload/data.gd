@@ -72,14 +72,12 @@ func load_all() -> void:
 	load_errors.clear()
 	items.clear()
 	item_tags.clear()
-	for fname in ["items.json", "items_extra.json"]:
-		var item_doc := _read_json(DATA_DIR + fname, fname != "items.json")
-		for it in item_doc.get("items", []):
-			items[it["id"]] = it
-			for tag in it.get("tags", []):
-				item_tags[tag] = true
-	loot_tables = _read_json(DATA_DIR + "loot.json").get("tables", {})
-	recipes = _read_json(DATA_DIR + "recipes.json").get("recipes", [])
+	for it: Dictionary in _family_list("items", "items"):
+		items[it["id"]] = it
+		for tag in it.get("tags", []):
+			item_tags[tag] = true
+	loot_tables = _family_loot()
+	recipes = _family_list("recipes", "recipes")
 	recipes_by_id = _index(recipes)
 	professions = _read_json(DATA_DIR + "professions.json").get("professions", [])
 	professions_by_id = _index(professions)
@@ -92,11 +90,11 @@ func load_all() -> void:
 			frag["arc"] = arc["id"]
 			memory_fragments[frag["id"]] = frag
 	modes = _read_json(DATA_DIR + "modes.json").get("modes", {})
-	balance = _read_json(DATA_DIR + "balance.json")
-	buildables = _read_json(DATA_DIR + "buildables.json").get("buildables", [])
+	balance = _family_balance()
+	buildables = _family_list("buildables", "buildables")
 	buildables_by_id = _index(buildables)
 	achievements = _read_json(DATA_DIR + "achievements.json").get("achievements", [])
-	catalog = _read_json(DATA_DIR + "catalog.json")
+	catalog = _family_catalog()
 	npcs = _read_json(DATA_DIR + "npcs.json")
 	levels = _read_json(DATA_DIR + "levels.json")
 	wardrobe = _read_json(DATA_DIR + "wardrobe.json")
@@ -116,6 +114,111 @@ func load_all() -> void:
 	hd_meta = _read_json(SPRITE_DIR + "hd.json", true)
 	_tex_cache.clear()
 	_loaded = true
+
+
+## The files of one data family: [param base].json first, then every
+## [param base]_*.json in name order (items_br.json, items_extra.json...).
+## Lets several authors own separate files of the same kind without
+## editing one shared file; the validator reads the same families.
+func family_files(base: String) -> PackedStringArray:
+	var out := PackedStringArray([base + ".json"])
+	var extra: Array = []
+	for f in DirAccess.get_files_at(DATA_DIR):
+		if f.begins_with(base + "_") and f.ends_with(".json"):
+			extra.append(f)
+	extra.sort()
+	for f: String in extra:
+		out.append(f)
+	return out
+
+
+## Concatenates the [param key] arrays of every file in a family.
+func _family_list(base: String, key: String) -> Array:
+	var out: Array = []
+	for f in family_files(base):
+		out.append_array(_read_json(DATA_DIR + f, f != base + ".json").get(key, []))
+	return out
+
+
+## loot.json plus loot_*.json: "tables" adds new tables, "extend" appends
+## entries to a table an earlier file defined.
+func _family_loot() -> Dictionary:
+	var tables: Dictionary = {}
+	for f in family_files("loot"):
+		merge_loot_doc(tables, _read_json(DATA_DIR + f, f != "loot.json"), f, load_errors)
+	return tables
+
+
+## Adds one loot file to [param tables]: its "tables" must be new, its
+## "extend" entries go to the end of tables defined earlier. Problems are
+## appended to [param errors] (static so tests can feed it plain data).
+static func merge_loot_doc(tables: Dictionary, doc: Dictionary, src: String,
+		errors: PackedStringArray) -> void:
+	for tid: String in doc.get("tables", {}):
+		if tables.has(tid):
+			errors.append("%s: loot table '%s' already defined" % [src, tid])
+			continue
+		tables[tid] = doc["tables"][tid]
+	for tid: String in doc.get("extend", {}):
+		if not tables.has(tid):
+			errors.append("%s: extends unknown loot table '%s'" % [src, tid])
+			continue
+		var t: Dictionary = tables[tid]
+		var entries: Array = t.get("entries", []).duplicate()
+		entries.append_array(doc["extend"][tid])
+		t["entries"] = entries
+
+
+## balance.json deep-merged with balance_*.json. Extra files may only add
+## keys: a value that is already set is kept and reported.
+func _family_balance() -> Dictionary:
+	var out: Dictionary = {}
+	for f in family_files("balance"):
+		merge_new_keys(out, _read_json(DATA_DIR + f, f != "balance.json"), f, load_errors)
+	return out
+
+
+## Deep-merges [param add] into [param into], adding keys only: a value
+## that is already set stays and is reported in [param errors].
+static func merge_new_keys(into: Dictionary, add: Dictionary, src: String,
+		errors: PackedStringArray) -> void:
+	for k: String in add:
+		if not into.has(k):
+			into[k] = add[k]
+		elif into[k] is Dictionary and add[k] is Dictionary:
+			merge_new_keys(into[k], add[k], src, errors)
+		elif k != "_doc":
+			errors.append("%s: '%s' is already set" % [src, k])
+
+
+## catalog.json plus catalog_*.json: new places, "places_extend" (more
+## tables for an existing place), methods, extra_sources, tag_uses and
+## unused_tables.
+func _family_catalog() -> Dictionary:
+	var out := _read_json(DATA_DIR + "catalog.json")
+	var files := family_files("catalog")
+	for i in range(1, files.size()):
+		var doc := _read_json(DATA_DIR + files[i], true)
+		for key: String in ["places", "methods", "extra_sources", "tag_uses"]:
+			var d: Dictionary = out.get(key, {})
+			for k: String in doc.get(key, {}):
+				if d.has(k):
+					load_errors.append("%s: %s '%s' already defined" % [files[i], key, k])
+				else:
+					d[k] = doc[key][k]
+			out[key] = d
+		for pid: String in doc.get("places_extend", {}):
+			var place: Dictionary = out.get("places", {}).get(pid, {})
+			if place.is_empty():
+				load_errors.append("%s: extends unknown place '%s'" % [files[i], pid])
+				continue
+			var tabs: Array = place.get("tables", []).duplicate()
+			tabs.append_array(doc["places_extend"][pid])
+			place["tables"] = tabs
+		var unused: Array = out.get("unused_tables", []).duplicate()
+		unused.append_array(doc.get("unused_tables", []))
+		out["unused_tables"] = unused
+	return out
 
 
 ## Merges every *.json in [param dir] into [member strings] (alphabetical

@@ -1,0 +1,146 @@
+{
+ "story_c7_title": {
+  "en": "Chapter 7 — The Last Delivery",
+  "pt_BR": "Capítulo 7 — A Última Entrega"
+ },
+ "story_c7_sub": {
+  "en": "March 17 and 18, 2004",
+  "pt_BR": "17 e 18 de março de 2004"
+ },
+ "story_c7_done": {
+  "en": "The end.",
+  "pt_BR": "Fim."
+ },
+ "story_c7_obj_briefing": {
+  "en": "Hear Helena's plan",
+  "pt_BR": "Ouvir o plano da Helena"
+ },
+ "story_c7_helena_1": {
+  "en": "It's tonight. Either the cure reaches the town before the deadline, or they burn it all.",
+  "pt_BR": "É hoje. Ou a cura chega na cidade antes do prazo, ou eles queimam tudo."
+ },
+ "story_c7_count_prazo": {
+  "en": "Burning",
+  "pt_BR": "Queima"
+ },
+ "story_c7_ask_jeito": {
+  "en": "How do we spread the cure?",
+  "pt_BR": "Como espalhar a cura?"
+ },
+ "story_c7_opt_trio": {
+  "en": "The fogger on the trio elétrico, with Tonho.",
+  "pt_BR": "O fumacê no trio elétrico, com o Tonho."
+ },
+ "story_c7_opt_eta": {
+  "en": "The water plant's vapour.",
+  "pt_BR": "O vapor da Estação de Água."
+ },
+ "story_c7_obj_tonho": {
+  "en": "Meet Tonho on the Avenue",
+  "pt_BR": "Encontrar o Tonho na Avenida"
+ },
+ "story_c7_tonho_1": {
+  "en": "I mounted the health post's fogger on the trio. Put the drum here.",
+  "pt_BR": "Montei o fumacê do Posto de Saúde em cima do trio. Coloca o tambor aqui."
+ },
+ "story_c7_tonho_2": {
+  "en": "Sound all the way up. They follow the music and the mist gets them.",
+  "pt_BR": "Som no máximo. Eles vêm atrás da música e a névoa pega eles."
+ },
+ "story_c7_tip_dirigir": {
+  "en": "Get into the trio elétrico (E) and follow the marked route.",
+  "pt_BR": "Entre no trio elétrico (E) e siga o percurso marcado."
+ },
+ "story_c7_obj_dirigir": {
+  "en": "Climb into the trio elétrico",
+  "pt_BR": "Subir no trio elétrico"
+ },
+ "story_c7_obj_trio": {
+  "en": "Drive the trio along the route, music on",
+  "pt_BR": "Dirigir o trio pelo percurso, com o som ligado"
+ },
+ "story_c7_tip_trio": {
+  "en": "Pass each marked point. The mist cures anyone nearby.",
+  "pt_BR": "Passe por cada ponto marcado. A névoa cura quem estiver perto."
+ },
+ "story_c7_obj_religar": {
+  "en": "Restart the substation",
+  "pt_BR": "Religar a Subestação"
+ },
+ "story_c7_act_religar": {
+  "en": "Restart the line",
+  "pt_BR": "Religar a linha"
+ },
+ "story_c7_rosa_1": {
+  "en": "Line's up! The plant's pumps have power.",
+  "pt_BR": "Linha de pé! As bombas da Estação têm força."
+ },
+ "story_c7_obj_despejar": {
+  "en": "Pour the TR-7 into the plant's aeration tower",
+  "pt_BR": "Despejar o TR-7 na torre de aeração da Estação"
+ },
+ "story_c7_act_despejar": {
+  "en": "Pour the drum",
+  "pt_BR": "Despejar o tambor"
+ },
+ "story_c7_missing_tambor": {
+  "en": "You need {0}.",
+  "pt_BR": "Você precisa de {0}."
+ },
+ "story_c7_quim_1": {
+  "en": "Right dilution. Now the pumps have to run until the tower releases the vapour.",
+  "pt_BR": "Diluição certa. Agora as bombas têm que rodar até a torre soltar o vapor."
+ },
+ "story_c7_obj_bombas": {
+  "en": "Defend the pumps and Quim",
+  "pt_BR": "Defender as bombas e o Quim"
+ },
+ "story_c7_tip_bombas": {
+  "en": "Hold for 90 seconds.",
+  "pt_BR": "Segure 90 segundos."
+ },
+ "story_c7_quim_2": {
+  "en": "Look at the tower! The cloud is rising... and the wind takes it to town.",
+  "pt_BR": "Olha a torre! A nuvem tá subindo... e o vento leva pra cidade."
+ },
+ "story_c7_obj_ponte": {
+  "en": "Take Luana to the bridge",
+  "pt_BR": "Levar a Luana até a ponte"
+ },
+ "story_c7_falta_dose": {
+  "en": "Without the dose there's no cure. Nothing to spread.",
+  "pt_BR": "Sem a dose não tem cura. Não tem o que espalhar."
+ },
+ "story_c7_falta_jeito": {
+  "en": "The dose exists, but we have no way to get it to the town.",
+  "pt_BR": "A dose existe, mas não temos como levar à cidade."
+ },
+ "story_c7_helena_ponte": {
+  "en": "Take Luana to the bridge. Maybe they'll let a girl through.",
+  "pt_BR": "Leva a Luana até a ponte. Talvez deixem uma menina passar."
+ },
+ "story_c7_luana_ponte": {
+  "en": "They won't open it, will they? ...Stay with me.",
+  "pt_BR": "Eles não vão abrir, né? ...Fica comigo."
+ },
+ "story_c7_obj_fim": {
+  "en": "",
+  "pt_BR": ""
+ },
+ "story_c7_card_amanhecer": {
+  "en": "March 18, dawn",
+  "pt_BR": "18 de março, amanhecer"
+ },
+ "story_c7_fim_ruim_1": {
+  "en": "The planes. Nobody crosses the river.",
+  "pt_BR": "Os aviões. Ninguém atravessa o rio."
+ },
+ "story_c7_card_bomdia": {
+  "en": "March 18, 6 a.m.",
+  "pt_BR": "18 de março, 6h"
+ },
+ "story_c7_fim_bom_1": {
+  "en": "They're falling... and getting up. People. They're people again.",
+  "pt_BR": "Eles estão caindo... e levantando. Gente. São gente de novo."
+ }
+}

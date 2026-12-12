@@ -75,6 +75,6 @@ func travel(oid: int) -> bool:
 	game.player.sync()
 	game.streamer.ensure_around(to)
 	game.snap_camera()
-	Audio.play_at("footstep_wood_%d" % (randi() % 3 + 1), to)
+	Audio.play_at("footstep_wood", to)
 	game.message(Data.t("msg_level", [Levels.level_name(int(d["level"])).to_lower()]), "dim")
 	return true

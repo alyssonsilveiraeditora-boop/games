@@ -1,0 +1,162 @@
+{
+ "story_c6_title": {
+  "en": "Chapter 6 — Don't Open the Shed",
+  "pt_BR": "Capítulo 6 — Não Abra o Galpão"
+ },
+ "story_c6_sub": {
+  "en": "March 14 and 15, 2004",
+  "pt_BR": "14 e 15 de março de 2004"
+ },
+ "story_c6_done": {
+  "en": "The cure exists. Now it has to reach the whole town.",
+  "pt_BR": "A cura existe. Falta levá-la à cidade inteira."
+ },
+ "story_c6_obj_frigo": {
+  "en": "Meet Sgt. Ivo and Kátia at the old meat plant",
+  "pt_BR": "Encontrar o Sgt. Ivo e a Kátia no frigorífico velho"
+ },
+ "story_c6_ivo_1": {
+  "en": "We ran from the quarry post. Nobody gets out of there alive.",
+  "pt_BR": "A gente fugiu do posto da pedreira. Lá ninguém sai vivo."
+ },
+ "story_c6_katia_1": {
+  "en": "The drums are inside. The convoy comes for them today.",
+  "pt_BR": "Os tambores tão lá dentro. O comboio vem buscar hoje."
+ },
+ "story_c6_ivo_2": {
+  "en": "Load what you can into the pickup. One, at least. Fast.",
+  "pt_BR": "Leva o que der até a caminhonete. Um, pelo menos. Rápido."
+ },
+ "story_c6_obj_tambores": {
+  "en": "Load TR-7 drums into the pickup before the convoy",
+  "pt_BR": "Carregar tambores de TR-7 na caminhonete antes do comboio"
+ },
+ "story_c6_count_comboio": {
+  "en": "Convoy",
+  "pt_BR": "Comboio"
+ },
+ "story_c6_act_pegar": {
+  "en": "Take a drum",
+  "pt_BR": "Pegar um tambor"
+ },
+ "story_c6_act_carregar": {
+  "en": "Load the drum",
+  "pt_BR": "Carregar o tambor"
+ },
+ "story_c6_missing_tambor": {
+  "en": "You need {0}.",
+  "pt_BR": "Você precisa de {0}."
+ },
+ "story_c6_tambor_ok": {
+  "en": "Drum loaded",
+  "pt_BR": "Tambor carregado"
+ },
+ "story_c6_ivo_fail": {
+  "en": "The convoy is here and the bed is empty. We lost everything.",
+  "pt_BR": "O comboio chegou e a caçamba tá vazia. A gente perdeu tudo."
+ },
+ "story_c6_katia_2": {
+  "en": "Helicopter. The convoy is coming.",
+  "pt_BR": "Helicóptero. O comboio tá chegando."
+ },
+ "story_c6_ivo_3": {
+  "en": "Enough! Get in, let's go. What's in the bed is safe.",
+  "pt_BR": "Chega! Sobe e vamos. O que tá na caçamba, tá salvo."
+ },
+ "story_c6_obj_dose": {
+  "en": "Take the drums to the gym lab",
+  "pt_BR": "Levar os tambores ao laboratório do ginásio"
+ },
+ "story_c6_card_ginasio": {
+  "en": "The gym, afternoon",
+  "pt_BR": "Ginásio, à tarde"
+ },
+ "story_c6_lab_1": {
+  "en": "With the POP table I can dilute it. One part TR-7 to four hundred.",
+  "pt_BR": "Com a tabela do POP dá pra diluir. Uma parte de TR-7 em quatrocentas."
+ },
+ "story_c6_lab_2": {
+  "en": "Give me a few hours. And pray the maths is right.",
+  "pt_BR": "Me dá umas horas. E reza pra conta estar certa."
+ },
+ "story_c6_card_horas": {
+  "en": "A few hours later",
+  "pt_BR": "Algumas horas depois"
+ },
+ "story_c6_sem_formula": {
+  "en": "Without the table, nobody gets the dose right. Pure TR-7 burns the lungs.",
+  "pt_BR": "Sem a tabela, ninguém acerta a dose. Puro, o TR-7 queima os pulmões."
+ },
+ "story_c6_sem_ninguem": {
+  "en": "The table is here. But nobody is left who knows how to prepare it.",
+  "pt_BR": "A tabela está aqui. Mas não sobrou ninguém que saiba preparar."
+ },
+ "story_c6_obj_sitio": {
+  "en": "Go to Boa Vista farm by the cemetery road",
+  "pt_BR": "Ir ao Sítio Boa Vista pela estrada do cemitério"
+ },
+ "story_c6_luana_1": {
+  "en": "You came. Grandma left a note on the door.",
+  "pt_BR": "Você veio. A vó deixou um bilhete na porta."
+ },
+ "story_c6_luana_2": {
+  "en": "\"Don't open the shed.\" Grandpa's in there. Since Monday.",
+  "pt_BR": "\"Não abra o galpão.\" O vô tá lá dentro. Desde segunda."
+ },
+ "story_c6_player_1": {
+  "en": "Lu, we brought something. It might work.",
+  "pt_BR": "Lu, a gente trouxe uma coisa. Pode ser que funcione."
+ },
+ "story_c6_luana_3": {
+  "en": "Might? ...Okay. I'll open it with you.",
+  "pt_BR": "Pode ser? ...Tá. Eu abro com você."
+ },
+ "story_c6_obj_galpao": {
+  "en": "Open the shed",
+  "pt_BR": "Abrir o galpão"
+ },
+ "story_c6_luana_4": {
+  "en": "Grandpa? Grandpa, it's me...",
+  "pt_BR": "Vô? Vô, sou eu..."
+ },
+ "story_c6_player_2": {
+  "en": "Stay behind me. I'll put him down, don't look.",
+  "pt_BR": "Fica atrás de mim. Eu derrubo ele, você não olha."
+ },
+ "story_c6_obj_derrubar": {
+  "en": "Knock grandpa down without killing him and give the dose",
+  "pt_BR": "Derrubar o avô sem matar e aplicar a dose"
+ },
+ "story_c6_tip_derrubar": {
+  "en": "Shove (Space) or hit him until he falls. Don't kill him.",
+  "pt_BR": "Empurre (Espaço) ou bata até ele cair. Não mate."
+ },
+ "story_c6_luana_fail": {
+  "en": "No! You killed him!",
+  "pt_BR": "Não! Você matou ele!"
+ },
+ "story_c6_lauro_1": {
+  "en": "...Lu?",
+  "pt_BR": "...Lu?"
+ },
+ "story_c6_luana_5": {
+  "en": "Grandpa! Grandpa, you're back!",
+  "pt_BR": "Vô! Vô, você voltou!"
+ },
+ "story_c6_lauro_2": {
+  "en": "So cold... Where am I?",
+  "pt_BR": "Que frio... Onde é que eu tô?"
+ },
+ "story_c6_obj_triste": {
+  "en": "Go to Boa Vista farm, where Luana is",
+  "pt_BR": "Ir ao Sítio Boa Vista, onde a Luana está"
+ },
+ "story_c6_triste_1": {
+  "en": "Did you bring the medicine? ...You didn't, did you.",
+  "pt_BR": "Você trouxe o remédio? ...Não trouxe, né."
+ },
+ "story_c6_triste_2": {
+  "en": "It didn't work out, Lu. Nobody could make the dose.",
+  "pt_BR": "Não deu, Lu. Ninguém conseguiu fazer a dose."
+ }
+}

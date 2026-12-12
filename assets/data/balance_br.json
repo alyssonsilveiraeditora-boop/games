@@ -1,0 +1,207 @@
+{
+	"_doc": "Brazilian regions (lead): render.graffiti = share of the outer wall faces of each region material that carry a graffiti overlay (pichacao_<n|w>_0..11), picked by position. radio.pools = broadcasts per day of the outbreak (string keys; the last list is used for every later day); radio.jingle_until_day = last day the station jingle plays. zombie.region_density = multiplier on the zombies of a sector per region role (the carnival streets hold the costumed horde); zombie.carnival_costume = share of the zombies of each role that wear a carnival costume (the outbreak began at Carnaval). music.regions = calm tracks per role, by day and by night; music.tension = chase track in the regions; music.ambient = open-air ambient loop per role. Ids missing from the audio manifest fall back to the usual score. v0.9 Brazilian items (src/systems/br_items.gd, read as Data.bal(\"br_items.<key>\")). Times in seconds, distances and noise radii in tiles, damage in zombie hit points (zombie hp 2) or player health points (0-100). Add-only: no key of balance.json is changed here.",
+	"render": {
+		"graffiti": {
+			"tijolo_baiano": 0.16,
+			"reboco_amarelo": 0.14,
+			"reboco_azul": 0.14,
+			"reboco_rosa": 0.14,
+			"reboco_verde_agua": 0.14,
+			"trem": 0.3
+		}
+	},
+	"radio": {
+		"pools": [
+			[
+				"msg_radio_day0",
+				"radio_br_0_a",
+				"radio_br_0_b",
+				"radio_br_0_c"
+			],
+			[
+				"msg_radio_day1",
+				"radio_br_1_a",
+				"radio_br_1_b",
+				"radio_br_1_c"
+			],
+			[
+				"msg_radio_day2",
+				"radio_br_2_a",
+				"radio_br_2_b"
+			],
+			[
+				"msg_radio_day3",
+				"radio_br_3_a",
+				"radio_br_3_b"
+			],
+			[
+				"msg_radio_day4",
+				"radio_br_4_a",
+				"radio_br_4_b"
+			]
+		],
+		"jingle_until_day": 2
+	},
+	"zombie": {
+		"region_density": {
+			"carnaval": 1.8,
+			"feira": 1.3,
+			"comercio": 1.25,
+			"favela": 1.15,
+			"metro": 1.1,
+			"orla": 0.8
+		},
+		"carnival_costume": {
+			"carnaval": 0.8,
+			"orla": 0.3,
+			"feira": 0.25,
+			"comercio": 0.25,
+			"metro": 0.2,
+			"favela": 0.15
+		}
+	},
+	"music": {
+		"regions": {
+			"favela": {
+				"day": [
+					"br_samba",
+					"br_forro"
+				],
+				"night": []
+			},
+			"metro": {
+				"day": [
+					"br_samba",
+					"br_bossa"
+				],
+				"night": []
+			},
+			"comercio": {
+				"day": [
+					"br_samba",
+					"br_forro"
+				],
+				"night": []
+			},
+			"feira": {
+				"day": [
+					"br_forro",
+					"br_samba"
+				],
+				"night": []
+			},
+			"carnaval": {
+				"day": [
+					"br_axe",
+					"br_samba"
+				],
+				"night": [
+					"br_axe"
+				]
+			},
+			"orla": {
+				"day": [
+					"br_bossa",
+					"br_samba"
+				],
+				"night": [
+					"br_bossa"
+				]
+			}
+		},
+		"tension": "br_tensao",
+		"ambient": {
+			"orla": "beach"
+		}
+	},
+	"br_items": {
+		"sound_fallback": {
+			"_doc": "Existing sound played while the audio pipeline has no file for the item's own sound id.",
+			"rojao": "gun_shotgun",
+			"apito": "notify",
+			"pandeiro": "shell_drop",
+			"botijao_explosao": "car_crash"
+		},
+		"rojao": {
+			"_doc": "Firework rocket: lit (needs a firestarter) and thrown like the molotov; bursts after the fuse where it lands. Noise only, no damage. 55 tiles: as far as a submachine gun burst (pistol 45), less than the gas cylinder (70).",
+			"light_s": 0.8,
+			"range": 12.0,
+			"fuse_s": 1.6,
+			"noise": 55.0
+		},
+		"apito": {
+			"_doc": "Whistle: one blast around the player; louder than the noise maker (24), less than a car horn (40).",
+			"seconds": 0.6,
+			"noise": 30.0
+		},
+		"pandeiro": {
+			"_doc": "Playing the pandeiro: noise at the start and the end, then the effects (need deltas, 0-100 scale).",
+			"seconds": 6.0,
+			"noise": 16.0,
+			"effects": {
+				"boredom": -25.0,
+				"unhappiness": -10.0,
+				"stress": -5.0
+			}
+		},
+		"botijao": {
+			"_doc": "13 kg gas cylinder lying on the floor. Blast: full damage within inner, falling linearly to 0 at radius; walls between let wall_factor through. damage = zombie hp (2 per zombie), player_damage = health points at the centre (burn 60%, laceration 40%). Fire on tiles within fire_radius for fire_hours. A gunshot (firearm noise >= shot_min_noise) or fire_fuse_s seconds on/next to a fire sets it off; it sets off the cylinders within chain_radius chain_delay_s later.",
+			"place_s": 1.5,
+			"radius": 5.0,
+			"inner": 1.2,
+			"damage": 6.0,
+			"player_damage": 60.0,
+			"wall_factor": 0.3,
+			"fire_radius": 1.5,
+			"fire_hours": 0.5,
+			"noise": 70.0,
+			"chain_radius": 3.5,
+			"chain_delay_s": 0.25,
+			"fire_fuse_s": 2.0,
+			"shot_min_noise": 20.0,
+			"warn_dist": 25.0
+		},
+		"rede": {
+			"_doc": "Hammock: seconds to set up / take down; sleep quality between the cot (0.75) and a built bed (0.85); real beds 1.0.",
+			"set_up_s": 3.0,
+			"take_down_s": 2.0,
+			"sleep_quality": 0.8
+		},
+		"estilingue": {
+			"_doc": "Slingshot: chance that the stone can be picked up again where the shot ended.",
+			"recover_chance": 0.5
+		}
+	},
+	"gather": {
+		"_doc": "Coconut palms (tree_coqueiro) of the Brazilian regions: fewer logs than an oak (fibrous trunk) and green coconuts; merged into balance.json \"gather\".",
+		"tree_logs": {
+			"tree_coqueiro": [
+				1,
+				2
+			]
+		},
+		"tree_extra": {
+			"tree_coqueiro": {
+				"coco": [
+					1,
+					3
+				]
+			}
+		}
+	},
+	"payphone": {
+		"_doc": "Payphones (src/systems/payphones.gd): a share \"chance\" of the orelhoes within \"radius\" tiles of the player ring once a day, for \"ring_s\" real seconds, heard by zombies up to \"noise\" tiles; answering plays one of \"lines\" (i18n keys) and takes a little boredom.",
+		"radius": 12,
+		"chance": 0.3,
+		"ring_s": 9.0,
+		"volume_db": -4.0,
+		"noise": 14.0,
+		"boredom": 4.0,
+		"lines": [
+			"msg_orelhao_1",
+			"msg_orelhao_2",
+			"msg_orelhao_3",
+			"msg_orelhao_4"
+		]
+	}
+}

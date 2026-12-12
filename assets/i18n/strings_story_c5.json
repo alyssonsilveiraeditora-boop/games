@@ -1,0 +1,122 @@
+{
+ "story_c5_title": {
+  "en": "Chapter 5 — The Voice of Aurora",
+  "pt_BR": "Capítulo 5 — A Voz da Aurora"
+ },
+ "story_c5_sub": {
+  "en": "March 13, 2004",
+  "pt_BR": "13 de março de 2004"
+ },
+ "story_c5_done": {
+  "en": "The town heard it. Now the Army knows it is alive, too.",
+  "pt_BR": "A cidade ouviu. Agora o Exército também sabe que ela está viva."
+ },
+ "story_c5_radio_1": {
+  "en": "Valdir: ...five days left. Diesel for one more hour. Then, silence.",
+  "pt_BR": "Valdir: ...faltam cinco dias. Diesel pra mais uma hora. Depois, silêncio."
+ },
+ "story_c5_obj_diesel": {
+  "en": "Get the diesel cans from the garage's sand pile",
+  "pt_BR": "Pegar os galões de diesel no monte de areia da Oficina"
+ },
+ "story_c5_tonho_1": {
+  "en": "I buried two cans in the sand, in case of looting. Go ahead and dig.",
+  "pt_BR": "Enterrei dois galões na areia, pro caso de saque. Pode cavar."
+ },
+ "story_c5_bilhete_tonho": {
+  "en": "Tonho's note on the gate: \"two cans in the sand, if needed\".",
+  "pt_BR": "Bilhete do Tonho no portão: \"dois galões na areia, caso precise\"."
+ },
+ "story_c5_act_cavar": {
+  "en": "Dig the sand pile",
+  "pt_BR": "Cavar o monte de areia"
+ },
+ "story_c5_cavar_1": {
+  "en": "Two full cans. Enough for one broadcast.",
+  "pt_BR": "Dois galões cheios. Dá pra uma transmissão."
+ },
+ "story_c5_obj_jornal": {
+  "en": "Get the envelope from O Aurorense's safe",
+  "pt_BR": "Pegar o envelope no cofre do jornal O Aurorense"
+ },
+ "story_c5_act_cofre": {
+  "en": "Open the safe",
+  "pt_BR": "Abrir o cofre"
+ },
+ "story_c5_envelope_1": {
+  "en": "Gilmar's envelope. The letter and the POP-LP7 page.",
+  "pt_BR": "O envelope do Gilmar. A carta e a página do POP-LP7."
+ },
+ "story_c5_envelope_2": {
+  "en": "The dilution table. The formula was here since day one.",
+  "pt_BR": "A tabela de diluição. A fórmula estava aqui desde o primeiro dia."
+ },
+ "story_c5_obj_radio": {
+  "en": "Refuel the Rádio Aurora generator",
+  "pt_BR": "Abastecer o gerador da Rádio Aurora"
+ },
+ "story_c5_act_gerador": {
+  "en": "Refuel the generator",
+  "pt_BR": "Abastecer o gerador"
+ },
+ "story_c5_missing_diesel": {
+  "en": "You need {0}.",
+  "pt_BR": "Você precisa de {0}."
+ },
+ "story_c5_valdir_1": {
+  "en": "It's on! Rádio Aurora 1040, the Voice of the Plateau, on air!",
+  "pt_BR": "Ligou! Rádio Aurora 1040, a Voz do Planalto, no ar!"
+ },
+ "story_c5_valdir_2": {
+  "en": "I'll tell them everything: the living, the cure, the drums. Live.",
+  "pt_BR": "Eu vou contar tudo: os vivos, a cura, os tambores. Ao vivo."
+ },
+ "story_c5_player_1": {
+  "en": "The noise will bring them.",
+  "pt_BR": "O barulho vai trazer eles."
+ },
+ "story_c5_valdir_3": {
+  "en": "Then hold the door. Two minutes. I just need two minutes.",
+  "pt_BR": "Então segura a porta. Dois minutos. Só preciso de dois minutos."
+ },
+ "story_c5_obj_transmissao": {
+  "en": "Protect the station during the broadcast",
+  "pt_BR": "Proteger a rádio durante a transmissão"
+ },
+ "story_c5_count_ar": {
+  "en": "On air",
+  "pt_BR": "No ar"
+ },
+ "story_c5_radio_ar": {
+  "en": "Valdir: This is Santa Aurora. We are alive. The sick are alive too!",
+  "pt_BR": "Valdir: Aqui é Santa Aurora. Estamos vivos. Os doentes também estão vivos!"
+ },
+ "story_c5_player_valdir": {
+  "en": "Valdir... The microphone went silent.",
+  "pt_BR": "Valdir... O microfone ficou mudo."
+ },
+ "story_c5_valdir_4": {
+  "en": "It went out! If anyone across the river has a radio on, they heard it.",
+  "pt_BR": "Foi! Se alguém do outro lado do rio tiver um rádio ligado, ouviu."
+ },
+ "story_c5_obj_resposta": {
+  "en": "Wait for the Army's answer",
+  "pt_BR": "Esperar a resposta do Exército"
+ },
+ "story_c5_exercito_ok": {
+  "en": "Turvo Command: Broadcast received. The operation is moved to 05:00 on the 18th.",
+  "pt_BR": "Comando Turvo: Transmissão recebida. A operação fica para as 05h00 do dia 18."
+ },
+ "story_c5_exercito_ruim": {
+  "en": "Turvo Command: Operation stands. The 18th, 01:00. End of transmission.",
+  "pt_BR": "Comando Turvo: Mantida a operação. Dia 18, 01h00. Fim da transmissão."
+ },
+ "story_c5_player_ok": {
+  "en": "Four more hours. It will have to do.",
+  "pt_BR": "Quatro horas a mais. Vai ter que dar."
+ },
+ "story_c5_player_ruim": {
+  "en": "One in the morning. Less time than I wanted.",
+  "pt_BR": "Uma da manhã. Menos tempo do que eu queria."
+ }
+}

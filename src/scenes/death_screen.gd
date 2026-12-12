@@ -39,6 +39,7 @@ func _ready() -> void:
 	add_child(backdrop)
 	_build()
 	Audio.stop_all_ambient()
+	Audio.stop_all_loops()
 	Audio.play_music("")
 	_start_fade()
 	UIUtil.maybe_screenshot(self)

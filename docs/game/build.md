@@ -89,6 +89,37 @@ timeout 900 godot --headless --path . -s res://tests/integration/wardrobe_run.gd
 timeout 900 godot --headless --path . -s res://tests/integration/window_layout_run.gd
 ```
 
+`br_drive_run.gd` (0.9: veículos brasileiros) pilota uma moto e dirige um
+popular, verifica o piloto derrubado ao bater num zumbi em velocidade, o
+zumbi que agarra o piloto parado, o trio elétrico (desenhado em faixas,
+alcançável nos seus 12 m, o som que atrai os zumbis e desliga sozinho,
+lento para dirigir) e um jogo salvo e carregado com os veículos novos.
+Também guarda e restaura os arquivos do usuário.
+
+```bash
+timeout 900 godot --headless --path . -s res://tests/integration/br_drive_run.gd
+```
+
+`br_items_run.gd` (0.9: itens brasileiros) usa cada item novo pelo menu:
+botijão que explode com tiro e com fogo, rojão, apito, pandeiro, rede (dormir,
+ponto de renascimento, salvar e carregar), filtro de barro, coco, estilingue
+e a comida nova. O mesmo `br_drive_run.gd` também confere o orelhão que toca
+e o som do trio depois de carregar o jogo.
+
+```bash
+timeout 900 godot --headless --path . -s res://tests/integration/br_items_run.gd
+```
+
+Para rodar vários testes ao mesmo tempo, dê a cada um a sua própria pasta de
+dados, senão um mexe nos saves e nas configurações do outro:
+
+```bash
+XDG_DATA_HOME=/tmp/teste_smoke timeout 900 godot --headless --path . -s res://tests/integration/smoke_run.gd
+```
+
+Um `SCRIPT ERROR` no meio de um teste interrompe só a função onde aconteceu,
+e o teste pode terminar dizendo que passou. Procure essa linha na saída.
+
 ### Regerar a arte
 
 A arte é gerada por scripts em `tools/asset-pipeline/` e fica em alta
@@ -109,6 +140,25 @@ cd tools/asset-pipeline && python3 -c "import env_checks as c; c.run_all(('floor
 python3 tools/asset-pipeline/preview_characters.py /tmp/personagens.png --extra /tmp/personagens_extra.png
 ```
 
+### Regerar o áudio
+
+Os sons também são sintetizados (numpy, sem amostras). `gen_audio.py` gera os
+sons originais; `gen_audio_br.py` gera as músicas, efeitos e o ambiente das
+regiões brasileiras (v0.9) e acrescenta seus ids ao `assets/audio/audio.json`.
+
+```bash
+python3 tools/asset-pipeline/gen_audio_br.py                  # tudo (~3 min), audio.json e conferência
+python3 tools/asset-pipeline/gen_audio_br.py --only br_samba rojao
+python3 tools/asset-pipeline/gen_audio_br.py --verify --png production/qa/evidence
+godot --headless --path . --import
+```
+
+`--verify` mede o que já existe: loudness integrada (LUFS), pico verdadeiro,
+DC e, nos loops, o salto no ponto de emenda. As músicas são masterizadas na
+loudness média das músicas existentes com pico verdadeiro abaixo de -6 dBTP.
+Rodar `gen_audio.py` inteiro reescreve o `audio.json`, mas mantém os ids do
+`gen_audio_br.py`.
+
 ### 4. Capturas de tela
 
 Exigem renderização real. Em servidor sem monitor, use `xvfb-run`. As capturas
@@ -126,6 +176,19 @@ trabalho no mais próximo e captura menu, trabalho e resultado) e
 `--base=log|stone` (constrói uma cabana com as peças da base própria e
 captura de fora, de dentro e a janela de construção). `--hour` conta horas
 depois do início, às 7h: `--hour=5` dá meio-dia.
+
+Fotos das regiões brasileiras (0.9): `br_region_shots.gd` visita o primeiro
+bairro e a Praia da Aurora na semente fixa, põe o personagem num ponto que a
+câmera vê e salva `v090_regiao_<região>_<wide|close>.png`.
+
+```bash
+xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --rendering-driver opengl3 -s res://tests/tools/br_region_shots.gd -- --only=favela
+```
+
+Sem `--only`, tira as fotos de todas: comercio, carnaval, feira, metro, favela
+e orla. Há também `br_vehicle_shots.gd` (veículos), `br_items_shots.gd`
+(itens em uso), `carnaval_lineup.gd` (fantasias), `shot_br_shops.gd` (objetos
+das lojas e da praia) e `br_ascii.gd`, que imprime um setor em texto.
 
 ## Export para Windows
 

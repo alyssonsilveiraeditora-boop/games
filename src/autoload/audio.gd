@@ -1,7 +1,8 @@
 extends Node
 ## Audio service: buses, pooled one-shot sound effects (positional and UI),
-## crossfaded music and layered ambient loops. Sound ids come from
-## assets/audio/audio.json; missing sounds are ignored silently.
+## positional looping sounds (keyed, see [method loop_at]), crossfaded music and
+## layered ambient loops. Sound ids come from assets/audio/audio.json; an unknown
+## id plays nothing ([method play_at] and [method loop_at] warn once per id).
 
 const POOL_SIZE := 24
 const BUSES := ["Music", "SFX", "Ambient", "UI"]
@@ -18,6 +19,8 @@ var _music_current_id := ""
 var _ambient: Dictionary = {}
 var _streams: Dictionary = {}
 var _tween: Tween
+var _loops: Dictionary = {}    # key -> AudioStreamPlayer2D (positional loops)
+var _warned: Dictionary = {}   # ids already reported as unknown
 
 
 func _ready() -> void:
@@ -96,6 +99,7 @@ func _pick_sfx(id: String) -> AudioStream:
 func play_at(id: String, world_pos: Vector2, volume_db: float = 0.0, pitch_var: float = 0.08) -> void:
 	var s := _pick_sfx(id)
 	if s == null:
+		_warn_unknown(id)
 		return
 	var p := _pool2d[_next2d]
 	_next2d = (_next2d + 1) % _pool2d.size()
@@ -104,6 +108,111 @@ func play_at(id: String, world_pos: Vector2, volume_db: float = 0.0, pitch_var: 
 	p.volume_db = volume_db
 	p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
 	p.play()
+
+
+## Starts a positional looping sound under [param key] (e.g. "trio_7", "moto")
+## at a world position (tiles), attenuated with distance like [method play_at].
+## [param id] is an sfx id (its first file) or an ambient id. Calling it again
+## with the same key and id only moves the sound and sets its volume; another
+## id replaces the sound. An unknown id does nothing (warns once).
+func loop_at(key: String, id: String, world_pos: Vector2, volume_db: float = 0.0) -> void:
+	var p: AudioStreamPlayer2D = _loops.get(key)
+	if p != null and str(p.get_meta("id", "")) == id:
+		p.global_position = Iso.to_screen(world_pos)
+		p.volume_db = volume_db
+		if not p.playing:
+			p.play()
+		return
+	var rel := _loop_rel(id)
+	var s: AudioStream = _stream(rel, true) if rel != "" else null
+	if s == null:
+		_warn_unknown(id)
+		return
+	if p == null:
+		p = AudioStreamPlayer2D.new()
+		p.bus = "SFX"
+		p.max_distance = 1400.0
+		p.attenuation = 1.6
+		add_child(p)
+		_loops[key] = p
+	p.stream = s
+	p.set_meta("id", id)
+	p.global_position = Iso.to_screen(world_pos)
+	p.volume_db = volume_db
+	p.pitch_scale = 1.0
+	p.play()
+
+
+## Moves the looping sound [param key] to a world position (no-op if absent).
+func move_loop(key: String, world_pos: Vector2) -> void:
+	var p: AudioStreamPlayer2D = _loops.get(key)
+	if p != null:
+		p.global_position = Iso.to_screen(world_pos)
+
+
+## Sets the playback speed of the looping sound [param key] (engine revs).
+func set_loop_pitch(key: String, pitch_scale: float) -> void:
+	var p: AudioStreamPlayer2D = _loops.get(key)
+	if p != null:
+		p.pitch_scale = clampf(pitch_scale, 0.25, 4.0)
+
+
+## Stops and removes the looping sound [param key] (no-op if absent).
+func stop_loop(key: String) -> void:
+	var p: AudioStreamPlayer2D = _loops.get(key)
+	if p == null:
+		return
+	_loops.erase(key)
+	p.stop()
+	p.queue_free()
+
+
+## Stops every looping sound (call when leaving the game scene).
+func stop_all_loops() -> void:
+	for key: String in _loops.keys():
+		stop_loop(key)
+
+
+## True while a looping sound exists under [param key].
+func has_loop(key: String) -> bool:
+	return _loops.has(key)
+
+
+## Sound id the looping sound [param key] plays ("" when there is none).
+func loop_id(key: String) -> String:
+	var p: AudioStreamPlayer2D = _loops.get(key)
+	return str(p.get_meta("id", "")) if p != null else ""
+
+
+## The player of the looping sound [param key], or null (read-only use).
+func get_loop_player(key: String) -> AudioStreamPlayer2D:
+	return _loops.get(key)
+
+
+## True once [method play_at] or [method loop_at] reported [param id] as unknown.
+func has_warned(id: String) -> bool:
+	return _warned.has(id)
+
+
+## Resolves a looping sound id to a file: sfx id or alias (first variation), else ambient id.
+func _loop_rel(id: String) -> String:
+	var sfx: Dictionary = Data.audio_meta.get("sfx", {})
+	var files: Variant = sfx.get(id)
+	if files == null and ALIASES.has(id):
+		files = sfx.get(ALIASES[id])
+	if files is Array:
+		return str(files[0]) if not (files as Array).is_empty() else ""
+	if files != null:
+		return str(files)
+	return str(Data.audio_meta.get("ambient", {}).get(id, ""))
+
+
+## Reports an id without a playable sound once (an empty id means "no sound").
+func _warn_unknown(id: String) -> void:
+	if id == "" or _warned.has(id):
+		return
+	_warned[id] = true
+	push_warning("Audio: no sound for id '%s'" % id)
 
 
 ## Plays a non-positional sound (UI or player-centred).

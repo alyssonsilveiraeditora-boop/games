@@ -80,7 +80,7 @@ func targets(focus: Vector2) -> Array:
 			elif w.is_water(x, y):
 				out.append({"type": "water", "x": x, "y": y, "pos": tc})
 	for v in w.vehicles:
-		var vpos := Vector2(float(v["x"]), float(v["y"]))
+		var vpos := VehicleModels.reach_point(v, p)
 		if vpos.distance_to(p) <= 2.6 and _reachable(p, vpos):
 			out.append({"type": "vehicle", "vid": int(v["vid"]), "pos": vpos})
 	if game.npcs != null:
@@ -90,6 +90,13 @@ func targets(focus: Vector2) -> Array:
 			out.append({"type": "npc", "id": str(n["id"]), "pos": NpcSystem.pos_of(n)})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return (a["pos"] as Vector2).distance_squared_to(focus) < (b["pos"] as Vector2).distance_squared_to(focus))
+	# Story hotspots (talk to Célia, take the envelope...) come before anything else.
+	if game.story != null:
+		var st: Array = game.story.targets_near(p)
+		st.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+			return (a["pos"] as Vector2).distance_squared_to(p) < (b["pos"] as Vector2).distance_squared_to(p))
+		st.append_array(out)
+		out = st
 	# The roof over the focused tile of your own base comes last, and only
 	# while you carry something to take it down with.
 	var ft := Vector2i(int(floor(focus.x)), int(floor(focus.y)))
@@ -157,6 +164,8 @@ func options_for(t: Dictionary) -> Array:
 			return game.fires.options(Vector2i(int(t["x"]), int(t["y"])))
 		"water":
 			return Fishing.options(game, Vector2i(int(t["x"]), int(t["y"])))
+		"story":
+			return game.story.options_for(str(t["id"]))
 		"npc":
 			var nid := str(t["id"])
 			var who := game.npcs.get_npc(nid)
@@ -374,6 +383,9 @@ func _object_options(oid: int) -> Array:
 		out.append_array(BuildSystem.generator_options(game, oid))
 	if Stairs.is_stairs(prop):
 		out.append_array(game.stairs.options(oid))
+	out.append_array(BrItems.object_options(game, oid))  # v0.9: the hammock
+	if prop == Payphones.PROP:
+		out.append_array(game.payphones.options(oid))
 	if o.get("data", {}) is Dictionary and bool((o.get("data", {}) as Dictionary).get("built", false)):
 		out.append({"label": _t("act_dismantle"), "menu": true, "fn": func() -> void: BuildSystem.dismantle(game, oid)})
 	return out
@@ -571,6 +583,9 @@ func _watch_tv() -> void:
 
 ## Default action for an inventory item (double-click / hotbar).
 func use_item(it: Dictionary) -> void:
+	# v0.9 Brazilian items: their gadgets have their own default action.
+	if BrItems.use_item(game, it):
+		return
 	var id := str(it.get("id", ""))
 	var def := Data.item(id)
 	var cat := str(def.get("category", "misc"))
@@ -668,6 +683,7 @@ func eat(it: Dictionary, portion: float) -> void:
 		s.survival.eat_calories(float(f.get("calories", 0)) * mult)
 		s.survival.boredom = clampf(s.survival.boredom + float(f.get("boredom", 0)) * mult, 0.0, 100.0)
 		s.survival.unhappiness = clampf(s.survival.unhappiness + float(f.get("unhappiness", 0)) * mult, 0.0, 100.0)
+		BrItems.after_consume(game, def, mult)  # v0.9: the item's "effects" block
 		var poison := 0.0
 		if bool(f.get("raw", false)):
 			poison = float(Data.bal("food.raw_poison", 0.35))
@@ -703,6 +719,7 @@ func drink_item(it: Dictionary) -> void:
 			if str(it["id"]) in ["beer", "cachaca"]:
 				s.survival.drunk = minf(s.survival.drunk + (12.0 if it["id"] == "beer" else 18.0), 100.0)
 				s.survival.stress = maxf(s.survival.stress - 8.0, 0.0)
+			BrItems.after_consume(game, def)  # v0.9: the item's "effects" block
 			_consume_one(it)
 		else:
 			var have := float(it.get("fl", 0.0))
@@ -755,8 +772,9 @@ func _consume_one(it: Dictionary) -> void:
 		return
 	if int(it.get("n", 1)) > 1:
 		it["n"] = int(it["n"]) - 1
-		return
-	s.remove_instance(it)
+	else:
+		s.remove_instance(it)
+	# Every unit used up leaves its empty container (v0.9: the 600 ml beer bottle).
 	var empty := str(Data.item(str(it["id"])).get("empty_id", ""))
 	if empty != "" and Data.items.has(empty):
 		s.give(Items.make(empty))
@@ -959,11 +977,14 @@ func _listen_radio(it: Dictionary) -> void:
 	if float(it.get("bat", 0.0)) <= 0.0:
 		game.message(_t("msg_battery_dead"), "info")
 		return
+	Audio.play_ui("radio_estatica", -8.0)
 	game.player.start_action(_t("act_listen_radio"), 5.0, func() -> void:
 		it["bat"] = maxf(float(it.get("bat", 0.0)) - 0.25, 0.0)
 		game.survivor.survival.boredom = maxf(game.survivor.survival.boredom - 10.0, 0.0)
 		var d := game.clock.days_survived_int()
-		game.message(_t("msg_radio_day%d" % mini(d, 4)), "dim"), "idle", true)
+		Audio.play_ui("radio_vinheta" if RadioBroadcasts.station_on_air(d) else "radio_estatica", -8.0)
+		var key := RadioBroadcasts.pick(d, randf())
+		game.message(_t(key, RadioBroadcasts.places(game.player.world_pos, game.world_seed)), "dim"), "idle", true)
 
 
 # --- Hourly world rules ----------------------------------------------------

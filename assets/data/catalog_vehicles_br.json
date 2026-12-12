@@ -1,0 +1,6 @@
+{
+  "_doc": "v0.9 Brazilian vehicles: the delivery motorbike's box (loot_vehicles_br.json) is found in cars.",
+  "places_extend": {
+    "cars": ["moto_bau"]
+  }
+}

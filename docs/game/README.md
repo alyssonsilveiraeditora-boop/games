@@ -28,6 +28,14 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   por setores conforme você anda: centros, subúrbios, distritos industriais,
   hospitais, fazendas, matas, lagos e, na borda, o litoral. O mapa (tecla M)
   acompanha você enquanto anda.
+- **Bairros brasileiros e praias (0.9):** em algumas regiões do mapa (34 a 46
+  bairros, menos de 1% da área) há favela com becos e lajes, metrô de
+  superfície, rua de padarias e botecos, feira livre e a rua do bloco de
+  carnaval, com o trio elétrico e a horda fantasiada. Nos dois litorais, a
+  Praia da Aurora e a Praia do Farol têm calçadão, coqueiros e quiosques. Lá
+  aparecem carros populares, peruas e motos, comida brasileira, orelhões que
+  tocam, pichações e músicas próprias. O primeiro bairro, o Morro da Aurora,
+  fica logo ao sul da cidade inicial.
 - **Gráficos em alta resolução (0.6.0):** cenário, personagens, armas e
   efeitos desenhados com o dobro de detalhe e mostrados com filtro suave.
   Dentro de casa, as paredes da frente viram um rodapé baixo; atrás de
@@ -58,11 +66,12 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   principal: muradas, com portão, os melhores suprimentos do jogo, veículos
   abastecidos com a chave na ignição, horta e poço. Nenhum zumbi nasce lá
   dentro. O mapa sempre mostra as duas, com a distância.
-- **Prédios:** 27 tipos. São casas, apartamentos, supermercado, farmácia,
+- **Prédios:** 30 tipos. São casas, apartamentos, supermercado, farmácia,
   padaria, restaurante, bar, loja de roupas, loja de ferragens, loja de
   armas, posto, oficina, galpão, celeiro, escola, igreja, escritórios, motel,
   delegacia, bombeiros, clínica, hospital abandonado, alojamento militar,
-  posto de comando, arsenal militar, abrigo e depósito de suprimentos.
+  posto de comando, arsenal militar, abrigo e depósito de suprimentos, e,
+  nos bairros brasileiros, casa de favela, padaria de bairro e boteco.
   Prédios repetidos têm loot diferente.
 - **Interiores:** paredes ficam transparentes quando o jogador está atrás delas
   e o telhado some quando você entra.
@@ -102,11 +111,13 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   (seco, temperatura amena, menos ansiedade), e nenhum zumbi nasce lá
   dentro. O que você construiu pode ser desmontado e devolve metade do
   material.
-- **Atividades:** construção (23 peças), crafting (76 receitas),
+- **Atividades:** construção (23 peças), crafting (87 receitas),
   agricultura, pesca, cozinha, gerador, coleta de chuva e armadilhas.
 - **Veículos:** combustível, bateria, pneus, chave, ligação direta e barulho.
   A direção padrão leva o carro para onde você aponta; a clássica (W acelera,
-  A e D viram) fica em Configurações → Controles.
+  A e D viram) fica em Configurações → Controles. As teclas de andar e de
+  dirigir seguem as ruas: D anda ao longo da rua e W+D vai para a direita da
+  tela (pode voltar ao modo "pela tela" em Configurações → Controles).
 - **Fogo:** espalha por paredes de madeira e de toras, é apagado por chuva
   e água, e deixa cinzas.
 - **Personagem:** 10 profissões e 48 traços. As habilidades sobem com a
@@ -128,6 +139,10 @@ Para gerar o `.exe` do Windows, veja [build.md](build.md).
   estatísticas e o recorde) ou renascer na última cama em que dormiu,
   mantendo os itens, deixando-os onde morreu (uma caveira no mapa) ou
   perdendo tudo.
+- **Modo História "Quatorze Dias":** prólogo e sete capítulos num mapa
+  próprio (o Vale do Turvo), com personagens, falas, escolhas e dois finais
+  decididos pelas suas ações. O roteiro e as regras estão em
+  `design/narrative/modo-historia.md`.
 - **Lore:** "Memórias da Cidade" são fragmentos de história escondidos nos
   contêineres. São 14 arcos, com 71 fragmentos.
 - **Interface e opções:**

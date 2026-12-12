@@ -34,6 +34,8 @@ static func normalize(text: String) -> String:
 static func categories() -> Array[String]:
 	var present := {}
 	for it: Dictionary in Data.items.values():
+		if it.get("story", false):
+			continue
 		present[str(it.get("category", "misc"))] = true
 	var out: Array[String] = []
 	for c: String in CATEGORY_ORDER:
@@ -53,7 +55,7 @@ static func search(query: String, category: String = "") -> Array[String]:
 	var found: Array = []
 	for id: String in Data.items.keys():
 		var it: Dictionary = Data.items[id]
-		if it.has("retired"):
+		if it.has("retired") or it.get("story", false):
 			continue
 		if category != "" and str(it.get("category", "")) != category:
 			continue

@@ -1,0 +1,117 @@
+{
+ "_doc": "Story mode book (design/narrative/modo-historia.md): chapter order, clues for the Diário (title/text are string keys; chapter = where it is found) and the endings (see StoryUI). Texts: assets/i18n/strings_story*.json.",
+ "chapters": [
+  "prologue",
+  "ch1",
+  "ch2",
+  "ch3",
+  "ch4",
+  "ch5",
+  "ch6",
+  "ch7"
+ ],
+ "clues": {
+  "quadro_lp7": {
+   "title": "story_clue_quadro_lp7",
+   "text": "story_clue_quadro_lp7_text",
+   "chapter": "prologue"
+  },
+  "ficha_gilmar": {
+   "title": "story_clue_ficha_gilmar",
+   "text": "story_clue_ficha_gilmar_text",
+   "chapter": "ch1"
+  },
+  "laudo_eta": {
+   "title": "story_clue_laudo_eta",
+   "text": "story_clue_laudo_eta_text",
+   "chapter": "ch3"
+  },
+  "cano_despejo": {
+   "title": "story_clue_cano_despejo",
+   "text": "story_clue_cano_despejo_text",
+   "chapter": "ch3"
+  },
+  "marcas_pneu": {
+   "title": "story_clue_marcas_pneu",
+   "text": "story_clue_marcas_pneu_text",
+   "chapter": "ch3"
+  },
+  "conversa_frigorifico": {
+   "title": "story_clue_conversa_frigorifico",
+   "text": "story_clue_conversa_frigorifico_text",
+   "chapter": "ch3"
+  },
+  "fitas_rubens": {
+   "title": "story_clue_fitas_rubens",
+   "text": "story_clue_fitas_rubens_text",
+   "chapter": "ch4"
+  },
+  "bilhete_avo": {
+   "title": "story_clue_bilhete_avo",
+   "text": "story_clue_bilhete_avo_text",
+   "chapter": "ch6"
+  }
+ },
+ "endings": {
+  "good": {
+   "title": "story_book_good_title",
+   "sub": "story_book_good_sub",
+   "slides": [
+    {
+     "text": "story_book_good_1"
+    },
+    {
+     "text": "story_book_good_marta",
+     "when": {
+      "alive": "marta"
+     }
+    },
+    {
+     "text": "story_book_good_celia",
+     "when": {
+      "alive": "celia"
+     }
+    },
+    {
+     "text": "story_book_good_tonho",
+     "when": {
+      "alive": "tonho"
+     }
+    },
+    {
+     "text": "story_book_good_valdir",
+     "when": {
+      "alive": "valdir"
+     }
+    },
+    {
+     "text": "story_book_good_quim"
+    },
+    {
+     "text": "story_book_good_julgamento"
+    }
+   ]
+  },
+  "bad": {
+   "title": "story_book_bad_title",
+   "sub": "story_book_bad_sub",
+   "slides": [
+    {
+     "text": "story_book_bad_1"
+    },
+    {
+     "text": "story_book_bad_sem_dose",
+     "unless": {
+      "plan": "dose"
+     }
+    },
+    {
+     "text": "story_book_bad_2"
+    },
+    {
+     "text": "story_book_bad_3"
+    }
+   ]
+  }
+ }
+}

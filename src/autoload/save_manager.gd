@@ -94,6 +94,26 @@ func load_game(slot: String) -> Dictionary:
 	return migrate(payload)
 
 
+## Stores the story mode's last checkpoint of [param slot] (its own file in
+## the slot's folder, so it never shows as a save of its own).
+func save_checkpoint(slot: String, state: Dictionary) -> bool:
+	var dir := _slot_dir(slot)
+	DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open_compressed(dir + "checkpoint.sav", FileAccess.WRITE, FileAccess.COMPRESSION_ZSTD)
+	if f == null:
+		last_error = "open failed: %s" % error_string(FileAccess.get_open_error())
+		return false
+	var ok := f.store_var({"version": SAVE_VERSION, "state": state}, false)
+	f.close()
+	return ok
+
+
+## The story mode checkpoint of [param slot] ({} when there is none).
+func load_checkpoint(slot: String) -> Dictionary:
+	var payload := _read_payload(_slot_dir(slot) + "checkpoint.sav")
+	return {} if payload.is_empty() else migrate(payload)
+
+
 ## Upgrades older save payloads to the current format.
 func migrate(payload: Dictionary) -> Dictionary:
 	var v := int(payload.get("version", 0))

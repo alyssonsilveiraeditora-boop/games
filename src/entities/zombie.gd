@@ -34,6 +34,8 @@ var seed := 0
 var outfit := ""
 var gore := 0.0
 var horde := 0
+## Story person this zombie is after in state "maul" (see [member ZombieManager.lures]).
+var lure := ""
 var node: ZombieNode = null
 var stuck_t := 0.0
 var _last_pos := Vector2.ZERO

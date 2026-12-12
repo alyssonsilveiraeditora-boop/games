@@ -1,0 +1,777 @@
+{
+ "_doc": "Carnaval costume pieces (v0.9.0): clothing items the player finds in carnival zones (loot table carnaval_fantasias, loot_carnaval.json) and that the dead of Carnaval wear. Each maps to the carnival looks in wardrobe.json (items / finds; tools/asset-pipeline/wardrobe_carnaval.py).",
+ "items": [
+  {
+   "id": "carnaval_esplendor",
+   "name": {
+    "en": "Feather Headdress",
+    "pt_BR": "Esplendor de Plumas"
+   },
+   "desc": {
+    "en": "A carnival headdress: a fan of dyed plumes on a jewelled band. Heavy on the neck, useless in a fight.",
+    "pt_BR": "Esplendor de carnaval: um leque de plumas tingidas numa tiara de pedrarias. Pesa no pescoço e não protege nada."
+   },
+   "category": "clothing",
+   "weight": 0.4,
+   "stack": 1,
+   "value": 2,
+   "tags": [],
+   "icon": {
+    "shape": "leafy",
+    "colors": [
+     "#7a3db8",
+     "#f2c835"
+    ]
+   },
+   "clothing": {
+    "slot": "head",
+    "insulation": 0.02,
+    "wind": 0.02,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#7a3db8"
+   }
+  },
+  {
+   "id": "carnaval_costeiro",
+   "name": {
+    "en": "Feathered Back Piece",
+    "pt_BR": "Costeiro de Plumas"
+   },
+   "desc": {
+    "en": "A passista's back piece: a fan of plumes strapped over the shoulders.",
+    "pt_BR": "Costeiro de passista: um leque de plumas preso nos ombros."
+   },
+   "category": "clothing",
+   "weight": 0.6,
+   "stack": 1,
+   "value": 2,
+   "tags": [],
+   "icon": {
+    "shape": "leafy",
+    "colors": [
+     "#d83730",
+     "#f2c835"
+    ]
+   },
+   "clothing": {
+    "slot": "neck",
+    "insulation": 0.02,
+    "wind": 0.02,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#d8261e"
+   }
+  },
+  {
+   "id": "carnaval_coroa",
+   "name": {
+    "en": "Rei Momo Crown",
+    "pt_BR": "Coroa de Rei Momo"
+   },
+   "desc": {
+    "en": "The gilded crown of the carnival king. Painted tin.",
+    "pt_BR": "A coroa dourada do rei do carnaval. Lata pintada."
+   },
+   "category": "clothing",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 3,
+   "tags": [],
+   "icon": {
+    "shape": "helmet",
+    "colors": [
+     "#e0b431",
+     "#a01818"
+    ]
+   },
+   "clothing": {
+    "slot": "head",
+    "insulation": 0.02,
+    "wind": 0.02,
+    "bite": 0.0,
+    "scratch": 0.02,
+    "visual": "none",
+    "tint": "#e0b020"
+   }
+  },
+  {
+   "id": "carnaval_capa",
+   "name": {
+    "en": "Rei Momo Cape",
+    "pt_BR": "Capa de Rei Momo"
+   },
+   "desc": {
+    "en": "A long red velvet cape with a cream trim. Keeps a little wind off.",
+    "pt_BR": "Capa longa de veludo vermelho com barra creme. Segura um pouco o vento."
+   },
+   "category": "clothing",
+   "weight": 0.7,
+   "stack": 1,
+   "value": 2,
+   "tags": [],
+   "icon": {
+    "shape": "sheet_cloth",
+    "colors": [
+     "#b81c1c",
+     "#efe6cf"
+    ]
+   },
+   "clothing": {
+    "slot": "neck",
+    "insulation": 0.08,
+    "wind": 0.1,
+    "bite": 0.0,
+    "scratch": 0.04,
+    "visual": "none",
+    "tint": "#b81c1c"
+   }
+  },
+  {
+   "id": "carnaval_tricornio",
+   "name": {
+    "en": "Pirate Hat",
+    "pt_BR": "Chapéu de Pirata"
+   },
+   "desc": {
+    "en": "A black felt tricorn with a skull and crossbones. Fancy dress.",
+    "pt_BR": "Tricórnio de feltro preto com caveira e ossos. Fantasia."
+   },
+   "category": "clothing",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "hat",
+    "colors": [
+     "#1c1a1c",
+     "#d9a930"
+    ]
+   },
+   "clothing": {
+    "slot": "head",
+    "insulation": 0.04,
+    "wind": 0.04,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#1c1a1c"
+   }
+  },
+  {
+   "id": "carnaval_tapa_olho",
+   "name": {
+    "en": "Eye Patch",
+    "pt_BR": "Tapa-olho"
+   },
+   "desc": {
+    "en": "A black pirate eye patch on an elastic band.",
+    "pt_BR": "Tapa-olho preto de pirata, com elástico."
+   },
+   "category": "clothing",
+   "weight": 0.02,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "mask_cloth",
+    "colors": [
+     "#141414",
+     "#3a3a3a"
+    ]
+   },
+   "clothing": {
+    "slot": "eyes",
+    "insulation": 0.0,
+    "wind": 0.0,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "none",
+    "tint": "#141414"
+   }
+  },
+  {
+   "id": "carnaval_chapeu_panama",
+   "name": {
+    "en": "Panama Hat",
+    "pt_BR": "Chapéu Panamá"
+   },
+   "desc": {
+    "en": "A straw panama with a dark band, the malandro's hat. Keeps the sun off.",
+    "pt_BR": "Chapéu panamá de palha com fita escura, o chapéu do malandro. Protege do sol."
+   },
+   "category": "clothing",
+   "weight": 0.15,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "hat",
+    "colors": [
+     "#e8c860",
+     "#1c2a50"
+    ]
+   },
+   "clothing": {
+    "slot": "head",
+    "insulation": 0.04,
+    "wind": 0.04,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#e8c860"
+   }
+  },
+  {
+   "id": "carnaval_peruca",
+   "name": {
+    "en": "Clown Wig",
+    "pt_BR": "Peruca de Palhaço"
+   },
+   "desc": {
+    "en": "Frizzy nylon clown hair around a bald cap.",
+    "pt_BR": "Cabelo de palhaço de náilon armado em volta de uma careca."
+   },
+   "category": "clothing",
+   "weight": 0.15,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "berries",
+    "colors": [
+     "#d83a30",
+     "#f0ece4"
+    ]
+   },
+   "clothing": {
+    "slot": "head",
+    "insulation": 0.06,
+    "wind": 0.04,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#d82a1e"
+   }
+  },
+  {
+   "id": "carnaval_maquiagem",
+   "name": {
+    "en": "Face Paint",
+    "pt_BR": "Pintura Facial"
+   },
+   "desc": {
+    "en": "Greasepaint for a clown or a skull face.",
+    "pt_BR": "Tinta de maquiagem para cara de palhaço ou de caveira."
+   },
+   "category": "clothing",
+   "weight": 0.05,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "tube",
+    "colors": [
+     "#f2efe8",
+     "#d83030"
+    ]
+   },
+   "clothing": {
+    "slot": "face",
+    "insulation": 0.0,
+    "wind": 0.0,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "none",
+    "tint": "#f2efe8"
+   }
+  },
+  {
+   "id": "carnaval_gola",
+   "name": {
+    "en": "Clown Ruff",
+    "pt_BR": "Gola de Palhaço"
+   },
+   "desc": {
+    "en": "A pleated white ruff collar.",
+    "pt_BR": "Gola branca franzida de palhaço."
+   },
+   "category": "clothing",
+   "weight": 0.08,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "scarf",
+    "colors": [
+     "#f4f2ee",
+     "#e0ddd5"
+    ]
+   },
+   "clothing": {
+    "slot": "neck",
+    "insulation": 0.02,
+    "wind": 0.03,
+    "bite": 0.0,
+    "scratch": 0.01,
+    "visual": "none",
+    "tint": "#f4f2ee"
+   }
+  },
+  {
+   "id": "carnaval_mascara",
+   "name": {
+    "en": "Carnival Mask",
+    "pt_BR": "Máscara de Carnaval"
+   },
+   "desc": {
+    "en": "A sequinned eye mask with upswept tips.",
+    "pt_BR": "Máscara de olhos com paetês e pontas viradas para cima."
+   },
+   "category": "clothing",
+   "weight": 0.05,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "glasses",
+    "colors": [
+     "#e0b431",
+     "#7a2aa8"
+    ]
+   },
+   "clothing": {
+    "slot": "eyes",
+    "insulation": 0.0,
+    "wind": 0.0,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "none",
+    "tint": "#e0b020"
+   }
+  },
+  {
+   "id": "carnaval_colar_havaiano",
+   "name": {
+    "en": "Flower Lei",
+    "pt_BR": "Colar Havaiano"
+   },
+   "desc": {
+    "en": "A garland of plastic flowers, the bloco reveller's necklace.",
+    "pt_BR": "Colar de flores de plástico, o enfeite de quem sai no bloco."
+   },
+   "category": "clothing",
+   "weight": 0.05,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "chain",
+    "colors": [
+     "#f04a9a",
+     "#f2d635"
+    ]
+   },
+   "clothing": {
+    "slot": "necklace",
+    "insulation": 0.0,
+    "wind": 0.0,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "none",
+    "tint": "#f04a9a"
+   }
+  },
+  {
+   "id": "carnaval_top_paete",
+   "name": {
+    "en": "Sequinned Top",
+    "pt_BR": "Top de Paetê"
+   },
+   "desc": {
+    "en": "A passista's sequinned bikini top.",
+    "pt_BR": "Top de biquíni de passista, todo de paetê."
+   },
+   "category": "clothing",
+   "weight": 0.08,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "vest",
+    "colors": [
+     "#2a52b8",
+     "#f2c835"
+    ]
+   },
+   "clothing": {
+    "slot": "torso",
+    "insulation": 0.01,
+    "wind": 0.01,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "none",
+    "tint": "#2a52b8"
+   }
+  },
+  {
+   "id": "carnaval_tanga_paete",
+   "name": {
+    "en": "Sequinned Bikini Bottom",
+    "pt_BR": "Tanga de Paetê"
+   },
+   "desc": {
+    "en": "A passista's sequinned bikini bottom.",
+    "pt_BR": "Tanga de passista, toda de paetê."
+   },
+   "category": "clothing",
+   "weight": 0.06,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shorts",
+    "colors": [
+     "#2a52b8",
+     "#f2c835"
+    ]
+   },
+   "clothing": {
+    "slot": "legs",
+    "insulation": 0.01,
+    "wind": 0.01,
+    "bite": 0.0,
+    "scratch": 0.0,
+    "visual": "shorts",
+    "tint": "#2a52b8"
+   }
+  },
+  {
+   "id": "carnaval_abada",
+   "name": {
+    "en": "Abadá",
+    "pt_BR": "Abadá"
+   },
+   "desc": {
+    "en": "A carnival bloco shirt with the bloco's name printed on it. Thin cotton; tears easily into rags.",
+    "pt_BR": "Camiseta de bloco de carnaval com o nome do bloco estampado. Algodão fino; vira trapos fácil."
+   },
+   "category": "clothing",
+   "weight": 0.15,
+   "stack": 1,
+   "value": 1,
+   "tags": [
+    "cotton"
+   ],
+   "icon": {
+    "shape": "shirt",
+    "colors": [
+     "#f2c835",
+     "#1f3a8a"
+    ]
+   },
+   "clothing": {
+    "slot": "torso",
+    "insulation": 0.08,
+    "wind": 0.04,
+    "bite": 0.0,
+    "scratch": 0.02,
+    "visual": "tshirt",
+    "tint": "#f2c21a"
+   }
+  },
+  {
+   "id": "carnaval_camisa_listrada",
+   "name": {
+    "en": "Striped Shirt",
+    "pt_BR": "Camisa Listrada"
+   },
+   "desc": {
+    "en": "A red and white striped shirt with a white collar: the malandro's.",
+    "pt_BR": "Camisa listrada de vermelho e branco com gola branca: a do malandro."
+   },
+   "category": "clothing",
+   "weight": 0.15,
+   "stack": 1,
+   "value": 1,
+   "tags": [
+    "cotton"
+   ],
+   "icon": {
+    "shape": "shirt",
+    "colors": [
+     "#c82828",
+     "#f2efe8"
+    ]
+   },
+   "clothing": {
+    "slot": "torso",
+    "insulation": 0.08,
+    "wind": 0.04,
+    "bite": 0.0,
+    "scratch": 0.02,
+    "visual": "tshirt",
+    "tint": "#c82828"
+   }
+  },
+  {
+   "id": "carnaval_tunica",
+   "name": {
+    "en": "Rei Momo Tunic",
+    "pt_BR": "Túnica de Rei Momo"
+   },
+   "desc": {
+    "en": "A cream tunic with a gold belt and coloured sleeves.",
+    "pt_BR": "Túnica creme com cinto dourado e mangas coloridas."
+   },
+   "category": "clothing",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shirt",
+    "colors": [
+     "#e8dcc0",
+     "#1f7a78"
+    ]
+   },
+   "clothing": {
+    "slot": "torso",
+    "insulation": 0.12,
+    "wind": 0.08,
+    "bite": 0.0,
+    "scratch": 0.04,
+    "visual": "longsleeve",
+    "tint": "#e8dcc0"
+   }
+  },
+  {
+   "id": "carnaval_calca_momo",
+   "name": {
+    "en": "Rei Momo Breeches",
+    "pt_BR": "Calção de Rei Momo"
+   },
+   "desc": {
+    "en": "Teal breeches with gold bands below the knee.",
+    "pt_BR": "Calção verde-azulado com faixas douradas abaixo do joelho."
+   },
+   "category": "clothing",
+   "weight": 0.4,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "pants",
+    "colors": [
+     "#1f7a78",
+     "#d9a930"
+    ]
+   },
+   "clothing": {
+    "slot": "legs",
+    "insulation": 0.12,
+    "wind": 0.15,
+    "bite": 0.0,
+    "scratch": 0.08,
+    "visual": "pants",
+    "tint": "#1f7a78"
+   }
+  },
+  {
+   "id": "carnaval_bombacha",
+   "name": {
+    "en": "Striped Bloomers",
+    "pt_BR": "Bombacha Listrada"
+   },
+   "desc": {
+    "en": "Baggy red and black striped bloomers that end below the knee.",
+    "pt_BR": "Bombacha folgada listrada de vermelho e preto, até abaixo do joelho."
+   },
+   "category": "clothing",
+   "weight": 0.3,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shorts",
+    "colors": [
+     "#c81e1e",
+     "#1a1416"
+    ]
+   },
+   "clothing": {
+    "slot": "legs",
+    "insulation": 0.08,
+    "wind": 0.1,
+    "bite": 0.0,
+    "scratch": 0.05,
+    "visual": "shorts",
+    "tint": "#c81e1e"
+   }
+  },
+  {
+   "id": "carnaval_blusa_palhaco",
+   "name": {
+    "en": "Clown Top",
+    "pt_BR": "Blusa de Palhaço"
+   },
+   "desc": {
+    "en": "The top half of a clown suit, polka dots or patchwork.",
+    "pt_BR": "A parte de cima de uma roupa de palhaço, de bolinhas ou de retalhos."
+   },
+   "category": "clothing",
+   "weight": 0.35,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shirt",
+    "colors": [
+     "#f2efe6",
+     "#d83030"
+    ]
+   },
+   "clothing": {
+    "slot": "torso",
+    "insulation": 0.15,
+    "wind": 0.1,
+    "bite": 0.0,
+    "scratch": 0.05,
+    "visual": "longsleeve",
+    "tint": "#f2efe6"
+   }
+  },
+  {
+   "id": "carnaval_calca_palhaco",
+   "name": {
+    "en": "Clown Trousers",
+    "pt_BR": "Calça de Palhaço"
+   },
+   "desc": {
+    "en": "Baggy clown trousers, polka dots or patchwork.",
+    "pt_BR": "Calça larga de palhaço, de bolinhas ou de retalhos."
+   },
+   "category": "clothing",
+   "weight": 0.4,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "pants",
+    "colors": [
+     "#f2efe6",
+     "#305ed8"
+    ]
+   },
+   "clothing": {
+    "slot": "legs",
+    "insulation": 0.15,
+    "wind": 0.15,
+    "bite": 0.0,
+    "scratch": 0.08,
+    "visual": "pants",
+    "tint": "#f2efe6"
+   }
+  },
+  {
+   "id": "carnaval_botas",
+   "name": {
+    "en": "Carnival Boots",
+    "pt_BR": "Botas de Passista"
+   },
+   "desc": {
+    "en": "Knee-high patent boots from a samba school costume.",
+    "pt_BR": "Botas de verniz até o joelho, de fantasia de escola de samba."
+   },
+   "category": "clothing",
+   "weight": 0.9,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "boots",
+    "colors": [
+     "#d9a930",
+     "#7a5a18"
+    ]
+   },
+   "clothing": {
+    "slot": "feet",
+    "insulation": 0.12,
+    "wind": 0.15,
+    "bite": 0.05,
+    "scratch": 0.12,
+    "visual": "boots",
+    "tint": "#d9a520"
+   }
+  },
+  {
+   "id": "carnaval_tenis",
+   "name": {
+    "en": "Carnival High-tops",
+    "pt_BR": "Tênis de Bloco"
+   },
+   "desc": {
+    "en": "Loud high-top sneakers bought for four days of dancing behind the trio elétrico.",
+    "pt_BR": "Tênis cano alto berrante, comprado para quatro dias dançando atrás do trio elétrico."
+   },
+   "category": "clothing",
+   "weight": 0.7,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shoes",
+    "colors": [
+     "#e8c235",
+     "#6a3a9a"
+    ]
+   },
+   "clothing": {
+    "slot": "feet",
+    "insulation": 0.1,
+    "wind": 0.1,
+    "bite": 0.02,
+    "scratch": 0.05,
+    "visual": "shoes",
+    "tint": "#e8c020"
+   }
+  },
+  {
+   "id": "carnaval_sandalia",
+   "name": {
+    "en": "Strappy Sandals",
+    "pt_BR": "Sandália de Tiras"
+   },
+   "desc": {
+    "en": "Thin-strapped sandals. Not made for running.",
+    "pt_BR": "Sandália de tiras finas. Não foi feita para correr."
+   },
+   "category": "clothing",
+   "weight": 0.2,
+   "stack": 1,
+   "value": 1,
+   "tags": [],
+   "icon": {
+    "shape": "shoes",
+    "colors": [
+     "#d9a930",
+     "#6b4a32"
+    ]
+   },
+   "clothing": {
+    "slot": "feet",
+    "insulation": 0.01,
+    "wind": 0.0,
+    "bite": 0.0,
+    "scratch": 0.02,
+    "visual": "shoes",
+    "tint": "#d9a520"
+   }
+  }
+ ]
+}

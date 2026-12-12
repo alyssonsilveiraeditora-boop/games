@@ -76,6 +76,11 @@ func update_visual(delta: float) -> void:
 		"attack", "bash":
 			a = "zattack"
 			loop = true
+		"maul":
+			if _ground > 0.1:
+				spd = Locomotion.playback_rate(_ground, float(sprite.anim_meta("zwalk").get("speed", 0.66)), 0.4, 3.0)
+			else:
+				a = "zattack"
 		"climb":
 			a = "zwalk"
 			spd = 0.5

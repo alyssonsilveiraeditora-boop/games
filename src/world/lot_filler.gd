@@ -27,6 +27,13 @@ const ANNEX_PICKS := {
 	"suburb": ["house", 6, "bakery", 1, "gun_store", 1, "bar", 1, "clothing", 1],
 	"industrial": ["mechanic", 3, "hardware", 1, "gun_store", 1, "house", 1],
 	"country": ["house", 4, "barn", 2, "gun_store", 1],
+	# Brazilian regions (see BrGen)
+	"favela": ["casa_favela", 6, "boteco", 1],
+	"metro": ["casa_favela", 4, "boteco", 2, "padaria", 1],
+	"comercio": ["casa_favela", 3, "boteco", 3, "padaria", 2, "pharmacy", 1, "clothing", 1],
+	"feira": ["casa_favela", 3, "boteco", 3, "padaria", 2],
+	"carnaval": ["casa_favela", 3, "boteco", 4, "padaria", 1],
+	"orla": ["boteco", 2, "padaria", 1, "casa_favela", 1],
 }
 const CIVIL_CARS := ["sedan_red", "sedan_blue", "sedan_white", "sedan_black", "pickup_gray", "van_white", "pickup_green"]
 
@@ -76,6 +83,12 @@ func fill_rect(r: Rect2i, face: String, allow_building: bool) -> void:
 			return
 	if r.size.x < 3 or r.size.y < 3:
 		_litter(r, 2)
+		return
+	if gen._br != null:
+		# Brazilian regions have their own yards (see BrGen.yard).
+		gen._br.yard(r, face)
+		if rng.randf() < CACHE_CHANCE:
+			weapon_cache(r)
 		return
 	match _pick_yard(r):
 		"parking":

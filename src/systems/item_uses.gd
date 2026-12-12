@@ -39,6 +39,8 @@ static func options(game: GameSession, it: Dictionary) -> Array:
 		out.append({"label": Data.t("ctx_change_battery"), "fn": func() -> void: change_battery(game, it)})
 	if def.has("clothing") and s.has_tag("sewing") and float(it.get("c", 1.0)) < 0.999:
 		out.append({"label": Data.t("ctx_sew"), "fn": func() -> void: sew(game, it)})
+	# v0.9 Brazilian items: rojão, apito, pandeiro, botijão, rede, filtro de barro, coco.
+	out.append_array(BrItems.options(game, it))
 	return out
 
 

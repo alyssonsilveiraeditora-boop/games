@@ -1,0 +1,14 @@
+{
+ "_doc": "Carnaval (v0.9.0): where the carnival costume table is found (carnival streets, costume stalls).",
+ "places": {
+  "carnaval": {
+   "name": {
+    "pt_BR": "Carnaval",
+    "en": "Carnival"
+   },
+   "tables": [
+    "carnaval_fantasias"
+   ]
+  }
+ }
+}

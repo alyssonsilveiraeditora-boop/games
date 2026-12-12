@@ -1,0 +1,411 @@
+{
+  "_doc": "v0.9 Brazilian items: recipes (same format as recipes.json). 'abrir_coco' and 'filtrar_agua' also run from the item menu (src/systems/br_items.gd).",
+  "recipes": [
+    {
+      "id": "brigadeiro",
+      "name": {
+        "en": "Make Brigadeiros",
+        "pt_BR": "Fazer Brigadeiros"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "condensed_milk",
+          "count": 1
+        },
+        {
+          "id": "achocolatado",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 20,
+      "outputs": [
+        {
+          "id": "brigadeiro",
+          "count": 2
+        }
+      ],
+      "xp": {
+        "cooking": 3
+      }
+    },
+    {
+      "id": "feijoada",
+      "name": {
+        "en": "Feijoada with Charque",
+        "pt_BR": "Feijoada com Charque"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "dried_beans",
+          "count": 1
+        },
+        {
+          "id": "charque",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 3
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 180,
+      "outputs": [
+        {
+          "id": "feijoada",
+          "count": 8
+        },
+        {
+          "id": "empty_bottle",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "cooking": 6
+      }
+    },
+    {
+      "id": "feijoada_linguica",
+      "name": {
+        "en": "Feijoada with Sausage",
+        "pt_BR": "Feijoada com Linguiça"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "dried_beans",
+          "count": 1
+        },
+        {
+          "id": "sausage",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 3
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 2
+      },
+      "station": "stove",
+      "minutes": 180,
+      "outputs": [
+        {
+          "id": "feijoada",
+          "count": 8
+        },
+        {
+          "id": "empty_bottle",
+          "count": 3
+        }
+      ],
+      "xp": {
+        "cooking": 6
+      }
+    },
+    {
+      "id": "caipirinha",
+      "name": {
+        "en": "Mix Caipirinhas",
+        "pt_BR": "Preparar Caipirinhas"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "cachaca",
+          "count": 1
+        },
+        {
+          "id": "limao",
+          "count": 3
+        },
+        {
+          "id": "sugar",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "knife"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "caipirinha",
+          "count": 6
+        }
+      ],
+      "xp": {
+        "cooking": 1
+      }
+    },
+    {
+      "id": "cafe_coado",
+      "name": {
+        "en": "Brew Coffee",
+        "pt_BR": "Passar Café"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "coffee",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "cafe_coado",
+          "count": 8
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "mandioca_cozida",
+      "name": {
+        "en": "Boil Cassava",
+        "pt_BR": "Cozinhar Mandioca"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "mandioca",
+          "count": 1
+        },
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot",
+        "knife"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "stove",
+      "minutes": 40,
+      "outputs": [
+        {
+          "id": "mandioca_cozida",
+          "count": 3
+        },
+        {
+          "id": "empty_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 2
+      }
+    },
+    {
+      "id": "farofa",
+      "name": {
+        "en": "Egg Farofa",
+        "pt_BR": "Farofa de Ovo"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "cassava_flour",
+          "count": 1
+        },
+        {
+          "id": "egg",
+          "count": 2
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "stove",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "farofa",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 3
+      }
+    },
+    {
+      "id": "farofa_linguica",
+      "name": {
+        "en": "Sausage Farofa",
+        "pt_BR": "Farofa de Linguiça"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "cassava_flour",
+          "count": 1
+        },
+        {
+          "id": "sausage",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pan"
+      ],
+      "skills": {
+        "cooking": 1
+      },
+      "station": "stove",
+      "minutes": 15,
+      "outputs": [
+        {
+          "id": "farofa",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "cooking": 3
+      }
+    },
+    {
+      "id": "pipoca",
+      "name": {
+        "en": "Pop Popcorn",
+        "pt_BR": "Estourar Pipoca"
+      },
+      "category": "cooking",
+      "inputs": [
+        {
+          "id": "milho_pipoca",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "cooking_pot"
+      ],
+      "skills": {
+        "cooking": 0
+      },
+      "station": "fire",
+      "minutes": 10,
+      "outputs": [
+        {
+          "id": "pipoca",
+          "count": 4
+        }
+      ],
+      "xp": {
+        "cooking": 1
+      }
+    },
+    {
+      "id": "filtrar_agua",
+      "name": {
+        "en": "Filter Water (Clay Filter)",
+        "pt_BR": "Filtrar Água (Filtro de Barro)"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "water_bottle_tainted",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "water_filter"
+      ],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 240,
+      "outputs": [
+        {
+          "id": "water_bottle",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    },
+    {
+      "id": "abrir_coco",
+      "name": {
+        "en": "Open a Coconut",
+        "pt_BR": "Abrir Coco"
+      },
+      "category": "survival",
+      "inputs": [
+        {
+          "id": "coco",
+          "count": 1
+        }
+      ],
+      "tools": [
+        "sharp"
+      ],
+      "skills": {
+        "survival": 0
+      },
+      "station": "",
+      "minutes": 3,
+      "outputs": [
+        {
+          "id": "coconut_water",
+          "count": 1
+        },
+        {
+          "id": "polpa_coco",
+          "count": 1
+        }
+      ],
+      "xp": {
+        "survival": 1
+      }
+    }
+  ]
+}

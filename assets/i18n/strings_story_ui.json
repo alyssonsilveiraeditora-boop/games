@@ -1,0 +1,42 @@
+{
+ "story_ui_objective": {
+  "en": "OBJECTIVE",
+  "pt_BR": "OBJETIVO"
+ },
+ "story_ui_continue": {
+  "en": "{0}   E / Space / click to continue",
+  "pt_BR": "{0}   E / Espaço / clique para continuar"
+ },
+ "story_ui_death": {
+  "en": "You died",
+  "pt_BR": "Você morreu"
+ },
+ "story_ui_retry": {
+  "en": "Try again",
+  "pt_BR": "Tentar de novo"
+ },
+ "story_ui_quit": {
+  "en": "Quit to menu",
+  "pt_BR": "Sair para o menu"
+ },
+ "story_ui_chapter_done": {
+  "en": "Chapter complete",
+  "pt_BR": "Capítulo concluído"
+ },
+ "story_ui_next": {
+  "en": "Continue",
+  "pt_BR": "Continuar"
+ },
+ "story_ui_credits_title": {
+  "en": "Fourteen Days",
+  "pt_BR": "Quatorze Dias"
+ },
+ "story_ui_objective_map": {
+  "en": "Objective",
+  "pt_BR": "Objetivo"
+ },
+ "story_ui_credits": {
+  "en": "DEAD CITY — Story Mode\nA Santa Aurora story, 2004.\nThank you for playing.",
+  "pt_BR": "DEAD CITY — Modo História\nUma história de Santa Aurora, 2004.\nObrigado por jogar."
+ }
+}

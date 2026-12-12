@@ -161,10 +161,11 @@ func _ready() -> void:
 		await _npc_shots(game, npc_id, out, prefix)
 	# --dress=store: wear one found piece per slot, rolled from the clothing
 	# store tables (designs from the wardrobe "finds").
+	# --dress-tables=a,b: roll from those tables instead (e.g. carnaval_fantasias).
 	if _arg("dress", "") == "store":
 		var ls := LootSystem.new(int(_arg("dress-seed", "3")), 1.0)
 		var got := {}
-		for t in ["clothing_rack", "shoe_rack", "accessory_rack"]:
+		for t in _arg("dress-tables", "clothing_rack,shoe_rack,accessory_rack").split(",", false):
 			for s in 40:
 				for it: Dictionary in ls.roll_table(t, s, 0.0):
 					var slot := Items.wear_slot(str(it["id"]))
@@ -177,6 +178,21 @@ func _ready() -> void:
 		game.player.refresh_look()
 		await get_tree().create_timer(0.8).timeout
 		_save(out, prefix + "_dressed")
+	# --carnaval=N: N zombies in carnival costumes (Appearance.carnival_outfit,
+	# v0.9) around the player, captured as they turn towards them.
+	var ncarn := int(_arg("carnaval", "0"))
+	if ncarn > 0:
+		var crng := RandomNumberGenerator.new()
+		crng.seed = int(_arg("carnaval-seed", "2004"))
+		game.zombies.despawn_within(game.player.world_pos, 30.0)
+		for i in ncarn:
+			var ang := TAU * float(i) / float(ncarn) + crng.randf_range(-0.2, 0.2)
+			var zp := game.player.world_pos + Vector2(cos(ang), sin(ang)) * crng.randf_range(2.2, 4.5)
+			var key := Appearance.carnival_outfit(crng)
+			game.zombies.spawn_zombie(game.physics.resolve(zp, 0.3), key)
+			print("shot: carnival zombie ", key)
+		await get_tree().create_timer(float(_arg("carnaval-wait", "0.6"))).timeout
+		_save(out, prefix + "_carnaval")
 	# --layout=name:x:y:w:h;...: windows placed and sized as a player would
 	# (w = 0 keeps the natural size). Not written to the settings file.
 	for spec in _arg("layout", "").split(";", false):

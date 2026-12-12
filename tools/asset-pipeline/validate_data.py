@@ -158,6 +158,8 @@ PROFESSION_IDS = {
 }
 # Items the game code places itself (not via loot/recipes/professions).
 CODE_PLACED = {"car_key"}
+# Item files owned by code or by the story scripts (skip the loot/recipe rules).
+CODE_OWNED_ITEMS = ("items_extra.json", "items_story.json")
 # Tables where firearms are expected (schema: "rare outside police/farm/gun cabinets").
 FIREARM_TABLES = {
     "police_armory", "police_evidence", "police_locker", "zombie_police", "farm_barn",
@@ -173,6 +175,32 @@ TARGET_ITEMS = 160
 TARGET_RECIPES = 45
 TARGET_TRAITS_EACH = 12
 DESC_MAX = 140
+
+# ---- v0.9 Brazilian items (items_br.json, loot_br.json, src/systems/br_items.gd) ----
+# Icon shapes drawn in tools/asset-pipeline/icons_br.py.
+ICON_SHAPES |= set("""
+pao_frances coxinha pao_de_queijo pastel esfiha brigadeiro acai manga abacaxi coco coco_aberto
+mandioca pacoca torresmo mortadela pipoca caipirinha copo_plastico caneca botijao rojao apito
+pandeiro rede filtro_barro estilingue
+""".split())
+TAGS |= {"water_filter"}                      # the clay filter (recipe filtrar_agua)
+WEAPON_VISUALS |= {"slingshot"}               # gen_characters.py wpn_slingshot
+QUIET_RANGED_VISUALS |= {"slingshot"}
+LOOSE_AMMO = {"stone"}                        # plain items a firearm may shoot (the slingshot)
+TOY_FIREARMS = {"estilingue"}                 # found anywhere, not only in gun cabinets
+# Loot tables the Brazilian regions attach to their props (a contract with the map).
+REQUIRED_TABLES += """
+feira_frutas feira_verduras feira_pastel feira_bebidas quiosque_balcao quiosque_geladeira
+isopor_praia salva_vidas_caixa padaria_estufa padaria_vitrine padaria_cesto padaria_balcao
+boteco_balcao boteco_prateleira boteco_geladeira boteco_engradado carrinho_lanche
+carrinho_salgados carrinho_pipoca banca_jornal bilheteria_metro metro_achados carnaval_isopor
+favela_laje
+""".split()
+REQUIRED_TABLES += ["carnaval_fantasias"]  # carnival costumes (zombies, isopores, carnaval loot)
+REQUIRED_TABLES += ["moto_bau"]  # the top box of the delivery motorbike
+# Gadgets whose use is written in br_items.gd (no recipe needs them).
+BR_CODE_HANDLED = {"botijao_gas", "rojao", "apito", "pandeiro", "rede_dormir"}
+# ---- end v0.9 Brazilian items ----
 
 ID_RE = re.compile(r"^[a-z0-9]+(_[a-z0-9]+)*$")
 HEX_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -265,6 +293,100 @@ def load(rep: Report, path: Path, top_key: str, top_type: type):
         return None
     walk_i18n(rep, where, doc)
     return doc[top_key]
+
+
+def family_paths(data: Path, base: str, skip=()) -> list:
+    """base.json first, then every base_*.json in name order: the same files
+    Data.family_files() loads in the game (items_br.json, loot_br.json...)."""
+    return [data / f"{base}.json"] + sorted(p for p in data.glob(f"{base}_*.json")
+                                            if p.name not in skip)
+
+
+def load_list_family(rep: Report, data: Path, base: str, key: str, skip=()):
+    """Concatenates the `key` arrays of a family; None if the base is broken."""
+    paths = family_paths(data, base, skip)
+    first = load(rep, paths[0], key, list)
+    if first is None:
+        return None
+    out = list(first)
+    for p in paths[1:]:
+        part = load(rep, p, key, list)
+        if part is not None:
+            out += part
+    return out
+
+
+def _read_doc(rep: Report, p: Path):
+    try:
+        doc = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        rep.err(p.name, f"invalid JSON: {e}")
+        return None
+    if not isinstance(doc, dict):
+        rep.err(p.name, "top level must be an object")
+        return None
+    walk_i18n(rep, p.name, doc)
+    return doc
+
+
+def load_loot_family(rep: Report, data: Path):
+    """loot.json plus loot_*.json ("tables" adds tables, "extend" appends
+    entries to an earlier table), merged like Data._family_loot()."""
+    paths = family_paths(data, "loot")
+    base = load(rep, paths[0], "tables", dict)
+    if base is None:
+        return None
+    tables = dict(base)
+    for p in paths[1:]:
+        doc = _read_doc(rep, p)
+        if doc is None:
+            continue
+        for tid, t in (doc.get("tables") or {}).items():
+            if tid in tables:
+                rep.err(p.name, f"loot table '{tid}' already defined")
+                continue
+            tables[tid] = t
+        for tid, entries in (doc.get("extend") or {}).items():
+            if tid not in tables:
+                rep.err(p.name, f"extends unknown loot table '{tid}'")
+                continue
+            if not isinstance(entries, list):
+                rep.err(p.name, f"extend '{tid}' must be a list of entries")
+                continue
+            t = dict(tables[tid])
+            t["entries"] = list(t.get("entries", [])) + entries
+            tables[tid] = t
+    return tables
+
+
+def load_catalog_family(rep: Report, data: Path):
+    """catalog.json plus catalog_*.json, merged like Data._family_catalog()."""
+    paths = family_paths(data, "catalog")
+    doc = _read_doc(rep, paths[0])
+    if doc is None:
+        return None
+    for p in paths[1:]:
+        add = _read_doc(rep, p)
+        if add is None:
+            continue
+        for key in ("places", "methods", "extra_sources", "tag_uses"):
+            d = dict(doc.get(key, {}))
+            for k, v in (add.get(key) or {}).items():
+                if k in d:
+                    rep.err(p.name, f"{key} '{k}' already defined")
+                else:
+                    d[k] = v
+            doc[key] = d
+        for pid, tabs in (add.get("places_extend") or {}).items():
+            place = doc.get("places", {}).get(pid)
+            if place is None:
+                rep.err(p.name, f"extends unknown place '{pid}'")
+                continue
+            place = dict(place)
+            place["tables"] = list(place.get("tables", [])) + list(tabs)
+            doc["places"][pid] = place
+        doc["unused_tables"] = list(doc.get("unused_tables", [])) + list(add.get("unused_tables") or [])
+    return doc
 
 
 # --------------------------------------------------------------------------- items
@@ -478,7 +600,7 @@ def check_item_refs(rep: Report, items: dict) -> None:
             aid = blk.get("ammo")
             if aid not in items:
                 rep.err(where, f"ammo '{aid}' does not exist")
-            elif items[aid].get("category") != "ammo":
+            elif items[aid].get("category") != "ammo" and aid not in LOOSE_AMMO:
                 rep.err(where, f"ammo '{aid}' is not an ammo item")
         elif cat == "seed":
             crop = blk.get("crop")
@@ -526,7 +648,8 @@ def check_loot(rep: Report, tables: dict, items: dict) -> set:
             mn, mx = e.get("min"), e.get("max")
             if not (is_int(mn) and is_int(mx) and 1 <= mn <= mx):
                 rep.err(where, f"'{eid}' needs ints 1 <= min <= max")
-            if items[eid].get("category") == "firearm" and tid not in FIREARM_TABLES:
+            if items[eid].get("category") == "firearm" and tid not in FIREARM_TABLES \
+                    and eid not in TOY_FIREARMS:
                 rep.warn(where, f"firearm '{eid}' outside police/farm/gun-cabinet tables")
         for eid, n in seen.items():
             if n > 1:
@@ -822,7 +945,7 @@ def check_cross(rep: Report, items: dict, spawned: set, outputs: set, given: set
         "cassette_blank", "soap", "molotov", "trap_kit", "campfire_kit", "rain_barrel_kit",
         "tin_can_alarm", "metal_sheet", "nails", "screws", "plank", "log", "rope",
         "sheet_rope", "purification_tablets",
-    }
+    } | BR_CODE_HANDLED
     for iid, it in items.items():
         if it.get("category") in ("material", "misc"):
             tagged_use = set(it.get("tags", [])) & (input_tags | {
@@ -942,6 +1065,10 @@ def check_npcs(rep: Report, doc: dict, tables: dict, item_ids: set, strings: dic
             rep.err(where, f"missing string npc_hello_{rid}")
 
 
+# Highest cover pattern of the palette shader (v0.9: 15 dots, 16 patchwork).
+MAX_PATTERN = 16
+
+
 def check_wardrobe(rep: Report, doc: dict, items: dict, prof_ids: set, chars: dict, npc_doc: dict | None) -> None:
     """wardrobe.json: every slot, garment, accessory and decal is well formed,
     names a real item or overlay sheet (both bodies for torso overlays), and
@@ -979,10 +1106,10 @@ def check_wardrobe(rep: Report, doc: dict, items: dict, prof_ids: set, chars: di
                 for cv in d.get("cover", []):
                     ok = (isinstance(cv, list) and 3 <= len(cv) <= 8 and all(is_num(v) for v in cv)
                           and 3 <= cv[0] <= 15 and cv[0] != 11 and 0 <= cv[1] <= cv[2] <= 15
-                          and (len(cv) < 4 or 0 <= cv[3] <= 14)
+                          and (len(cv) < 4 or 0 <= cv[3] <= MAX_PATTERN)
                           and all(0 <= int(i) < max(ncol, 6) for i in cv[6:8]))
                     if not ok:
-                        rep.err(where, f"bad cover entry {cv} ([part 3-15 (not 11), v0, v1 <= 15, pattern 0-14, "
+                        rep.err(where, f"bad cover entry {cv} ([part 3-15 (not 11), v0, v1 <= 15, pattern 0-{MAX_PATTERN}, "
                                        f"param, outer, colour index, colour index 2])")
                 if not d.get("cover"):
                     rep.err(where, "cover is empty")
@@ -1152,6 +1279,12 @@ def check_levels(rep: Report, doc: dict, building_gd: Path, strings: dict) -> No
             rep.err(where, "has a basement chance but no basement layout")
         if t.get("upper_layout") not in (None, "bsp", "apartments"):
             rep.err(where, "upper_layout must be bsp or apartments")
+        if t.get("top_layout") not in (None, "laje"):
+            rep.err(where, "top_layout must be laje")
+        if t.get("top_layout") == "laje" and t.get("basement_chance", 0) > 0:
+            rep.err(where, "a laje building has no basement")
+        if "min_area" in t and not (is_int(t["min_area"]) and t["min_area"] > 0):
+            rep.err(where, "min_area must be a positive integer")
         for part in ("upper", "basement"):
             spec = t.get(part)
             if spec is None:
@@ -1164,6 +1297,233 @@ def check_levels(rep: Report, doc: dict, building_gd: Path, strings: dict) -> No
                     rep.err(where, f"{part}.{k} must be a positive integer")
 
 
+VEHICLE_CONTEXTS = ("rua", "favela", "orla", "carnaval")
+VEHICLE_NUMS = ("speed_mult", "accel_mult", "steer_mult", "fuel_l", "fuel_mult", "noise_mult")
+
+
+def check_gather(rep: Report, data: Path, items: dict) -> set:
+    """Trees of balance "gather" (balance.json and balance_*.json, merged):
+    every tree with logs is a prop of the atlas and every extra item a tree
+    drops (a coconut palm's coconuts) is a known item. Returns those items,
+    which are obtainable by felling."""
+    gather: dict = {}
+    for p in family_paths(data, "balance"):
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        g = doc.get("gather") if isinstance(doc, dict) else None
+        if isinstance(g, dict):
+            for k, v in g.items():
+                if isinstance(v, dict) and isinstance(gather.get(k), dict):
+                    gather[k] = {**gather[k], **v}
+                else:
+                    gather[k] = v
+    props_p = data.parent / "sprites" / "env" / "props.json"
+    props = json.loads(props_p.read_text(encoding="utf-8")).get("props", {}) if props_p.exists() else {}
+    for tree, r in (gather.get("tree_logs") or {}).items():
+        if props and tree not in props:
+            rep.err(f"balance gather.tree_logs:{tree}", "not a prop of the atlas")
+        if not (isinstance(r, list) and len(r) == 2 and all(is_int(v) for v in r) and r[0] <= r[1]):
+            rep.err(f"balance gather.tree_logs:{tree}", f"expects [min, max] whole numbers, got {r!r}")
+    dropped: set = set()
+    for tree, extra in (gather.get("tree_extra") or {}).items():
+        if tree not in (gather.get("tree_logs") or {}):
+            rep.err(f"balance gather.tree_extra:{tree}", "drops items but has no tree_logs entry (cannot be felled)")
+        for iid, r in (extra or {}).items():
+            if items and iid not in items:
+                rep.err(f"balance gather.tree_extra:{tree}", f"unknown item {iid!r}")
+            if not (isinstance(r, list) and len(r) == 2 and all(is_int(v) for v in r) and r[0] <= r[1]):
+                rep.err(f"balance gather.tree_extra:{tree}.{iid}", f"expects [min, max] whole numbers, got {r!r}")
+            dropped.add(iid)
+    return dropped
+
+
+def check_vehicle_models(rep: Report, data: Path, loot: dict | None) -> None:
+    """vehicle_models.json (v0.9 Brazilian vehicles, VehicleModels): kinds,
+    models with sprites and names, positive tuning, loot tables, trio
+    settings and the spawn weights of every Brazilian context."""
+    p = data / "vehicle_models.json"
+    if not p.exists():
+        return
+    where = p.name
+    doc = _read_doc(rep, p)
+    if doc is None:
+        return
+    kinds, models = doc.get("kinds", {}), doc.get("models", {})
+    meta_p = data.parent / "sprites" / "env" / "vehicles.json"
+    sprites = json.loads(meta_p.read_text(encoding="utf-8")).get("models", {}) if meta_p.exists() else {}
+    strings: dict = {}
+    for f in sorted((data.parent / "i18n").glob("*.json")):
+        strings.update(json.loads(f.read_text(encoding="utf-8")))
+    for mid, m in models.items():
+        w = f"{where}:{mid}"
+        if m.get("kind") not in kinds:
+            rep.err(w, f"unknown kind {m.get('kind')!r}")
+        if mid not in sprites:
+            rep.err(w, "no sprites in sprites/env/vehicles.json")
+        check_i18n(rep, w, strings.get("vehicle_" + mid), "vehicle_" + mid)
+        for k in VEHICLE_NUMS:
+            if k in m and not (is_num(m[k]) and m[k] > 0):
+                rep.err(w, f"{k} must be > 0")
+        tk = m.get("trunk_kg", 0)
+        if not (is_num(tk) and tk >= 0):
+            rep.err(w, "trunk_kg must be >= 0")
+        tl = m.get("trunk_loot")
+        if tl is not None and loot is not None and tl not in loot:
+            rep.err(w, f"trunk_loot '{tl}' is not a loot table")
+    for k, v in (doc.get("trio") or {}).items():
+        if is_num(v) and v <= 0 and k != "off_battery":
+            rep.err(f"{where}:trio", f"{k} must be > 0")
+    spawn = doc.get("spawn", {})
+    for ctx in VEHICLE_CONTEXTS:
+        table = spawn.get(ctx)
+        if not isinstance(table, dict) or not table:
+            rep.err(f"{where}:spawn", f"context '{ctx}' missing")
+            continue
+        for mid, wgt in table.items():
+            if mid not in models:
+                rep.err(f"{where}:spawn.{ctx}", f"unknown model '{mid}'")
+            if not (is_num(wgt) and wgt >= 0):
+                rep.err(f"{where}:spawn.{ctx}", f"weight of '{mid}' must be >= 0")
+        if sum(w for w in table.values() if is_num(w)) <= 0:
+            rep.err(f"{where}:spawn.{ctx}", "weights sum to 0")
+    for mid in doc.get("alley_models", []):
+        if models.get(mid, {}).get("kind") != "moto":
+            rep.err(f"{where}:alley_models", f"'{mid}' is not a motorbike")
+
+
+# ---- story mode -------------------------------------------------------------
+
+STORY_TEXT_KEYS = ("obj", "title", "sub", "done_text", "text", "label", "missing", "note", "radio")
+STORY_TARGET_KEYS = ("at", "to", "from", "teleport", "marker", "clear", "zombies_near", "down_near", "face")
+STORY_CAST_KEYS = ("cast_off", "follow", "stay", "protect", "unprotect", "alive", "dead", "overrun")
+
+
+def check_story(rep: Report, data: Path, item_ids: set, strings: dict) -> int:
+    """Story chapter scripts: every text key, place, person, vehicle, item,
+    clue, sound, music track and step jump they name must exist. Returns
+    how many chapters were checked."""
+    sdir = data / "story"
+    if not sdir.exists():
+        return 0
+    book = json.loads((sdir / "story_book.json").read_text(encoding="utf-8"))
+    smap = json.loads((sdir / "story_map.json").read_text(encoding="utf-8"))
+    cast_doc = json.loads((sdir / "story_cast.json").read_text(encoding="utf-8"))
+    places = set(smap.get("places", {}))
+    routes = {k[:-len("_route")] for k in smap if k.endswith("_route")}
+    cast_ids = set(cast_doc.get("cast", {}))
+    clues = set(book.get("clues", {}))
+    audio_p = data.parent / "audio" / "audio.json"
+    audio = json.loads(audio_p.read_text(encoding="utf-8")) if audio_p.exists() else {}
+    sfx = set(audio.get("sfx", {})) if isinstance(audio.get("sfx"), dict) else set()
+    music = {f.stem for f in (data.parent / "audio" / "music").glob("*.wav")} | {"none", ""}
+    for cid, c in book.get("clues", {}).items():
+        for k in ("title", "text"):
+            if c.get(k) not in strings:
+                rep.err("story_book.json", f"clue {cid}: missing text {c.get(k)}")
+    for kind, e in book.get("endings", {}).items():
+        for k in [e.get("title"), e.get("sub")] + [sl.get("text") for sl in e.get("slides", [])]:
+            if k and k not in strings:
+                rep.err("story_book.json", f"ending {kind}: missing text {k}")
+    chapters = book.get("chapters", [])
+    for chid in chapters:
+        f = sdir / f"story_ch_{chid}.json"
+        if not f.exists():
+            rep.err("story_book.json", f"chapter {chid} has no file {f.name}")
+            continue
+        ch = json.loads(f.read_text(encoding="utf-8"))
+        where = f.name
+        step_ids = {st.get("id") for st in ch.get("steps", [])}
+        vehicles: set = set()
+
+        def walk_vehicles(v):
+            if isinstance(v, dict):
+                if isinstance(v.get("vehicle"), dict):
+                    vehicles.add(v["vehicle"].get("id"))
+                for x in v.values():
+                    walk_vehicles(x)
+            elif isinstance(v, list):
+                for x in v:
+                    walk_vehicles(x)
+        walk_vehicles(ch)
+        for k in ("title", "subtitle", "done_text"):
+            if ch.get(k) and ch[k] not in strings:
+                rep.err(where, f"missing text {ch[k]}")
+        if ch.get("start", {}).get("place") not in places:
+            rep.err(where, f"start place {ch.get('start', {}).get('place')} is not on the story map")
+
+        def target(t, ctx):
+            if not isinstance(t, str) or t in ("", "player"):
+                return
+            base = t.rsplit("+", 1)[0] if "+" in t[1:] else t
+            if base in ("player", "deadline"):   # the player; a countdown to the deadline
+                return
+            kind, _, ident = base.partition(":")
+            if not ident:
+                kind, ident = "", base
+            if kind == "place" and ident not in places:
+                rep.err(where, f"{ctx}: unknown place {ident}")
+            elif kind == "cast" and ident not in cast_ids:
+                rep.err(where, f"{ctx}: unknown person {ident}")
+            elif kind == "vehicle" and ident not in vehicles:
+                rep.err(where, f"{ctx}: vehicle {ident} is never placed in this chapter")
+            elif kind == "route":
+                if ident.rsplit(":", 1)[0] not in routes:
+                    rep.err(where, f"{ctx}: unknown route {ident}")
+            elif kind == "hotspot":
+                pass
+            elif kind == "" and ident not in places and ident not in cast_ids:
+                rep.err(where, f"{ctx}: {ident} is neither a place nor a person")
+
+        def walk(v, ctx):
+            if isinstance(v, list):
+                for x in v:
+                    walk(x, ctx)
+                return
+            if not isinstance(v, dict):
+                return
+            ctx = str(v.get("id", ctx)) if "steps" not in v else ctx
+            for k, x in v.items():
+                if k in STORY_TEXT_KEYS and isinstance(x, str) and x and x not in strings:
+                    rep.err(where, f"{ctx}: missing text {x}")
+                elif k in STORY_TARGET_KEYS and isinstance(x, str):
+                    target(x, ctx)
+                elif k == "near" and isinstance(x, list):
+                    for t in x:
+                        target(t, ctx)
+                elif k in ("say",) and isinstance(x, list):
+                    for line in x:
+                        if line[0] not in cast_ids and line[0] not in ("player", ""):
+                            rep.err(where, f"{ctx}: unknown speaker {line[0]}")
+                        if line[1] not in strings:
+                            rep.err(where, f"{ctx}: missing text {line[1]}")
+                elif k == "bark" and isinstance(x, list):
+                    if x[1] not in strings:
+                        rep.err(where, f"{ctx}: missing text {x[1]}")
+                elif k in ("goto", "fail_goto") and isinstance(x, str) and x not in step_ids:
+                    rep.err(where, f"{ctx}: jump to unknown step {x}")
+                elif k in ("give", "take", "needs", "has") and x:
+                    iid = x[0] if isinstance(x, list) else (x.get("item") if isinstance(x, dict) else x)
+                    if iid not in item_ids:
+                        rep.err(where, f"{ctx}: unknown item {iid}")
+                elif k == "clue" and isinstance(x, str) and x not in clues:
+                    rep.err(where, f"{ctx}: clue {x} is not in story_book.json")
+                elif k == "sfx" and sfx and x not in sfx:
+                    rep.err(where, f"{ctx}: unknown sound {x}")
+                elif k == "music" and isinstance(x, str) and x not in music:
+                    rep.err(where, f"{ctx}: unknown music {x}")
+                elif k in STORY_CAST_KEYS and isinstance(x, str) and x not in cast_ids:
+                    rep.err(where, f"{ctx}: unknown person {x}")
+                elif k in ("cast", "kill") and isinstance(x, (dict, str)):
+                    pid = x.get("id") if isinstance(x, dict) else x
+                    if pid not in cast_ids:
+                        rep.err(where, f"{ctx}: unknown person {pid}")
+                if k == "who" and x not in cast_ids:
+                    rep.err(where, f"{ctx}: unknown person {x}")
+                walk(x, ctx)
+        walk(ch.get("init", []), "init")
+        walk(ch.get("steps", []), "steps")
+    return len(chapters)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default=str(Path(__file__).resolve().parents[2] / "assets" / "data"),
@@ -1173,12 +1533,15 @@ def main() -> int:
     data = Path(args.data)
     rep = Report()
 
-    items_l = load(rep, data / "items.json", "items", list)
-    loot = load(rep, data / "loot.json", "tables", dict)
-    recipes = load(rep, data / "recipes.json", "recipes", list)
+    # items_extra.json holds code-owned memory items and items_story.json the
+    # story mode's quest items: no loot, no recipes, so they skip the item
+    # rules but count as known ids below (check_story checks the story ones).
+    items_l = load_list_family(rep, data, "items", "items", skip=CODE_OWNED_ITEMS)
+    loot = load_loot_family(rep, data)
+    recipes = load_list_family(rep, data, "recipes", "recipes")
     profs = load(rep, data / "professions.json", "professions", list)
     traits = load(rep, data / "traits.json", "traits", list)
-    builds = load(rep, data / "buildables.json", "buildables", list)
+    builds = load_list_family(rep, data, "buildables", "buildables")
 
     items = check_items(rep, items_l) if items_l is not None else {}
     if items:
@@ -1194,13 +1557,18 @@ def main() -> int:
         input_tags |= b_tags
     trait_ids = check_traits(rep, traits) if traits is not None else set()
     given = check_professions(rep, profs, items, trait_ids) if profs is not None else set()
-    catalog = load(rep, data / "catalog.json", "places", dict)
+    cat_doc = load_catalog_family(rep, data)
+    catalog = cat_doc.get("places") if cat_doc is not None else None
+    if not isinstance(catalog, dict):
+        if cat_doc is not None:
+            rep.err("catalog.json", 'top level must be {"places": dict}')
+        catalog = None
     if catalog is not None and loot is not None:
-        cat_doc = json.loads((data / "catalog.json").read_text(encoding="utf-8"))
         all_items = list(items_l or [])
-        extra_p = data / "items_extra.json"
-        if extra_p.exists():
-            all_items += json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])
+        for extra_name in CODE_OWNED_ITEMS:
+            extra_p = data / extra_name
+            if extra_p.exists():
+                all_items += json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])
         check_catalog(rep, cat_doc, loot, {i.get("id") for i in all_items},
                       {t for i in all_items for t in i.get("tags", [])})
     npcs = load(rep, data / "npcs.json", "roles", dict)
@@ -1210,9 +1578,10 @@ def main() -> int:
         for f in sorted((data.parent / "i18n").glob("*.json")):
             strings.update(json.loads(f.read_text(encoding="utf-8")))
         all_ids = {i.get("id") for i in (items_l or [])}
-        extra_p = data / "items_extra.json"
-        if extra_p.exists():
-            all_ids |= {i.get("id") for i in json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])}
+        for extra_name in CODE_OWNED_ITEMS:
+            extra_p = data / extra_name
+            if extra_p.exists():
+                all_ids |= {i.get("id") for i in json.loads(extra_p.read_text(encoding="utf-8")).get("items", [])}
         check_npcs(rep, npc_doc, loot, all_ids, strings)
     levels = load(rep, data / "levels.json", "types", dict)
     if levels is not None:
@@ -1228,6 +1597,16 @@ def main() -> int:
         npc_doc2 = json.loads((data / "npcs.json").read_text(encoding="utf-8")) if (data / "npcs.json").exists() else None
         check_wardrobe(rep, json.loads((data / "wardrobe.json").read_text(encoding="utf-8")), items,
                        {p.get("id") for p in (profs or [])}, chars, npc_doc2)
+    check_vehicle_models(rep, data, loot)
+    st_strings: dict = {}
+    for f in sorted((data.parent / "i18n").glob("*.json")):
+        st_strings.update(json.loads(f.read_text(encoding="utf-8")))
+    st_items = {i.get("id") for i in (items_l or [])}
+    for extra_name in CODE_OWNED_ITEMS:
+        if (data / extra_name).exists():
+            st_items |= {i.get("id") for i in json.loads((data / extra_name).read_text(encoding="utf-8")).get("items", [])}
+    n_story = check_story(rep, data, st_items, st_strings)
+    given |= check_gather(rep, data, items)
     if items and None not in (loot, recipes, profs):
         check_cross(rep, items, spawned, outputs, given, input_ids, input_tags, recipes)
 
@@ -1256,6 +1635,8 @@ def main() -> int:
         print(f"  levels:      {len(levels)} building types with floors or basements")
     if wardrobe is not None:
         print(f"  wardrobe:    {len(wardrobe)} garments")
+    if n_story:
+        print(f"  story:       {n_story} chapters")
     if profs is not None:
         print(f"  professions: {len(profs)}")
     if traits is not None:

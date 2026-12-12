@@ -54,6 +54,7 @@ const BSIZE := {
 	"gun_store": [11, 14, 9, 11], "barracks": [18, 24, 11, 13], "armory": [12, 15, 9, 11], "command": [14, 17, 10, 12],
 	"safehouse": [24, 30, 16, 20], "depot": [20, 26, 13, 16],
 	"tower_office": [18, 24, 15, 19], "tower_apartments": [18, 24, 14, 17],
+	"casa_favela": [5, 7, 5, 7], "padaria": [9, 12, 8, 10], "boteco": [8, 11, 8, 10],
 }
 ## Weighted building picks per district ([type, weight, ...]).
 const PICKS := {
@@ -75,6 +76,8 @@ var roads := {"n": 0, "s": 0, "w": 0, "e": 0}
 var inner := Rect2i()
 var urban_roads := true
 var _seed := 0
+## Builder of the Brazilian region this sector belongs to (null elsewhere).
+var _br: BrGen = null
 
 
 # --- World layout (pure, thread-safe) ---------------------------------------
@@ -165,10 +168,11 @@ static func military_sites(seed_v: int) -> Array[Vector2i]:
 
 
 ## District kind of sector [param k] (one of [constant DISTRICTS], "town",
-## "coast", "hospital", "military" or "safezone").
+## "coast", "hospital", "military", "safezone", or a Brazilian region role:
+## "orla" or one of [constant BrRegions.BAIRRO_ROLES]).
 static func district(k: Vector2i, seed_v: int) -> String:
 	if edge_ring(k) < COAST:
-		return "coast"
+		return BrRegions.ORLA if BrRegions.is_orla(k) else "coast"
 	if safe_zone_index(k) >= 0:
 		return "safezone"
 	if is_town(k):
@@ -177,6 +181,9 @@ static func district(k: Vector2i, seed_v: int) -> String:
 		return "hospital"
 	if is_military(k, seed_v):
 		return "military"
+	var br := BrRegions.role_at(k, seed_v)
+	if br != "":
+		return br
 	var u := urban_value(k, seed_v)
 	var f := _vnoise(k.x / 4.0, k.y / 4.0, seed_v + 31)
 	if u > 0.66:
@@ -197,7 +204,7 @@ static func district(k: Vector2i, seed_v: int) -> String:
 
 
 static func _urbanish(d: String) -> bool:
-	return d in ["downtown", "urban", "suburb", "industrial", "hospital"]
+	return d in ["downtown", "urban", "suburb", "industrial", "hospital"] or d in BrRegions.BAIRRO_ROLES
 
 
 ## True when a road runs along the shared boundary of neighbouring sectors
@@ -248,6 +255,7 @@ func generate_sector(k: Vector2i, seed_v: int) -> MapCanvas:
 			roads[side] = 6 if is_town(nb) else 3
 	inner = Rect2i(roads["w"], roads["n"], S - roads["w"] - roads["e"], S - roads["n"] - roads["s"])
 	_base_terrain()
+	_br = BrGen.new(self) if district_name == BrRegions.ORLA or district_name in BrRegions.BAIRRO_ROLES else null
 	match district_name:
 		"downtown", "urban":
 			_city(district_name)
@@ -269,12 +277,18 @@ func generate_sector(k: Vector2i, seed_v: int) -> MapCanvas:
 			MilitaryBaseGen.new(self).build()
 		"safezone":
 			SafeZoneGen.new(self).build()
+		"favela", "metro", "comercio", "feira", "carnaval", "orla":
+			_br.build()
 		_:
 			_country()
 	_sector_roads()
+	if _br != null:
+		_br.after_roads()
 	if urban_roads:
 		_lamps()
 	_road_cars()
+	if _br != null:
+		_br.finish()
 	return world
 
 
@@ -355,7 +369,7 @@ func _lamps() -> void:
 			var x := t if side in ["n", "s"] else at
 			var y := at if side in ["n", "s"] else t
 			if world.solid[world.idx(x, y)] == 0 and world.building_at(x, y) == 0:
-				var oid := bgen.place_prop("street_lamp", x, y, 0)
+				var oid := bgen.place_prop("street_lamp" if _br == null else _br.lamp_prop(side), x, y, 0)
 				world.objects[oid]["light"] = true
 		if rng.randf() < 0.4:
 			var t2 := rng.randi_range(8, S - 9)
@@ -371,7 +385,11 @@ func add_vehicle(model: String, pos: Vector2, heading: float, cond: float) -> Di
 	for v: Dictionary in world.vehicles:
 		if Vector2(float(v["x"]), float(v["y"])).distance_to(pos) < CAR_GAP:
 			return {}
-	return super.add_vehicle(model, pos, heading, cond)
+	var nv := super.add_vehicle(model, pos, heading, cond)
+	# Models with their own data (the Brazilian cars, motos and the trio) get
+	# their tank, trunk, locks and keys now; other records are left alone.
+	VehicleModels.init_record(nv)
+	return nv
 
 
 func _road_cars() -> void:
@@ -393,7 +411,7 @@ func _road_cars() -> void:
 				lane = 0.9 if wd == 3 else 2.2
 			"e":
 				lane = 62.8 if wd == 3 else 61.0
-		var model: String = models[rng.randi() % models.size()]
+		var model: String = models[rng.randi() % models.size()] if _br == null else _br.street_vehicle()
 		if rng.randf() < 0.15:
 			model = "wreck_burnt"
 		var pos := Vector2(t, lane) if side in ["n", "s"] else Vector2(lane, t)
@@ -464,12 +482,12 @@ func _shop_lot(lot: Rect2i, face: String, picks: Array, ground: String = "sidewa
 
 func _lot_extras(btype: String, r: Rect2i, lot: Rect2i, face: String, apron: Rect2i) -> void:
 	# Dumpster behind or beside commercial buildings.
-	if btype != "house" and rng.randf() < 0.7:
+	if btype != "house" and btype != "casa_favela" and rng.randf() < 0.7:
 		var dx := r.end.x + 1 if r.end.x + 2 < lot.end.x else r.position.x - 3
 		var dy := r.position.y + 1
 		if dx >= lot.position.x and world.in_bounds(dx + 1, dy) and world.solid[world.idx(dx, dy)] == 0 and world.solid[world.idx(dx + 1, dy)] == 0 \
 				and world.building_at(dx, dy) == 0 and world.building_at(dx + 1, dy) == 0:
-			bgen.place_prop("dumpster", dx, dy, 0, "dumpster")
+			bgen.place_prop("dumpster" if _br == null else "conteiner_lixo", dx, dy, 0, "dumpster")
 	match btype:
 		"gas_station":
 			var py := apron.position.y + apron.size.y / 2
@@ -495,7 +513,8 @@ func _lot_extras(btype: String, r: Rect2i, lot: Rect2i, face: String, apron: Rec
 	if btype in ["supermarket", "hardware", "motel", "bar", "restaurant", "office"] and apron.size.y >= 3 and rng.randf() < 0.6:
 		var models := ["sedan_red", "sedan_blue", "sedan_white", "sedan_black", "pickup_gray", "van_white"]
 		var cx := rng.randf_range(apron.position.x + 2.0, apron.end.x - 2.0)
-		add_vehicle(models[rng.randi() % models.size()], Vector2(cx, apron.position.y + apron.size.y * 0.5), PI * 0.5, rng.randf_range(0.3, 0.9))
+		var model: String = models[rng.randi() % models.size()] if _br == null else _br.street_vehicle()
+		add_vehicle(model, Vector2(cx, apron.position.y + apron.size.y * 0.5), PI * 0.5, rng.randf_range(0.3, 0.9))
 
 
 ## Splits a strip of width [param w] into lot widths (all >= 13).

@@ -1,0 +1,158 @@
+{
+ "_doc": "Carnaval costume pieces (v0.9.0): the racks and boxes of costume stalls and the litter of the carnival streets. designs = 1.0: every piece comes in one of its drawn looks (wardrobe finds).",
+ "tables": {
+  "carnaval_fantasias": {
+   "rolls": [
+    1,
+    3
+   ],
+   "designs": 1.0,
+   "entries": [
+    {
+     "id": "carnaval_abada",
+     "w": 12,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "carnaval_colar_havaiano",
+     "w": 7,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "carnaval_mascara",
+     "w": 6,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_esplendor",
+     "w": 4,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_top_paete",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_tanga_paete",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_sandalia",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_tenis",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_camisa_listrada",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_chapeu_panama",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_maquiagem",
+     "w": 3,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_peruca",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_gola",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_blusa_palhaco",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_calca_palhaco",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_tricornio",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_tapa_olho",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_bombacha",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_botas",
+     "w": 2,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_costeiro",
+     "w": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_tunica",
+     "w": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_calca_momo",
+     "w": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_capa",
+     "w": 1,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "carnaval_coroa",
+     "w": 1,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  }
+ }
+}

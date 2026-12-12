@@ -86,21 +86,49 @@ func days_survived_int() -> int:
 
 ## Calendar date as [year, month (1-12), day (1-31)].
 func date() -> Array:
-	var y := START_YEAR
-	var m := START_MONTH
-	var d := START_DAY + day_index() + start_day_offset
-	while true:
-		var md: int = MONTH_DAYS[m - 1]
-		if m == 2 and y % 4 != 0:
-			md = 28
-		if d <= md:
-			break
-		d -= md
+	return from_day_number(day_number(START_YEAR, START_MONTH, START_DAY) + day_index() + start_day_offset)
+
+
+## Days from 1 Jan 2000 to [param y]-[param m]-[param d] (years 2000-2099).
+static func day_number(y: int, m: int, d: int) -> int:
+	var n := 0
+	for yy in range(2000, y):
+		n += 366 if yy % 4 == 0 else 365
+	for mm in range(1, clampi(m, 1, 12)):
+		n += month_length(y, mm)
+	return n + d - 1
+
+
+## [year, month, day] of day number [param n] (see [method day_number]).
+static func from_day_number(n: int) -> Array:
+	var y := 2000
+	var left := maxi(n, 0)
+	while left >= (366 if y % 4 == 0 else 365):
+		left -= 366 if y % 4 == 0 else 365
+		y += 1
+	var m := 1
+	while left >= month_length(y, m):
+		left -= month_length(y, m)
 		m += 1
-		if m > 12:
-			m = 1
-			y += 1
-	return [y, m, d]
+	return [y, m, left + 1]
+
+
+static func month_length(y: int, m: int) -> int:
+	if m == 2:
+		return 29 if y % 4 == 0 else 28
+	return int(MONTH_DAYS[m - 1])
+
+
+## Sets the calendar to [param y]-[param m]-[param d] at [param hour] (0-24),
+## for the story mode's chapters and time cuts. The clock never runs
+## backwards: game hours move forward to the next time the day reaches
+## [param hour] (less than a day), and the calendar offset makes the date
+## right. No hour/day signals are emitted.
+func set_datetime(y: int, m: int, d: int, hour: float) -> void:
+	hours += fposmod(hour - hour_of_day(), 24.0)
+	start_day_offset = day_number(y, m, d) - day_number(START_YEAR, START_MONTH, START_DAY) - day_index()
+	_last_hour = int(hour_of_day())
+	_last_day = days_survived_int()
 
 
 ## Season id for the southern hemisphere: summer, autumn, winter, spring.

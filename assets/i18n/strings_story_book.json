@@ -1,0 +1,110 @@
+{
+ "story_clue_laudo_eta": {
+  "en": "Water plant report",
+  "pt_BR": "Laudo da Estação de Água"
+ },
+ "story_clue_laudo_eta_text": {
+  "en": "A fungus in the creek water, the same one on the sick people's skin. A sweet smell.",
+  "pt_BR": "Fungo na água do Ribeirão, o mesmo da pele dos doentes. Cheiro doce."
+ },
+ "story_clue_cano_despejo": {
+  "en": "Discharge pipe",
+  "pt_BR": "Cano de despejo"
+ },
+ "story_clue_cano_despejo_text": {
+  "en": "A pipe runs from the plant's wall straight into the creek. Still dripping.",
+  "pt_BR": "Um cano sai do muro da Química direto no Ribeirão. Ainda pinga."
+ },
+ "story_clue_marcas_pneu": {
+  "en": "Truck tracks",
+  "pt_BR": "Marcas de caminhão"
+ },
+ "story_clue_marcas_pneu_text": {
+  "en": "Heavy trucks left the factory for the Vila Nova meat plant.",
+  "pt_BR": "Caminhões pesados saíram da fábrica rumo ao frigorífico da Vila Nova."
+ },
+ "story_clue_conversa_frigorifico": {
+  "en": "\"On the 18th we clean it all up\"",
+  "pt_BR": "\"Dia 18 a gente limpa tudo\""
+ },
+ "story_clue_conversa_frigorifico_text": {
+  "en": "Paulo Leme and a captain: the drums and the town disappear on the 18th.",
+  "pt_BR": "Paulo Leme e um capitão: os tambores e a cidade somem no dia 18."
+ },
+ "story_clue_fitas_rubens": {
+  "en": "Dr. Rubens's tapes",
+  "pt_BR": "Fitas do Dr. Rubens"
+ },
+ "story_clue_fitas_rubens_text": {
+  "en": "The infected are alive. TR-7, diluted by the POP-LP7 table, switches the fungus off.",
+  "pt_BR": "Os infectados estão vivos. O TR-7, diluído pela tabela do POP-LP7, desliga o fungo."
+ },
+ "story_clue_bilhete_avo": {
+  "en": "\"Don't open the shed\"",
+  "pt_BR": "\"Não abra o galpão\""
+ },
+ "story_clue_bilhete_avo_text": {
+  "en": "Zuleide's note on the farm door. Lauro is in the shed.",
+  "pt_BR": "Bilhete da dona Zuleide na porta do sítio. O seu Lauro está no galpão."
+ },
+ "story_book_good_title": {
+  "en": "Good morning, Santa Aurora",
+  "pt_BR": "Bom dia, Santa Aurora"
+ },
+ "story_book_good_sub": {
+  "en": "Ending",
+  "pt_BR": "Final"
+ },
+ "story_book_good_1": {
+  "en": "The mist covered the town. Whoever it touched fell, slept and woke as a person again. The Army called off the operation.",
+  "pt_BR": "A névoa cobriu a cidade. Quem ela tocou caiu, dormiu e acordou gente de novo. O Exército suspendeu a operação."
+ },
+ "story_book_good_marta": {
+  "en": "Marta went back to the hospital the same day. Luana stayed with her grandparents at the farm.",
+  "pt_BR": "A Marta voltou ao hospital no mesmo dia. A Luana ficou com os avós, no sítio."
+ },
+ "story_book_good_celia": {
+  "en": "Célia reopened Farmácia Vitória. The line at the door is now people saying thank you.",
+  "pt_BR": "A Célia reabriu a Farmácia Vitória. A fila da porta, agora, é de gente agradecendo."
+ },
+ "story_book_good_tonho": {
+  "en": "Tonho took the trio back to the garage. He says next Carnival he'll drive it himself.",
+  "pt_BR": "O Tonho levou o trio de volta à oficina. Diz que no Carnaval que vem ele mesmo dirige."
+ },
+ "story_book_good_valdir": {
+  "en": "Valdir told it all, live, three days running. Rádio Aurora never had so many listeners.",
+  "pt_BR": "O Valdir contou tudo, ao vivo, por três dias seguidos. A Rádio Aurora nunca teve tanta audiência."
+ },
+ "story_book_good_quim": {
+  "en": "Quim sealed the creek pipe with concrete. The water came in clean again.",
+  "pt_BR": "O Quim fechou o cano do Ribeirão com concreto. A água voltou a chegar limpa."
+ },
+ "story_book_good_julgamento": {
+  "en": "In 2006, Química Ribeirão Velho went on trial. Delivery no. 004417 became evidence.",
+  "pt_BR": "Em 2006, a Química Ribeirão Velho foi a julgamento. A entrega nº 004417 virou prova."
+ },
+ "story_book_bad_title": {
+  "en": "Ashes",
+  "pt_BR": "Cinzas"
+ },
+ "story_book_bad_sub": {
+  "en": "Ending",
+  "pt_BR": "Final"
+ },
+ "story_book_bad_1": {
+  "en": "At dawn on the 18th, the planes flew low over the valley. Nobody crossed the river.",
+  "pt_BR": "No amanhecer do dia 18, os aviões passaram baixo sobre o vale. Ninguém atravessou o rio."
+ },
+ "story_book_bad_sem_dose": {
+  "en": "The cure never came to be. The table was missing, or there was no one to prepare it.",
+  "pt_BR": "A cura nunca chegou a existir. Faltou a tabela, ou faltou quem soubesse prepará-la."
+ },
+ "story_book_bad_2": {
+  "en": "Officially, it was a forest fire in the Turvo Valley.",
+  "pt_BR": "Oficialmente, foi um incêndio florestal no Vale do Turvo."
+ },
+ "story_book_bad_3": {
+  "en": "Química Ribeirão Velho was never investigated.",
+  "pt_BR": "A Química Ribeirão Velho nunca foi investigada."
+ }
+}

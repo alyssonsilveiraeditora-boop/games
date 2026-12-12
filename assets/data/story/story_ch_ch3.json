@@ -1,0 +1,603 @@
+{
+ "_doc": "Capítulo 3 — Água Turva. Decision: the substation and the water plant are saved only if each call is answered before its deadline (vapor spreading needs both). Being seen near the meat plant's yard sends the player back to the checkpoint. Texts: assets/i18n/strings_story_c3.json.",
+ "id": "ch3",
+ "title": "story_c3_title",
+ "subtitle": "story_c3_sub",
+ "done_text": "story_c3_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   7
+  ],
+  "at": "10:00",
+  "place": "ginasio_frente",
+  "weather": "cloudy",
+  "zombies": 0.3,
+  "power": true,
+  "water": true,
+  "saturation": 0.7
+ },
+ "init": [
+  {
+   "music": "explore_day"
+  },
+  {
+   "vehicle": {
+    "id": "moto",
+    "at": "ginasio_frente+3,1",
+    "model": "moto_entrega",
+    "heading": 90,
+    "fuel": 0.9
+   }
+  },
+  {
+   "radio": "story_c3_radio_quim"
+  }
+ ],
+ "steps": [
+  {
+   "id": "eta",
+   "obj": "story_c3_obj_eta",
+   "marker": "cast:quim",
+   "do": [
+    {
+     "cast": {
+      "id": "quim",
+      "at": "eta_quim",
+      "face": "eta_frente"
+     }
+    },
+    {
+     "hotspot": {
+      "id": "talk_quim",
+      "at": "cast:quim",
+      "do": [
+       {
+        "say": [
+         [
+          "quim",
+          "story_c3_quim_1"
+         ],
+         [
+          "quim",
+          "story_c3_quim_2"
+         ],
+         [
+          "player",
+          "story_c3_player_1"
+         ],
+         [
+          "quim",
+          "story_c3_quim_3"
+         ]
+        ]
+       },
+       {
+        "clue": "laudo_eta"
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:talk_quim"
+   }
+  },
+  {
+   "id": "ribeirao",
+   "do": [
+    {
+     "zombies": {
+      "at": "ribeirao_amostra",
+      "n": 3,
+      "r": 10,
+      "min_r": 5
+     }
+    }
+   ],
+   "all": [
+    {
+     "id": "amostra",
+     "obj": "story_c3_obj_amostra",
+     "marker": "place:ribeirao_amostra",
+     "do": [
+      {
+       "hotspot": {
+        "id": "amostra",
+        "at": "place:ribeirao_amostra",
+        "do": [
+         {
+          "give": "story_amostra"
+         },
+         {
+          "say": [
+           [
+            "player",
+            "story_c3_amostra_1"
+           ]
+          ]
+         }
+        ],
+        "label": "story_c3_act_amostra"
+       }
+      }
+     ],
+     "until": {
+      "event": "used:amostra"
+     }
+    },
+    {
+     "id": "cano",
+     "obj": "story_c3_obj_cano",
+     "marker": "place:quimica_cano",
+     "do": [
+      {
+       "hotspot": {
+        "id": "cano",
+        "at": "place:quimica_cano",
+        "do": [
+         {
+          "say": [
+           [
+            "player",
+            "story_c3_cano_1"
+           ]
+          ]
+         },
+         {
+          "clue": "cano_despejo"
+         }
+        ],
+        "label": "story_c3_act_olhar"
+       }
+      }
+     ],
+     "until": {
+      "event": "used:cano"
+     }
+    },
+    {
+     "id": "pneus",
+     "obj": "story_c3_obj_pneus",
+     "marker": "place:marcas_pneu",
+     "do": [
+      {
+       "hotspot": {
+        "id": "pneus",
+        "at": "place:marcas_pneu",
+        "do": [
+         {
+          "say": [
+           [
+            "player",
+            "story_c3_pneus_1"
+           ]
+          ]
+         },
+         {
+          "clue": "marcas_pneu"
+         }
+        ],
+        "label": "story_c3_act_olhar"
+       }
+      }
+     ],
+     "until": {
+      "event": "used:pneus"
+     }
+    }
+   ],
+   "then": [
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "frigorifico",
+   "obj": "story_c3_obj_frigo",
+   "marker": "place:frigorifico_escuta",
+   "do": [
+    {
+     "note": "story_c3_tip_escondido",
+     "kind": "warn"
+    },
+    {
+     "cast": {
+      "id": "paulo",
+      "at": "frigorifico_paulo",
+      "face": "frigorifico_capitao"
+     }
+    },
+    {
+     "cast": {
+      "id": "capitao",
+      "at": "frigorifico_capitao",
+      "face": "frigorifico_paulo"
+     }
+    },
+    {
+     "crowd": {
+      "id": "soldados",
+      "at": "frigorifico_patio",
+      "n": 5,
+      "r": 3,
+      "look": "soldier"
+     }
+    },
+    {
+     "vehicle": {
+      "id": "carro_quimica",
+      "at": "frigorifico_patio+4,2",
+      "model": "popular_branco",
+      "heading": 0,
+      "fuel": 0.5,
+      "locked": true,
+      "key": false
+     }
+    }
+   ],
+   "until": {
+    "at": "place:frigorifico_escuta",
+    "r": 3
+   },
+   "fail": {
+    "at": "place:frigorifico_patio",
+    "r": 6
+   },
+   "on_fail": [
+    {
+     "say": [
+      [
+       "capitao",
+       "story_c3_seen"
+      ]
+     ]
+    }
+   ],
+   "retry": true,
+   "then": [
+    {
+     "say": [
+      [
+       "paulo",
+       "story_c3_paulo_1"
+      ],
+      [
+       "capitao",
+       "story_c3_capitao_1"
+      ],
+      [
+       "paulo",
+       "story_c3_paulo_2"
+      ],
+      [
+       "capitao",
+       "story_c3_capitao_2"
+      ],
+      [
+       "paulo",
+       "story_c3_paulo_3"
+      ]
+     ]
+    },
+    {
+     "clue": "conversa_frigorifico"
+    }
+   ]
+  },
+  {
+   "id": "sair",
+   "obj": "story_c3_obj_sair",
+   "marker": "place:vila_nova",
+   "until": {
+    "not": {
+     "at": "place:frigorifico_patio",
+     "r": 26
+    }
+   },
+   "fail": {
+    "at": "place:frigorifico_patio",
+    "r": 6
+   },
+   "on_fail": [
+    {
+     "say": [
+      [
+       "capitao",
+       "story_c3_seen"
+      ]
+     ]
+    }
+   ],
+   "retry": true,
+   "then": [
+    {
+     "card": {
+      "title": "story_c3_card_noite",
+      "sub": "story_c3_card_noite_sub",
+      "s": 3.5
+     }
+    },
+    {
+     "cast_off": "paulo"
+    },
+    {
+     "cast_off": "capitao"
+    },
+    {
+     "crowd_off": "soldados"
+    },
+    {
+     "vehicle_off": "carro_quimica"
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       10
+      ],
+      "at": "02:30"
+     }
+    },
+    {
+     "weather": "clear"
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "teleport": "ginasio_frente"
+    },
+    {
+     "vehicle": {
+      "id": "moto",
+      "at": "ginasio_frente+3,1",
+      "model": "moto_entrega",
+      "heading": 90,
+      "fuel": 0.9
+     }
+    },
+    {
+     "radio": "story_c3_radio_rosa"
+    },
+    {
+     "radio": "story_c3_radio_quim2"
+    },
+    {
+     "say": [
+      [
+       "player",
+       "story_c3_player_2"
+      ]
+     ]
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "chamados",
+   "do": [
+    {
+     "countdown": {
+      "s": 240,
+      "label": "story_c3_count_chamados"
+     }
+    },
+    {
+     "note": "story_c3_tip_dois"
+    }
+   ],
+   "all": [
+    {
+     "id": "subestacao",
+     "obj": "story_c3_obj_sub",
+     "marker": "place:subestacao_patio",
+     "do": [
+      {
+       "cast": {
+        "id": "rosa",
+        "at": "subestacao_patio+-3,1"
+       }
+      },
+      {
+       "fire": {
+        "at": "subestacao_patio",
+        "r": 3,
+        "n": 4
+       }
+      },
+      {
+       "hotspot": {
+        "id": "disjuntor",
+        "at": "place:subestacao_patio",
+        "do": [
+         {
+          "say": [
+           [
+            "rosa",
+            "story_c3_rosa_1"
+           ]
+          ]
+         }
+        ],
+        "label": "story_c3_act_disjuntor"
+       }
+      }
+     ],
+     "until": {
+      "event": "used:disjuntor"
+     },
+     "timeout": 240,
+     "then": [
+      {
+       "flag": {
+        "substation_ok": true
+       }
+      },
+      {
+       "note": "story_c3_ok_sub",
+       "kind": "good"
+      }
+     ],
+     "on_fail": [
+      {
+       "flag": {
+        "substation_ok": false
+       }
+      },
+      {
+       "radio": "story_c3_radio_rosa_fail"
+      }
+     ]
+    },
+    {
+     "id": "eta2",
+     "obj": "story_c3_obj_comporta",
+     "marker": "place:eta_comporta",
+     "do": [
+      {
+       "cast": {
+        "id": "quim",
+        "at": "eta_comporta+2,1"
+       }
+      },
+      {
+       "horde": {
+        "from": "beira_rio_horda",
+        "to": "eta_comporta",
+        "n": 8,
+        "r": 4
+       }
+      },
+      {
+       "hotspot": {
+        "id": "comporta",
+        "at": "place:eta_comporta",
+        "do": [
+         {
+          "say": [
+           [
+            "quim",
+            "story_c3_quim_4"
+           ]
+          ]
+         }
+        ],
+        "label": "story_c3_act_comporta"
+       }
+      }
+     ],
+     "until": {
+      "event": "used:comporta"
+     },
+     "timeout": 240,
+     "then": [
+      {
+       "flag": {
+        "eta_ok": true
+       }
+      },
+      {
+       "note": "story_c3_ok_eta",
+       "kind": "good"
+      }
+     ],
+     "on_fail": [
+      {
+       "flag": {
+        "eta_ok": false
+       }
+      },
+      {
+       "radio": "story_c3_radio_quim_fail"
+      }
+     ]
+    }
+   ],
+   "then": [
+    {
+     "countdown_off": true
+    }
+   ]
+  },
+  {
+   "id": "apagao",
+   "obj": "story_c3_obj_apagao",
+   "do": [
+    {
+     "card": {
+      "title": "story_c3_card_apagao",
+      "s": 3
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       11
+      ],
+      "at": "00:00"
+     }
+    },
+    {
+     "power": false
+    },
+    {
+     "saturation": 0.6
+    },
+    {
+     "music": "explore_night"
+    },
+    {
+     "if": {
+      "all": [
+       {
+        "flag": "eta_ok"
+       },
+       {
+        "flag": "substation_ok"
+       }
+      ]
+     },
+     "then": [
+      {
+       "say": [
+        [
+         "player",
+         "story_c3_fim_bom"
+        ]
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        [
+         "player",
+         "story_c3_fim_ruim"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 2
+    }
+   ],
+   "until": {
+    "time": 2
+   },
+   "then": [
+    {
+     "end_chapter": true
+    }
+   ]
+  }
+ ]
+}

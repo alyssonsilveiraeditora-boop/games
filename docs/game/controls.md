@@ -9,7 +9,7 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 
 | Ação | Tecla padrão | Observação |
 |---|---|---|
-| Andar | W A S D | |
+| Andar | W A S D | Cada tecla anda ao longo das ruas; duas teclas juntas andam reto pela tela (veja abaixo) |
 | Correr | Shift (segurar) | Gasta fôlego e faz barulho |
 | Agachar / furtividade | Ctrl | Mais lento e silencioso; os zumbis veem e ouvem menos |
 | Interagir | E | Age sobre o que está sob o cursor; abre um menu quando há mais de uma opção |
@@ -21,6 +21,17 @@ Os valores padrão estão em `Settings.DEFAULT_BINDINGS`, em
 | Lanterna | F | Precisa de lanterna com pilha |
 | Zoom | Roda do mouse, ou `=` e `-` | |
 | Hotbar | 1 a 9 | Usa ou empunha o item do slot |
+
+**Teclas de movimento.** O padrão é "Seguindo as ruas", porque a cidade é
+vista em diagonal:
+- D anda ao longo da rua, descendo para a direita da tela; A volta por ela.
+- W sobe pela outra rua, para a direita da tela; S desce por ela.
+- Duas teclas juntas andam reto pela tela: W+D para a direita, W+A para
+  cima, S+A para a esquerda e S+D para baixo.
+
+Para W subir a tela e D ir para a direita, escolha **Configurações →
+Controles → Movimento → Pela tela**. O analógico do controle sempre aponta
+pela tela.
 
 ## Janelas
 
@@ -146,9 +157,9 @@ ande.
 | Faróis | F |
 | Sair do veículo | E |
 
-- **Direção "Para onde você aponta (fácil)", o padrão:** aperte a direção da
-  tela para onde quer ir (W para cima, D para a direita, W+D na diagonal) ou
-  aponte o analógico esquerdo. O carro vira para lá e acelera. Apertar para o
+- **Direção "Para onde você aponta (fácil)", o padrão:** aperte a direção
+  para onde quer ir, com as mesmas teclas de andar (no padrão, D segue a rua
+  e W+D vai para a direita da tela), ou aponte o analógico esquerdo. O carro vira para lá e acelera. Apertar para o
   lado oposto freia e, parado, dá ré. Quanto mais o analógico é empurrado,
   mais rápido o carro vai.
 - **Direção "Clássica":** W acelera, S freia e dá ré, A e D viram o volante,

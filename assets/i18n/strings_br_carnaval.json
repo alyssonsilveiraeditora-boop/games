@@ -1,0 +1,78 @@
+{
+ "br_carnaval.outfit.carnaval_abada": {
+  "en": "Bloco reveller",
+  "pt_BR": "Folião de abadá"
+ },
+ "br_carnaval.outfit.carnaval_abada_regata": {
+  "en": "Bloco reveller (tank top)",
+  "pt_BR": "Folião de abadá regata"
+ },
+ "br_carnaval.outfit.carnaval_abada_colar": {
+  "en": "Reveller with a flower lei",
+  "pt_BR": "Folião de colar havaiano"
+ },
+ "br_carnaval.outfit.carnaval_abada_mascara": {
+  "en": "Masked reveller",
+  "pt_BR": "Folião mascarado"
+ },
+ "br_carnaval.outfit.carnaval_passista_roxo": {
+  "en": "Purple-plumed passista",
+  "pt_BR": "Passista de plumas roxas"
+ },
+ "br_carnaval.outfit.carnaval_passista_laranja": {
+  "en": "Orange-plumed passista",
+  "pt_BR": "Passista de plumas laranja"
+ },
+ "br_carnaval.outfit.carnaval_passista_rosa": {
+  "en": "Pink-plumed passista",
+  "pt_BR": "Passista de plumas rosa"
+ },
+ "br_carnaval.outfit.carnaval_passista_amarelo": {
+  "en": "Yellow-plumed passista",
+  "pt_BR": "Passista de plumas amarelas"
+ },
+ "br_carnaval.outfit.carnaval_passista_arco_iris": {
+  "en": "Rainbow passista",
+  "pt_BR": "Passista arco-íris"
+ },
+ "br_carnaval.outfit.carnaval_passista_vermelho": {
+  "en": "Passista with a red back piece",
+  "pt_BR": "Passista de costeiro vermelho"
+ },
+ "br_carnaval.outfit.carnaval_malandro": {
+  "en": "Malandro",
+  "pt_BR": "Malandro"
+ },
+ "br_carnaval.outfit.carnaval_palhaco": {
+  "en": "Polka-dot clown",
+  "pt_BR": "Palhaço de bolinhas"
+ },
+ "br_carnaval.outfit.carnaval_palhaco_retalhos": {
+  "en": "Patchwork clown",
+  "pt_BR": "Palhaço de retalhos"
+ },
+ "br_carnaval.outfit.carnaval_pirata": {
+  "en": "Pirate",
+  "pt_BR": "Pirata"
+ },
+ "br_carnaval.outfit.carnaval_pirata_listrado": {
+  "en": "Eye-patch pirate",
+  "pt_BR": "Pirata de tapa-olho"
+ },
+ "br_carnaval.outfit.carnaval_pena_vermelha": {
+  "en": "Red-feather reveller",
+  "pt_BR": "Folião de penas vermelhas"
+ },
+ "br_carnaval.outfit.carnaval_rei_momo": {
+  "en": "Rei Momo, the carnival king",
+  "pt_BR": "Rei Momo"
+ },
+ "br_carnaval.place": {
+  "en": "Carnival",
+  "pt_BR": "Carnaval"
+ },
+ "br_carnaval.costume": {
+  "en": "Carnival costume",
+  "pt_BR": "Fantasia de carnaval"
+ }
+}

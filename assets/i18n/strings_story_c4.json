@@ -1,0 +1,106 @@
+{
+ "story_c4_title": {
+  "en": "Chapter 4 — Building 7",
+  "pt_BR": "Capítulo 4 — Prédio 7"
+ },
+ "story_c4_sub": {
+  "en": "March 11 and 12, 2004, night, rain",
+  "pt_BR": "11 e 12 de março de 2004, noite, chuva"
+ },
+ "story_c4_done": {
+  "en": "They aren't dead. And there is a way to bring them back.",
+  "pt_BR": "Eles não estão mortos. E existe um jeito de trazê-los de volta."
+ },
+ "story_c4_tip_lanterna": {
+  "en": "It's dark: use the flashlight (F).",
+  "pt_BR": "Está escuro: use a lanterna (F)."
+ },
+ "story_c4_obj_entrar": {
+  "en": "Get into the plant through the creek culvert",
+  "pt_BR": "Entrar na Química pelo bueiro do Ribeirão"
+ },
+ "story_c4_player_1": {
+  "en": "The gate is locked and full of them. The culvert is the only way.",
+  "pt_BR": "O portão tá trancado e cheio deles. O bueiro é o único jeito."
+ },
+ "story_c4_obj_rubens": {
+  "en": "Find Dr. Rubens in the Building 7 lab",
+  "pt_BR": "Achar o Dr. Rubens no laboratório do Prédio 7"
+ },
+ "story_c4_rubens_1": {
+  "en": "You... the delivery on the 21st. I knew someone would come.",
+  "pt_BR": "Você... a entrega do dia 21. Eu sabia que alguém ia vir."
+ },
+ "story_c4_rubens_2": {
+  "en": "Listen, I don't have long. The fever is already up.",
+  "pt_BR": "Escuta, eu tenho pouco tempo. A febre já subiu."
+ },
+ "story_c4_player_2": {
+  "en": "The dead get up, doctor. What is this?",
+  "pt_BR": "Os mortos se levantam, doutor. O que é isso?"
+ },
+ "story_c4_rubens_3": {
+  "en": "They aren't dead. The heart beats twice a minute. The fungus puts the rest to sleep.",
+  "pt_BR": "Eles não estão mortos. O coração bate duas vezes por minuto. O fungo dorme o resto."
+ },
+ "story_c4_rubens_4": {
+  "en": "There's an inhibitor: TR-7. Diluted right, it switches the fungus off. The person wakes.",
+  "pt_BR": "Existe uma trava: o TR-7. Diluído certo, desliga o fungo. A pessoa acorda."
+ },
+ "story_c4_rubens_5": {
+  "en": "The company hid the drums. And the dose table is in procedure POP-LP7.",
+  "pt_BR": "A empresa escondeu os tambores. E a tabela de doses está no POP-LP7."
+ },
+ "story_c4_player_3": {
+  "en": "Gilmar's envelope...",
+  "pt_BR": "O envelope do Gilmar..."
+ },
+ "story_c4_rubens_6": {
+  "en": "He sent the page to the paper. I recorded everything on tape. Take it.",
+  "pt_BR": "Ele mandou a página ao jornal. Gravei tudo nas fitas. Leva."
+ },
+ "story_c4_rubens_jornal": {
+  "en": "If the envelope is at the paper, you have the formula. There's a copy in the safe, downstairs.",
+  "pt_BR": "Se o envelope está no jornal, você já tem a fórmula. Tem uma cópia no cofre, lá embaixo."
+ },
+ "story_c4_rubens_sem": {
+  "en": "Without the envelope, only the copy in the control room safe is left. In the flooded basement.",
+  "pt_BR": "Sem o envelope, só resta a cópia no cofre da sala de controle. No subsolo alagado."
+ },
+ "story_c4_ask_cofre": {
+  "en": "Go down to the flooded basement for the POP copy?",
+  "pt_BR": "Descer ao subsolo alagado para pegar a cópia do POP?"
+ },
+ "story_c4_opt_cofre": {
+  "en": "I'll get the copy.",
+  "pt_BR": "Vou pegar a cópia."
+ },
+ "story_c4_opt_sair": {
+  "en": "No time. Let's get out of here.",
+  "pt_BR": "Não dá. Vamos sair daqui."
+ },
+ "story_c4_obj_cofre": {
+  "en": "Open the control room safe in the basement",
+  "pt_BR": "Abrir o cofre da sala de controle, no subsolo"
+ },
+ "story_c4_act_cofre": {
+  "en": "Open the safe (code from the tape)",
+  "pt_BR": "Abrir o cofre (código da fita)"
+ },
+ "story_c4_cofre_1": {
+  "en": "POP-LP7, with the dilution table. Wet, but readable.",
+  "pt_BR": "POP-LP7, com a tabela de diluição. Molhado, mas dá pra ler."
+ },
+ "story_c4_rubens_7": {
+  "en": "Go, before I turn. Finish the delivery.",
+  "pt_BR": "Vai, antes que eu vire. Termine a entrega."
+ },
+ "story_c4_obj_fuga": {
+  "en": "Escape through the culvert before the plant fills up",
+  "pt_BR": "Fugir pelo bueiro antes que a fábrica encha deles"
+ },
+ "story_c4_card_fim": {
+  "en": "March 12, dawn",
+  "pt_BR": "12 de março, amanhecer"
+ }
+}

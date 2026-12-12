@@ -1,0 +1,612 @@
+{
+ "_doc": "Capítulo 6 — Não Abra o Galpão. Load TR-7 drums before the convoy (1st mandatory, up to 4); Célia or Marta prepares the dose if there is a formula; the dose is tested on grandpa Lauro in the shed. Without formula or someone to prepare it, the chapter goes on without a dose. Texts: assets/i18n/strings_story_c6.json.",
+ "id": "ch6",
+ "title": "story_c6_title",
+ "subtitle": "story_c6_sub",
+ "done_text": "story_c6_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   14
+  ],
+  "at": "07:30",
+  "place": "ginasio_frente",
+  "weather": "cloudy",
+  "zombies": 0.4,
+  "power": false,
+  "water": true,
+  "saturation": 0.5
+ },
+ "init": [
+  {
+   "music": "explore_day"
+  },
+  {
+   "vehicle": {
+    "id": "moto",
+    "at": "ginasio_frente+3,1",
+    "model": "moto_entrega",
+    "heading": 90,
+    "fuel": 0.9
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "frigorifico",
+   "obj": "story_c6_obj_frigo",
+   "marker": "place:frigorifico_caminhonete",
+   "do": [
+    {
+     "cast": {
+      "id": "ivo",
+      "at": "frigorifico_caminhonete+-2,0"
+     }
+    },
+    {
+     "cast": {
+      "id": "katia",
+      "at": "frigorifico_caminhonete+-2,1.2"
+     }
+    },
+    {
+     "vehicle": {
+      "id": "caminhonete",
+      "at": "frigorifico_caminhonete",
+      "model": "perua_laranja",
+      "heading": 0,
+      "fuel": 0.7
+     }
+    },
+    {
+     "zombies": {
+      "at": "frigorifico_patio",
+      "n": 4,
+      "r": 10,
+      "min_r": 4
+     }
+    }
+   ],
+   "until": {
+    "at": "place:frigorifico_caminhonete",
+    "r": 5
+   },
+   "then": [
+    {
+     "say": [
+      [
+       "ivo",
+       "story_c6_ivo_1"
+      ],
+      [
+       "katia",
+       "story_c6_katia_1"
+      ],
+      [
+       "ivo",
+       "story_c6_ivo_2"
+      ]
+     ]
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "tambores",
+   "obj": "story_c6_obj_tambores",
+   "marker": "place:frigorifico_tambores",
+   "do": [
+    {
+     "countdown": {
+      "s": 150,
+      "label": "story_c6_count_comboio"
+     }
+    },
+    {
+     "protect": "ivo"
+    },
+    {
+     "hotspot": {
+      "id": "pegar",
+      "at": "place:frigorifico_tambores",
+      "label": "story_c6_act_pegar",
+      "once": false,
+      "do": [
+       {
+        "give": "story_tambor_tr7"
+       }
+      ]
+     }
+    },
+    {
+     "hotspot": {
+      "id": "carregar",
+      "at": "vehicle:caminhonete",
+      "label": "story_c6_act_carregar",
+      "once": false,
+      "needs": "story_tambor_tr7",
+      "missing": "story_c6_missing_tambor",
+      "do": [
+       {
+        "take": "story_tambor_tr7"
+       },
+       {
+        "add": {
+         "drums": 1
+        }
+       },
+       {
+        "note": "story_c6_tambor_ok",
+        "kind": "good"
+       }
+      ]
+     }
+    }
+   ],
+   "every": 14,
+   "tick": [
+    {
+     "zombies": {
+      "at": "frigorifico_patio",
+      "n": 3,
+      "r": 14,
+      "min_r": 10,
+      "chase": true
+     }
+    }
+   ],
+   "until": {
+    "any": [
+     {
+      "flag": "drums",
+      "gte": 4
+     },
+     {
+      "all": [
+       {
+        "countdown_over": true
+       },
+       {
+        "flag": "drums",
+        "gte": 1
+       }
+      ]
+     }
+    ]
+   },
+   "fail": {
+    "all": [
+     {
+      "countdown_over": true
+     },
+     {
+      "flag": "drums",
+      "lte": 0
+     }
+    ]
+   },
+   "on_fail": [
+    {
+     "say": [
+      [
+       "ivo",
+       "story_c6_ivo_fail"
+      ]
+     ]
+    }
+   ],
+   "retry": true,
+   "then": [
+    {
+     "countdown_off": true
+    },
+    {
+     "unprotect": "ivo"
+    },
+    {
+     "hotspot_off": "pegar"
+    },
+    {
+     "hotspot_off": "carregar"
+    },
+    {
+     "sfx": "helicopter_far"
+    },
+    {
+     "say": [
+      [
+       "katia",
+       "story_c6_katia_2"
+      ],
+      [
+       "ivo",
+       "story_c6_ivo_3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dose",
+   "obj": "story_c6_obj_dose",
+   "marker": "place:ginasio_lab",
+   "do": [
+    {
+     "card": {
+      "title": "story_c6_card_ginasio",
+      "s": 3
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       14
+      ],
+      "at": "16:00"
+     }
+    },
+    {
+     "teleport": "ginasio_porta"
+    },
+    {
+     "if": {
+      "alive": "celia"
+     },
+     "then": [
+      {
+       "cast": {
+        "id": "celia",
+        "at": "ginasio_lab"
+       }
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "alive": "marta"
+       },
+       "then": [
+        {
+         "cast": {
+          "id": "marta",
+          "at": "ginasio_lab"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "until": {
+    "at": "place:ginasio_lab",
+    "r": 4
+   },
+   "then": [
+    {
+     "if": {
+      "plan": "can_dose"
+     },
+     "then": [
+      {
+       "if": {
+        "alive": "celia"
+       },
+       "then": [
+        {
+         "say": [
+          [
+           "celia",
+           "story_c6_lab_1"
+          ],
+          [
+           "celia",
+           "story_c6_lab_2"
+          ]
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": [
+          [
+           "marta",
+           "story_c6_lab_1"
+          ],
+          [
+           "marta",
+           "story_c6_lab_2"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "card": {
+        "title": "story_c6_card_horas",
+        "s": 2.5
+       }
+      },
+      {
+       "give": "story_dose"
+      },
+      {
+       "flag": {
+        "dose_ok": true
+       }
+      },
+      {
+       "checkpoint": true
+      }
+     ],
+     "else": [
+      {
+       "if": {
+        "not": {
+         "flag": "formula"
+        }
+       },
+       "then": [
+        {
+         "say": [
+          [
+           "player",
+           "story_c6_sem_formula"
+          ]
+         ]
+        }
+       ],
+       "else": [
+        {
+         "say": [
+          [
+           "player",
+           "story_c6_sem_ninguem"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "flag": {
+        "dose_ok": false
+       }
+      },
+      {
+       "goto": "triste"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sitio",
+   "obj": "story_c6_obj_sitio",
+   "marker": "place:sitio_frente",
+   "do": [
+    {
+     "cast": {
+      "id": "luana",
+      "at": "sitio_frente"
+     }
+    },
+    {
+     "zombies": {
+      "at": "estrada_cemiterio",
+      "n": 4,
+      "r": 10,
+      "min_r": 5
+     }
+    }
+   ],
+   "until": {
+    "at": "place:sitio_frente",
+    "r": 5
+   },
+   "then": [
+    {
+     "say": [
+      [
+       "luana",
+       "story_c6_luana_1"
+      ],
+      [
+       "luana",
+       "story_c6_luana_2"
+      ],
+      [
+       "player",
+       "story_c6_player_1"
+      ],
+      [
+       "luana",
+       "story_c6_luana_3"
+      ]
+     ]
+    },
+    {
+     "clue": "bilhete_avo"
+    },
+    {
+     "follow": "luana"
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "galpao",
+   "obj": "story_c6_obj_galpao",
+   "marker": "place:sitio_galpao_porta",
+   "until": {
+    "at": "place:sitio_galpao_porta",
+    "r": 3
+   },
+   "then": [
+    {
+     "cast": {
+      "id": "lauro",
+      "at": "sitio_galpao_dentro"
+     }
+    },
+    {
+     "kill": {
+      "id": "lauro",
+      "rise": true
+     }
+    },
+    {
+     "stay": "luana"
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "say": [
+      [
+       "luana",
+       "story_c6_luana_4"
+      ],
+      [
+       "player",
+       "story_c6_player_2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "derrubar",
+   "obj": "story_c6_obj_derrubar",
+   "marker": "place:sitio_galpao_dentro",
+   "do": [
+    {
+     "note": "story_c6_tip_derrubar"
+    }
+   ],
+   "until": {
+    "down_near": "player",
+    "r": 2.2
+   },
+   "fail": {
+    "all": [
+     {
+      "time": 10
+     },
+     {
+      "clear": "place:sitio_galpao_dentro",
+      "r": 10
+     }
+    ]
+   },
+   "on_fail": [
+    {
+     "say": [
+      [
+       "luana",
+       "story_c6_luana_fail"
+      ]
+     ]
+    }
+   ],
+   "retry": true,
+   "then": [
+    {
+     "take": "story_dose"
+    },
+    {
+     "cure": {
+      "at": "player",
+      "r": 2.6,
+      "as": "lauro"
+     }
+    },
+    {
+     "music": "none"
+    },
+    {
+     "wait": 3
+    },
+    {
+     "say": [
+      [
+       "lauro",
+       "story_c6_lauro_1"
+      ],
+      [
+       "luana",
+       "story_c6_luana_5"
+      ],
+      [
+       "lauro",
+       "story_c6_lauro_2"
+      ]
+     ]
+    },
+    {
+     "flag": {
+      "test_ok": true,
+      "lauro_alive": true
+     }
+    },
+    {
+     "music": "explore_day"
+    },
+    {
+     "end_chapter": true
+    }
+   ]
+  },
+  {
+   "id": "triste",
+   "obj": "story_c6_obj_triste",
+   "marker": "place:sitio_frente",
+   "do": [
+    {
+     "cast": {
+      "id": "luana",
+      "at": "sitio_frente"
+     }
+    }
+   ],
+   "until": {
+    "at": "place:sitio_frente",
+    "r": 5
+   },
+   "then": [
+    {
+     "say": [
+      [
+       "luana",
+       "story_c6_luana_1"
+      ],
+      [
+       "luana",
+       "story_c6_triste_1"
+      ],
+      [
+       "player",
+       "story_c6_triste_2"
+      ]
+     ]
+    },
+    {
+     "clue": "bilhete_avo"
+    },
+    {
+     "flag": {
+      "test_ok": false
+     }
+    },
+    {
+     "end_chapter": true
+    }
+   ]
+  }
+ ]
+}

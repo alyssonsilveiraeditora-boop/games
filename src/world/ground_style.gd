@@ -89,6 +89,29 @@ const PALETTES := {
 		"shoulder": [["sidewalk", 3, 2]],
 		"lawn": [["lawn", 3]],
 	},
+	# Brazilian regions (see BrRegions): Portuguese-pavement sidewalks, rough
+	# concrete and red brick pavers; the favela's alleys are poured concrete.
+	"favela": {
+		"walk": [["sidewalk", 3, 2], ["contrapiso", 2]],
+		"plaza": [["contrapiso", 2], ["beco", 3]],
+		"yard": [["contrapiso", 2], ["dirt", 2]],
+		"shoulder": [["sidewalk", 3, 2]],
+		"lawn": [["grass_dry", 2], ["dirt", 2]],
+	},
+	"comercio": {
+		"walk": [["mosaic_wave", 3], ["sidewalk", 3, 2], ["pavers_red", 3]],
+		"plaza": [["mosaic_wave", 3], ["pavers_red", 3], ["mosaic_diamond", 3], ["hex_pavers", 3]],
+		"yard": [["concrete_stained", 3, 4], ["contrapiso", 2]],
+		"shoulder": [["sidewalk", 3, 2]],
+		"lawn": [["grass_dry", 2], ["lawn", 3]],
+	},
+	"orla": {
+		"walk": [["mosaic_wave", 3], ["sidewalk", 3, 2]],
+		"plaza": [["mosaic_wave", 3], ["mosaic_diamond", 3], ["slab_light", 3], ["pavers_red", 3]],
+		"yard": [["concrete", 4, 4], ["sand", 1]],
+		"shoulder": [["sidewalk", 3, 2]],
+		"lawn": [["grass_dry", 2]],
+	},
 	"rural": {
 		"walk": [["gravel", 2], ["clay", 2]],
 		"plaza": [["gravel", 2], ["cobble", 3], ["concrete", 4, 4], ["clay", 2]],
@@ -105,10 +128,16 @@ const RURAL := ["country", "farm", "forest", "lake", "coast"]
 const SOFT := ["grass", "lawn", "dirt", "soil", "forest", "mud", "clay"]
 
 
+## Districts of a bairro that share the "comercio" palette.
+const BAIRRO_STREETS := ["metro", "feira", "carnaval"]
+
+
 ## The palette for [param district] (rural districts share one).
 static func palette(district: String) -> Dictionary:
 	if PALETTES.has(district):
 		return PALETTES[district]
+	if district in BAIRRO_STREETS:
+		return PALETTES["comercio"]
 	return PALETTES["rural"]
 
 

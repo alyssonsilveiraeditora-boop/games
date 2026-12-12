@@ -1,0 +1,94 @@
+{
+ "win_tab_clues": {
+  "en": "Clues",
+  "pt_BR": "Pistas"
+ },
+ "win_tab_plan": {
+  "en": "Cure plan",
+  "pt_BR": "Plano da cura"
+ },
+ "win_clues_count": {
+  "en": "Clues found: {0} of {1}",
+  "pt_BR": "Pistas encontradas: {0} de {1}"
+ },
+ "win_clues_none": {
+  "en": "No clues yet. Keep an eye on papers, boards and conversations.",
+  "pt_BR": "Nenhuma pista ainda. Fique de olho em papéis, quadros e conversas."
+ },
+ "win_plan_unknown": {
+  "en": "Nobody knows yet whether there is a cure.",
+  "pt_BR": "Ainda não se sabe se existe cura."
+ },
+ "win_plan_formula": {
+  "en": "Formula",
+  "pt_BR": "Fórmula"
+ },
+ "win_plan_formula_ok": {
+  "en": "You have the POP-LP7 dilution table.",
+  "pt_BR": "A tabela de diluição do POP-LP7 está com você."
+ },
+ "win_plan_formula_no": {
+  "en": "The POP-LP7 table is missing (Gilmar's envelope or the safe copy).",
+  "pt_BR": "Falta a tabela do POP-LP7 (envelope do Gilmar ou cópia do cofre)."
+ },
+ "win_plan_lab": {
+  "en": "Who prepares it",
+  "pt_BR": "Quem prepara"
+ },
+ "win_plan_lab_ok": {
+  "en": "{0} can prepare the dose.",
+  "pt_BR": "{0} pode preparar a dose."
+ },
+ "win_plan_lab_no": {
+  "en": "Nobody is left who knows how to prepare the dose.",
+  "pt_BR": "Não sobrou ninguém que saiba preparar a dose."
+ },
+ "win_plan_drums": {
+  "en": "TR-7 drums",
+  "pt_BR": "Tambores de TR-7"
+ },
+ "win_plan_drums_n": {
+  "en": "{0} drum(s). Each way to spread it uses one.",
+  "pt_BR": "{0} tambor(es). Cada jeito de espalhar gasta um."
+ },
+ "win_plan_street": {
+  "en": "Through the streets",
+  "pt_BR": "Pelas ruas"
+ },
+ "win_plan_street_ok": {
+  "en": "Tonho can mount the fogger on the trio elétrico.",
+  "pt_BR": "O Tonho pode montar o fumacê no trio elétrico."
+ },
+ "win_plan_street_no": {
+  "en": "Without Tonho, the trio won't run.",
+  "pt_BR": "Sem o Tonho, o trio não sai."
+ },
+ "win_plan_vapor": {
+  "en": "Water plant vapour",
+  "pt_BR": "Vapor da Estação"
+ },
+ "win_plan_vapor_ok": {
+  "en": "The water plant and the substation are standing.",
+  "pt_BR": "A Estação de Água e a Subestação estão de pé."
+ },
+ "win_plan_vapor_no": {
+  "en": "The water plant or the substation was lost.",
+  "pt_BR": "A Estação de Água ou a Subestação se perdeu."
+ },
+ "win_plan_deadline": {
+  "en": "Deadline",
+  "pt_BR": "Prazo"
+ },
+ "win_plan_deadline_at": {
+  "en": "The town burns at {0} on the 18th.",
+  "pt_BR": "A cidade queima às {0} do dia 18."
+ },
+ "win_plan_possible": {
+  "en": "The cure can be made. It still has to reach the town.",
+  "pt_BR": "Dá para fazer a cura. Falta levá-la à cidade."
+ },
+ "win_plan_missing": {
+  "en": "As things stand, there will be no cure.",
+  "pt_BR": "Do jeito que está, a cura não sai."
+ }
+}

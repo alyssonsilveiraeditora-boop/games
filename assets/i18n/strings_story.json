@@ -1,0 +1,110 @@
+{
+ "story_cast_celia": {
+  "en": "Célia",
+  "pt_BR": "Célia"
+ },
+ "story_cast_marta": {
+  "en": "Marta",
+  "pt_BR": "Marta"
+ },
+ "story_cast_luana": {
+  "en": "Luana",
+  "pt_BR": "Luana"
+ },
+ "story_cast_helena": {
+  "en": "Helena (teacher)",
+  "pt_BR": "Professora Helena"
+ },
+ "story_cast_valdir": {
+  "en": "Valdir Moura",
+  "pt_BR": "Valdir Moura"
+ },
+ "story_cast_tonho": {
+  "en": "Tonho",
+  "pt_BR": "Tonho"
+ },
+ "story_cast_quim": {
+  "en": "Quim",
+  "pt_BR": "Quim"
+ },
+ "story_cast_rosa": {
+  "en": "Rosa",
+  "pt_BR": "Rosa"
+ },
+ "story_cast_gilmar": {
+  "en": "Gilmar",
+  "pt_BR": "Gilmar"
+ },
+ "story_cast_rubens": {
+  "en": "Dr. Rubens",
+  "pt_BR": "Dr. Rubens"
+ },
+ "story_cast_paulo": {
+  "en": "Paulo Leme",
+  "pt_BR": "Paulo Leme"
+ },
+ "story_cast_arnaldo": {
+  "en": "Arnaldo",
+  "pt_BR": "Arnaldo"
+ },
+ "story_cast_ligia": {
+  "en": "Lígia Barros",
+  "pt_BR": "Lígia Barros"
+ },
+ "story_cast_ivo": {
+  "en": "Sergeant Ivo",
+  "pt_BR": "Sargento Ivo"
+ },
+ "story_cast_katia": {
+  "en": "Kátia",
+  "pt_BR": "Kátia"
+ },
+ "story_cast_lauro": {
+  "en": "Lauro",
+  "pt_BR": "Seu Lauro"
+ },
+ "story_cast_zuleide": {
+  "en": "Zuleide",
+  "pt_BR": "Dona Zuleide"
+ },
+ "story_cast_tenente": {
+  "en": "Lieutenant",
+  "pt_BR": "Tenente"
+ },
+ "story_cast_capitao": {
+  "en": "Captain",
+  "pt_BR": "Capitão"
+ },
+ "story_cast_valter": {
+  "en": "Valter",
+  "pt_BR": "Seu Valter"
+ },
+ "story_cast_foliao": {
+  "en": "Reveller",
+  "pt_BR": "Folião"
+ },
+ "story_msg_clue": {
+  "en": "New clue in the journal: {0}",
+  "pt_BR": "Nova pista no Diário: {0}"
+ },
+ "story_msg_got": {
+  "en": "You got: {0}",
+  "pt_BR": "Você recebeu: {0}"
+ },
+ "story_msg_missing": {
+  "en": "You need: {0}",
+  "pt_BR": "Você precisa de: {0}"
+ },
+ "story_act_talk": {
+  "en": "Talk to {0}",
+  "pt_BR": "Falar com {0}"
+ },
+ "story_act_use": {
+  "en": "Use",
+  "pt_BR": "Usar"
+ },
+ "story_radio_name": {
+  "en": "Rádio Aurora 1040 AM",
+  "pt_BR": "Rádio Aurora 1040 AM"
+ }
+}

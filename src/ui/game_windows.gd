@@ -51,6 +51,8 @@ const MAP_UNKNOWN := Color("0d0d0e")
 const MAP_PLAYER := Color("d84a3a")
 const MAP_SAFE := Color("62c47e")
 const MAP_MILITARY := Color("d2a640")
+const MAP_BAIRRO := Color("f08a4b")
+const MAP_ORLA := Color("5ccbd8")
 const MAP_MARK := Color("7fc8e8")
 ## Respawn bed, and the skull where the inventory was left on death.
 const MAP_BED := Color("9be37a")
@@ -122,6 +124,8 @@ var _map_canvas: Control
 ## Military base sectors of this world (listed once per seed).
 var _map_military: Array[Vector2i] = []
 var _map_military_seed := -1
+var _map_bairros: Array[Vector2i] = []
+var _map_bairros_seed := -1
 
 
 ## Builds the window layer for [param g]. Call once after the HUD exists.
@@ -773,7 +777,8 @@ func _signature(win_name: String) -> int:
 			arr.append(s.stats.hash())
 			return arr.hash()
 		"journal":
-			return [s.profile.get("memories", []).hash(), _journal_sel, _journal_tab, s.stats.hash()].hash()
+			var story_v: int = game.story.view_version() if game.story != null else 0
+			return [s.profile.get("memories", []).hash(), _journal_sel, _journal_tab, s.stats.hash(), story_v].hash()
 		"catalog":
 			var cparts: Array = [_cat_sel, _cat_back.size(), s.pinned, s.skills.total_levels(), game.player.tile()]
 			for inv in s.inventories():
@@ -2314,6 +2319,14 @@ func _draw_map() -> void:
 ## on the border with the distance otherwise.
 func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> void:
 	var pp := game.map_pos()
+	# The story map is its own valley: no open-world safe zones, bases or regions.
+	if game.story == null:
+		_draw_open_world_markers(origin, sc, cs, font, pp)
+	_draw_player_markers(origin, sc, cs, font, pp)
+
+
+## Safe zones, military bases, bairros and beaches of the open world.
+func _draw_open_world_markers(origin: Vector2, sc: float, cs: Vector2, font: Font, pp: Vector2) -> void:
 	for i in SectorGen.SAFE_ZONE_BLOCKS.size():
 		var b: Vector2i = SectorGen.SAFE_ZONE_BLOCKS[i]
 		var block := Rect2(origin + Vector2(b * WorldData.SECTOR) * sc, Vector2(WorldData.SECTOR, WorldData.SECTOR) * 2.0 * sc)
@@ -2327,8 +2340,31 @@ func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> v
 			continue
 		var c := Vector2(k * WorldData.SECTOR) + Vector2(WorldData.SECTOR, WorldData.SECTOR) * 0.5
 		_draw_map_marker(c, Data.t("map_military"), MAP_MILITARY, origin, sc, cs, font, pp)
+	# Brazilian regions: the first bairro and the two beaches always; the
+	# other bairros once explored (or with the city map), and only when on
+	# screen, so their arrows do not crowd the border.
+	if _map_bairros_seed != game.world_seed:
+		_map_bairros = BrRegions.all_bairros(game.world_seed)
+		_map_bairros_seed = game.world_seed
+	for o: Vector2i in _map_bairros:
+		var bc := BrRegions.bairro_center(o)
+		if o != BrRegions.FIRST:
+			if not _map_inner(cs).has_point(origin + bc * sc):
+				continue
+			if not game.survivor.knows_map and not _bairro_explored(o):
+				continue
+		_draw_map_marker(bc, BrRegions.bairro_name(o, game.world_seed), MAP_BAIRRO, origin, sc, cs, font, pp)
+	for i in BrRegions.ORLAS.size():
+		_draw_map_marker(BrRegions.orla_center(i), BrRegions.ORLA_NAMES[i], MAP_ORLA, origin, sc, cs, font, pp)
 
 
+
+## The player's own map marks, spawn bed and death skull.
+func _draw_player_markers(origin: Vector2, sc: float, cs: Vector2, font: Font, pp: Vector2) -> void:
+	if game.story != null:
+		var goal := game.story.marker_pos()
+		if is_finite(goal.x) and is_finite(goal.y):
+			_draw_map_marker(goal, Data.t("story_ui_objective_map"), MAP_MARK, origin, sc, cs, font, pp)
 	for m: Array in game.survivor.marks:
 		_draw_map_marker(Vector2(float(m[0]), float(m[1])), Data.t("map_mark"), MAP_MARK, origin, sc, cs, font, pp)
 	if Respawn.enabled(game.options):
@@ -2343,8 +2379,7 @@ func _draw_map_markers(origin: Vector2, sc: float, cs: Vector2, font: Font) -> v
 func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc: float, cs: Vector2, font: Font, from: Vector2) -> void:
 	var text := Data.t("map_distance", [label, "%.1f" % (from.distance_to(p) / 1000.0)])
 	var sp := origin + p * sc
-	# Keep clear of the north arrow (top right) and the scale bar (bottom left).
-	var inner := Rect2(Vector2(16.0, 52.0), cs - Vector2(32.0, 88.0))
+	var inner := _map_inner(cs)
 	if inner.has_point(sp):
 		var box := Rect2(sp - Vector2(6.0, 6.0), Vector2(12.0, 12.0))
 		_map_canvas.draw_rect(box, col)
@@ -2364,6 +2399,21 @@ func _draw_map_marker(p: Vector2, label: String, col: Color, origin: Vector2, sc
 	lp.y = clampf(lp.y, 14.0, cs.y - 6.0)
 	_map_canvas.draw_string_outline(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 3, Color(0.0, 0.0, 0.0, 0.85))
 	_map_canvas.draw_string(font, lp, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, col)
+
+
+## Part of the map canvas of size [param cs] where markers are drawn: clear
+## of the north arrow (top right) and the scale bar (bottom left).
+func _map_inner(cs: Vector2) -> Rect2:
+	return Rect2(Vector2(16.0, 52.0), cs - Vector2(32.0, 88.0))
+
+
+## True when the player has explored any sector of the bairro at [param o].
+func _bairro_explored(o: Vector2i) -> bool:
+	for y in range(o.y, o.y + BrRegions.SIZE):
+		for x in range(o.x, o.x + BrRegions.SIZE):
+			if game.world.explored.has(Vector2i(x, y)):
+				return true
+	return false
 
 
 ## Draws an arrow on the border of [param inner] pointing at the off-screen
@@ -2422,13 +2472,25 @@ func _skull(c: Vector2, r: float) -> void:
 func _build_journal(body: Control) -> void:
 	var tabs := HBoxContainer.new()
 	body.add_child(tabs)
-	for tab: String in ["memories", "stats"]:
+	# The story mode keeps its own pages: the clues found and the cure plan.
+	var tab_list: Array = ["memories", "stats"]
+	if game.story != null:
+		tab_list = ["clues", "plan", "stats"]
+		if _journal_tab == "memories":
+			_journal_tab = "clues"
+	for tab: String in tab_list:
 		var tb := _button(Data.t("win_tab_" + tab), func() -> void:
 			_journal_tab = tab
 			_rebuild("journal"), _journal_tab == tab)
 		tabs.add_child(tb)
 	if _journal_tab == "stats":
 		_build_journal_stats(body)
+		return
+	if _journal_tab == "clues":
+		_build_journal_clues(body)
+		return
+	if _journal_tab == "plan":
+		_build_journal_plan(body)
 		return
 	var known: Array = game.survivor.profile.get("memories", [])
 	var total := Data.memory_fragments.size()
@@ -2483,6 +2545,59 @@ func _build_journal(body: Control) -> void:
 	var txt := _label(Data.l(frag.get("text", "")), &"", true)
 	txt.custom_minimum_size = Vector2(440.0, 0.0)
 	det.add_child(txt)
+
+
+## Story mode: the clues found so far, chapter by chapter.
+func _build_journal_clues(body: Control) -> void:
+	var found: Array = game.story.state.clues
+	var all_clues: Dictionary = StoryData.book().get("clues", {})
+	body.add_child(_label(Data.t("win_clues_count", [found.size(), all_clues.size()]), &"DimLabel"))
+	var sc := _scroll(Vector2(780.0, 420.0))
+	body.add_child(sc)
+	var box := _vbox(10)
+	sc.add_child(box)
+	if found.is_empty():
+		box.add_child(_label(Data.t("win_clues_none"), &"DimLabel", true))
+		return
+	for cid: String in found:
+		var c: Dictionary = all_clues.get(cid, {})
+		box.add_child(_label(Data.t(str(c.get("title", cid))), &"HeaderLabel", true))
+		var txt := _label(Data.t(str(c.get("text", ""))), &"", true)
+		txt.custom_minimum_size = Vector2(740.0, 0.0)
+		box.add_child(txt)
+
+
+## Story mode: the four parts of the cure and how each stands (only once
+## the player has learned about the cure, in chapter 4).
+func _build_journal_plan(body: Control) -> void:
+	var f: Dictionary = game.story.state.flags
+	if not StoryLogic.truthy(f.get("knows_tr7", false)):
+		body.add_child(_label(Data.t("win_plan_unknown"), &"DimLabel", true))
+		return
+	var plan := StoryLogic.cure_plan(f)
+	var lab := str(plan["lab"])
+	var rows := [
+		["win_plan_formula", bool(plan["formula"]), "win_plan_formula_ok" if plan["formula"] else "win_plan_formula_no"],
+		["win_plan_lab", lab != "", Data.t("win_plan_lab_ok", [Data.t("story_cast_" + lab)]) if lab != "" else "win_plan_lab_no"],
+		["win_plan_drums", int(plan["drums"]) > 0, Data.t("win_plan_drums_n", [int(plan["drums"])])],
+		["win_plan_street", bool(plan["street"]), "win_plan_street_ok" if plan["street"] else "win_plan_street_no"],
+		["win_plan_vapor", bool(plan["vapor"]), "win_plan_vapor_ok" if plan["vapor"] else "win_plan_vapor_no"],
+		["win_plan_deadline", str(plan["deadline"]) == "05:00", Data.t("win_plan_deadline_at", [str(plan["deadline"])])],
+	]
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(grid)
+	for r: Array in rows:
+		grid.add_child(_label(Data.t(str(r[0])), &"HeaderLabel"))
+		var txt: String = Data.t(str(r[2]))
+		var l := _label(("✔ " if r[1] else "✘ ") + txt, &"", true)
+		l.add_theme_color_override("font_color", UITheme.COL_GOOD if r[1] else UITheme.COL_ACCENT_HI)
+		l.custom_minimum_size = Vector2(520.0, 0.0)
+		grid.add_child(l)
+	var verdict := "win_plan_possible" if bool(plan["can_dose"]) else "win_plan_missing"
+	body.add_child(_label(Data.t(verdict), &"DimLabel", true))
 
 
 func _build_journal_stats(body: Control) -> void:

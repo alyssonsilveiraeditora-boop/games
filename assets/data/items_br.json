@@ -1,0 +1,1233 @@
+{
+  "_doc": "v0.9 Brazilian items (food, drinks, tools and gadgets). Same format as items.json. Extra keys read by src/systems/br_items.gd: 'effects' = needs changed per unit eaten or drunk ({stat: delta}, stats of Survival); 'empty_id' = item given back when one unit is used up. Item actions (throw a rojão, blow the whistle, place the gas cylinder, set up the hammock...) live in br_items.gd; numbers in balance_br.json 'br_items'.",
+  "items": [
+    {
+      "id": "pao_frances",
+      "name": {
+        "en": "Bread Roll",
+        "pt_BR": "Pão Francês"
+      },
+      "desc": {
+        "en": "Crusty roll from the padaria. Best the day it is baked; in two days it goes hard.",
+        "pt_BR": "Pãozinho crocante de padaria. Melhor no dia; em dois dias fica duro feito pedra."
+      },
+      "category": "food",
+      "weight": 0.05,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "pao_frances",
+        "colors": [
+          "#b08850",
+          "#d6c09a"
+        ]
+      },
+      "food": {
+        "calories": 135,
+        "hunger": 6,
+        "thirst": -3,
+        "spoil_hours": 48,
+        "rot_hours": 120,
+        "boredom": 0,
+        "unhappiness": 0,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.3,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "coxinha",
+      "name": {
+        "en": "Coxinha (Chicken Croquette)",
+        "pt_BR": "Coxinha"
+      },
+      "desc": {
+        "en": "Fried teardrop of dough filled with shredded chicken. A snack-bar classic.",
+        "pt_BR": "Massa frita em forma de gota, recheada de frango desfiado. Clássico da lanchonete."
+      },
+      "category": "food",
+      "weight": 0.12,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "coxinha",
+        "colors": [
+          "#b0743a",
+          "#e0c690"
+        ]
+      },
+      "food": {
+        "calories": 250,
+        "hunger": 10,
+        "thirst": -4,
+        "spoil_hours": 36,
+        "rot_hours": 96,
+        "boredom": -5,
+        "unhappiness": -5,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "pao_de_queijo",
+      "name": {
+        "en": "Cheese Bread",
+        "pt_BR": "Pão de Queijo"
+      },
+      "desc": {
+        "en": "A handful of chewy cheese buns made with cassava starch. Hard to eat just one.",
+        "pt_BR": "Um punhado de pães de queijo de polvilho, macios por dentro. Difícil comer um só."
+      },
+      "category": "food",
+      "weight": 0.15,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "pao_de_queijo",
+        "colors": [
+          "#c9a456",
+          "#e8d6a0"
+        ]
+      },
+      "food": {
+        "calories": 280,
+        "hunger": 9,
+        "thirst": -3,
+        "spoil_hours": 48,
+        "rot_hours": 144,
+        "boredom": -5,
+        "unhappiness": -5,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.3,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "pastel",
+      "name": {
+        "en": "Pastel (Fried Pastry)",
+        "pt_BR": "Pastel"
+      },
+      "desc": {
+        "en": "Big crisp pastry from the street market, filled with cheese or ground beef.",
+        "pt_BR": "Pastel grande e crocante de feira, recheado de queijo ou carne moída."
+      },
+      "category": "food",
+      "weight": 0.15,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "pastel",
+        "colors": [
+          "#c9a050",
+          "#8a6232"
+        ]
+      },
+      "food": {
+        "calories": 300,
+        "hunger": 11,
+        "thirst": -5,
+        "spoil_hours": 24,
+        "rot_hours": 72,
+        "boredom": -8,
+        "unhappiness": -6,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "esfiha",
+      "name": {
+        "en": "Esfiha (Meat Pie)",
+        "pt_BR": "Esfiha"
+      },
+      "desc": {
+        "en": "Open flatbread topped with spiced minced beef, from the Arab snack bars.",
+        "pt_BR": "Massa aberta coberta de carne moída temperada, das lanchonetes árabes."
+      },
+      "category": "food",
+      "weight": 0.1,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "esfiha",
+        "colors": [
+          "#c99a58",
+          "#7a3a2a"
+        ]
+      },
+      "food": {
+        "calories": 220,
+        "hunger": 9,
+        "thirst": -3,
+        "spoil_hours": 36,
+        "rot_hours": 96,
+        "boredom": -3,
+        "unhappiness": -3,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "farofa",
+      "name": {
+        "en": "Farofa (Seasoned Cassava Flour)",
+        "pt_BR": "Farofa Pronta"
+      },
+      "desc": {
+        "en": "Bag of toasted cassava flour with bacon bits. Goes with anything, even on the beach.",
+        "pt_BR": "Pacote de farinha de mandioca torrada com bacon. Combina com tudo, até na praia."
+      },
+      "category": "food",
+      "weight": 0.5,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "sack",
+        "colors": [
+          "#b08a4a",
+          "#8c4a42"
+        ]
+      },
+      "food": {
+        "calories": 400,
+        "hunger": 10,
+        "thirst": -12,
+        "spoil_hours": 0,
+        "rot_hours": 0,
+        "boredom": -3,
+        "unhappiness": -3,
+        "uses": 5,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "feijoada",
+      "name": {
+        "en": "Feijoada (Black Bean Stew)",
+        "pt_BR": "Feijoada"
+      },
+      "desc": {
+        "en": "Black beans slow-cooked with dried and smoked meats. Saturday lunch, even now.",
+        "pt_BR": "Feijão preto cozido devagar com carnes secas e defumadas. Almoço de sábado, mesmo agora."
+      },
+      "category": "food",
+      "weight": 0.4,
+      "stack": 3,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "bowl",
+        "colors": [
+          "#2e2622",
+          "#8a5a3a"
+        ]
+      },
+      "food": {
+        "calories": 550,
+        "hunger": 30,
+        "thirst": -5,
+        "spoil_hours": 48,
+        "rot_hours": 96,
+        "boredom": -10,
+        "unhappiness": -15,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      },
+      "effects": {
+        "sleepiness": 6
+      }
+    },
+    {
+      "id": "achocolatado",
+      "name": {
+        "en": "Chocolate Drink Powder",
+        "pt_BR": "Achocolatado em Pó"
+      },
+      "desc": {
+        "en": "200 g pack of sweet cocoa powder for milk. Kids ate it by the spoonful.",
+        "pt_BR": "Pacote de 200 g de achocolatado para o leite. A criançada comia de colher."
+      },
+      "category": "food",
+      "weight": 0.2,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "coffee_tin",
+        "colors": [
+          "#6b3e2a",
+          "#c9a24a"
+        ]
+      },
+      "food": {
+        "calories": 380,
+        "hunger": 3,
+        "thirst": -4,
+        "spoil_hours": 0,
+        "rot_hours": 0,
+        "boredom": -5,
+        "unhappiness": -5,
+        "uses": 2,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "brigadeiro",
+      "name": {
+        "en": "Brigadeiros (Fudge Balls)",
+        "pt_BR": "Brigadeiros"
+      },
+      "desc": {
+        "en": "Condensed milk and cocoa cooked thick and rolled into balls. Tastes like a party.",
+        "pt_BR": "Leite condensado e chocolate em ponto de enrolar. Têm gosto de festa de aniversário."
+      },
+      "category": "food",
+      "weight": 0.15,
+      "stack": 5,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "brigadeiro",
+        "colors": [
+          "#3a2620",
+          "#6b4a3a"
+        ]
+      },
+      "food": {
+        "calories": 300,
+        "hunger": 5,
+        "thirst": -5,
+        "spoil_hours": 168,
+        "rot_hours": 336,
+        "boredom": -20,
+        "unhappiness": -25,
+        "uses": 4,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.3,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "acai",
+      "name": {
+        "en": "Açaí Pulp",
+        "pt_BR": "Polpa de Açaí"
+      },
+      "desc": {
+        "en": "Frozen pot of açaí. Energy for the beach, but it turns quickly once out of a freezer.",
+        "pt_BR": "Pote de açaí congelado. Energia de praia, mas estraga logo fora do freezer."
+      },
+      "category": "food",
+      "weight": 0.5,
+      "stack": 4,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "acai",
+        "colors": [
+          "#3e2240",
+          "#6a4a7a"
+        ]
+      },
+      "food": {
+        "calories": 250,
+        "hunger": 8,
+        "thirst": 8,
+        "spoil_hours": 12,
+        "rot_hours": 36,
+        "boredom": -10,
+        "unhappiness": -8,
+        "uses": 2,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.4,
+        "needs_tool": ""
+      },
+      "effects": {
+        "endurance": 10
+      }
+    },
+    {
+      "id": "manga",
+      "name": {
+        "en": "Mango",
+        "pt_BR": "Manga"
+      },
+      "desc": {
+        "en": "Ripe, sticky and sweet. Eat it over the sink, if there is still a sink.",
+        "pt_BR": "Madura, melada e doce. Coma debruçado na pia, se ainda houver uma pia."
+      },
+      "category": "food",
+      "weight": 0.35,
+      "stack": 8,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "manga",
+        "colors": [
+          "#b0863a",
+          "#6b8a3a"
+        ]
+      },
+      "food": {
+        "calories": 135,
+        "hunger": 8,
+        "thirst": 8,
+        "spoil_hours": 120,
+        "rot_hours": 240,
+        "boredom": -3,
+        "unhappiness": -3,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.3,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "abacaxi",
+      "name": {
+        "en": "Pineapple",
+        "pt_BR": "Abacaxi"
+      },
+      "desc": {
+        "en": "Whole pineapple. Needs a knife to peel; sweet and juicy inside.",
+        "pt_BR": "Abacaxi inteiro. Precisa de faca para descascar; doce e suculento por dentro."
+      },
+      "category": "food",
+      "weight": 1.2,
+      "stack": 3,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "abacaxi",
+        "colors": [
+          "#b08a3a",
+          "#4f6a3a"
+        ]
+      },
+      "food": {
+        "calories": 450,
+        "hunger": 16,
+        "thirst": 20,
+        "spoil_hours": 168,
+        "rot_hours": 336,
+        "boredom": -5,
+        "unhappiness": -5,
+        "uses": 4,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.3,
+        "needs_tool": "knife"
+      }
+    },
+    {
+      "id": "coco",
+      "name": {
+        "en": "Green Coconut",
+        "pt_BR": "Coco Verde"
+      },
+      "desc": {
+        "en": "Whole green coconut. Crack it with a blade for its water and soft flesh.",
+        "pt_BR": "Coco verde inteiro. Abra com uma lâmina para tomar a água e comer a polpa."
+      },
+      "category": "material",
+      "weight": 1.5,
+      "stack": 4,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "coco",
+        "colors": [
+          "#5d7a3a",
+          "#8a9a5a"
+        ]
+      }
+    },
+    {
+      "id": "polpa_coco",
+      "name": {
+        "en": "Coconut Flesh",
+        "pt_BR": "Polpa de Coco"
+      },
+      "desc": {
+        "en": "Soft white flesh scraped from a green coconut. Spoils in a day or two.",
+        "pt_BR": "Polpa branca e macia raspada do coco verde. Estraga em um ou dois dias."
+      },
+      "category": "food",
+      "weight": 0.2,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "coco_aberto",
+        "colors": [
+          "#5d7a3a",
+          "#e0dcc8"
+        ]
+      },
+      "food": {
+        "calories": 140,
+        "hunger": 6,
+        "thirst": 2,
+        "spoil_hours": 36,
+        "rot_hours": 96,
+        "boredom": 0,
+        "unhappiness": -2,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.4,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "limao",
+      "name": {
+        "en": "Lime",
+        "pt_BR": "Limão"
+      },
+      "desc": {
+        "en": "Small green lime. Sour on its own; essential in a caipirinha.",
+        "pt_BR": "Limão-taiti pequeno e verde. Azedo puro; indispensável na caipirinha."
+      },
+      "category": "food",
+      "weight": 0.08,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "fruit_round",
+        "colors": [
+          "#5d7a3a",
+          "#3a4a2a"
+        ]
+      },
+      "food": {
+        "calories": 20,
+        "hunger": 1,
+        "thirst": 3,
+        "spoil_hours": 336,
+        "rot_hours": 600,
+        "boredom": 5,
+        "unhappiness": 3,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.2,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "mandioca",
+      "name": {
+        "en": "Cassava Root",
+        "pt_BR": "Mandioca"
+      },
+      "desc": {
+        "en": "Raw cassava root, waxy and brown. Peel and boil it before eating.",
+        "pt_BR": "Raiz de mandioca crua, de casca marrom. Descasque e cozinhe antes de comer."
+      },
+      "category": "food",
+      "weight": 1.0,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "mandioca",
+        "colors": [
+          "#6b4a32",
+          "#d6c8a8"
+        ]
+      },
+      "food": {
+        "calories": 320,
+        "hunger": 4,
+        "thirst": -5,
+        "spoil_hours": 168,
+        "rot_hours": 336,
+        "boredom": 10,
+        "unhappiness": 15,
+        "uses": 1,
+        "raw": true,
+        "cooked_id": "",
+        "poison_when_rotten": 0.6,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "mandioca_cozida",
+      "name": {
+        "en": "Boiled Cassava",
+        "pt_BR": "Mandioca Cozida"
+      },
+      "desc": {
+        "en": "Soft boiled cassava. Filling, cheap and good with butter or charque.",
+        "pt_BR": "Mandioca cozida e macia. Sustenta, é barata e combina com manteiga ou charque."
+      },
+      "category": "food",
+      "weight": 0.3,
+      "stack": 4,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "bowl",
+        "colors": [
+          "#e0d2a8",
+          "#8a8a80"
+        ]
+      },
+      "food": {
+        "calories": 320,
+        "hunger": 20,
+        "thirst": 0,
+        "spoil_hours": 36,
+        "rot_hours": 96,
+        "boredom": 0,
+        "unhappiness": -2,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "pacoca",
+      "name": {
+        "en": "Peanut Candy (Paçoca)",
+        "pt_BR": "Paçoca"
+      },
+      "desc": {
+        "en": "Crumbly little block of ground peanuts and sugar. Light, sweet and keeps for months.",
+        "pt_BR": "Bloquinho de amendoim moído com açúcar. Leve, doce e dura meses."
+      },
+      "category": "food",
+      "weight": 0.02,
+      "stack": 20,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "pacoca",
+        "colors": [
+          "#b08a5a",
+          "#c9a87a"
+        ]
+      },
+      "food": {
+        "calories": 110,
+        "hunger": 2,
+        "thirst": -4,
+        "spoil_hours": 0,
+        "rot_hours": 0,
+        "boredom": -5,
+        "unhappiness": -5,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "torresmo",
+      "name": {
+        "en": "Pork Cracklings",
+        "pt_BR": "Torresmo"
+      },
+      "desc": {
+        "en": "Bag of crunchy fried pork rind from the boteco counter. Salty: makes you thirsty.",
+        "pt_BR": "Saquinho de torresmo crocante do balcão do boteco. Salgado: dá sede."
+      },
+      "category": "food",
+      "weight": 0.1,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "torresmo",
+        "colors": [
+          "#b0743a",
+          "#e0c690"
+        ]
+      },
+      "food": {
+        "calories": 500,
+        "hunger": 6,
+        "thirst": -10,
+        "spoil_hours": 336,
+        "rot_hours": 720,
+        "boredom": -5,
+        "unhappiness": -3,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.4,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "mortadela",
+      "name": {
+        "en": "Mortadella",
+        "pt_BR": "Mortadela"
+      },
+      "desc": {
+        "en": "Thick piece of mortadella. Slice it into a roll; keeps a while if cool.",
+        "pt_BR": "Peça grossa de mortadela. Fatie no pão; dura um tempo em lugar fresco."
+      },
+      "category": "food",
+      "weight": 0.5,
+      "stack": 3,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "mortadela",
+        "colors": [
+          "#b07a72",
+          "#d6b0a0"
+        ]
+      },
+      "food": {
+        "calories": 300,
+        "hunger": 10,
+        "thirst": -6,
+        "spoil_hours": 168,
+        "rot_hours": 336,
+        "boredom": 0,
+        "unhappiness": -3,
+        "uses": 4,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "requeijao",
+      "name": {
+        "en": "Requeijão (Cream Cheese)",
+        "pt_BR": "Requeijão"
+      },
+      "desc": {
+        "en": "Glass of creamy requeijão. Spread it on bread; goes sour without a fridge.",
+        "pt_BR": "Copo de requeijão cremoso. Passe no pão; azeda sem geladeira."
+      },
+      "category": "food",
+      "weight": 0.25,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "jar",
+        "colors": [
+          "#e0dcc8",
+          "#4f6a8a"
+        ]
+      },
+      "food": {
+        "calories": 270,
+        "hunger": 5,
+        "thirst": -3,
+        "spoil_hours": 96,
+        "rot_hours": 192,
+        "boredom": -3,
+        "unhappiness": -5,
+        "uses": 4,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.6,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "milho_pipoca",
+      "name": {
+        "en": "Popcorn Kernels",
+        "pt_BR": "Milho de Pipoca"
+      },
+      "desc": {
+        "en": "Bag of dry popcorn kernels. Pop them in a pot over a fire or a stove.",
+        "pt_BR": "Pacote de milho de pipoca. Estoure numa panela, no fogo ou no fogão."
+      },
+      "category": "food",
+      "weight": 0.5,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "sack",
+        "colors": [
+          "#c9a84a",
+          "#8c4a42"
+        ]
+      },
+      "food": {
+        "calories": 180,
+        "hunger": 2,
+        "thirst": -5,
+        "spoil_hours": 0,
+        "rot_hours": 0,
+        "boredom": 5,
+        "unhappiness": 10,
+        "uses": 1,
+        "raw": true,
+        "cooked_id": "",
+        "poison_when_rotten": 0.5,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "pipoca",
+      "name": {
+        "en": "Popcorn",
+        "pt_BR": "Pipoca"
+      },
+      "desc": {
+        "en": "Bag of fresh popcorn. Salty, crunchy and a little like a night at the movies.",
+        "pt_BR": "Saquinho de pipoca fresquinha. Salgada, crocante, com gosto de sessão de cinema."
+      },
+      "category": "food",
+      "weight": 0.1,
+      "stack": 5,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "pipoca",
+        "colors": [
+          "#e0d6b0",
+          "#8c3a3a"
+        ]
+      },
+      "food": {
+        "calories": 150,
+        "hunger": 6,
+        "thirst": -5,
+        "spoil_hours": 48,
+        "rot_hours": 168,
+        "boredom": -15,
+        "unhappiness": -8,
+        "uses": 1,
+        "raw": false,
+        "cooked_id": "",
+        "poison_when_rotten": 0.2,
+        "needs_tool": ""
+      }
+    },
+    {
+      "id": "guarana",
+      "name": {
+        "en": "Can of Guaraná Soda",
+        "pt_BR": "Lata de Refrigerante de Guaraná"
+      },
+      "desc": {
+        "en": "Sweet amber guaraná soda. The country's other national drink.",
+        "pt_BR": "Refrigerante de guaraná, doce e dourado. A outra bebida nacional."
+      },
+      "category": "drink",
+      "weight": 0.37,
+      "stack": 10,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "can",
+        "colors": [
+          "#3a6a3a",
+          "#c9a24a"
+        ]
+      },
+      "drink": {
+        "thirst": 25,
+        "uses": 1,
+        "tainted": false,
+        "calories": 140,
+        "boredom": -5
+      }
+    },
+    {
+      "id": "cerveja_garrafa",
+      "name": {
+        "en": "Beer (600 ml Bottle)",
+        "pt_BR": "Cerveja (Garrafa 600 ml)"
+      },
+      "desc": {
+        "en": "Big brown bottle meant for sharing at the boteco. Leaves an empty bottle behind.",
+        "pt_BR": "Garrafa grande e marrom, feita para dividir no boteco. Sobra a garrafa vazia."
+      },
+      "category": "drink",
+      "weight": 0.95,
+      "stack": 6,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "bottle",
+        "colors": [
+          "#5a3a22",
+          "#b8a35a"
+        ]
+      },
+      "drink": {
+        "thirst": 12,
+        "uses": 1,
+        "tainted": false,
+        "calories": 250,
+        "boredom": -12
+      },
+      "empty_id": "empty_glass_bottle",
+      "effects": {
+        "drunk": 18,
+        "stress": -8
+      }
+    },
+    {
+      "id": "caipirinha",
+      "name": {
+        "en": "Caipirinha",
+        "pt_BR": "Caipirinha"
+      },
+      "desc": {
+        "en": "Cachaça with crushed lime, sugar and whatever ice is left. Strong and sweet.",
+        "pt_BR": "Cachaça com limão amassado, açúcar e o gelo que sobrou. Forte e doce."
+      },
+      "category": "drink",
+      "weight": 0.3,
+      "stack": 6,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "caipirinha",
+        "colors": [
+          "#c9d2b0",
+          "#5d7a3a"
+        ]
+      },
+      "drink": {
+        "thirst": 5,
+        "uses": 1,
+        "tainted": false,
+        "calories": 200,
+        "boredom": -20
+      },
+      "effects": {
+        "drunk": 22,
+        "stress": -15,
+        "unhappiness": -10
+      }
+    },
+    {
+      "id": "caldo_de_cana",
+      "name": {
+        "en": "Sugarcane Juice",
+        "pt_BR": "Caldo de Cana"
+      },
+      "desc": {
+        "en": "Pressed sugarcane juice in a plastic cup, from the market. Sweet, quick energy.",
+        "pt_BR": "Garapa de cana moída num copo plástico, da feira. Doce e dá energia rápida."
+      },
+      "category": "drink",
+      "weight": 0.4,
+      "stack": 4,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "copo_plastico",
+        "colors": [
+          "#b8b07a",
+          "#d6d2c0"
+        ]
+      },
+      "drink": {
+        "thirst": 25,
+        "uses": 1,
+        "tainted": false,
+        "calories": 180,
+        "boredom": -5
+      },
+      "effects": {
+        "endurance": 15
+      }
+    },
+    {
+      "id": "cafe_coado",
+      "name": {
+        "en": "Brewed Coffee (Mug)",
+        "pt_BR": "Café Coado (Caneca)"
+      },
+      "desc": {
+        "en": "Mug of strong sweet coffee brewed through a cloth filter. Keeps you awake.",
+        "pt_BR": "Caneca de café forte e doce, passado no coador de pano. Espanta o sono."
+      },
+      "category": "drink",
+      "weight": 0.3,
+      "stack": 8,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "caneca",
+        "colors": [
+          "#7a8a8a",
+          "#3a2620"
+        ]
+      },
+      "drink": {
+        "thirst": 10,
+        "uses": 1,
+        "tainted": false,
+        "calories": 30,
+        "boredom": -5
+      },
+      "effects": {
+        "sleepiness": -18,
+        "unhappiness": -3
+      }
+    },
+    {
+      "id": "suco_maracuja",
+      "name": {
+        "en": "Passion Fruit Juice",
+        "pt_BR": "Suco de Maracujá"
+      },
+      "desc": {
+        "en": "Carton of passion fruit juice. Grandma swore it calms the nerves.",
+        "pt_BR": "Caixinha de suco de maracujá. A avó jurava que acalma os nervos."
+      },
+      "category": "drink",
+      "weight": 1.0,
+      "stack": 4,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "carton",
+        "colors": [
+          "#c9a24a",
+          "#6b4a6a"
+        ]
+      },
+      "drink": {
+        "thirst": 30,
+        "uses": 2,
+        "tainted": false,
+        "calories": 120,
+        "boredom": 0
+      },
+      "effects": {
+        "stress": -12,
+        "panic": -10,
+        "anxiety": -8
+      }
+    },
+    {
+      "id": "botijao_gas",
+      "name": {
+        "en": "Gas Cylinder (13 kg)",
+        "pt_BR": "Botijão de Gás (13 kg)"
+      },
+      "desc": {
+        "en": "Kitchen gas cylinder. Set it down somewhere: fire or a gunshot makes it blow up.",
+        "pt_BR": "Botijão de gás de cozinha. Posicione em algum lugar: fogo ou um tiro o fazem explodir."
+      },
+      "category": "misc",
+      "weight": 15.0,
+      "stack": 1,
+      "value": 3,
+      "tags": [],
+      "icon": {
+        "shape": "botijao",
+        "colors": [
+          "#7a3a32",
+          "#8a8a80"
+        ]
+      }
+    },
+    {
+      "id": "rojao",
+      "name": {
+        "en": "Firework Rocket",
+        "pt_BR": "Rojão"
+      },
+      "desc": {
+        "en": "Party rocket. Light it and throw: it whistles and bangs where it lands, calling the dead.",
+        "pt_BR": "Rojão de festa. Acenda e arremesse: assobia e estoura onde cair, chamando os mortos."
+      },
+      "category": "misc",
+      "weight": 0.25,
+      "stack": 6,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "rojao",
+        "colors": [
+          "#8c3a3a",
+          "#c9b07a"
+        ]
+      }
+    },
+    {
+      "id": "apito",
+      "name": {
+        "en": "Whistle",
+        "pt_BR": "Apito"
+      },
+      "desc": {
+        "en": "Referee's whistle. One loud blast and every dead ear in the street turns to you.",
+        "pt_BR": "Apito de juiz. Um sopro forte e todos os mortos da rua se viram para você."
+      },
+      "category": "misc",
+      "weight": 0.02,
+      "stack": 1,
+      "value": 1,
+      "tags": [],
+      "icon": {
+        "shape": "apito",
+        "colors": [
+          "#9fa4a8",
+          "#3a3a36"
+        ]
+      }
+    },
+    {
+      "id": "pandeiro",
+      "name": {
+        "en": "Pandeiro (Tambourine)",
+        "pt_BR": "Pandeiro"
+      },
+      "desc": {
+        "en": "Samba hand drum with jingles. Playing it lifts the spirits, but the sound carries.",
+        "pt_BR": "Pandeiro de samba com platinelas. Tocar anima a alma, mas o som se espalha."
+      },
+      "category": "misc",
+      "weight": 0.6,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "pandeiro",
+        "colors": [
+          "#8a6a44",
+          "#c9b48a"
+        ]
+      }
+    },
+    {
+      "id": "rede_dormir",
+      "name": {
+        "en": "Hammock",
+        "pt_BR": "Rede de Dormir"
+      },
+      "desc": {
+        "en": "Cotton hammock on a folding stand. Set it up and sleep off the floor, like in a bed.",
+        "pt_BR": "Rede de algodão com suporte dobrável. Arme e durma longe do chão, como numa cama."
+      },
+      "category": "misc",
+      "weight": 4.0,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "rede",
+        "colors": [
+          "#8c4a42",
+          "#4f6a8a",
+          "#c9b48a"
+        ]
+      }
+    },
+    {
+      "id": "filtro_barro",
+      "name": {
+        "en": "Clay Water Filter",
+        "pt_BR": "Filtro de Barro"
+      },
+      "desc": {
+        "en": "Clay pot with ceramic candles. Slowly makes untreated water safe, no fire needed.",
+        "pt_BR": "Talha de barro com velas de cerâmica. Purifica água não tratada devagar, sem fogo."
+      },
+      "category": "tool",
+      "weight": 4.0,
+      "stack": 1,
+      "value": 3,
+      "tags": [
+        "water_filter"
+      ],
+      "icon": {
+        "shape": "filtro_barro",
+        "colors": [
+          "#8a5a3a",
+          "#d6cfbd"
+        ]
+      },
+      "tool": {
+        "durability": 300
+      }
+    },
+    {
+      "id": "estilingue",
+      "name": {
+        "en": "Slingshot",
+        "pt_BR": "Estilingue"
+      },
+      "desc": {
+        "en": "Forked stick and rubber strips. Silent and weak, but a stone to the head knocks the dead over.",
+        "pt_BR": "Forquilha e tiras de borracha. Silencioso e fraco, mas uma pedrada derruba os mortos."
+      },
+      "category": "firearm",
+      "weight": 0.2,
+      "stack": 1,
+      "value": 2,
+      "tags": [],
+      "icon": {
+        "shape": "estilingue",
+        "colors": [
+          "#8a6a44",
+          "#5a3a2a"
+        ]
+      },
+      "firearm": {
+        "damage": 0.7,
+        "range": 12,
+        "spread": 4.0,
+        "rate": 0.9,
+        "noise": 3,
+        "ammo": "stone",
+        "mag": 1,
+        "reload": 0.9,
+        "pellets": 1,
+        "durability": 250,
+        "two_handed": true,
+        "knockback": 0.85,
+        "visual": "slingshot",
+        "sound": "crossbow"
+      }
+    }
+  ]
+}

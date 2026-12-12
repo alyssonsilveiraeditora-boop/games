@@ -1,0 +1,162 @@
+{
+ "_doc": "Capítulo 1 — Febre Cinza (design/narrative/modo-historia.md, section 6). Format: see StoryDirector. Decision: who prepares the cure (choice 'quem': help Célia at the pharmacy, or drive Marta's van; Célia dies when the pharmacy falls or when she is left alone). Texts: assets/i18n/strings_story_c1.json.",
+ "id": "ch1",
+ "title": "story_c1_title",
+ "subtitle": "story_c1_sub",
+ "done_text": "story_c1_done",
+ "start": {"date": [2004, 2, 25], "at": "08:30", "place": "farmacia_frente", "weather": "cloudy",
+           "zombies": 0.1, "power": true, "water": true, "saturation": 0.9},
+ "init": [
+  {"music": "explore_day"},
+  {"cast": {"id": "celia", "at": "farmacia_balcao", "face": "farmacia_frente"}},
+  {"crowd": {"id": "fila", "at": "farmacia_frente+-3,2", "n": 7, "r": 3}}
+ ],
+ "steps": [
+  {"id": "celia", "obj": "story_c1_obj_celia", "marker": "cast:celia",
+   "do": [
+    {"hotspot": {"id": "talk_celia", "at": "cast:celia", "do": [
+     {"say": [["celia", "story_c1_celia_1"], ["celia", "story_c1_celia_2"], ["player", "story_c1_player_1"],
+              ["celia", "story_c1_celia_3"]]},
+     {"give": "story_antitermicos"},
+     {"give": "crowbar"},
+     {"say": [["celia", "story_c1_celia_4"]]},
+     {"give": "walkie_talkie"},
+     {"note": "story_c1_tip_crowbar"}
+    ]}}
+   ],
+   "until": {"event": "used:talk_celia"}},
+
+  {"id": "rua", "obj": "story_c1_obj_hospital", "marker": "place:hospital_frente",
+   "do": [
+    {"cast": {"id": "marta", "at": "hospital_marta"}},
+    {"cast": {"id": "luana", "at": "hospital_marta+1.2,0.6"}},
+    {"wait": 6},
+    {"bark": ["", "story_c1_bark_rua"]},
+    {"zombies": {"at": "player", "n": 1, "r": 9, "min_r": 7, "chase": true}},
+    {"note": "story_c1_tip_luta"}
+   ],
+   "until": {"at": "place:hospital_frente", "r": 6}},
+
+  {"id": "marta", "obj": "story_c1_obj_marta", "marker": "cast:marta",
+   "do": [
+    {"hotspot": {"id": "talk_marta", "at": "cast:marta", "needs": "story_antitermicos",
+     "missing": "story_c1_missing_anti", "do": [
+     {"take": "story_antitermicos"},
+     {"say": [["marta", "story_c1_marta_1"], ["marta", "story_c1_marta_2"], ["luana", "story_c1_luana_1"],
+              ["marta", "story_c1_marta_3"]]}
+    ]}}
+   ],
+   "until": {"event": "used:talk_marta"}},
+
+  {"id": "almoxarifado",
+   "do": [{"zombies": {"at": "hospital_corredor", "n": 1, "r": 1}}],
+   "all": [
+    {"id": "soro", "obj": "story_c1_obj_almox", "marker": "place:hospital_almoxarifado",
+     "do": [{"hotspot": {"id": "almox", "at": "place:hospital_almoxarifado", "label": "story_c1_act_almox", "do": [
+      {"give": "story_suprimentos"}
+     ]}}],
+     "until": {"event": "used:almox"}},
+    {"id": "ficha", "obj": "story_c1_obj_ficha", "marker": "place:hospital_ficha",
+     "do": [{"hotspot": {"id": "ficha", "at": "place:hospital_ficha", "label": "story_c1_act_ficha", "do": [
+      {"say": [["player", "story_c1_ficha_1"], ["player", "story_c1_ficha_2"]]},
+      {"clue": "ficha_gilmar"}
+     ]}}],
+     "until": {"event": "used:ficha"}}
+   ]},
+
+  {"id": "entregar", "obj": "story_c1_obj_entregar", "marker": "cast:marta",
+   "do": [
+    {"hotspot": {"id": "talk_marta2", "at": "cast:marta", "needs": "story_suprimentos",
+     "missing": "story_c1_missing_sup", "do": [
+     {"take": "story_suprimentos"},
+     {"say": [["marta", "story_c1_marta_4"]]}
+    ]}}
+   ],
+   "until": {"event": "used:talk_marta2"},
+   "then": [
+    {"card": {"title": "story_c1_card_noite", "sub": "story_c1_card_noite_sub", "s": 3.5}},
+    {"crowd_off": "fila"},
+    {"time": {"date": [2004, 3, 1], "at": "21:00"}},
+    {"weather": "rain"},
+    {"saturation": 0.8},
+    {"teleport": "hospital_marta+0,2"},
+    {"music": "br_tensao"},
+    {"horde": {"from": "hospital_frente+0,-14", "to": "hospital_frente", "n": 10, "r": 5}},
+    {"vehicle": {"id": "kombi", "at": "hospital_frente+8,-1", "model": "perua_azul", "heading": 0, "fuel": 0.6}},
+    {"checkpoint": true},
+    {"say": [["marta", "story_c1_marta_5"], ["marta", "story_c1_marta_6"]]},
+    {"sfx": "radio_estatica"},
+    {"radio": "story_c1_radio_celia_1"},
+    {"choice": {"id": "quem", "who": "marta", "text": "story_c1_ask_quem", "options": [
+     {"text": "story_c1_opt_celia", "do": [
+      {"flag": {"chose": "celia"}},
+      {"say": [["marta", "story_c1_marta_celia"]]},
+      {"vehicle_off": "kombi"},
+      {"cast_off": "marta"}, {"cast_off": "luana"},
+      {"goto": "farmacia"}
+     ]},
+     {"text": "story_c1_opt_marta", "do": [
+      {"flag": {"chose": "marta"}},
+      {"say": [["marta", "story_c1_marta_marta"]]},
+      {"radio": "story_c1_radio_celia_2"},
+      {"kill": "celia"},
+      {"cast_off": "marta"}, {"cast_off": "luana"},
+      {"goto": "kombi"}
+     ]}
+    ]}}
+   ]},
+
+  {"id": "farmacia", "obj": "story_c1_obj_farmacia", "marker": "place:farmacia_frente",
+   "do": [{"cast": {"id": "celia", "at": "farmacia_balcao", "face": "farmacia_frente"}},
+          {"zombies": {"at": "farmacia_frente", "n": 4, "r": 5}}],
+   "until": {"at": "place:farmacia_frente", "r": 6},
+   "then": [
+    {"protect": "celia"},
+    {"say": [["celia", "story_c1_celia_5"]]},
+    {"checkpoint": true}
+   ]},
+
+  {"id": "defesa", "obj": "story_c1_obj_defesa", "marker": "cast:celia",
+   "do": [
+    {"countdown": {"s": 75, "label": "story_c1_count_defesa"}},
+    {"zombies": {"at": "farmacia_frente", "n": 4, "r": 12, "min_r": 9, "chase": true}}
+   ],
+   "every": 12, "tick": [{"zombies": {"at": "farmacia_frente", "n": 3, "r": 13, "min_r": 10, "chase": true}}],
+   "until": {"countdown_over": true},
+   "fail": {"overrun": "celia", "t": 3},
+   "on_fail": [
+    {"countdown_off": true},
+    {"kill": "celia"},
+    {"say": [["player", "story_c1_player_celia"]]},
+    {"clear_zombies": {"at": "farmacia_frente", "r": 16}}
+   ],
+   "fail_goto": "ginasio",
+   "then": [
+    {"countdown_off": true},
+    {"unprotect": "celia"},
+    {"clear_zombies": {"at": "farmacia_frente", "r": 16}},
+    {"say": [["celia", "story_c1_celia_6"]]},
+    {"follow": "celia"},
+    {"goto": "ginasio"}
+   ]},
+
+  {"id": "kombi", "obj": "story_c1_obj_kombi", "marker": "place:ginasio_porta",
+   "do": [{"note": "story_c1_tip_kombi"}],
+   "until": {"near": ["vehicle:kombi", "place:ginasio_porta"], "r": 12},
+   "then": [{"goto": "ginasio"}]},
+
+  {"id": "ginasio", "obj": "story_c1_obj_ginasio", "marker": "place:ginasio_porta",
+   "until": {"at": "place:ginasio_porta", "r": 5},
+   "then": [
+    {"clear_zombies": {"at": "ginasio_porta", "r": 18}},
+    {"cast": {"id": "helena", "at": "ginasio_porta+-1,0", "face": "player"}},
+    {"cast": {"id": "marta", "at": "ginasio_porta+-3,1"}},
+    {"cast": {"id": "luana", "at": "ginasio_porta+-3,2"}},
+    {"if": {"alive": "celia"}, "then": [{"cast": {"id": "celia", "at": "ginasio_porta+1,1.5"}}]},
+    {"music": "explore_night"},
+    {"say": [["helena", "story_c1_helena_1"], ["helena", "story_c1_helena_2"], ["marta", "story_c1_marta_7"]]},
+    {"if": {"alive": "celia"}, "then": [{"say": [["celia", "story_c1_celia_7"]]}]},
+    {"say": [["helena", "story_c1_helena_3"]]}
+   ]}
+ ]
+}

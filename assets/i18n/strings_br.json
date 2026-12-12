@@ -1,0 +1,130 @@
+{
+  "_doc": {
+    "en": "Brazilian regions (bairros and beach promenades): building names, region names shown on entry and on the map. Owner: lead (world generation).",
+    "pt_BR": "Regiões brasileiras (bairros e orlas): nomes dos prédios e das regiões mostrados ao entrar e no mapa. Responsável: lead (geração do mundo)."
+  },
+  "bt_casa_favela": {
+    "en": "House",
+    "pt_BR": "Casa"
+  },
+  "bt_padaria": {
+    "en": "Padaria (bakery)",
+    "pt_BR": "Padaria"
+  },
+  "bt_boteco": {
+    "en": "Boteco (corner bar)",
+    "pt_BR": "Boteco"
+  },
+  "bt_estacao_metro": {
+    "en": "Metro station",
+    "pt_BR": "Estação de metrô"
+  },
+  "bt_vagao_metro": {
+    "en": "Metro car",
+    "pt_BR": "Vagão do metrô"
+  },
+  "msg_enter_bairro": {
+    "en": "{0}: {1}",
+    "pt_BR": "{0}: {1}"
+  },
+  "rg_favela": {
+    "en": "favela",
+    "pt_BR": "favela"
+  },
+  "rg_metro": {
+    "en": "metro line",
+    "pt_BR": "linha do metrô"
+  },
+  "rg_comercio": {
+    "en": "shopping street",
+    "pt_BR": "rua do comércio"
+  },
+  "rg_feira": {
+    "en": "street market (feira)",
+    "pt_BR": "feira livre"
+  },
+  "rg_carnaval": {
+    "en": "carnival street",
+    "pt_BR": "rua do bloco de carnaval"
+  },
+  "rg_orla": {
+    "en": "beach promenade",
+    "pt_BR": "orla"
+  },
+  "radio_br_0_a": {
+    "en": "Aurora FM, 98.3: \"…every carnival parade is cancelled. If you are out on the street, go home now.\"",
+    "pt_BR": "Rádio Aurora FM, 98,3: \"…todos os desfiles dos blocos foram cancelados. Quem está na rua, volte para casa agora.\""
+  },
+  "radio_br_0_b": {
+    "en": "Radio: \"…City Hall asks for calm. The hospitals are full; call Civil Defense only in an emergency.\"",
+    "pt_BR": "Rádio: \"…a Prefeitura pede calma. Os hospitais estão lotados; procurem a Defesa Civil só em caso de emergência.\""
+  },
+  "radio_br_0_c": {
+    "en": "Radio: \"…the surface metro has stopped running. Do not walk on the tracks.\"",
+    "pt_BR": "Rádio: \"…o metrô de superfície parou de circular. Não andem sobre os trilhos.\""
+  },
+  "radio_br_1_a": {
+    "en": "Radio: \"…residents of {0}: water will be handed out at the metro station at ten o'clock.\"",
+    "pt_BR": "Rádio: \"…moradores do {0}: haverá entrega de água na estação do metrô às dez horas.\""
+  },
+  "radio_br_1_b": {
+    "en": "Radio: \"…Sunday's street market is cancelled. Repeat: do not go out shopping.\"",
+    "pt_BR": "Rádio: \"…a feira de domingo não vai acontecer. Repito: não saiam para fazer compras.\""
+  },
+  "radio_br_1_c": {
+    "en": "Radio: \"…Navy boats are picking up survivors at the lifeguard post on {1}, at dawn.\"",
+    "pt_BR": "Rádio: \"…barcos da Marinha recolhem sobreviventes no posto de salva-vidas da {1}, ao amanhecer.\""
+  },
+  "radio_br_2_a": {
+    "en": "Radio: \"…the rescue on {1} has been called off. Stay away from the beach.\"",
+    "pt_BR": "Rádio: \"…o resgate na {1} foi suspenso. Não vão para a praia.\""
+  },
+  "radio_br_2_b": {
+    "en": "Radio: \"…if anyone can hear this: there are people alive in {0}. We are up on the rooftops.\"",
+    "pt_BR": "Rádio: \"…se alguém estiver ouvindo: tem gente viva no {0}. Estamos nas lajes.\""
+  },
+  "radio_br_3_a": {
+    "en": "Radio: a carnival march plays on its own, with no host, and stops halfway through.",
+    "pt_BR": "Rádio: uma marchinha de carnaval toca sozinha, sem locutor, e para no meio."
+  },
+  "radio_br_3_b": {
+    "en": "Radio: \"…hello, hello… is anyone receiving? Over.\" Then only static.",
+    "pt_BR": "Rádio: \"…alô, alô… alguém na escuta? Câmbio.\" Depois, só chiado."
+  },
+  "radio_br_4_a": {
+    "en": "Radio: through the static, someone whispers: \"…don't make a sound… they can hear…\"",
+    "pt_BR": "Rádio: entre o chiado, alguém sussurra: \"…não façam barulho… eles ouvem…\""
+  },
+  "radio_br_4_b": {
+    "en": "Radio: the Aurora FM jingle plays over and over, every minute, for no one.",
+    "pt_BR": "Rádio: a vinheta da Rádio Aurora FM toca sem parar, a cada minuto, para ninguém."
+  },
+  "msg_cocos_fell": {
+    "en": "%d green coconuts fell.",
+    "pt_BR": "Caíram %d cocos verdes."
+  },
+  "act_atender_orelhao": {
+    "en": "Answer the payphone",
+    "pt_BR": "Atender o orelhão"
+  },
+  "msg_orelhao_tocando": {
+    "en": "A payphone is ringing nearby.",
+    "pt_BR": "Um orelhão está tocando aqui perto."
+  },
+  "msg_orelhao_1": {
+    "en": "Only static on the line.",
+    "pt_BR": "Só chiado do outro lado da linha."
+  },
+  "msg_orelhao_2": {
+    "en": "A phone company recording: \"All lines are busy. Please try again later.\"",
+    "pt_BR": "Uma gravação da companhia telefônica: \"Todas as linhas estão ocupadas. Tente mais tarde.\""
+  },
+  "msg_orelhao_3": {
+    "en": "Someone breathes on the other end and hangs up.",
+    "pt_BR": "Alguém respira do outro lado da linha e desliga."
+  },
+  "msg_orelhao_4": {
+    "en": "A tired voice: \"If anyone hears this... stay away from downtown.\" The line goes dead.",
+    "pt_BR": "Uma voz cansada: \"Se alguém ouvir isso... não vá para o centro.\" A linha cai."
+  }
+}

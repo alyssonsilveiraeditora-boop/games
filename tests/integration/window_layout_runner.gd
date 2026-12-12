@@ -32,6 +32,11 @@ func _run() -> void:
 	_settings = FileAccess.get_file_as_string(Settings.PATH) if FileAccess.file_exists(Settings.PATH) else ""
 	_records = FileAccess.get_file_as_string("user://records.json") if FileAccess.file_exists("user://records.json") else ""
 	Settings.values["windows"] = {}
+	# The sizes below depend on the text shown: pin the language rather than
+	# take the one saved on this machine (a fresh folder starts in the OS
+	# language, and the first recipe's details are taller in English).
+	Settings.values["game"]["language"] = "pt_BR"
+	Settings.apply_all()
 	var opts: Dictionary = (Data.modes["survivor"]["options"] as Dictionary).duplicate(true)
 	Router.pending_world = {"mode": "survivor", "options": opts, "seed": SEED}
 	Router.pending_character = {}

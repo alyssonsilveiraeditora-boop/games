@@ -296,7 +296,132 @@ def build_fx():
     out.append(("light_cone.png", _render(light_cone, ss=1)))
     out.append(("shadow_blob.png", _render(shadow_blob)))
     out.append(("footprint.png", _pixel(footprint)))
+    # v0.9 Brazilian regions (appended: every older file is drawn as before)
+    for i in range(4):
+        out.append(("confete_%d.png" % i, _render(confete, i)))
+    for i in range(2):
+        out.append(("latinhas_%d.png" % i, _render(latinhas, i)))
     return out
+
+
+# --------------------------------------------------------------------------
+# v0.9 Brazilian regions: Carnaval confetti and street litter ground decals
+# (same 32 x 16 logical size and smooth-edged format as blood_*.png)
+# --------------------------------------------------------------------------
+CONFETE = np.array([[222, 40, 40], [36, 92, 210], [250, 204, 40], [246, 132, 30], [222, 60, 170],
+                    [130, 60, 190], [60, 180, 90], [240, 240, 236]], float)
+OUTLINE = np.array([34, 26, 36], float)
+
+
+def _bit(x, y, cx, cy, a, hx, hy, pw=4.0):
+    """Rounded rectangle (superellipse) rotated by a, in logical px."""
+    u = (x - cx) * np.cos(a) + (y - cy) * np.sin(a)
+    v = -(x - cx) * np.sin(a) + (y - cy) * np.cos(a)
+    return (np.abs(u) / hx) ** pw + (np.abs(v) / hy) ** pw
+
+
+def _streamer(x, y, rng, x0, y0, length, col, width=0.42):
+    """Curly paper streamer (serpentina) lying on the ground."""
+    pts = []
+    ang = rng.uniform(0, 2 * np.pi)
+    px, py = x0, y0
+    for k in range(int(length * 3)):
+        ang += rng.uniform(0.35, 0.9) * (1 if (k // 5) % 2 == 0 else -1)
+        px += np.cos(ang) * 0.55
+        py += np.sin(ang) * 0.3
+        pts.append((px, py))
+    m = np.zeros(x.shape, bool)
+    for (ax, ay), (bx, by) in zip(pts[:-1], pts[1:]):
+        dx, dy = bx - ax, by - ay
+        L2 = max(dx * dx + dy * dy, 1e-9)
+        t = np.clip(((x - ax) * dx + (y - ay) * dy) / L2, 0, 1)
+        m |= (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2 < width * width
+    return m
+
+
+def confete(i):
+    """Carnival confetti on the ground: chunky paper bits with a dark edge
+    (as drawn in the reference sheet) and, on some variants, streamers."""
+    w, h = 32, 16
+    x, y = grid(w, h)
+    rng = np.random.default_rng(410 + i)
+    col = np.zeros(x.shape + (3,))
+    m = np.zeros(x.shape, bool)
+    count = (26, 18, 12, 34)[i]
+    for k in range(int((0, 1, 2, 2)[i])):
+        sm = _streamer(x, y, rng, rng.uniform(8, 24), rng.uniform(5, 11), rng.uniform(6, 10),
+                       None)
+        c = CONFETE[rng.integers(0, 7)]
+        col = np.where(sm[..., None], c * (0.85 + 0.25 * (ihash((x * 4).astype(int), seed=k) > 0.5))[..., None], col)
+        m |= sm
+    for k in range(count):
+        r = np.sqrt(rng.uniform(0, 1)) * (0.75 if i == 3 else 1.0)
+        a = rng.uniform(0, 2 * np.pi)
+        cx, cy = 16 + np.cos(a) * r * 13.5, 8 + np.sin(a) * r * 6.2
+        hx, hy = rng.uniform(0.7, 1.15), rng.uniform(0.42, 0.65)
+        ang = rng.uniform(0, np.pi)
+        d = _bit(x, y, cx, cy, ang, hx, hy)
+        edge = _bit(x, y, cx, cy, ang, hx + 0.45, hy + 0.45) <= 1
+        core = d <= 1
+        c = CONFETE[rng.integers(0, len(CONFETE))]
+        shade = 0.82 + 0.3 * smooth(-(x - cx) * np.sin(ang) + (y - cy) * np.cos(ang), -hy, hy)
+        col = np.where(edge[..., None], OUTLINE, col)
+        col = np.where(core[..., None], c * (1.06 - 0.2 * (shade - 0.82))[..., None], col)
+        m |= edge
+    return rgba(col, m)
+
+
+def latinhas(i):
+    """Street litter after the party: crushed aluminium cans (plain colour
+    bands, no brands) and plastic cups, variant 1 with a spilled puddle."""
+    w, h = 32, 16
+    x, y = grid(w, h)
+    rng = np.random.default_rng(430 + i)
+    col = np.zeros(x.shape + (3,))
+    m = np.zeros(x.shape, bool)
+    if i == 1:
+        n = fbm2(x / 32, y / 16, 4, 3, 440, periodic=False)
+        pud = (((x - 15) / 2.0) ** 2 + (y - 9) ** 2) + (n - 0.5) * 12 < 10
+        col = np.where(pud[..., None], np.array([70, 58, 34]) * (0.9 + 0.2 * n)[..., None], col)
+        m |= pud
+    items = [("can", (200, 40, 40)), ("cup", (236, 236, 230)), ("can", (40, 120, 70)),
+             ("can", (190, 192, 196)), ("cup", (210, 50, 50))] if i == 0 else \
+            [("can", (40, 80, 170)), ("can", (220, 180, 40)), ("cup", (236, 236, 230)),
+             ("cup", (236, 236, 230)), ("can", (200, 40, 40)), ("can", (190, 192, 196))]
+    for k, (kind, c) in enumerate(items):
+        a = rng.uniform(0, 2 * np.pi)
+        r = np.sqrt(rng.uniform(0.15, 1))
+        cx, cy = 16 + np.cos(a) * r * 11.5, 8 + np.sin(a) * r * 5.0
+        ang = rng.uniform(0, np.pi)
+        c = np.array(c, float)
+        if kind == "can":
+            hx, hy = rng.uniform(1.3, 1.7), rng.uniform(0.75, 0.95)   # crushed: short and flat
+            d = _bit(x, y, cx, cy, ang, hx, hy, 2.6)
+            edge = _bit(x, y, cx, cy, ang, hx + 0.45, hy + 0.45, 2.6) <= 1
+            u = (x - cx) * np.cos(ang) + (y - cy) * np.sin(ang)
+            v = -(x - cx) * np.sin(ang) + (y - cy) * np.cos(ang)
+            body = c * (0.8 + 0.35 * smooth(-v, -hy, hy))[..., None]
+            band = np.abs(u) > hx * 0.62                                  # bare aluminium ends
+            body = np.where(band[..., None], np.array([196, 198, 202]) * (0.75 + 0.35 * smooth(-v, -hy, hy))[..., None], body)
+            dent = (np.abs(u - hx * 0.1 * np.sign(np.sin(ang + k))) < 0.22) & (d <= 1)
+            body = np.where(dent[..., None], body * 0.62, body)
+            col = np.where(edge[..., None], OUTLINE, col)
+            col = np.where((d <= 1)[..., None], body, col)
+            m |= edge
+        else:
+            L = rng.uniform(1.4, 1.8)
+            u = (x - cx) * np.cos(ang) + (y - cy) * np.sin(ang)
+            v = -(x - cx) * np.sin(ang) + (y - cy) * np.cos(ang)
+            half = 0.55 + 0.4 * np.clip((u + L) / (2 * L), 0, 1)         # tapers to the bottom
+            core = (np.abs(u) < L) & (np.abs(v) < half)
+            edge = (np.abs(u) < L + 0.45) & (np.abs(v) < half + 0.45)
+            cupc = c * (0.84 + 0.25 * smooth(-v, -half, half))[..., None]
+            mouth = core & (u > L - 0.55)
+            cupc = np.where(mouth[..., None], c * 0.55, cupc)
+            col = np.where(edge[..., None], OUTLINE * 1.2, col)
+            col = np.where(core[..., None], cupc, col)
+            m |= edge
+    return rgba(col, m)
 
 
 # --------------------------------------------------------------------------

@@ -34,13 +34,22 @@ FLOOR_NAMES = (_rng("grass", 4) + _rng("grass_dry", 2) + _rng("dirt", 2) + ["mud
                                           "carpet_blue_0", "carpet_brown_0", "linoleum_0",
                                           "tile_hospital_0", "tile_store_0"]
                + _rng("water", 3) + ["floor_plank_0"])
+# v0.9 Brazilian regions (names agreed with the lead in the v0.9 brief)
+FLOOR_NAMES += (["calcadao_%s_p%d%d" % (a, i, j) for a in "xy" for i in range(4) for j in range(4)]
+                + ["trilho_x_0", "trilho_x_1", "trilho_y_0", "trilho_y_1", "trilho_cruz_x", "trilho_cruz_y"]
+                + _rng("brita", 2) + _rng("plataforma", 3) + ["plataforma_borda_%s" % e for e in "nesw"]
+                + _rng("piso_vermelhao", 2) + _rng("contrapiso", 2) + _rng("beco", 3)
+                + _rng("beco_y", 3) + _rng("beco_liso", 2))
 
 ROOF_NAMES = ["roof_shingle_red", "roof_shingle_gray", "roof_shingle_brown",
               "roof_flat_concrete", "roof_metal", "roof_tar"]
+ROOF_NAMES += ["laje", "fibrocimento", "zinco", "trem_teto", "trem_teto_liso"]      # v0.9
 
 WALL_MATS = ["brick_red", "brick_gray", "siding_white", "siding_blue", "siding_green",
              "siding_yellow", "plaster_beige", "plaster_green", "plaster_white", "concrete",
              "metal_shop", "plank"]
+WALL_MATS += ["tijolo_baiano", "reboco_amarelo", "reboco_azul", "reboco_rosa", "reboco_verde_agua",
+              "trem"]                                                                  # v0.9
 
 
 def wall_names():
@@ -56,6 +65,11 @@ def wall_names():
         out += ["fence_wood_%s" % o, "fence_picket_%s" % o, "fence_chain_%s" % o,
                 "fence_wood_%s_gate_closed" % o, "fence_wood_%s_gate_open" % o]
         out += ["crack_%s_%d" % (o, i) for i in range(2)] + ["blood_wall_%s_%d" % (o, i) for i in range(2)]
+        # v0.9: metro cab fronts, iron bar fence and gates, graffiti, pillars, window bars
+        out += ["trem_frente_%s" % o, "trem_frente_%s_a" % o, "trem_frente_%s_b" % o]
+        out += ["grade_ferro_%s" % o, "grade_ferro_%s_gate_closed" % o, "grade_ferro_%s_gate_open" % o]
+        out += ["pichacao_%s_%d" % (o, i) for i in range(12)]
+        out += ["pilar_%s_0" % o, "pilar_%s_1" % o, "grade_janela_%s" % o]
     return out
 
 
@@ -86,11 +100,32 @@ def prop_spec():
     for t in ("tomato", "potato", "cabbage", "carrot", "corn", "strawberry"):
         for st in range(4):
             s["crop_%s_%d" % (t, st)] = (1, (1, 1))
+    s.update(BR_PROPS)
     return s
 
 
+# v0.9 Brazilian regions: favela, street, metro and Carnaval props (env_props_v8)
+BR_PROPS = {
+    "caixa_dagua_suporte": (1, (1, 1)), "caixa_dagua": (1, (1, 1)), "escada_laje": (4, (1, 2)),
+    "poste_eletrico": (4, (1, 1)), "poste_curvo": (4, (1, 1)), "barreira_listrada": (4, (2, 1)),
+    "barreira_laranja": (4, (2, 1)), "tijolos_pilha": (2, (1, 1)), "sacos_lixo": (1, (1, 1)),
+    "monte_areia": (1, (1, 1)), "conteiner_lixo": (4, (1, 1)), "varal": (4, (1, 2)), "lona": (4, (2, 1)),
+    "antena_parabolica": (4, (1, 1)), "cavalete_obra": (4, (1, 1)), "grade_contencao": (4, (1, 1)),
+    "lixeira_aramada": (1, (1, 1)), "lixeira_verde": (1, (1, 1)), "banco_concreto": (2, (1, 1)),
+    "floreira": (1, (1, 1)), "tambor_transito": (1, (1, 1)), "tampa_bueiro": (1, (1, 1)),
+    "grelha_bueiro": (2, (1, 1)), "orelhao": (4, (1, 1)), "catraca": (4, (1, 1)),
+    "placa_metro": (4, (2, 1)), "placa_estacao": (4, (2, 1)), "cobertura_estacao": (4, (2, 1)),
+    "bilheteria": (4, (2, 1)), "banco_estacao": (4, (2, 1)), "grade_plataforma": (4, (1, 1)),
+    "caixa_som": (4, (1, 1)), "mascara_gigante": (4, (1, 1)), "faixa_carnaval": (4, (1, 1)),
+}
+
+
 VEHICLE_NAMES = ["sedan_red", "sedan_blue", "sedan_white", "sedan_black", "pickup_green",
-                 "pickup_gray", "van_white", "police", "wreck_burnt"]
+                 "pickup_gray", "van_white", "police", "wreck_burnt",
+                 # v0.9 Brazilian vehicles (env_vehicles_br, pages vehicles_br*.png)
+                 "popular_branco", "popular_vermelho", "popular_azul", "perua_azul", "perua_laranja",
+                 "perua_creme", "moto_vermelha", "moto_preta", "moto_azul", "moto_entrega",
+                 "trio_eletrico"]
 
 # logical sizes (the PNGs are HD times larger)
 FX_FILES = {**{"blood_%d.png" % i: None for i in range(6)},
@@ -101,7 +136,9 @@ FX_FILES = {**{"blood_%d.png" % i: None for i in range(6)},
             **{"smoke_%d.png" % i: (32, 32) for i in range(4)},
             "rain_drop.png": (1, 6), **{"splash_%d.png" % i: None for i in range(3)},
             "light_radial.png": (256, 256), "light_cone.png": (512, 512),
-            "shadow_blob.png": (24, 12), "footprint.png": (6, 4)}
+            "shadow_blob.png": (24, 12), "footprint.png": (6, 4),
+            **{"confete_%d.png" % i: (32, 16) for i in range(4)},                    # v0.9
+            **{"latinhas_%d.png" % i: (32, 16) for i in range(2)}}
 # hand-placed pixel sprites keep binary alpha; the drawn ones have smooth edges
 BINARY_FX = ("glass_shards", "bullet_casing", "spark_", "footprint")
 VEHICLE_HEADINGS = 32          # since v0.5.2

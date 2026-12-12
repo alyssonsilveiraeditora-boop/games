@@ -975,6 +975,26 @@
     "en": "Respawn and quit to menu",
     "pt_BR": "Renascer e sair para o menu"
   },
+  "settings.section_movement": {
+    "en": "Movement",
+    "pt_BR": "Movimento"
+  },
+  "settings.move_keys": {
+    "en": "Movement keys",
+    "pt_BR": "Teclas de movimento"
+  },
+  "settings.move_keys_grid": {
+    "en": "Along the streets",
+    "pt_BR": "Seguindo as ruas"
+  },
+  "settings.move_keys_screen": {
+    "en": "Across the screen",
+    "pt_BR": "Pela tela"
+  },
+  "settings.move_keys_hint": {
+    "en": "Along the streets: each key walks along the streets and walls (D down the street to the right, W up the street to the right); two keys together go straight across the screen (W+D right, W+A up, S+A left, S+D down). Across the screen: W goes up the screen and D to the right. Also used to drive with the easy steering. The controller's stick always points on screen.",
+    "pt_BR": "Seguindo as ruas: cada tecla anda ao longo das ruas e paredes (D desce a rua para a direita, W sobe a rua para a direita); duas teclas juntas andam reto pela tela (W+D para a direita, W+A para cima, S+A para a esquerda, S+D para baixo). Pela tela: W sobe a tela e D vai para a direita. Vale também para dirigir no modo fácil. O analógico do controle sempre aponta pela tela."
+  },
   "settings.section_driving": {
     "en": "Driving",
     "pt_BR": "Direção do carro"
@@ -992,8 +1012,8 @@
     "pt_BR": "Clássico (W/S acelera e dá ré, A/D vira)"
   },
   "settings.drive_hint": {
-    "en": "Easy: the car turns towards the direction you press on screen (or point the left stick) and drives there; pressing the opposite way brakes, then reverses. Shift brakes hard.",
-    "pt_BR": "Fácil: o carro vira para o lado que você aperta na tela (ou aponta o analógico esquerdo) e anda para lá; apertar para o lado oposto freia e depois dá ré. Shift freia forte."
+    "en": "Easy: the car turns towards the direction you press (with the movement keys chosen above, or the left stick) and drives there; pressing the opposite way brakes, then reverses. Shift brakes hard.",
+    "pt_BR": "Fácil: o carro vira para o lado que você aperta (com as teclas de movimento escolhidas acima, ou o analógico esquerdo) e anda para lá; apertar para o lado oposto freia e depois dá ré. Shift freia forte."
   },
   "char.sex": {
     "en": "Sex",

@@ -1,0 +1,190 @@
+{
+ "story_c3_title": {
+  "en": "Chapter 3 — Murky Water",
+  "pt_BR": "Capítulo 3 — Água Turva"
+ },
+ "story_c3_sub": {
+  "en": "March 7 to 10, 2004",
+  "pt_BR": "7 a 10 de março de 2004"
+ },
+ "story_c3_done": {
+  "en": "The power is out. But now you know where the fever comes from.",
+  "pt_BR": "A luz caiu. Mas agora você sabe de onde vem a febre."
+ },
+ "story_c3_radio_quim": {
+  "en": "Quim, on the radio: Anyone there? This is the water plant. I need help.",
+  "pt_BR": "Quim, no rádio: Alguém me ouve? Aqui é a Estação de Água. Preciso de ajuda."
+ },
+ "story_c3_obj_eta": {
+  "en": "Meet Quim at the water plant",
+  "pt_BR": "Encontrar o Quim na Estação de Água"
+ },
+ "story_c3_quim_1": {
+  "en": "The water comes in grey. With a sweet, sickly smell. Never seen that.",
+  "pt_BR": "A água chega cinza. E com um cheiro doce, enjoado. Nunca vi isso."
+ },
+ "story_c3_quim_2": {
+  "en": "I ran the test: a fungus. The same one people have on their skin. It comes from the creek.",
+  "pt_BR": "Fiz o laudo: fungo. Igual ao que o povo tem na pele. Vem do Ribeirão."
+ },
+ "story_c3_player_1": {
+  "en": "The creek runs past the chemical plant.",
+  "pt_BR": "O Ribeirão passa pela Química."
+ },
+ "story_c3_quim_3": {
+  "en": "Exactly. Bring me a sample from there, near the factory. I need to compare.",
+  "pt_BR": "Pois é. Traz uma amostra de lá, perto da fábrica. Preciso comparar."
+ },
+ "story_c3_obj_amostra": {
+  "en": "Collect creek water near the factory",
+  "pt_BR": "Coletar água do Ribeirão perto da fábrica"
+ },
+ "story_c3_act_amostra": {
+  "en": "Collect sample",
+  "pt_BR": "Coletar amostra"
+ },
+ "story_c3_amostra_1": {
+  "en": "The water has a grey film. It smells sweet.",
+  "pt_BR": "A água tem uma película cinza. Cheira doce."
+ },
+ "story_c3_obj_cano": {
+  "en": "Find where the filth comes from",
+  "pt_BR": "Procurar de onde vem a sujeira"
+ },
+ "story_c3_act_olhar": {
+  "en": "Examine",
+  "pt_BR": "Examinar"
+ },
+ "story_c3_cano_1": {
+  "en": "A pipe out of the plant's wall, straight into the creek. Still dripping.",
+  "pt_BR": "Um cano saindo do muro da Química, direto no Ribeirão. Ainda pinga."
+ },
+ "story_c3_obj_pneus": {
+  "en": "Examine the tracks on the road",
+  "pt_BR": "Examinar as marcas na estrada"
+ },
+ "story_c3_pneus_1": {
+  "en": "Heavy truck tracks. Leaving the factory, heading for Vila Nova.",
+  "pt_BR": "Marcas de caminhão pesado. Saindo da fábrica, rumo à Vila Nova."
+ },
+ "story_c3_obj_frigo": {
+  "en": "Follow the tracks to the old meat plant, unseen",
+  "pt_BR": "Seguir as marcas até o frigorífico velho, sem ser visto"
+ },
+ "story_c3_tip_escondido": {
+  "en": "Keep away from the yard. If the soldiers see you, you go back to the last checkpoint.",
+  "pt_BR": "Fique longe do pátio. Se os soldados te virem, você volta ao último ponto."
+ },
+ "story_c3_seen": {
+  "en": "Hey! Who's there? Freeze!",
+  "pt_BR": "Ei! Quem tá aí? Parado!"
+ },
+ "story_c3_paulo_1": {
+  "en": "The drums stay here until the end. Nobody can find them.",
+  "pt_BR": "Os tambores ficam aqui até o fim. Ninguém pode achar isso."
+ },
+ "story_c3_capitao_1": {
+  "en": "Command has signed it. On the 18th the area gets sterilized.",
+  "pt_BR": "O Comando já assinou. Dia 18 a área é esterilizada."
+ },
+ "story_c3_paulo_2": {
+  "en": "And the reports? The infected are dead, right? It's in writing.",
+  "pt_BR": "E os laudos? Os infectados estão mortos, certo? Está escrito."
+ },
+ "story_c3_capitao_2": {
+  "en": "It's in writing because you wrote it.",
+  "pt_BR": "Está escrito porque vocês escreveram."
+ },
+ "story_c3_paulo_3": {
+  "en": "On the 18th we clean it all up. Drums and town.",
+  "pt_BR": "No dia 18 a gente limpa tudo. Tambor e cidade."
+ },
+ "story_c3_obj_sair": {
+  "en": "Get away without being seen",
+  "pt_BR": "Sair dali sem ser visto"
+ },
+ "story_c3_card_noite": {
+  "en": "March 10, before dawn",
+  "pt_BR": "10 de março, madrugada"
+ },
+ "story_c3_card_noite_sub": {
+  "en": "Two calls on the radio at once",
+  "pt_BR": "Dois chamados no rádio ao mesmo tempo"
+ },
+ "story_c3_radio_rosa": {
+  "en": "Rosa: This is Rosa, at the substation! The transformer is on fire!",
+  "pt_BR": "Rosa: Aqui é a Rosa, da Subestação! O transformador tá pegando fogo!"
+ },
+ "story_c3_radio_quim2": {
+  "en": "Quim: The floodgate is stuck and a horde is coming along the river!",
+  "pt_BR": "Quim: A comporta travou e tem uma horda vindo pela beira do rio!"
+ },
+ "story_c3_player_2": {
+  "en": "Opposite ends of town. Take the bike and go.",
+  "pt_BR": "Os dois lados da cidade. Pega a moto e vai."
+ },
+ "story_c3_count_chamados": {
+  "en": "Deadline",
+  "pt_BR": "Prazo"
+ },
+ "story_c3_tip_dois": {
+  "en": "Answer both calls before the deadline. Whatever runs out is lost.",
+  "pt_BR": "Atenda os dois chamados antes do prazo. O que passar do prazo se perde."
+ },
+ "story_c3_obj_sub": {
+  "en": "Substation: throw the breaker",
+  "pt_BR": "Subestação: desligar o disjuntor"
+ },
+ "story_c3_act_disjuntor": {
+  "en": "Throw the breaker",
+  "pt_BR": "Desligar o disjuntor"
+ },
+ "story_c3_rosa_1": {
+  "en": "It's off! The fire will die down. We saved the line!",
+  "pt_BR": "Desligou! O fogo vai apagar. A gente salvou a linha!"
+ },
+ "story_c3_ok_sub": {
+  "en": "Substation saved",
+  "pt_BR": "Subestação salva"
+ },
+ "story_c3_radio_rosa_fail": {
+  "en": "Rosa: It blew... That's it. Nothing left of the substation.",
+  "pt_BR": "Rosa: Explodiu... Acabou. Não sobrou nada da Subestação."
+ },
+ "story_c3_obj_comporta": {
+  "en": "Water plant: free the floodgate",
+  "pt_BR": "Estação de Água: destravar a comporta"
+ },
+ "story_c3_act_comporta": {
+  "en": "Free the floodgate",
+  "pt_BR": "Destravar a comporta"
+ },
+ "story_c3_quim_4": {
+  "en": "It's free! The pumps are standing. Thank you.",
+  "pt_BR": "Soltou! As bombas tão de pé. Valeu, viu?"
+ },
+ "story_c3_ok_eta": {
+  "en": "Water plant saved",
+  "pt_BR": "Estação de Água salva"
+ },
+ "story_c3_radio_quim_fail": {
+  "en": "Quim: They got into the pumps... I'm getting out. The plant is gone.",
+  "pt_BR": "Quim: Entraram nas bombas... Estou saindo. A Estação já era."
+ },
+ "story_c3_obj_apagao": {
+  "en": "Head back to the gym",
+  "pt_BR": "Voltar ao ginásio"
+ },
+ "story_c3_card_apagao": {
+  "en": "March 11, midnight",
+  "pt_BR": "11 de março, meia-noite"
+ },
+ "story_c3_fim_bom": {
+  "en": "The town went dark. But the water plant and Rosa's line still stand.",
+  "pt_BR": "A cidade apagou. Mas a água e a luz da Rosa ainda estão de pé."
+ },
+ "story_c3_fim_ruim": {
+  "en": "The town went dark. And not everything I tried to save is still standing.",
+  "pt_BR": "A cidade apagou. E nem tudo que eu tentei salvar ficou de pé."
+ }
+}

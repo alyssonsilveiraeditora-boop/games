@@ -23,10 +23,29 @@ const PROP_FOOT := {
 	"boulder": [2, 2],
 	# v0.5 floors
 	"stairs_up": [1, 2], "stairs_down": [1, 2],
+	# v0.9 Brazilian regions (favela, metro, feira, beach, padaria, boteco, carnaval)
+	"escada_laje": [1, 2], "varal": [1, 2], "barreira_listrada": [2, 1], "barreira_laranja": [2, 1],
+	"cobertura_estacao": [2, 1], "placa_metro": [2, 1], "placa_estacao": [2, 1], "bilheteria": [2, 1],
+	"banco_estacao": [2, 1], "vitrine_paes": [2, 1], "balcao_padaria": [2, 1], "balcao_boteco": [2, 1],
+	"prateleira_garrafas": [2, 1], "hammock_placed": [1, 2],
+	"lona": [2, 1], "quiosque_praia": [2, 2], "quiosque_sape": [2, 2],
+	"espreguicadeira": [1, 2], "rede_volei": [1, 3], "posto_salva_vidas": [2, 2], "barraca_frutas": [2, 1],
+	"barraca_verduras": [2, 1], "barraca_vermelha": [2, 1], "barraca_pastel": [2, 1], "barraca_bebidas": [2, 1],
+	"mesa_sinuca": [2, 1], "toldo_padaria": [2, 1], "toldo_boteco": [2, 1],
 }
 
 ## Container capacity (kg) and flags per prop type.
 const CONTAINERS := {
+	# v0.9 Brazilian regions
+	"bilheteria": {"cap": 8.0}, "estufa_salgados": {"cap": 8.0}, "vitrine_paes": {"cap": 10.0}, "cesto_paes": {"cap": 8.0},
+	"balcao_padaria": {"cap": 10.0}, "balcao_boteco": {"cap": 10.0}, "prateleira_garrafas": {"cap": 12.0},
+	"geladeira_bebidas": {"cap": 20.0, "cold": true}, "engradado_cerveja": {"cap": 12.0}, "engradado_amarelo": {"cap": 12.0},
+	"isopor": {"cap": 10.0}, "quiosque_praia": {"cap": 15.0}, "quiosque_sape": {"cap": 12.0},
+	"posto_salva_vidas": {"cap": 8.0}, "barraca_frutas": {"cap": 15.0}, "barraca_verduras": {"cap": 15.0},
+	"barraca_vermelha": {"cap": 15.0}, "barraca_pastel": {"cap": 12.0}, "barraca_bebidas": {"cap": 15.0},
+	"caixotes_frutas": {"cap": 10.0}, "carrinho_lanche": {"cap": 10.0}, "carrinho_salgados": {"cap": 10.0},
+	"carrinho_pipoca": {"cap": 8.0}, "lixeira_verde": {"cap": 4.0}, "lixeira_aramada": {"cap": 3.0},
+	"conteiner_lixo": {"cap": 30.0}, "sacos_lixo": {"cap": 5.0},
 	"fridge": {"cap": 20.0, "cold": true}, "freezer_chest": {"cap": 25.0, "cold": true},
 	"fridge_display": {"cap": 25.0, "cold": true}, "kitchen_counter": {"cap": 10.0},
 	"cupboard": {"cap": 15.0}, "kitchen_sink": {"cap": 4.0}, "stove": {"cap": 4.0},
@@ -91,6 +110,15 @@ const ROOMS := {
 	"hall_lockers": {"floor": ["linoleum", 1], "wall": [["metal_locker", "school_locker", true], ["metal_locker", "school_locker", true],
 		["metal_locker", "school_locker", false], ["bench", "", false]]},
 	"restroom": {"floor": ["tile_bathroom", 1], "wall": [["toilet", "", true], ["bathroom_sink", "trash", true]]},
+	# v0.9 favela houses: a few simple pieces on red burnt cement or screed.
+	"sala_favela": {"floor": ["piso_vermelhao", 2, "contrapiso", 1], "wall": [["sofa", "", true], ["tv_stand", "res_living", true],
+		["fridge", "res_fridge", true], ["stove", "", true], ["kitchen_sink", "res_kitchen_cabinet", false],
+		["cupboard", "res_pantry", false], ["bed_single", "", false], ["plant_pot", "", false]],
+		"center": ["mesa_plastico", "cadeira_plastico"]},
+	"quarto_favela": {"floor": ["piso_vermelhao", 2, "contrapiso", 1], "wall": [["bed_double", "", true],
+		["wardrobe", "res_wardrobe", true], ["bed_single", "", false], ["dresser", "res_dresser", false]]},
+	"banheiro_favela": {"floor": ["tile_bathroom", 1, "contrapiso", 1], "wall": [["toilet", "", true],
+		["bathroom_sink", "res_bathroom", true]]},
 	"storage": {"floor": ["concrete", 2], "wall": [["crate_wood", "crate_generic", true], ["shelf_metal", "crate_generic", true],
 		["cardboard_box", "crate_generic", false], ["pallet", "crate_generic", false]]},
 	"market_storage": {"floor": ["concrete", 2], "wall": [["crate_wood", "market_storage", true], ["shelf_metal", "market_storage", true],
@@ -213,6 +241,22 @@ const TYPES := {
 		"door": ["glass"], "locked": 0.3, "zone": 2},
 	"bar": {"ext": ["brick_red", "plank", "plaster_green"], "int": ["plaster_beige", "plank"], "roof": ["roof_tar", "roof_shingle_brown"],
 		"layout": "hall", "hall_kind": "bar", "back": ["bar_storage", "restroom"], "door": ["wood", "glass"], "locked": 0.35, "zone": 2},
+	# v0.9 Brazilian regions (see BrGen): only built inside them.
+	"casa_favela": {"ext": ["tijolo_baiano", "tijolo_baiano", "reboco_amarelo", "reboco_azul", "reboco_rosa", "reboco_verde_agua"],
+		"int": ["plaster_white", "plaster_beige", "plaster_green"], "roof": ["laje", "laje", "laje", "fibrocimento", "zinco"],
+		"layout": "bsp", "rooms": ["sala_favela", "quarto_favela", "banheiro_favela", "quarto_favela"],
+		"wet": "banheiro_favela", "back_door": 0.0,
+		"min_room": 3, "max_area": 14, "door": ["wood", "metal", "plank"], "locked": 0.3, "zone": 1},
+	"padaria": {"ext": ["reboco_amarelo", "reboco_azul", "plaster_white", "tijolo_baiano"], "int": ["plaster_white", "plaster_beige"],
+		"roof": ["laje", "roof_flat_concrete", "fibrocimento"], "layout": "hall", "hall_kind": "padaria",
+		"back": ["bakery_kitchen", "restroom"], "door": ["glass", "metal"], "locked": 0.3, "zone": 2},
+	"boteco": {"ext": ["reboco_rosa", "reboco_verde_agua", "reboco_amarelo", "tijolo_baiano"], "int": ["plaster_beige", "plaster_green"],
+		"roof": ["laje", "fibrocimento", "zinco"], "layout": "hall", "hall_kind": "boteco", "back": ["bar_storage", "restroom"],
+		"door": ["metal", "wood"], "locked": 0.3, "zone": 2},
+	"estacao_metro": {"ext": ["concrete"], "int": ["plaster_white"], "roof": ["roof_flat_concrete"], "layout": "hall",
+		"hall_kind": "estacao", "back": [], "door": ["glass"], "locked": 0.0, "zone": 4},
+	"vagao_metro": {"ext": ["trem"], "int": ["trem"], "roof": ["trem_teto"], "layout": "hall", "hall_kind": "vagao", "back": [],
+		"door": ["glass"], "locked": 0.0, "zone": 4},
 	"church": {"ext": ["plaster_white", "brick_gray"], "int": ["plaster_white", "plaster_beige"], "roof": ["roof_shingle_gray", "roof_shingle_red"],
 		"layout": "hall", "hall_kind": "church", "back": ["sacristy", "storage"], "door": ["wood"], "locked": 0.15, "zone": 4},
 	"fire_station": {"ext": ["brick_red", "concrete"], "int": ["plaster_white", "concrete"], "roof": ["roof_flat_concrete", "roof_metal"],
@@ -262,6 +306,13 @@ const SECTOR_TYPES := ["house", "apartments", "supermarket", "pharmacy", "restau
 var world: MapCanvas
 var rng: RandomNumberGenerator
 var _next_bid := 1
+## Exterior wall materials used instead of a type's own for the types in
+## [constant FACADE_TYPES]; empty (the default) keeps every type's own.
+## Set by [BrGen] for the sectors of a Brazilian region.
+var facade_pool: Array = []
+## Street types whose facades follow [member facade_pool].
+const FACADE_TYPES := ["pharmacy", "clothing", "supermarket", "restaurant", "apartments", "house", "church", "bakery",
+	"bar", "gun_store", "hardware", "tower_apartments"]
 
 
 func _init(w: MapCanvas, r: RandomNumberGenerator) -> void:
@@ -289,7 +340,7 @@ func build(btype: String, r: Rect2i, door_side: String) -> int:
 	var t: Dictionary = TYPES[btype]
 	var bid := _next_bid
 	_next_bid += 1
-	var ext: String = _pick(t["ext"])
+	var ext: String = _pick(facade_pool if not facade_pool.is_empty() and btype in FACADE_TYPES else t["ext"])
 	var inn: String = _pick(t["int"])
 	var roof_name: String = _pick(t["roof"])
 	var door_style: String = _pick(t["door"])
@@ -321,11 +372,20 @@ func build(btype: String, r: Rect2i, door_side: String) -> int:
 
 # --- Floors and basements ---------------------------------------------------
 
+## Extra things on a laje ([prop, loot, solid, chance]); a water tank and a
+## clothesline are always there.
+const LAJE_PROPS := [["antena_parabolica", "", true, 0.5], ["plant_pot", "", true, 0.6], ["cadeira_plastico", "", true, 0.6],
+	["mesa_plastico", "", true, 0.35], ["isopor", "favela_laje", true, 0.5], ["tijolos_pilha", "", true, 0.3],
+	["caixa_dagua_suporte", "", true, 0.25]]
+
 ## Plans the upper floors and basement of a new [param btype] building from
 ## levels.json and, when it has any, carves a stair hall and places the
 ## stairs. Uses its own RNG (seeded by position) so the rest of the
 ## generation does not shift.
 func _add_levels(bid: int, btype: String, r: Rect2i) -> void:
+	var lt: Dictionary = (Data.levels.get("types", {}) as Dictionary).get(btype, {})
+	if r.get_area() < int(lt.get("min_area", 0)):
+		return
 	var lrng := RandomNumberGenerator.new()
 	lrng.seed = hash(Vector3i(r.position.x, r.position.y, int(rng.seed & 0x7FFFFFFF)))
 	var plan := Levels.plan(btype, lrng)
@@ -338,6 +398,9 @@ func _add_levels(bid: int, btype: String, r: Rect2i) -> void:
 	b["floors"] = int(plan["floors"])
 	b["basement"] = bool(plan["basement"])
 	b["stair"] = [spot.x - r.position.x, spot.y - r.position.y]
+	# The top floor is an open rooftop terrace (laje), not a storey.
+	if int(plan["floors"]) > 0 and str(lt.get("top_layout", "")) == "laje":
+		b["laje"] = true
 	_stair_hall(spot, 0, int(plan["floors"]), bool(plan["basement"]))
 
 
@@ -408,26 +471,32 @@ func build_level(ground: Dictionary, level: int, r: Rect2i, base_bid: int) -> in
 	var inn := str(ground.get("int", (t["int"] as Array)[0]))
 	if level < 0:
 		inn = "concrete"
+	var laje := level > 0 and level == int(ground.get("floors", 0)) and bool(ground.get("laje", false))
 	var bid := _next_bid
 	_next_bid += 1
 	world.buildings.append({"id": bid, "type": btype, "rect": [r.position.x, r.position.y, r.size.x, r.size.y],
-		"alarm": false, "alarm_done": true, "level": level, "base": base_bid, "ext": ext, "int": inn,
+		"alarm": false, "alarm_done": true, "level": level, "base": base_bid, "ext": ext, "int": inn, "laje": laje,
 		"floors": int(ground.get("floors", 0)), "basement": bool(ground.get("basement", false)),
 		"stair": (ground.get("stair", [1, 1]) as Array).duplicate()})
-	var rid := world.roof_id(str(ground.get("roof", "roof_flat_concrete")))
+	# A laje is open to the sky: no roof, so the game treats it as outdoors.
+	var rid := 0 if laje else world.roof_id(str(ground.get("roof", "roof_flat_concrete")))
 	for y in range(r.position.y, r.end.y):
 		for x in range(r.position.x, r.end.x):
 			var i := world.idx(x, y)
 			world.building[i] = bid
 			world.roof[i] = rid
 			world.zone[i] = int(t.get("zone", 1))
-	_shell(r, ext, inn)
-	var door_style: String = _pick(t["door"])
-	match layout:
-		"apartments":
-			_layout_apartments(bid, r, lay, inn, ext, "", door_style)
-		_:
-			_layout_bsp(bid, r, lay, inn, ext, "", door_style)
+	var st0: Array = ground.get("stair", [1, 1])
+	if laje:
+		_layout_laje(r, Levels.hall_rect(r.position + Vector2i(int(st0[0]), int(st0[1]))))
+	else:
+		_shell(r, ext, inn)
+		var door_style: String = _pick(t["door"])
+		match layout:
+			"apartments":
+				_layout_apartments(bid, r, lay, inn, ext, "", door_style)
+			_:
+				_layout_bsp(bid, r, lay, inn, ext, "", door_style)
 	if level < 0:
 		_seal_windows(r, ext, inn)
 		for y in range(r.position.y, r.end.y):
@@ -437,6 +506,40 @@ func build_level(ground: Dictionary, level: int, r: Rect2i, base_bid: int) -> in
 	var st: Array = ground.get("stair", [1, 1])
 	_stair_hall(r.position + Vector2i(int(st[0]), int(st[1])), level, int(ground.get("floors", 0)), bool(ground.get("basement", false)))
 	return bid
+
+
+## Rooftop terrace (laje) over [param r]: rough concrete, an iron railing
+## all round, and what people keep up there (a water tank, a clothesline,
+## a satellite dish, plants, plastic chairs, an icebox), kept out of the
+## stair hall [param hall].
+func _layout_laje(r: Rect2i, hall: Rect2i) -> void:
+	for y in range(r.position.y, r.end.y):
+		for x in range(r.position.x, r.end.x):
+			world.set_floor(x, y, "contrapiso_%d" % (rng.randi() % 2))
+	for x in range(r.position.x, r.end.x):
+		world.set_edge(WorldData.Side.N, x, r.position.y, "grade_ferro", WorldData.Kind.FENCE)
+		world.set_edge(WorldData.Side.N, x, r.end.y, "grade_ferro", WorldData.Kind.FENCE)
+	for y in range(r.position.y, r.end.y):
+		world.set_edge(WorldData.Side.W, r.position.x, y, "grade_ferro", WorldData.Kind.FENCE)
+		world.set_edge(WorldData.Side.W, r.end.x, y, "grade_ferro", WorldData.Kind.FENCE)
+	var want: Array = [["caixa_dagua", "", true], ["varal", "", false]]
+	for p: Array in LAJE_PROPS:
+		if rng.randf() < float(p[3]):
+			want.append(p)
+	for p: Array in want:
+		for t in 12:
+			var x := rng.randi_range(r.position.x, r.end.x - 1)
+			var y := rng.randi_range(r.position.y, r.end.y - 1)
+			var f := foot(str(p[0]), 0)
+			var ok := true
+			for yy in range(y, y + f.y):
+				for xx in range(x, x + f.x):
+					if not r.has_point(Vector2i(xx, yy)) or hall.has_point(Vector2i(xx, yy)) \
+							or not (world.obj_at.get(world.idx(xx, yy), []) as Array).is_empty():
+						ok = false
+			if ok:
+				place_prop(str(p[0]), x, y, 0, str(p[1]), bool(p[2]))
+				break
 
 
 ## Turns every window of the perimeter of [param r] back into wall (basements).
@@ -591,8 +694,8 @@ func _layout_bsp(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, d
 	var assigned: Array = []
 	for i in rooms.size():
 		assigned.append(types[mini(i, types.size() - 1)] if i < types.size() else types[types.size() - 1])
-	if rooms.size() >= 3 and ("bathroom" in types or "restroom" in types):
-		var wet := "bathroom" if "bathroom" in types else "restroom"
+	var wet: String = t.get("wet", "bathroom" if "bathroom" in types else "restroom")
+	if rooms.size() >= 3 and wet in types:
 		var cur := assigned.find(wet)
 		if cur != -1 and cur != rooms.size() - 1:
 			assigned[cur] = assigned[rooms.size() - 1]
@@ -617,7 +720,7 @@ func _layout_bsp(bid: int, r: Rect2i, t: Dictionary, inn: String, ext: String, d
 		along = (float(front_room.position.y - r.position.y) + front_room.size.y * 0.5) / r.size.y
 	_exterior_door(r, door_side, along, ext, inn, door_style, locked)
 	# Back door on the opposite side for houses.
-	if rng.randf() < 0.6:
+	if rng.randf() < float(t.get("back_door", 0.6)):
 		var opp := {"s": "n", "n": "s", "e": "w", "w": "e"}[door_side] as String
 		var back_room: Rect2i = rooms[rooms.size() - 1]
 		for rr in rooms:
@@ -978,6 +1081,14 @@ func _furnish_hall(hall: Rect2i, kind: String, door_side: String) -> void:
 			for y in range(hall.position.y + 2, hall.end.y - 2):
 				if (y - hall.position.y) % 2 == 0:
 					place_prop("shelf_store", hall.end.x - 2, y, 3, "bakery_shelf")
+		"padaria":
+			_furnish_padaria(hall, door_side)
+		"boteco":
+			_furnish_boteco(hall, door_side)
+		"estacao":
+			_furnish_estacao(hall, door_side)
+		"vagao":
+			world.fill_floor(hall, "linoleum_0")
 		"gun_store":
 			world.fill_floor(hall, "tile_store_0")
 			# Gun racks on the back wall, a counter of ammo and knives, shelves of ammo boxes.
@@ -1069,6 +1180,107 @@ func _furnish_hall(hall: Rect2i, kind: String, door_side: String) -> void:
 
 ## Damage and decay for abandoned buildings: broken windows, open doors,
 ## blood stains and the bodies of staff and patients.
+## Padaria: bread baskets and a drinks fridge on the back wall, a counter of
+## glass bread displays and a heated case of salgados across the room, a
+## till, and a couple of stools for coffee at the end of the counter.
+func _furnish_padaria(hall: Rect2i, door_side: String) -> void:
+	world.fill_floor(hall, "tile_store_0")
+	var back := hall.position.y if door_side == "s" else hall.end.y - 1
+	var back_rot := 0 if door_side == "s" else 2
+	for x in range(hall.position.x + 1, hall.end.x - 1):
+		var k := (x - hall.position.x) % 4
+		if k == 0:
+			continue
+		if k == 3 and x == hall.end.x - 2:
+			place_prop("geladeira_bebidas", x, back, back_rot, "boteco_geladeira")
+		else:
+			place_prop("cesto_paes", x, back, back_rot, "padaria_cesto")
+	var cy := hall.position.y + hall.size.y / 2
+	var loots := {"vitrine_paes": "padaria_vitrine", "estufa_salgados": "padaria_estufa", "balcao_padaria": "padaria_balcao"}
+	var px := hall.position.x + 2
+	var k2 := 0
+	while px < hall.end.x - 3:
+		var prop: String = ["vitrine_paes", "estufa_salgados", "balcao_padaria"][k2 % 3]
+		if px + foot(prop, 0).x > hall.end.x - 3:
+			prop = "estufa_salgados"
+		place_prop(prop, px, cy, 0 if door_side == "s" else 2, str(loots[prop]))
+		px += foot(prop, 0).x
+		k2 += 1
+	var sx := hall.end.x - 2
+	for y in [cy - 1, cy + 1]:
+		if world.in_bounds(sx, y) and world.solid[world.idx(sx, y)] == 0:
+			place_prop("banqueta", sx, y, 0, "")
+
+
+## Boteco: a bar counter with stools and bottle shelves behind it, drinks
+## fridges, plastic tables in front, a pool table when there is room and
+## crates of empties in a corner.
+func _furnish_boteco(hall: Rect2i, door_side: String) -> void:
+	for y in range(hall.position.y, hall.end.y):
+		for x in range(hall.position.x, hall.end.x):
+			world.set_floor(x, y, "piso_vermelhao_%d" % (rng.randi() % 2))
+	var back := hall.position.y if door_side == "s" else hall.end.y - 1
+	var back_rot := 0 if door_side == "s" else 2
+	var step := 1 if door_side == "s" else -1
+	# Keep the way in clear: the tile inside the door and the one behind it.
+	var door := Vector2i(clampi(hall.position.x + int(hall.size.x * 0.5), hall.position.x + 1, hall.end.x - 2),
+		hall.end.y - 1 if door_side == "s" else hall.position.y)
+	var keep := [door, door - Vector2i(0, step)]
+	var bx := hall.position.x + 1
+	var shelf := false
+	while bx < hall.end.x - 1:
+		if shelf and bx + 1 < hall.end.x - 1:
+			place_prop("prateleira_garrafas", bx, back, back_rot, "boteco_prateleira")
+			bx += 2
+		else:
+			place_prop("geladeira_bebidas", bx, back, back_rot, "boteco_geladeira")
+			bx += 1
+		shelf = not shelf
+	var counter_y := back + 2 * step
+	var kx := hall.position.x + 1
+	while kx + 1 < hall.end.x - 3:
+		var a := Vector2i(kx, counter_y)
+		var b := Vector2i(kx + 1, counter_y)
+		if not hall.has_point(a) or not hall.has_point(b) or a in keep or b in keep:
+			kx += 1
+			continue
+		place_prop("balcao_boteco", kx, counter_y, back_rot, "boteco_balcao")
+		var st := Vector2i(kx, counter_y + step)
+		if hall.has_point(st) and not st in keep and world.solid[world.idx(st.x, st.y)] == 0:
+			place_prop("banqueta", st.x, st.y, back_rot, "")
+		kx += 2
+	var tables_y := counter_y + 3 * step
+	for x in range(hall.position.x + 1, hall.end.x - 1, 2):
+		var tp := Vector2i(x, tables_y)
+		if hall.has_point(tp) and not tp in keep and world.solid[world.idx(x, tables_y)] == 0:
+			place_prop("mesa_plastico" if rng.randf() < 0.7 else "mesa_plastico_vermelha", x, tables_y, 0, "")
+	var pool_y := tables_y + 2 * step
+	var p0 := Vector2i(hall.position.x + 2, pool_y)
+	var p1 := Vector2i(hall.position.x + 3, pool_y)
+	if hall.size.x >= 8 and hall.has_point(p0) and hall.has_point(p1) and not p0 in keep and not p1 in keep:
+		place_prop("mesa_sinuca", p0.x, p0.y, 0, "")
+	var cx := hall.end.x - 2
+	var cy := hall.position.y + 1 if door_side == "n" else hall.end.y - 2
+	if world.solid[world.idx(cx, cy)] == 0:
+		place_prop("engradado_cerveja", cx, cy, 0, "boteco_engradado")
+	if world.solid[world.idx(cx, back + step)] == 0:
+		place_prop("barril_chope", cx, back + step, 0, "")
+
+
+## Metro station hall: a ticket booth by the wall, a line of turnstiles
+## across the hall (with gaps to walk through), benches and a bin.
+func _furnish_estacao(hall: Rect2i, door_side: String) -> void:
+	world.fill_floor(hall, "slab_light_0")
+	place_prop("bilheteria", hall.position.x + 1, hall.position.y + 1, 0, "bilheteria_metro")
+	var ty := hall.position.y + hall.size.y / 2
+	for x in range(hall.position.x + 4, hall.end.x - 1):
+		if (x - hall.position.x) % 2 == 0:
+			place_prop("catraca", x, ty, 0, "")
+	var by := hall.end.y - 2 if door_side == "n" else hall.position.y + 1
+	place_prop("banco_estacao", hall.end.x - 4, by, 0 if door_side == "n" else 2, "")
+	place_prop("lixeira_aramada", hall.end.x - 2, hall.position.y + 1, 0, "trash")
+
+
 func _abandon(r: Rect2i) -> void:
 	for k in world.windows.keys():
 		var e := world.key_to_edge(k)

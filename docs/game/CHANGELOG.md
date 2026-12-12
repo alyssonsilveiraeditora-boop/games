@@ -3,6 +3,120 @@
 Versão no formato `MAIOR.MENOR.CORREÇÃO`. A versão do jogo fica em
 `project.godot` (`config/version`) e em `export_presets.cfg`.
 
+## [0.9.0] - 2026-12-12
+
+### Adicionado
+- **Modo História "Quatorze Dias"** (Novo Jogo → História). Um prólogo e sete
+  capítulos num mapa próprio, o Vale do Turvo (12 × 12 setores, feito à mão,
+  diferente do mundo aberto): o vazamento da Química Ribeirão Velho, a Febre
+  Cinza, a quarentena de 14 dias e a cura.
+  - Capítulos: Prólogo (Entrega nº 004417), 1 Febre Cinza, 2 Quatorze Dias,
+    3 Água Turva, 4 Prédio 7, 5 A Voz da Aurora, 6 Não Abra o Galpão e
+    7 A Última Entrega.
+  - **Dois finais**, decididos pelas ações ao longo da história: "Bom dia,
+    Santa Aurora" (a cura é espalhada pela cidade antes do prazo) e "Cinzas"
+    (não há fórmula, ninguém para preparar a dose, nenhum jeito de espalhar,
+    ou o prazo acaba).
+  - Decisões que contam: guardar ou entregar o envelope (prólogo), ajudar a
+    Célia ou ficar com a Marta (cap. 1), proteger o Tonho na ponte e a Marta
+    na enfermaria (cap. 2), atender a Subestação e a Estação de Água a tempo
+    (cap. 3), pegar a cópia do POP no subsolo (cap. 4), proteger a rádio
+    durante a transmissão (cap. 5) e quantos tambores de TR-7 você carrega
+    (cap. 6).
+  - Objetivo e marcador na tela, falas com nome, escolhas, contagem
+    regressiva, cartões de capítulo, tela de morte (volta ao último ponto de
+    controle) e de fim de capítulo, os dois finais com epílogo e créditos.
+  - Diário com as abas **Pistas** e **Plano da cura**.
+  - O mapa (M) não mostra zonas seguras, bases nem bairros do mundo aberto
+    durante a história.
+  - O validador de dados confere os roteiros: textos, lugares, pessoas,
+    veículos, itens, pistas, sons e saltos entre passos.
+- **Bairros brasileiros, só em algumas regiões do mapa.** Cada mapa tem de 34
+  a 46 bairros de 3×3 setores, sempre em áreas de cidade; menos de 1% do mapa
+  muda, e o resto continua como era. O primeiro, o Morro da Aurora, fica logo
+  ao sul da cidade inicial. O mapa (M) mostra cada bairro pelo nome, e o canto
+  da tela diz onde você está. Cada bairro tem três faixas:
+  - **Favela:** casas de tijolo baiano e reboco colorido coladas umas nas
+    outras, becos estreitos, lajes com escada, varal e isopor, caixas d'água,
+    postes com fiação, pichações em português e motos paradas nos becos.
+  - **Metrô de superfície:** trilhos que atravessam o bairro, estação com
+    plataforma, cobertura, bilheteria e placas, e um trem parado.
+  - **Comércio, feira e carnaval,** em ordem sorteada: a rua de padarias e
+    botecos, com toldo, placa, mesas de plástico e engradados; a feira livre,
+    com barracas de lona listrada, frutas, verduras, pastel e caldo de cana; e
+    a rua do bloco de carnaval, com grades, enfeites, barracas de fantasia,
+    banheiros químicos, confete no chão e o trio elétrico.
+- **Duas praias:** a Praia da Aurora, no litoral oeste, e a Praia do Farol, no
+  leste. Têm mar, areia, guarda-sóis, posto de salva-vidas, quiosques,
+  coqueiros, calçadão com desenho de ondas e carros estacionados na avenida.
+- **Trio elétrico:** um caminhão de 12 m em cada rua de carnaval. "Ligar o
+  som" toca a música do trio a partir do caminhão e atrai os zumbis de longe
+  (60 tiles) até o som desligar sozinho. Precisa de bateria. Dá para dirigir,
+  mas é lento.
+- **Zumbis de carnaval:** a rua do bloco tem mais zumbis, e a maioria está
+  fantasiada (passista, rei momo, pirata, palhaço, malandro, abadá). As 24
+  peças de fantasia podem ser achadas nas barracas e vestidas.
+- **Carros e motos brasileiros:** carro popular e perua, em 3 cores cada, e 4
+  motos (vermelha, preta, azul e a de entrega, com baú). Aparecem só nas ruas
+  dos bairros e da orla. A moto tem som de motor e de partida próprios; quem
+  bate num zumbi em velocidade cai, e um zumbi pode agarrar o piloto parado.
+- **Comida e objetos brasileiros:** 36 itens e 11 receitas.
+  - Comida e bebida: pão francês, coxinha, pão de queijo, pastel, esfiha,
+    feijoada, farofa, açaí, brigadeiro, paçoca, torresmo, mandioca, guaraná,
+    caldo de cana, caipirinha, café coado e suco de maracujá, entre outros.
+    O café tira o sono, e o suco de maracujá acalma.
+  - Botijão de gás: posto no chão, explode com um tiro ou com fogo por perto,
+    e um botijão estoura os vizinhos.
+  - Rojão: aceso e arremessado, estoura longe e atrai os zumbis, sem ferir.
+  - Apito e pandeiro fazem barulho; o pandeiro também melhora o humor.
+  - Rede de dormir: pendurada, vira cama e ponto de renascimento.
+  - Filtro de barro (limpa água), coco (aberto com faca ou outra lâmina, dá
+    água e polpa) e estilingue (atira pedras sem fazer barulho).
+  - Ficam nas barracas, padarias, botecos, quiosques e lajes. Alguns básicos
+    também aparecem em cozinhas e mercados comuns.
+- **Coqueiros:** derrubar um coqueiro com machado dá toras e de 1 a 3 cocos.
+- **Orelhões que tocam:** passando perto, às vezes um orelhão toca, cada um no
+  máximo uma vez por dia. O toque atrai zumbis. Dá para atender pelo menu (E)
+  e ouvir um recado.
+- **Música e sons:** 5 músicas originais (samba, forró, bossa, axé e uma de
+  tensão para as perseguições) tocam nos bairros e nas praias, conforme o
+  lugar e a hora. Há ondas na praia e sons do trio, da moto, do orelhão, do
+  rojão, do apito e do pandeiro. Tudo é feito por código, sem gravações.
+- **Rádio em português:** o rádio portátil pega uma transmissão por dia do
+  surto, que cita o bairro e a praia mais próximos. Nos primeiros dias ainda
+  toca a vinheta da rádio local.
+
+### Mudado
+- **As teclas de movimento seguem as ruas.** A cidade é vista em diagonal, e
+  antes W subia a tela e D ia para a direita, o que cortava as ruas na
+  diagonal. Agora D anda ao longo da rua (descendo para a direita da tela) e
+  W sobe pela outra rua; duas teclas juntas andam reto pela tela (W+D para a
+  direita, W+A para cima, S+A para a esquerda, S+D para baixo). Vale para
+  andar e para dirigir na direção fácil. O modo antigo continua em
+  Configurações → Controles → Movimento → "Pela tela". O analógico do
+  controle não mudou.
+
+### Corrigido
+- Modo História, capítulo 6: o tambor (18 kg) caía no chão quando o personagem
+  já carregava alguma coisa, e não dava para levá-lo à caminhonete. Itens da
+  história agora vão sempre para o personagem; o peso extra só deixa mais lento.
+- Modo História, capítulo 7: o trio elétrico não achava o caminho no mapa, e o
+  final bom nunca acontecia.
+- **Subir e descer escadas ficava em silêncio:** o jogo pedia um som de passo
+  que não existe. Um teste novo confere se todo som citado no código existe.
+
+### Limitações conhecidas
+- **Saves antigos:** os setores que você já visitou continuam como eram. Se
+  você já tinha passado pela área de um bairro, ele pode aparecer pela metade.
+  Testado com saves da 0.8.0: carregam com os mesmos itens, roupas, posição e
+  hora, os setores novos vêm brasileiros e os já visitados não mudam.
+- **Caixas d'água:** ficam num suporte ao lado das casas, e não em cima da
+  laje como no desenho de referência.
+- **Orelhão:** o "já tocou hoje" não é salvo. Depois de carregar o jogo, um
+  orelhão pode tocar de novo no mesmo dia.
+- **Sons e músicas:** foram conferidos por medição (volume, picos e emendas
+  dos loops), mas ninguém os ouviu ainda.
+
 ## [0.8.0] - 2026-12-11
 
 Lojas de roupas abandonadas com as peças dos desenhos do jogador.

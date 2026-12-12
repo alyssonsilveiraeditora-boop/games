@@ -34,7 +34,8 @@ func _has(entries: Array, want: Dictionary) -> bool:
 func test_every_item_has_a_way_to_get_it() -> void:
 	var none: Array = []
 	for id: String in Data.items.keys():
-		if Data.items[id].has("retired"):
+		# Retired items and story-mode quest items are not in the catalog.
+		if Data.items[id].has("retired") or Data.items[id].get("story", false):
 			continue
 		if Catalog.sources(id).is_empty():
 			none.append(id)
@@ -120,7 +121,7 @@ func test_search_ignores_case_and_accents() -> void:
 	assert_true("canned_beans" in Catalog.search("FEIJAO"), "feijão")
 	assert_true("canned_beans" in Catalog.search("lata feij"), "every word must match")
 	assert_false("canned_beans" in Catalog.search("feijao picareta"))
-	var live := Data.items.values().filter(func(it: Dictionary) -> bool: return not it.has("retired")).size()
+	var live := Data.items.values().filter(func(it: Dictionary) -> bool: return not it.has("retired") and not it.get("story", false)).size()
 	assert_eq(Catalog.search("").size(), live, "empty search lists everything still in the game")
 
 

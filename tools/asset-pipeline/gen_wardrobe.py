@@ -768,6 +768,12 @@ for _gid, _g in garments.items():
     finds.setdefault(_g["item"], []).append(_gid)
 for _iid, _looks in ACC_ITEMS.items():
     finds.setdefault(_iid, []).extend(_looks)
+# v0.9.0 Carnaval costumes (wardrobe_carnaval.py): worn by the dead of the
+# carnival zones and found in the world, never offered on the creation screen
+# ("found_only"); they only name new items, so nothing above changes.
+import wardrobe_carnaval
+wardrobe_carnaval.add(globals())
+
 # Free colour choice on the creation screen: body colour and sole colour.
 palettes = {
     "feet": {
@@ -784,13 +790,16 @@ out = {
              "cover = [part, v_from, v_to, pattern, param, outer, colour index, colour index 2] with parts 3 torso "
              "4 upper arm 5 forearm 6 hand 7 hips 8 thigh 9 shin 10 foot 12 hood 13 coat tails 14 collar 15 pockets "
              "and patterns 0 solid 1 plaid 2 camo 3 stripes 4 bands 5 open front 6 side stripe 7 sole 8 chest print "
-             "9 cuff 10 pocket 11 yoke 12 kangaroo pocket 13 colour block 14 placket; print = image in "
+             "9 cuff 10 pocket 11 yoke 12 kangaroo pocket 13 colour block 14 placket 15 dots (param = rows apart; "
+             "polka dots, sequins) 16 patchwork - dots and patchwork also use colours 2, 3 and 4 of the variant "
+             "(pattern_colors); print = image in "
              "assets/sprites/prints; prints = arm/torso decals [part, rect, colour index]; variants = [colour, colour2] ('none' = "
              "see-through). accessories are overlay sheets coloured per sub-part [main, second, detail, metal] "
              "(#rrggbbaa for clear lenses); hair_clip hides hair above that height code. decals paint a part "
              "(rect = |u-8| from, to, v from, to; skin = only on bare skin; ink = tattoo pattern). items maps found clothing to a look; finds lists every look a found item may have (clothing-store loot picks one); replaced maps removed garment ids to the one that took their place (old saves); palettes are free colour choices per slot on the creation screen ([main, second] colours). "
              "presets and professions are starting looks per sex. Garment 'item' is the item the survivor "
-             "starts with when wearing it."),
+             "starts with when wearing it. found_only pieces (v0.9 Carnaval costumes) are not offered on the "
+             "creation screen; zombies wear them and the player finds them."),
     "slots": {"torso": "garment", "torso_outer": "garment", "legs": "garment", "feet": "garment",
               "hands": "garment", "head": "accessory", "eyes": "accessory", "face": "accessory",
               "ears": "accessory", "neck": "accessory", "necklace": "accessory", "vest": "accessory",

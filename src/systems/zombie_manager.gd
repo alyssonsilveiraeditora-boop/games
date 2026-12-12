@@ -26,6 +26,11 @@ var _hash: Dictionary = {}
 var _active: Array[Zombie] = []
 var _nodes_parent: Node2D
 var _next_horde := 1
+## People of the story mode that zombies go after besides the player
+## ([StoryCast]): id -> world position, refreshed by the cast every frame.
+## A zombie that is not chasing the player and has one within
+## "story.lure_radius" walks to it and mauls it (state "maul").
+var lures: Dictionary = {}
 var _respawn_t := 0.0
 
 
@@ -53,7 +58,10 @@ func populate_sector(k: Vector2i) -> int:
 	var density := float(_opt("zombie_density", 1.0))
 	var spawn := w.spawn_point
 	var r := WorldData.sector_rect(k)
-	var attempts := int(float(Data.bal("zombie.sector_attempts", 110)) * density)
+	# The Brazilian regions (see BrRegions) are busier or quieter than the
+	# rest of the map: the carnival streets hold the costumed horde.
+	var role := "" if Levels.is_pocket_key(k) else BrRegions.role_at(k, game.world_seed)
+	var attempts := int(float(Data.bal("zombie.sector_attempts", 110)) * density * region_density(role))
 	var military := SectorGen.is_military(k, game.world_seed)
 	# A building level (see Levels) is small: keep only its stairs clear.
 	var near_r := float(Data.bal("zombie.safe_spawn_radius", 14.0))
@@ -94,12 +102,32 @@ func populate_sector(k: Vector2i) -> int:
 		if Vector2(x, y).distance_to(game.player.world_pos if game.player and game.player.is_inside_tree() else spawn) < near_r:
 			continue
 		var outfit := _outfit_for(bid)
+		# The outbreak began at Carnaval: in the regions, many still wear
+		# their costumes.
+		if role != "" and rng.randf() < carnival_share(role):
+			outfit = Appearance.carnival_outfit(rng)
 		# Most of the dead on a military base were its garrison.
 		if military and rng.randf() < float(Data.bal("zombie.military_soldier_chance", 0.75)):
 			outfit = "soldier"
 		spawn_zombie(Vector2(x + 0.5, y + 0.5), outfit)
 		made += 1
 	return made
+
+
+## Multiplier on the number of zombies of a sector in Brazilian region
+## [param role] (balance "zombie.region_density"; 1 outside the regions).
+static func region_density(role: String) -> float:
+	if role == "":
+		return 1.0
+	return float(Data.bal("zombie.region_density", {}).get(role, 1.0))
+
+
+## Share of the zombies of Brazilian region [param role] that wear a carnival
+## costume (balance "zombie.carnival_costume"; 0 outside the regions).
+static func carnival_share(role: String) -> float:
+	if role == "":
+		return 0.0
+	return float(Data.bal("zombie.carnival_costume", {}).get(role, 0.0))
 
 
 ## Removes and returns (as save dictionaries) the living zombies inside
@@ -142,7 +170,7 @@ func _outfit_for(bid: int) -> String:
 			return ["doctor", "nurse", "nurse"][rng.randi() % 3] if rng.randf() < 0.7 else ""
 		"supermarket", "pharmacy", "gas_station":
 			return "cashier" if rng.randf() < 0.5 else ""
-		"restaurant", "bakery", "bar":
+		"restaurant", "bakery", "bar", "padaria", "boteco":
 			return "cook" if rng.randf() < 0.5 else ""
 		"hardware", "clothing", "office", "motel":
 			return "cashier" if rng.randf() < 0.4 else ""
@@ -287,6 +315,8 @@ func _update_active(z: Zombie, delta: float) -> void:
 		z.think_t = 0.25 + rng.randf() * 0.15
 		_perceive(z, dist, to_p, 0.3)
 		ItemUses.check_alarm(g, z.tile())
+		if not lures.is_empty() and z.state in ["idle", "wander", "migrate", "investigate"]:
+			_pick_lure(z)
 	match z.state:
 		"idle":
 			if z.state_t > 4.0 and rng.randf() < 0.01:
@@ -335,6 +365,8 @@ func _update_active(z: Zombie, delta: float) -> void:
 					Combat.zombie_hit_player(g, z)
 			elif z.attack_t >= 0.0 and dist > float(Data.bal("zombie.attack_reach", 0.85)) + 0.35:
 				_set_state(z, "chase")
+		"maul":
+			_update_maul(z, delta)
 		"bash":
 			_update_bash(z, delta)
 		"climb":
@@ -347,7 +379,9 @@ func _update_active(z: Zombie, delta: float) -> void:
 			z.down_t -= delta
 			if z.down_t <= 0.0:
 				_set_state(z, "chase" if z.awareness >= 1.0 else "idle")
-	if z.pos.distance_squared_to(z._last_pos) < 0.0004 and z.state in ["chase", "investigate", "wander", "migrate"]:
+	if z.pos.distance_squared_to(z._last_pos) < 0.0004 and z.state in ["chase", "investigate", "wander", "migrate"] \
+			or z.state == "maul" and z.pos.distance_squared_to(z._last_pos) < 0.0004 and z.state_t > 0.5 \
+			and z.pos.distance_to(lures.get(z.lure, z.pos)) > float(Data.bal("story.maul_reach", 0.95)) + 0.2:
 		z.stuck_t += delta
 		if z.stuck_t > 2.0:
 			z.stuck_t = 0.0
@@ -358,6 +392,49 @@ func _update_active(z: Zombie, delta: float) -> void:
 	else:
 		z.stuck_t = 0.0
 	z._last_pos = z.pos
+
+
+## Sends [param z] after the nearest story person within reach, if any.
+func _pick_lure(z: Zombie) -> void:
+	var best := ""
+	var best_d := float(Data.bal("story.lure_radius", 11.0))
+	for id: String in lures.keys():
+		var lp: Vector2 = lures[id]
+		var d := z.pos.distance_to(lp)
+		if d < best_d:
+			best_d = d
+			best = id
+	if best != "":
+		_set_state(z, "maul")
+		z.lure = best
+
+
+## A zombie after a story person: walks to it, then stands over it
+## clawing (the cast loses health while zombies are this close).
+func _update_maul(z: Zombie, delta: float) -> void:
+	if not lures.has(z.lure):
+		z.lure = ""
+		_set_state(z, "idle")
+		return
+	var lp: Vector2 = lures[z.lure]
+	var to := lp - z.pos
+	if to.length() > float(Data.bal("story.maul_reach", 0.95)):
+		_go_towards(z, lp, z.chase_speed(), delta)
+	elif to.length() > 0.05:
+		z.facing = to.normalized()
+
+
+## Living zombies mauling (standing at) story person [param id].
+func mauling(id: String) -> int:
+	var n := 0
+	var reach := float(Data.bal("story.maul_reach", 0.95)) + 0.25
+	var lp: Vector2 = lures.get(id, Vector2.INF)
+	if not is_finite(lp.x):
+		return 0
+	for z in query(lp, reach + 0.5):
+		if z.state == "maul" and z.lure == id and z.pos.distance_to(lp) <= reach:
+			n += 1
+	return n
 
 
 func _set_state(z: Zombie, st: String) -> void:

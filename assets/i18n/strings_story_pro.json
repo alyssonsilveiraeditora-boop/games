@@ -1,0 +1,346 @@
+{
+ "story_pro_title": {
+  "en": "Prologue — Delivery No. 004417",
+  "pt_BR": "Prólogo — Entrega nº 004417"
+ },
+ "story_pro_sub": {
+  "en": "Saturday, 21 February 2004",
+  "pt_BR": "Sábado, 21 de fevereiro de 2004"
+ },
+ "story_pro_done": {
+  "en": "Three days later, Ash Wednesday dawned truly grey.",
+  "pt_BR": "Três dias depois, a Quarta-feira de Cinzas amanheceu cinza de verdade."
+ },
+ "story_pro_obj_celia": {
+  "en": "Talk to Célia at Farmácia Vitória",
+  "pt_BR": "Fale com a Célia na Farmácia Vitória"
+ },
+ "story_pro_celia_1": {
+  "en": "Morning, {0}. Right on time: big delivery today.",
+  "pt_BR": "Bom dia, {0}. Chegou na hora: hoje tem entrega grande."
+ },
+ "story_pro_celia_2": {
+  "en": "Medical Service of Química Ribeirão Velho. Order 004417, from Dr. Rubens.",
+  "pt_BR": "Serviço Médico da Química Ribeirão Velho. Nota 004417, pedido do Dr. Rubens."
+ },
+ "story_pro_celia_3": {
+  "en": "Antifungals. All I had, plus what I ordered from the supplier. On a Carnival Saturday.",
+  "pt_BR": "Antifúngico. Todo o que eu tinha e mais o que pedi ao distribuidor. Num sábado de Carnaval."
+ },
+ "story_pro_player_1": {
+  "en": "Fungus? Isn't that a fertiliser plant?",
+  "pt_BR": "Fungo? Lá não é fábrica de adubo?"
+ },
+ "story_pro_celia_4": {
+  "en": "Fertiliser and some pilot line. I didn't ask. Customers who pay cash don't explain.",
+  "pt_BR": "Adubo e uma tal de linha piloto. Não perguntei. Cliente que paga à vista não explica."
+ },
+ "story_pro_celia_5": {
+  "en": "The bike is outside. Go, and be back for lunch: there's more this afternoon.",
+  "pt_BR": "A moto está lá fora. Vai e volta pro almoço, que à tarde tem mais."
+ },
+ "story_pro_obj_moto": {
+  "en": "Get on the delivery bike",
+  "pt_BR": "Suba na moto de entrega"
+ },
+ "story_pro_tip_moto": {
+  "en": "Walk up to the bike and press E to get on. The map (M) shows the objective.",
+  "pt_BR": "Chegue perto da moto e aperte E para subir. O mapa (M) mostra o objetivo."
+ },
+ "story_pro_obj_quimica": {
+  "en": "Take the order to Química Ribeirão Velho",
+  "pt_BR": "Leve a encomenda à Química Ribeirão Velho"
+ },
+ "story_pro_gilmar_bark": {
+  "en": "Hey, pharmacy! Over here, at the gatehouse!",
+  "pt_BR": "Ô da farmácia! Aqui, na portaria!"
+ },
+ "story_pro_obj_gilmar": {
+  "en": "Talk to the man at the gatehouse",
+  "pt_BR": "Fale com o homem na portaria"
+ },
+ "story_pro_gilmar_1": {
+  "en": "Dr. Rubens's order? Finally.",
+  "pt_BR": "Encomenda do Dr. Rubens? Até que enfim."
+ },
+ "story_pro_gilmar_2": {
+  "en": "Gilmar, workplace safety. Come with me, the clinic is at the back.",
+  "pt_BR": "Gilmar, segurança do trabalho. Vem comigo, o ambulatório é lá no fundo."
+ },
+ "story_pro_player_2": {
+  "en": "Are you all right? That cough sounds bad.",
+  "pt_BR": "Tá tudo bem? Essa tosse tá feia."
+ },
+ "story_pro_gilmar_3": {
+  "en": "Flu. Half the plant has the flu. Come on.",
+  "pt_BR": "Gripe. Metade da fábrica tá gripada. Vem."
+ },
+ "story_pro_obj_rubens": {
+  "en": "Hand the order to Dr. Rubens",
+  "pt_BR": "Entregue a encomenda ao Dr. Rubens"
+ },
+ "story_pro_missing_encomenda": {
+  "en": "You need the {0}.",
+  "pt_BR": "Você precisa da {0}."
+ },
+ "story_pro_rubens_1": {
+  "en": "Ah. Put it there, on the bed. No, the table. Whatever.",
+  "pt_BR": "Ah. Põe ali, na maca. Não, na mesa. Tanto faz."
+ },
+ "story_pro_rubens_2": {
+  "en": "Is it all here? All the itraconazole? Good. Good.",
+  "pt_BR": "Está tudo aqui? Todo o itraconazol? Ótimo. Ótimo."
+ },
+ "story_pro_player_3": {
+  "en": "Are a lot of people sick here, doctor?",
+  "pt_BR": "Tem muita gente doente aqui, doutor?"
+ },
+ "story_pro_rubens_3": {
+  "en": "A bad flu. Nothing that... That's a matter for the medical service.",
+  "pt_BR": "Uma gripe forte. Nada que... Isso é assunto do serviço médico."
+ },
+ "story_pro_rubens_4": {
+  "en": "Thank you, {0}. Tell Célia I'll pay Monday. And that I appreciate her discretion.",
+  "pt_BR": "Obrigado, {0}. Diga à Célia que eu pago segunda. E que agradeço a discrição."
+ },
+ "story_pro_obj_quadro": {
+  "en": "Look at the whiteboard on the wall",
+  "pt_BR": "Olhe o quadro na parede"
+ },
+ "story_pro_act_quadro": {
+  "en": "Look at the whiteboard",
+  "pt_BR": "Olhar o quadro"
+ },
+ "story_pro_quadro_1": {
+  "en": "\"LP-7 — F-2 — seal.\" Below: \"Exposed: 11. Antifungal?\"",
+  "pt_BR": "\"LP-7 — F-2 — vedação.\" Embaixo: \"Expostos: 11. Antifúngico?\""
+ },
+ "story_pro_quadro_2": {
+  "en": "Someone wiped half of it. Left, underlined twice: \"DO NOT DISCUSS.\"",
+  "pt_BR": "Alguém apagou metade. Sobrou, sublinhado duas vezes: \"NÃO COMENTAR.\""
+ },
+ "story_pro_gilmar_4": {
+  "en": "Hey. Before you go. Here, nobody's looking.",
+  "pt_BR": "Ei. Antes de você ir. Aqui, ninguém tá olhando."
+ },
+ "story_pro_gilmar_5": {
+  "en": "Take this to the newspaper. O Aurorense. Into the editor's hands, nobody else's.",
+  "pt_BR": "Leva isso pro jornal. O Aurorense. Em mãos do editor, de mais ninguém."
+ },
+ "story_pro_gilmar_6": {
+  "en": "And don't say my name. To anyone. Understand?",
+  "pt_BR": "E não fala meu nome. Pra ninguém. Entendeu?"
+ },
+ "story_pro_player_4": {
+  "en": "What's in here?",
+  "pt_BR": "O que tem aqui dentro?"
+ },
+ "story_pro_gilmar_7": {
+  "en": "What they won't tell. Leave by the gate, normal. Smile at Arnaldo.",
+  "pt_BR": "O que eles não vão contar. Sai pela portaria, normal. Sorri pro Arnaldo."
+ },
+ "story_pro_obj_sair": {
+  "en": "Leave through the gate",
+  "pt_BR": "Saia pela portaria"
+ },
+ "story_pro_arnaldo_1": {
+  "en": "Morning. Arnaldo, head of security. Delivered everything all right?",
+  "pt_BR": "Bom dia. Arnaldo, chefe da segurança. Entregou tudo direitinho?"
+ },
+ "story_pro_arnaldo_2": {
+  "en": "Gilmar has been a bit confused lately. The fever. He says things.",
+  "pt_BR": "O Gilmar anda meio confuso esses dias. A febre. Fala umas coisas."
+ },
+ "story_pro_arnaldo_ask": {
+  "en": "Did Gilmar give you anything?",
+  "pt_BR": "O Gilmar te deu alguma coisa?"
+ },
+ "story_pro_opt_keep": {
+  "en": "No. I just delivered the medicine.",
+  "pt_BR": "Não. Só entreguei os remédios."
+ },
+ "story_pro_opt_give": {
+  "en": "He did. This envelope.",
+  "pt_BR": "Deu. Este envelope."
+ },
+ "story_pro_arnaldo_keep": {
+  "en": "Good. Have a good Carnival.",
+  "pt_BR": "Ótimo. Bom Carnaval pra você."
+ },
+ "story_pro_arnaldo_give_1": {
+  "en": "Thank you. This is an internal document, you know how it is. Trade secrets.",
+  "pt_BR": "Obrigado. Isso é documento interno, sabe como é. Sigilo industrial."
+ },
+ "story_pro_arnaldo_give_2": {
+  "en": "The company doesn't forget honest people. Have a good Carnival.",
+  "pt_BR": "A empresa não esquece quem é honesto. Bom Carnaval."
+ },
+ "story_pro_obj_jornal": {
+  "en": "Take the envelope to the newspaper O Aurorense",
+  "pt_BR": "Leve o envelope ao jornal O Aurorense"
+ },
+ "story_pro_missing_envelope": {
+  "en": "You need {0}.",
+  "pt_BR": "Você precisa do {0}."
+ },
+ "story_pro_ligia_1": {
+  "en": "O Aurorense, good morning. An envelope for me? From whom?",
+  "pt_BR": "O Aurorense, bom dia. Envelope pra mim? De quem?"
+ },
+ "story_pro_player_5": {
+  "en": "I can't say. I was told to put it in the editor's hands.",
+  "pt_BR": "Não posso dizer. Pediram pra entregar em mãos do editor."
+ },
+ "story_pro_ligia_2": {
+  "en": "Editor. Lígia Barros. Let me see.",
+  "pt_BR": "Editora. Lígia Barros. Deixa eu ver."
+ },
+ "story_pro_ligia_3": {
+  "en": "...This is no joke. Who else has seen it?",
+  "pt_BR": "...Isso aqui não é brincadeira. Quem mais viu isso?"
+ },
+ "story_pro_ligia_4": {
+  "en": "I'll keep it in the safe until a second source confirms it. And you forget you came here.",
+  "pt_BR": "Vou guardar no cofre até confirmar com outra fonte. E você esquece que veio aqui."
+ },
+ "story_pro_tip_tarde": {
+  "en": "Afternoon: three more deliveries, in any order.",
+  "pt_BR": "À tarde: mais três entregas, na ordem que quiser."
+ },
+ "story_pro_obj_valdir": {
+  "en": "Deliver Valdir's medicine at Rádio Aurora",
+  "pt_BR": "Entregue o remédio do Valdir na Rádio Aurora"
+ },
+ "story_pro_valdir_1": {
+  "en": "My blood pressure pills! Thank you, {0}. The Voice of the Plateau thanks you.",
+  "pt_BR": "O remédio da pressão! Obrigado, {0}. A Voz do Planalto agradece."
+ },
+ "story_pro_valdir_2": {
+  "en": "Tuesday there's a Carnival special, live from the bloco. Tune in!",
+  "pt_BR": "Terça tem especial de Carnaval, ao vivo do bloco. Ouve a gente!"
+ },
+ "story_pro_valdir_3": {
+  "en": "Forty years on air and I never missed a Carnival. Not even with the flu.",
+  "pt_BR": "Quarenta anos no ar e nunca perdi um Carnaval. Nem gripado."
+ },
+ "story_pro_obj_tonho": {
+  "en": "Deliver Tonho's ointment at Oficina Ferraz",
+  "pt_BR": "Entregue a pomada do Tonho na Oficina Ferraz"
+ },
+ "story_pro_tonho_1": {
+  "en": "Hey! The ointment! My back thanks you, {0}.",
+  "pt_BR": "Opa! A pomada! Minhas costas agradecem, {0}."
+ },
+ "story_pro_tonho_2": {
+  "en": "And the girl outside? The bike. Her brakes squeak. Bring her by Monday.",
+  "pt_BR": "E a menina aí fora? A moto. Tá chiando no freio. Traz aqui na segunda."
+ },
+ "story_pro_tonho_3": {
+  "en": "Going to the bloco Tuesday? I'm going as a pirate. Pirate every year.",
+  "pt_BR": "Terça vai no bloco? Vou de pirata. Todo ano de pirata."
+ },
+ "story_pro_obj_marta": {
+  "en": "Deliver nurse Marta's gauze at the hospital",
+  "pt_BR": "Entregue a gaze da enfermeira Marta no hospital"
+ },
+ "story_pro_marta_1": {
+  "en": "Finally, the gauze. Thanks, {0}.",
+  "pt_BR": "Até que enfim, a gaze. Valeu, {0}."
+ },
+ "story_pro_marta_2": {
+  "en": "Strange fevers since yesterday. Three from the Química. Grey fingertips, imagine.",
+  "pt_BR": "Tá chegando febre esquisita desde ontem. Três da Química. Dedo cinza, olha só."
+ },
+ "story_pro_marta_3": {
+  "en": "Tuesday Lu goes to the bloco and I'm going after her, shift or not. Come by.",
+  "pt_BR": "Terça a Lu vai no bloco e eu vou atrás, nem que seja de plantão. Aparece lá."
+ },
+ "story_pro_card_terca": {
+  "en": "Carnival Tuesday",
+  "pt_BR": "Terça-feira de Carnaval"
+ },
+ "story_pro_card_terca_sub": {
+  "en": "24 February, 9 p.m. The bloco's avenue.",
+  "pt_BR": "24 de fevereiro, 21h. A avenida do bloco."
+ },
+ "story_pro_obj_bloco": {
+  "en": "Find Marta and Luana at the bloco",
+  "pt_BR": "Encontre a Marta e a Luana no bloco"
+ },
+ "story_pro_luana_1": {
+  "en": "Mum, is that {0}? From the pharmacy?",
+  "pt_BR": "Mãe, é {0}? Da farmácia?"
+ },
+ "story_pro_marta_4": {
+  "en": "Yes. Be polite.",
+  "pt_BR": "É. Seja educada."
+ },
+ "story_pro_luana_2": {
+  "en": "I'm always polite. Like, always.",
+  "pt_BR": "Eu sou sempre educada. Tipo, sempre."
+ },
+ "story_pro_marta_5": {
+  "en": "Stay close, Lu. Lots of people with fever around.",
+  "pt_BR": "Fica perto da gente, Lu. Tem muita gente com febre por aí."
+ },
+ "story_pro_luana_3": {
+  "en": "Mum, it's Carnival. Everyone has a fever. Carnival fever.",
+  "pt_BR": "Mãe, é Carnaval. Todo mundo tá com febre. Febre de Carnaval."
+ },
+ "story_pro_luana_bark_cinza": {
+  "en": "Hey... that guy in the abadá. Is he grey?",
+  "pt_BR": "Ei... aquele cara de abadá. Ele tá cinza?"
+ },
+ "story_pro_marta_6": {
+  "en": "He bit that guy! Get away! GET AWAY!",
+  "pt_BR": "Ele mordeu o rapaz! Sai de perto! SAI DE PERTO!"
+ },
+ "story_pro_marta_7": {
+  "en": "{0}, take Lu to Célia's pharmacy. Now.",
+  "pt_BR": "{0}, leva a Lu pra farmácia da Célia. Agora."
+ },
+ "story_pro_luana_4": {
+  "en": "And you, Mum?!",
+  "pt_BR": "E você, mãe?!"
+ },
+ "story_pro_marta_8": {
+  "en": "The wounded will come to the hospital. I'm going there. Go, sweetheart!",
+  "pt_BR": "Vão chegar feridos no hospital. Eu vou pra lá. Vai, filha!"
+ },
+ "story_pro_obj_fuga": {
+  "en": "Get Luana to Farmácia Vitória",
+  "pt_BR": "Leve a Luana até a Farmácia Vitória"
+ },
+ "story_pro_fail_luana": {
+  "en": "Luana didn't make it.",
+  "pt_BR": "A Luana não sobreviveu."
+ },
+ "story_pro_celia_6": {
+  "en": "Get in! Quick! Shut that door!",
+  "pt_BR": "Entra! Rápido! Fecha essa porta!"
+ },
+ "story_pro_luana_5": {
+  "en": "My mum is still out there in the middle of that.",
+  "pt_BR": "Minha mãe ficou lá no meio daquilo."
+ },
+ "story_pro_celia_7": {
+  "en": "Your mum has been a nurse for twenty years. She can look after herself. Sit here.",
+  "pt_BR": "Sua mãe é enfermeira há vinte anos. Ela sabe se cuidar. Senta aqui."
+ },
+ "story_pro_luana_6": {
+  "en": "What was that? He... bit him.",
+  "pt_BR": "O que era aquilo? Ele... mordeu."
+ },
+ "story_pro_celia_8": {
+  "en": "I don't know, dear. But antifungals don't cure that. That much I know.",
+  "pt_BR": "Não sei, minha filha. Mas antifúngico não cura isso. Disso eu tenho certeza."
+ },
+ "story_clue_quadro_lp7": {
+  "en": "The clinic whiteboard",
+  "pt_BR": "O quadro do ambulatório"
+ },
+ "story_clue_quadro_lp7_text": {
+  "en": "\"LP-7 — F-2 — seal. Exposed: 11. Antifungal?\" Half wiped. \"DO NOT DISCUSS.\"",
+  "pt_BR": "\"LP-7 — F-2 — vedação. Expostos: 11. Antifúngico?\" Metade apagada. \"NÃO COMENTAR.\""
+ }
+}

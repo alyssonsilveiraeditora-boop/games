@@ -62,6 +62,7 @@ from PIL import Image
 
 import char_overlays as OV
 import char_shells as SH
+import char_carnaval as CV      # v0.9.0 carnival costumes (registers overlays)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
@@ -1348,6 +1349,30 @@ def crop_content(t, fw, fh):
     return int(x0), int(y0), np.ascontiguousarray(t[y0 * HD:y1 * HD, x0 * HD:x1 * HD])
 
 
+def _pad(a, fill, ext):
+    """Frame texel array [param a] grown by ext = (left, right, top, bottom)
+    logical px filled with [param fill] (CV.OVERHANG frames)."""
+    left, right, top, bottom = ext
+    out = np.full((a.shape[0] + (top + bottom) * HD, a.shape[1] + (left + right) * HD), fill, dtype=a.dtype)
+    out[top * HD:top * HD + a.shape[0], left * HD:left * HD + a.shape[1]] = a
+    return out
+
+
+def crop_overhang(t, fw, fh, ext):
+    """crop_content for a layer drawn on the grown frame: the offsets are
+    frame-relative and may be negative (the layer reaches past the frame)."""
+    if t is None:
+        return None
+    a = t[..., 3] > 0
+    if not a.any():
+        return None
+    left, right, top, bottom = ext
+    ys, xs = np.nonzero(a)
+    x0, x1 = max(0, xs.min() // HD - 1), min(fw + left + right, xs.max() // HD + 2)
+    y0, y1 = max(0, ys.min() // HD - 1), min(fh + top + bottom, ys.max() // HD + 2)
+    return int(x0 - left), int(y0 - top), np.ascontiguousarray(t[y0 * HD:y1 * HD, x0 * HD:x1 * HD])
+
+
 # Layer names to render (``--only``); empty = all. A partial run merges its
 # sheets into the existing characters.json.
 ONLY = []
@@ -1366,6 +1391,11 @@ def render_job(job):
     tw, k = fit_anim(name, d, poses, frame, anchor, verbose)
     G = Grid.frame(frame, anchor, HD)
     shape = (G.ny, G.nx)
+    # overlays that reach past the frame (tall plumes) are drawn on a grown grid
+    ext = CV.OVERHANG
+    GE = Grid(-anchor[0] - ext[0], frame[0] - anchor[0] - 1 + ext[1], -anchor[1] - ext[2],
+              frame[1] - anchor[1] - 1 + ext[3], HD)
+    shape_e = (GE.ny, GE.nx)
     hands = {"m": [], "f": []}
     frames = []
     for i, pose in enumerate(poses):
@@ -1378,8 +1408,19 @@ def render_job(job):
         layers = {"body": _body_rgba(bm), "body_f": _body_rgba(bf)} if _wanted("body") else {}
         dep_min = np.minimum(bm["dep"], bf["dep"])
         any_body = bm["valid"] | bf["valid"]
+        grown = {}
         for oname, spec in OV.SPECS.items():
             if not _wanted(oname):
+                continue
+            if spec.get("overhang"):
+                if spec["kind"] == "head":
+                    grown[oname] = _overlay_rgba(raster_overlay(spec, pm, GE, _pad(dep_min, -np.inf, ext),
+                                                                _pad(any_body, False, ext)), shape_e)
+                else:
+                    for suffix, pup, bres in (("", pm, bm), ("_f", pf, bf)):
+                        res = raster_overlay(spec, pup, GE, _pad(bres["dep"], -np.inf, ext),
+                                             _pad(bres["valid"], False, ext))
+                        grown[oname + suffix] = _overlay_rgba(res, shape_e)
                 continue
             if spec["kind"] == "head":
                 layers[oname] = _overlay_rgba(raster_overlay(spec, pm, G, dep_min, any_body), shape)
@@ -1399,7 +1440,9 @@ def render_job(job):
                 if spec["region"] in ("torso", "legs"):
                     pr_win = None if res is None or "print" not in res[2] else (res[0], res[1], res[2]["print"])
                     layers["print_" + sname + suffix] = _overlay_rgba(pr_win, shape)
-        frames.append({key: crop_content(t, frame[0], frame[1]) for key, t in layers.items()})
+        crops = {key: crop_content(t, frame[0], frame[1]) for key, t in layers.items()}
+        crops.update({key: crop_overhang(t, frame[0], frame[1], ext) for key, t in grown.items()})
+        frames.append(crops)
     return kind, name, d, hands, frames
 
 
@@ -1972,6 +2015,29 @@ WEAPONS = {"bat": wpn_bat, "axe": wpn_axe, "hammer": wpn_hammer, "crowbar": wpn_
            "pickaxe": wpn_pickaxe}
 
 
+# ---- v0.9 Brazilian items: the estilingue (slingshot, item visual "slingshot") ----
+def wpn_slingshot():
+    s = Spr(15, 13)
+    s.bar(1, 6, 6.5, 1.1, WOOD)                 # handle, in the hand
+    for x in (2, 4):                            # cord wraps
+        s.bar(x, x, 6.5, 1.3, WOOD_DARK)
+    for k in range(5):                          # the fork's two prongs
+        x = 7 + k
+        s.px(x, 5 - k, WOOD[3]); s.px(x, 6 - k, WOOD[2])
+        s.px(x, 7 + k, WOOD[2]); s.px(x, 8 + k, WOOD[1])
+    band = [(150, 82, 58), (120, 62, 44)]
+    for k in range(8):                          # rubber bands pulled back to the pouch
+        s.px(10 - k, 1 + k // 2, band[0]); s.px(10 - k, 11 - k // 2, band[1])
+    s.px(1, 5, (96, 70, 48)); s.px(1, 6, (78, 56, 40)); s.px(1, 7, (78, 56, 40))   # pouch with a stone
+    s.px(0, 6, STEEL[2])
+    s.grime(31, 0.12)
+    return s.finish(), (4, 6)
+
+
+WEAPONS["slingshot"] = wpn_slingshot
+# ---- end v0.9 Brazilian items ----
+
+
 def build_weapons():
     os.makedirs(WPN_DIR, exist_ok=True)
     meta = {}
@@ -2026,6 +2092,9 @@ def main():
         with open(os.path.join(CHAR_DIR, "characters.json")) as fh:
             old = json.load(fh)
         old["layers"].update(layers)
+        # register overlays / shells added since the last full run
+        old.setdefault("overlays", {}).update(meta["overlays"])
+        old.setdefault("shells", {}).update(meta["shells"])
         meta = old
     with open(os.path.join(CHAR_DIR, "characters.json"), "w") as fh:
         json.dump(meta, fh, separators=(",", ":"))

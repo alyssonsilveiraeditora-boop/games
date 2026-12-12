@@ -35,7 +35,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_ITEMS = [ROOT / "assets/data/items.json", ROOT / "assets/data/items_extra.json"]
+# items.json plus every items_*.json (items_extra.json, items_br.json...), the
+# same family Data.family_files("items") loads in the game.
+DATA_ITEMS = [ROOT / "assets/data/items.json"] + sorted((ROOT / "assets/data").glob("items_*.json"))
 OUT_ITEMS_PNG = ROOT / "assets/sprites/items/items.png"
 OUT_ITEMS_JSON = ROOT / "assets/sprites/items/items.json"
 OUT_STATUS_PNG = ROOT / "assets/sprites/ui/status.png"
@@ -3773,6 +3775,13 @@ def draw_fallback(ic, it):
     ic.poly_line([(10, 9.5), (21, 14.5), (21, 26.5)], c1, tone=1)
     ic.poly_line([(22, 9.5), (11, 14.5), (11, 26.5)], c1, tone=2)
     ic.ell(16, 12, 2, 1.4, c1, mat="cloth")
+
+
+# ---- v0.9 Brazilian items: their shapes are drawn in icons_br.py ----
+import icons_br  # noqa: E402
+
+icons_br.register(sys.modules[__name__])
+# ---- end v0.9 Brazilian items ----
 
 
 def draw_item(d, S=32):

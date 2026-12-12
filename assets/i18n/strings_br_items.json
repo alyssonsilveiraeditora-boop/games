@@ -1,0 +1,118 @@
+{
+  "_doc": {
+    "en": "v0.9 Brazilian items (src/systems/br_items.gd): item menu entries, action labels and log messages. Keys start with br_items_, except the ones whose names other code builds (tag_<tool tag>, prop_<object type>).",
+    "pt_BR": "Itens brasileiros v0.9 (src/systems/br_items.gd): opções do menu de itens, nomes das ações e mensagens. As chaves começam com br_items_, menos as que o código monta pelo nome (tag_<etiqueta>, prop_<objeto>)."
+  },
+  "br_items_ctx_rojao": {
+    "en": "Light and throw the rocket",
+    "pt_BR": "Acender e soltar o rojão"
+  },
+  "br_items_ctx_apito": {
+    "en": "Blow the whistle",
+    "pt_BR": "Apitar"
+  },
+  "br_items_ctx_pandeiro": {
+    "en": "Play the pandeiro",
+    "pt_BR": "Tocar pandeiro"
+  },
+  "br_items_ctx_botijao": {
+    "en": "Set the gas cylinder down",
+    "pt_BR": "Posicionar botijão"
+  },
+  "br_items_ctx_rede": {
+    "en": "Hang the hammock",
+    "pt_BR": "Armar a rede"
+  },
+  "br_items_ctx_filtro": {
+    "en": "Filter water",
+    "pt_BR": "Filtrar água"
+  },
+  "br_items_ctx_coco": {
+    "en": "Open the coconut",
+    "pt_BR": "Abrir coco"
+  },
+  "br_items_act_rojao": {
+    "en": "Lighting the rocket",
+    "pt_BR": "Acendendo o rojão"
+  },
+  "br_items_act_apito": {
+    "en": "Whistling",
+    "pt_BR": "Apitando"
+  },
+  "br_items_act_pandeiro": {
+    "en": "Playing the pandeiro",
+    "pt_BR": "Tocando pandeiro"
+  },
+  "br_items_act_botijao": {
+    "en": "Setting the cylinder down",
+    "pt_BR": "Posicionando o botijão"
+  },
+  "br_items_act_rede": {
+    "en": "Hanging the hammock",
+    "pt_BR": "Armando a rede"
+  },
+  "br_items_act_sleep_hammock": {
+    "en": "Sleep in the hammock",
+    "pt_BR": "Dormir na rede"
+  },
+  "br_items_act_take_hammock": {
+    "en": "Take the hammock down",
+    "pt_BR": "Desarmar a rede"
+  },
+  "br_items_act_taking_hammock": {
+    "en": "Taking the hammock down",
+    "pt_BR": "Desarmando a rede"
+  },
+  "br_items_msg_rojao_thrown": {
+    "en": "The rocket shoots off with a whistle...",
+    "pt_BR": "O rojão sobe assobiando..."
+  },
+  "br_items_msg_rojao_bang": {
+    "en": "BANG! The rocket's blast echoes down the streets. Everything dead out there heard it.",
+    "pt_BR": "POW! O estouro do rojão ecoa pelas ruas. Tudo que está morto por aí ouviu."
+  },
+  "br_items_msg_apito": {
+    "en": "The whistle cuts through the silence. They heard it.",
+    "pt_BR": "O apito corta o silêncio. Eles ouviram."
+  },
+  "br_items_msg_pandeiro": {
+    "en": "A quick samba beat. For a moment the city feels less dead.",
+    "pt_BR": "Um batuque rápido. Por um instante a cidade parece menos morta."
+  },
+  "br_items_msg_botijao_placed": {
+    "en": "Gas cylinder set down. A gunshot or a fire will blow it up.",
+    "pt_BR": "Botijão no chão. Um tiro ou fogo por perto e ele explode."
+  },
+  "br_items_msg_botijao_hiss": {
+    "en": "A gas cylinder is hissing in the fire. Get away from it!",
+    "pt_BR": "Um botijão está chiando no fogo. Saia de perto!"
+  },
+  "br_items_msg_botijao_boom": {
+    "en": "The gas cylinder explodes!",
+    "pt_BR": "O botijão explode!"
+  },
+  "br_items_msg_blast_hit": {
+    "en": "The blast throws you back. You are burned and cut.",
+    "pt_BR": "A explosão te joga para trás. Você está queimado e ferido."
+  },
+  "br_items_msg_hammock_set": {
+    "en": "The hammock is up. You can sleep in it, and you will wake up here.",
+    "pt_BR": "A rede está armada. Dá para dormir nela, e você vai acordar aqui."
+  },
+  "br_items_msg_hammock_no_room": {
+    "en": "No room for the hammock here: it needs two free tiles in front of you, on this side of the walls.",
+    "pt_BR": "Não cabe a rede aqui: ela precisa de dois espaços livres na sua frente, do mesmo lado da parede."
+  },
+  "br_items_msg_hammock_taken": {
+    "en": "You take the hammock down and roll it up.",
+    "pt_BR": "Você desarma a rede e a enrola."
+  },
+  "tag_water_filter": {
+    "en": "Water filter",
+    "pt_BR": "Filtro de água"
+  },
+  "prop_hammock_placed": {
+    "en": "Hammock",
+    "pt_BR": "Rede de dormir"
+  }
+}

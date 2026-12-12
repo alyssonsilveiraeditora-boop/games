@@ -102,7 +102,7 @@ var values: Dictionary = {
 	"graphics": {"quality": "high", "view_distance": 3, "rain_density": 1.0,
 		"vegetation_sway": true, "blood": true, "vision_cone": true, "lights": true},
 	"audio": {"master": 0.9, "music": 0.55, "sfx": 0.9, "ambient": 0.7, "ui": 0.8},
-	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true, "drive_mode": "screen"},
+	"game": {"language": "", "tutorial": true, "autosave_hours": 6, "show_hints": true, "drive_mode": "screen", "move_keys": "grid"},
 	"controls": {},
 	"gamepad": {"cursor_speed": 1.0, "aim_assist": true},
 	"access": {"colorblind": "off"},

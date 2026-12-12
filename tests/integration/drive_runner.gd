@@ -43,6 +43,7 @@ func _run() -> void:
 	await _car_into_car()
 	await _wall_scrape()
 	await _turn_to_the_direction_pressed()
+	await _keys_steer_along_the_streets()
 	await _reverse_from_behind()
 	await _start_with_any_direction()
 	await _classic_controls()
@@ -61,6 +62,8 @@ func _boot() -> void:
 	game = get_tree().current_scene as GameSession
 	game.zombies.despawn_within(game.player.world_pos, 80.0)
 	Settings.values["game"]["drive_mode"] = "screen"
+	# The checks below press directions on screen; the street keys have their own.
+	Settings.values["game"]["move_keys"] = "screen"
 
 
 func _place(p: Vector2) -> void:
@@ -347,6 +350,30 @@ func _turn_to_the_direction_pressed() -> void:
 	_check("turn: and drives up the screen", s0.y - s1.y > 60.0, "%.0f px up" % (s0.y - s1.y))
 	await _leave()
 	_remove(a)
+
+
+## Easy steering with the default keys: D drives along the street (+x) and
+## W + D straight right across the screen.
+func _keys_steer_along_the_streets() -> void:
+	Settings.values["game"]["move_keys"] = "grid"
+	for case: Array in [[Vector2.RIGHT, H_RIGHT, 0.0, "D drives along the street (+x)"],
+			[Vector2(0.7071, -0.7071), H_UP, H_RIGHT, "W+D drives straight right on screen"]]:
+		var r := _open(Vector2i(24, 24))
+		if r.size == Vector2i.ZERO:
+			_check("keys: found open ground", false)
+			break
+		var a := _car("sedan_blue", Vector2(r.get_center()), float(case[1]))
+		await _drive(a)
+		_press(case[0])
+		for i in 150:
+			await get_tree().process_frame
+			game.zombies.despawn_within(_c(a), 30.0)
+		_release()
+		_check("keys: " + str(case[3]), _ang(float(a["heading"]), float(case[2])) < 6.0,
+			"heading off by %.1f deg" % _ang(float(a["heading"]), float(case[2])))
+		await _leave()
+		_remove(a)
+	Settings.values["game"]["move_keys"] = "screen"
 
 
 func _reverse_from_behind() -> void:

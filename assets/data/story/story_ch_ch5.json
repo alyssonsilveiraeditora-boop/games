@@ -1,0 +1,403 @@
+{
+ "_doc": "Capítulo 5 — A Voz da Aurora. Fuel from the sand pile, the envelope from the newspaper safe (if it was left there), then the broadcast. Decision: protect the radio for the whole broadcast (radio_ok: the Army moves the burning to 05:00). Texts: assets/i18n/strings_story_c5.json.",
+ "id": "ch5",
+ "title": "story_c5_title",
+ "subtitle": "story_c5_sub",
+ "done_text": "story_c5_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   13
+  ],
+  "at": "09:00",
+  "place": "ginasio_frente",
+  "weather": "cloudy",
+  "zombies": 0.4,
+  "power": false,
+  "water": true,
+  "saturation": 0.55
+ },
+ "init": [
+  {
+   "music": "explore_day"
+  },
+  {
+   "vehicle": {
+    "id": "moto",
+    "at": "ginasio_frente+3,1",
+    "model": "moto_entrega",
+    "heading": 90,
+    "fuel": 0.9
+   }
+  },
+  {
+   "if": {
+    "flag": "pop_copia"
+   },
+   "then": [
+    {
+     "flag": {
+      "formula": true
+     }
+    }
+   ]
+  },
+  {
+   "radio": "story_c5_radio_1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "diesel",
+   "obj": "story_c5_obj_diesel",
+   "marker": "place:monte_areia",
+   "do": [
+    {
+     "if": {
+      "alive": "tonho"
+     },
+     "then": [
+      {
+       "cast": {
+        "id": "tonho",
+        "at": "oficina_tonho"
+       }
+      },
+      {
+       "bark": [
+        "tonho",
+        "story_c5_tonho_1"
+       ]
+      }
+     ],
+     "else": [
+      {
+       "note": "story_c5_bilhete_tonho"
+      }
+     ]
+    },
+    {
+     "zombies": {
+      "at": "monte_areia",
+      "n": 3,
+      "r": 10,
+      "min_r": 6
+     }
+    },
+    {
+     "hotspot": {
+      "id": "cavar",
+      "at": "place:monte_areia",
+      "do": [
+       {
+        "give": "fuel_can"
+       },
+       {
+        "give": "fuel_can"
+       },
+       {
+        "say": [
+         [
+          "player",
+          "story_c5_cavar_1"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c5_act_cavar"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:cavar"
+   }
+  },
+  {
+   "id": "jornal",
+   "obj": "story_c5_obj_jornal",
+   "marker": "place:aurorense_cofre",
+   "do": [
+    {
+     "if": {
+      "not": {
+       "flag": "envelope_jornal"
+      }
+     },
+     "then": [
+      {
+       "goto": "radio"
+      }
+     ]
+    },
+    {
+     "zombies": {
+      "at": "aurorense_frente",
+      "n": 3,
+      "r": 8,
+      "min_r": 4
+     }
+    },
+    {
+     "hotspot": {
+      "id": "cofre_jornal",
+      "at": "place:aurorense_cofre",
+      "do": [
+       {
+        "give": "story_envelope"
+       },
+       {
+        "flag": {
+         "formula": true
+        }
+       },
+       {
+        "say": [
+         [
+          "player",
+          "story_c5_envelope_1"
+         ],
+         [
+          "player",
+          "story_c5_envelope_2"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c5_act_cofre"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:cofre_jornal"
+   }
+  },
+  {
+   "id": "radio",
+   "obj": "story_c5_obj_radio",
+   "marker": "place:radio_gerador",
+   "do": [
+    {
+     "cast": {
+      "id": "valdir",
+      "at": "radio_valdir"
+     }
+    },
+    {
+     "hotspot": {
+      "id": "gerador",
+      "at": "place:radio_gerador",
+      "do": [
+       {
+        "take": [
+         "fuel_can",
+         1
+        ]
+       },
+       {
+        "sfx": "car_start"
+       },
+       {
+        "say": [
+         [
+          "valdir",
+          "story_c5_valdir_1"
+         ],
+         [
+          "valdir",
+          "story_c5_valdir_2"
+         ],
+         [
+          "player",
+          "story_c5_player_1"
+         ],
+         [
+          "valdir",
+          "story_c5_valdir_3"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c5_act_gerador",
+      "needs": "fuel_can",
+      "missing": "story_c5_missing_diesel"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:gerador"
+   },
+   "then": [
+    {
+     "protect": "valdir"
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "transmissao",
+   "obj": "story_c5_obj_transmissao",
+   "marker": "cast:valdir",
+   "do": [
+    {
+     "countdown": {
+      "s": 120,
+      "label": "story_c5_count_ar"
+     }
+    },
+    {
+     "radio": "story_c5_radio_ar"
+    },
+    {
+     "zombies": {
+      "at": "radio_gerador",
+      "n": 3,
+      "r": 12,
+      "min_r": 8,
+      "chase": true
+     }
+    }
+   ],
+   "every": 10,
+   "tick": [
+    {
+     "zombies": {
+      "at": "radio_gerador",
+      "n": 3,
+      "r": 13,
+      "min_r": 9,
+      "chase": true
+     }
+    }
+   ],
+   "until": {
+    "countdown_over": true
+   },
+   "fail": {
+    "overrun": "valdir",
+    "t": 3
+   },
+   "on_fail": [
+    {
+     "countdown_off": true
+    },
+    {
+     "kill": "valdir"
+    },
+    {
+     "flag": {
+      "radio_ok": false
+     }
+    },
+    {
+     "say": [
+      [
+       "player",
+       "story_c5_player_valdir"
+      ]
+     ]
+    },
+    {
+     "clear_zombies": {
+      "at": "radio_gerador",
+      "r": 22
+     }
+    }
+   ],
+   "fail_goto": "resposta",
+   "then": [
+    {
+     "countdown_off": true
+    },
+    {
+     "unprotect": "valdir"
+    },
+    {
+     "flag": {
+      "radio_ok": true
+     }
+    },
+    {
+     "clear_zombies": {
+      "at": "radio_gerador",
+      "r": 22
+     }
+    },
+    {
+     "say": [
+      [
+       "valdir",
+       "story_c5_valdir_4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "resposta",
+   "obj": "story_c5_obj_resposta",
+   "do": [
+    {
+     "music": "explore_night"
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       13
+      ],
+      "at": "20:00"
+     }
+    },
+    {
+     "if": {
+      "flag": "radio_ok"
+     },
+     "then": [
+      {
+       "radio": "story_c5_exercito_ok"
+      },
+      {
+       "say": [
+        [
+         "player",
+         "story_c5_player_ok"
+        ]
+       ]
+      }
+     ],
+     "else": [
+      {
+       "radio": "story_c5_exercito_ruim"
+      },
+      {
+       "say": [
+        [
+         "player",
+         "story_c5_player_ruim"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 2
+    }
+   ],
+   "until": {
+    "time": 2
+   },
+   "then": [
+    {
+     "end_chapter": true
+    }
+   ]
+  }
+ ]
+}

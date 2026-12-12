@@ -41,6 +41,10 @@ const ITEM_SLOTS: Array[String] = ["torso", "torso_outer", "legs", "feet", "hand
 
 const UNDERWEAR := Color("d9d6cc")
 const OUTLINE := Color(0.05, 0.045, 0.04)
+## Extra colours a look passes to the palette shader (pattern_colors).
+const PATTERN_COLORS := 4
+## Cover patterns that use them: 15 dots, 16 patchwork (v0.9 carnival).
+const EXTRA_COLOR_PATTERNS: Array[int] = [15, 16]
 ## Bra band on the female torso when no top is worn (torso v range).
 const BRA_V := Vector2(10, 13)
 ## Grey mixed into hair colour for shaved/faded sub-part 1.
@@ -81,15 +85,21 @@ static func slot_kind(slot: String) -> String:
 	return str(_w().get("slots", {}).get(slot, ""))
 
 
-## Ids that can be worn in [param slot], in data order.
-static func choices(slot: String) -> Array:
+## Ids that can be worn in [param slot], in data order: what the creation
+## screen offers. Pieces marked "found_only" (the v0.9 carnival costumes)
+## are left out unless [param include_found] - they are worn by zombies and
+## found in the world, not picked for a new survivor.
+static func choices(slot: String, include_found: bool = false) -> Array:
 	var kind := slot_kind(slot)
 	var sec := str({"garment": "garments", "accessory": "accessories", "decal": "decals"}.get(kind, ""))
 	var out := []
 	var d: Dictionary = _w().get(sec, {})
 	for id in d.keys():
-		if str(d[id].get("slot", "")) == slot:
-			out.append(id)
+		if str(d[id].get("slot", "")) != slot:
+			continue
+		if bool(d[id].get("found_only", false)) and not include_found:
+			continue
+		out.append(id)
 	return out
 
 
@@ -217,6 +227,10 @@ static func body_params(app: Dictionary) -> Dictionary:
 		v.resize(PARTS)
 		v.fill(Vector4(0, 0, -1, 0))
 		p[k] = v
+	var extra := PackedColorArray()
+	extra.resize(PATTERN_COLORS)
+	extra.fill(Color(0, 0, 0, 0))
+	p["pattern_colors"] = extra
 	var wear: Dictionary = app.get("wear", {})
 	if str(app.get("sex", "m")) == "f" and not wear.has("torso"):
 		p["inner_color"][P_TORSO] = bare[P_HIPS]
@@ -230,6 +244,8 @@ static func body_params(app: Dictionary) -> Dictionary:
 			continue
 		var cols := _garment_colors(e.get("c", []))
 		var force_outer := slot == "torso_outer"
+		if _uses_extra_colors(g):
+			p["pattern_colors"] = _extra_colors(e.get("c", []))
 		for cv: Array in g["cover"]:
 			var part := int(cv[0])
 			var outer := force_outer or (cv.size() > 5 and int(cv[5]) == 1)
@@ -265,6 +281,29 @@ static func body_params(app: Dictionary) -> Dictionary:
 		var r: Array = d.get("rect", [0, 8, 0, 15])
 		p["decal_rect"][part2] = Vector4(r[0], r[1], r[2], r[3])
 	return p
+
+
+## True when garment [param g] draws dots or patchwork, the patterns that
+## use the look's extra colours.
+static func _uses_extra_colors(g: Dictionary) -> bool:
+	for cv: Array in g.get("cover", []):
+		if cv.size() > 3 and int(cv[3]) in EXTRA_COLOR_PATTERNS:
+			return true
+	return false
+
+
+## The extra colours (garment colours 2, 3, 4...) for the dots and patchwork
+## patterns; missing ones are transparent (the shader then uses colour 2).
+static func _extra_colors(cols: Array) -> PackedColorArray:
+	var out := PackedColorArray()
+	out.resize(PATTERN_COLORS)
+	out.fill(Color(0, 0, 0, 0))
+	for i in PATTERN_COLORS:
+		if i + 2 < cols.size():
+			var c := _col(cols[i + 2], Color(0, 0, 0, 0))
+			c.a = 1.0
+			out[i] = c
+	return out
 
 
 ## Colours 0..5 of a garment (missing ones derived from the first).

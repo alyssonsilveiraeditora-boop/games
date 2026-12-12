@@ -26,7 +26,13 @@ func test_every_find_is_a_known_piece_of_that_item() -> void:
 		for g in finds[iid]:
 			assert_eq(str(Wardrobe.def(str(g)).get("item", "")), iid, "%s belongs to %s" % [g, iid])
 			n += 1
-	assert_eq(n, Data.wardrobe["garments"].size() + 34, "every garment and 34 accessories can be found")
+	var found_acc := 0
+	for aid: String in Data.wardrobe["accessories"]:
+		if (Data.wardrobe["accessories"][aid] as Dictionary).has("item"):
+			found_acc += 1
+	# 34 accessories from the sketches + 14 carnival pieces (v0.9)
+	assert_eq(found_acc, 48, "48 accessories are found as items")
+	assert_eq(n, Data.wardrobe["garments"].size() + found_acc, "every garment and every found accessory can be found")
 
 
 func test_store_clothes_always_come_in_a_drawn_design() -> void:

@@ -17,6 +17,11 @@
   "roof_flat_concrete": 3,
   "roof_metal": 4,
   "roof_tar": 5,
-  "roof_planks": 6
+  "roof_planks": 6,
+  "laje": 7,
+  "fibrocimento": 8,
+  "zinco": 9,
+  "trem_teto": 10,
+  "trem_teto_liso": 11
  }
 }

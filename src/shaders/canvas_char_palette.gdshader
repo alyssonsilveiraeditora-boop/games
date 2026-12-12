@@ -14,6 +14,9 @@
 //   (w = first band v) · 5 open front (w = half width; colour2.a = 0 shows
 //   the layer below) · 6 side stripe (w = width) · 7 sole (v <= w gets
 //   colour2) · 8 chest print · 9 cuff (v >= w gets colour2) · 10 pocket
+//   · 11 yoke · 12 kangaroo pocket · 13 colour block · 14 placket
+//   · 15 dots (v0.9: polka dots, sequins; w = rows apart) · 16 patchwork
+// Dots and patchwork also use pattern_colors (the look's extra colours).
 // So one sheet serves every outfit of every survivor and zombie.
 //
 // Clothing shells (v0.7.1, tools/asset-pipeline/char_shells.py) give a
@@ -61,6 +64,9 @@ uniform vec4 inner_pattern[16];
 uniform vec4 outer_color[16];
 uniform vec4 outer_color2[16];
 uniform vec4 outer_pattern[16];
+/** Extra colours of the look for the dots (15) and patchwork (16)
+ * patterns (v0.9 carnival costumes); a = 0 falls back to colour 2. */
+uniform vec4 pattern_colors[4];
 /** Decal colour per part: a = 1 drawn over clothes, a = 2 on bare skin,
  * a = 3 on bare skin as an ink pattern (tattoo), a = 4 printed on the inner
  * layer, a = 5 printed on the outer layer. */
@@ -146,7 +152,27 @@ vec4 pattern(vec4 c1, vec4 c2, vec4 p, float u, float v, float n) {
 	k += in_range(mode, 13.0, 13.0) * step(w - 0.5, v);
 	// 14 front placket: a thin line down the front in colour 2 (zip, buttons)
 	k += in_range(mode, 14.0, 14.0) * step(du, 0.5) * step(v, w + 0.5);
-	vec3 col = mix(c1.rgb, c2.rgb, clamp(k, 0.0, 1.0));
+	// 15 dots: one every 4 steps around and w steps along, rows offset by
+	// half; w >= 4 polka dots two steps wide and tall, smaller w sequins of
+	// one step. The dot colour cycles colour 2 and pattern_colors 0..2.
+	float dots = in_range(mode, 15.0, 15.0);
+	float pv = max(w, 2.0);
+	float big = step(3.5, pv);
+	float drow = floor(v / pv);
+	float dsh = mod(drow, 2.0) * 2.0;
+	k += dots * step(mod(u + dsh, 4.0), 0.5 + big) * step(mod(v, pv), 0.5 + big);
+	float dci = mod(floor((u + dsh) / 4.0) + drow * 3.0, 4.0);
+	// 16 patchwork: blocks 4 around by 4 along (rows offset by 2) in colour 1,
+	// colour 2 or pattern_colors 0..2
+	float pwork = in_range(mode, 16.0, 16.0);
+	float prow = floor(v / 4.0);
+	float pci = mod(floor((u + mod(prow, 2.0) * 2.0) / 4.0) * 3.0 + prow * 5.0, 6.0);
+	k += pwork * step(1.5, pci);
+	// which extra colour replaces colour 2 (0 = none)
+	float xi = dots * dci + pwork * max(pci - 2.0, 0.0);
+	vec4 xc = pattern_colors[int(clamp(xi - 1.0, 0.0, 3.0))];
+	vec3 c2x = mix(c2.rgb, xc.rgb, step(0.5, xi) * step(0.5, xc.a));
+	vec3 col = mix(c1.rgb, c2x, clamp(k, 0.0, 1.0));
 	// darker third camo tone where the noise is high
 	col = mix(col, col * 0.72, camo * step(10.5, n));
 	return vec4(col, 1.0 - strip * (1.0 - c2.a));

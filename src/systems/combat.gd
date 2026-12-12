@@ -148,6 +148,11 @@ static func player_shoot(game: GameSession, p: Player, aimed: bool) -> void:
 			if perp < radius:
 				best = z
 				best_t = t
+		# v0.9 Brazilian items: a gas cylinder in the line of fire takes the shot.
+		var shot_t := BrItems.on_shot(game, weapon_id, p.world_pos, dirv, best_t)
+		if shot_t < best_t:
+			best = null
+			best_t = shot_t
 		var end := p.world_pos + dirv * best_t
 		game.tracer(p.world_pos + dirv * 0.4, end)
 		if best == null:

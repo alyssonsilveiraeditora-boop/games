@@ -1,0 +1,102 @@
+{
+  "_doc": "v0.9 Brazilian items: catalog places for the Brazilian loot tables (loot_br.json).",
+  "places": {
+    "br_botecos": {
+      "name": {
+        "pt_BR": "Botecos",
+        "en": "Botecos (corner bars)"
+      },
+      "tables": [
+        "boteco_balcao",
+        "boteco_prateleira",
+        "boteco_geladeira",
+        "boteco_engradado"
+      ]
+    },
+    "br_praia": {
+      "name": {
+        "pt_BR": "Quiosques e praia",
+        "en": "Beach and kiosks"
+      },
+      "tables": [
+        "quiosque_balcao",
+        "quiosque_geladeira",
+        "isopor_praia",
+        "salva_vidas_caixa"
+      ]
+    },
+    "br_carrinhos": {
+      "name": {
+        "pt_BR": "Carrinhos de rua",
+        "en": "Street carts"
+      },
+      "tables": [
+        "carrinho_lanche",
+        "carrinho_salgados",
+        "carrinho_pipoca"
+      ]
+    },
+    "br_metro": {
+      "name": {
+        "pt_BR": "Estações de metrô",
+        "en": "Metro stations"
+      },
+      "tables": [
+        "bilheteria_metro",
+        "metro_achados"
+      ]
+    },
+    "br_carnaval": {
+      "name": {
+        "pt_BR": "Carnaval",
+        "en": "Carnival streets"
+      },
+      "tables": [
+        "carnaval_isopor"
+      ]
+    },
+    "br_lajes": {
+      "name": {
+        "pt_BR": "Lajes da favela",
+        "en": "Favela rooftops (lajes)"
+      },
+      "tables": [
+        "favela_laje"
+      ]
+    }
+  },
+  "places_extend": {
+    "stalls": [
+      "feira_frutas",
+      "feira_verduras",
+      "feira_pastel",
+      "feira_bebidas"
+    ],
+    "bakeries": [
+      "padaria_estufa",
+      "padaria_vitrine",
+      "padaria_cesto",
+      "padaria_balcao"
+    ],
+    "newsstands": [
+      "banca_jornal"
+    ]
+  },
+  "tag_uses": {
+    "water_filter": {
+      "pt_BR": "Filtra água não tratada devagar, sem fogo",
+      "en": "Slowly filters untreated water, no fire needed"
+    }
+  },
+  "methods": {
+    "chop_coqueiro": {
+      "pt_BR": "Derrubar coqueiros com um machado",
+      "en": "Fell coconut palms with an axe"
+    }
+  },
+  "extra_sources": {
+    "coco": [
+      "chop_coqueiro"
+    ]
+  }
+}

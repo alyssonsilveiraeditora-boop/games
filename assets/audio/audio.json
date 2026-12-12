@@ -215,6 +215,44 @@
     ],
     "dog_bark_far": [
       "sfx/dog_bark_far.wav"
+    ],
+    "rojao": [
+      "sfx/rojao_1.wav",
+      "sfx/rojao_2.wav"
+    ],
+    "apito": [
+      "sfx/apito_1.wav",
+      "sfx/apito_2.wav"
+    ],
+    "pandeiro": [
+      "sfx/pandeiro_1.wav",
+      "sfx/pandeiro_2.wav"
+    ],
+    "trio_som": [
+      "sfx/trio_som_loop.wav"
+    ],
+    "radio_estatica": [
+      "sfx/radio_estatica_1.wav",
+      "sfx/radio_estatica_2.wav",
+      "sfx/radio_estatica_3.wav"
+    ],
+    "radio_vinheta": [
+      "sfx/radio_vinheta_1.wav",
+      "sfx/radio_vinheta_2.wav"
+    ],
+    "moto_engine_loop": [
+      "sfx/moto_engine_loop.wav"
+    ],
+    "moto_start": [
+      "sfx/moto_start_1.wav",
+      "sfx/moto_start_2.wav"
+    ],
+    "botijao_explosao": [
+      "sfx/botijao_explosao_1.wav",
+      "sfx/botijao_explosao_2.wav"
+    ],
+    "orelhao_toque": [
+      "sfx/orelhao_toque_loop.wav"
     ]
   },
   "ambient": {
@@ -230,13 +268,20 @@
     "house_alarm": "ambient/house_alarm_loop.wav",
     "car_alarm": "ambient/car_alarm_loop.wav",
     "breath_tired": "ambient/breath_tired_loop.wav",
-    "heartbeat": "ambient/heartbeat_loop.wav"
+    "heartbeat": "ambient/heartbeat_loop.wav",
+    "beach": "ambient/beach_loop.wav",
+    "moto_engine": "sfx/moto_engine_loop.wav"
   },
   "music": {
     "menu_theme": "music/menu_theme.wav",
     "explore_day": "music/explore_day.wav",
     "explore_night": "music/explore_night.wav",
     "tension_loop": "music/tension_loop.wav",
-    "death_sting": "music/death_sting.wav"
+    "death_sting": "music/death_sting.wav",
+    "br_samba": "music/br_samba.wav",
+    "br_forro": "music/br_forro.wav",
+    "br_bossa": "music/br_bossa.wav",
+    "br_axe": "music/br_axe.wav",
+    "br_tensao": "music/br_tensao.wav"
   }
 }

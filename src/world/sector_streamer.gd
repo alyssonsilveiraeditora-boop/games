@@ -30,6 +30,9 @@ var world: WorldData
 var seed_value: int
 ## Use the worker thread pool for prefetching (disabled in some tests).
 var threaded := true
+## The story mode's Vale do Turvo: only its sectors exist, made by
+## [StoryMapGen] (see [StoryData]).
+var story_map := false
 var stats := {"generated": 0, "loaded": 0, "unloaded": 0, "sync_generated": 0, "insert_ms_max": 0.0}
 
 var _far_t: Dictionary = {}
@@ -51,7 +54,7 @@ func _init(g: GameSession, w: WorldData, seed_v: int) -> void:
 ## building levels that have been given a slot (see [Levels]).
 func _valid(k: Vector2i) -> bool:
 	if k.x >= 0 and k.y >= 0 and k.x < WorldData.SECTORS and k.y < WorldData.SECTORS:
-		return true
+		return not story_map or StoryData.in_map(k)
 	if Levels.is_pocket_key(k):
 		var slot := Levels.slot_of(k)
 		return slot >= 0 and slot < world.pockets.size()
@@ -202,7 +205,7 @@ func _record_for(k: Vector2i) -> Dictionary:
 	if rec.is_empty():
 		var canvas := _take_result(k)
 		if canvas == null:
-			canvas = SectorGen.new().generate_sector(k, seed_value)
+			canvas = _generate(k)
 			stats["sync_generated"] = int(stats["sync_generated"]) + 1
 		var recs := world.stamp(canvas, WorldData.sector_rect(k).position, game.clock.hours)
 		rec = recs.get(k, {})
@@ -260,8 +263,15 @@ func _prefetch(c: Vector2i) -> void:
 					return
 
 
+## A fresh sector: the story map's own, or the open world's.
+func _generate(k: Vector2i) -> MapCanvas:
+	if story_map:
+		return StoryMapGen.new().generate_sector(k, seed_value)
+	return SectorGen.new().generate_sector(k, seed_value)
+
+
 func _generate_task(k: Vector2i) -> void:
-	var canvas := SectorGen.new().generate_sector(k, seed_value)
+	var canvas := _generate(k)
 	_mutex.lock()
 	_results[k] = canvas
 	_mutex.unlock()

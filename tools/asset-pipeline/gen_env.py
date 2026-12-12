@@ -113,6 +113,9 @@ def build_props():
     import env_props_v4  # noqa: F401  v0.4 gathering props (stump, boulder) after v0.3
     import env_props_v5  # noqa: F401  v0.5 stairs after v0.4
     import env_props_v7  # noqa: F401  v0.7.3 clothing store furniture after v0.5
+    import env_props_v8  # noqa: F401  v0.9 favela, street, metro and Carnaval props after v0.7.3
+    import env_props_v9  # noqa: F401  v0.9 beach, feira, padaria, boteco and cart props after v8
+    import env_props_br_items  # noqa: F401  v0.9 Brazilian items (hammock) after v9
     from env_kit import HD, pack
     items, meta = env_props.build_props()
     placement, pages = pack(items, 2048 * HD, PACK_PAD)
@@ -135,26 +138,49 @@ def build_props():
     return [p.shape for p in pages]
 
 
+def save_png_if_changed(arr, path):
+    """Write the page only when its pixels changed (no binary churn on the
+    pages of the original vehicles when new models are added)."""
+    if os.path.exists(path):
+        old = np.asarray(Image.open(path).convert("RGBA"))
+        if old.shape == arr.shape and np.array_equal(old, arr):
+            return False
+    save_png(arr, path)
+    return True
+
+
 def build_vehicles():
+    """Pack each vehicle group into its own pages: the original models into
+    vehicles*.png exactly as before, the Brazilian ones (v0.9,
+    env_vehicles_br.GROUP) into vehicles_br*.png after them."""
     import env_vehicles
+    import env_vehicles_br
     from env_kit import HD, pack
-    items, meta = env_vehicles.build_vehicles()
-    placement, pages = pack(items, 2048 * HD, PACK_PAD)
-    models = {}
-    for name, info in meta.items():
-        fr = []
-        for k, (anchor, shape) in enumerate(info["frames"]):
-            p, x, y = placement[(name, k)]
-            fr.append({"page": p, "rect": _logical([x, y, shape[1], shape[0]]),
-                       "anchor": _logical(anchor)})
-        models[name] = {"length": info["length"], "width": info["width"], "frames": fr}
-    names = []
-    for i, pg in enumerate(pages):
-        n = "vehicles.png" if i == 0 else "vehicles_%d.png" % i
-        save_png(pg, os.path.join(ENV, n))
-        names.append(n)
+    groups = {}
+    for name in env_vehicles.MODELS:
+        groups.setdefault(env_vehicles_br.GROUP.get(name, ""), []).append(name)
+    models, names, shapes = {}, [], []
+    for grp, members in groups.items():
+        items, meta = env_vehicles_br.build_group(members)
+        placement, pages = pack(items, 2048 * HD, PACK_PAD)
+        base = len(names)
+        stem = "vehicles" if not grp else "vehicles_" + grp
+        for i, pg in enumerate(pages):
+            n = stem + ".png" if i == 0 else "%s_%d.png" % (stem, i)
+            save_png_if_changed(pg, os.path.join(ENV, n))
+            names.append(n)
+            shapes.append(pg.shape)
+        for name in members:
+            info = meta[name]
+            fr = []
+            for k, (anchor, shape) in enumerate(info["frames"]):
+                p, x, y = placement[(name, k)]
+                fr.append({"page": base + p, "rect": _logical([x, y, shape[1], shape[0]]),
+                           "anchor": _logical(anchor)})
+            models[name] = {"length": info["length"], "width": info["width"], "frames": fr}
+        del items, pages
     save_json({"models": models, "pages": names}, os.path.join(ENV, "vehicles.json"))
-    return [p.shape for p in pages]
+    return shapes
 
 
 def build_fx():

@@ -1,0 +1,222 @@
+{
+ "story_c1_title": {
+  "en": "Chapter 1 — Grey Fever",
+  "pt_BR": "Capítulo 1 — Febre Cinza"
+ },
+ "story_c1_sub": {
+  "en": "Ash Wednesday, February 25, 2004",
+  "pt_BR": "Quarta-feira de Cinzas, 25 de fevereiro de 2004"
+ },
+ "story_c1_done": {
+  "en": "The school gym became a shelter. Outside, Santa Aurora no longer sleeps.",
+  "pt_BR": "O ginásio da escola virou abrigo. Lá fora, Santa Aurora já não dorme."
+ },
+ "story_c1_obj_celia": {
+  "en": "Talk to Célia at the pharmacy",
+  "pt_BR": "Fale com a Célia na farmácia"
+ },
+ "story_c1_celia_1": {
+  "en": "Look at that line. Since six in the morning. Everyone feverish, fingertips gone grey.",
+  "pt_BR": "Olha essa fila. Desde as seis da manhã. Todo mundo com febre e a ponta dos dedos cinza."
+ },
+ "story_c1_celia_2": {
+  "en": "The hospital asked for fever pills. It's all I have. Take it to Marta, quick.",
+  "pt_BR": "O hospital pediu antitérmico. É tudo que eu tenho. Leva pra Marta, rápido."
+ },
+ "story_c1_player_1": {
+  "en": "And that man last night, at the parade? Biting people?",
+  "pt_BR": "E aquele homem ontem, no bloco? Mordendo os outros?"
+ },
+ "story_c1_celia_3": {
+  "en": "The radio says it was a drunk fight. Take this too. Just in case.",
+  "pt_BR": "A rádio diz que é briga de bêbado. Leva isso também. Por via das dúvidas."
+ },
+ "story_c1_celia_4": {
+  "en": "And the shop's walkie-talkie. If anything happens, call me.",
+  "pt_BR": "E o rádio da loja. Se acontecer alguma coisa, me chama."
+ },
+ "story_c1_tip_crowbar": {
+  "en": "Crowbar in your inventory. Equip it in your hand to fight.",
+  "pt_BR": "Pé de cabra no inventário. Equipe-o na mão para lutar."
+ },
+ "story_c1_obj_hospital": {
+  "en": "Take the fever pills to the Municipal Hospital",
+  "pt_BR": "Leve os antitérmicos ao Hospital Municipal"
+ },
+ "story_c1_bark_rua": {
+  "en": "Mister… help me… it's so cold…",
+  "pt_BR": "Moço… me ajuda… tá tão frio…"
+ },
+ "story_c1_tip_luta": {
+  "en": "He won't stop. Knock him down and run, or fight.",
+  "pt_BR": "Ele não para. Derrube-o e fuja, ou lute."
+ },
+ "story_c1_obj_marta": {
+  "en": "Give the medicine to Marta",
+  "pt_BR": "Entregue os remédios à Marta"
+ },
+ "story_c1_missing_anti": {
+  "en": "You don't have the fever pills.",
+  "pt_BR": "Você não está com os antitérmicos."
+ },
+ "story_c1_marta_1": {
+  "en": "Thank God. Put it there. No, wait, give it to me.",
+  "pt_BR": "Graças a Deus. Põe ali. Não, espera, me dá na mão."
+ },
+ "story_c1_marta_2": {
+  "en": "People in the hallway don't recognise anyone. The fever goes past forty and then… stops.",
+  "pt_BR": "Tem gente no corredor que não reconhece mais ninguém. A febre passa de quarenta e depois… para."
+ },
+ "story_c1_luana_1": {
+  "en": "Mum, the motorbike guy is back.",
+  "pt_BR": "Mãe, o moço da moto voltou."
+ },
+ "story_c1_marta_3": {
+  "en": "We're out of saline and gauze. The supply room is at the end of the hall. Watch out for bed twelve.",
+  "pt_BR": "Acabou o soro e a gaze. O almoxarifado fica no fim do corredor. Cuidado com o leito doze."
+ },
+ "story_c1_obj_almox": {
+  "en": "Get saline and gauze from the supply room",
+  "pt_BR": "Pegue soro e gaze no almoxarifado"
+ },
+ "story_c1_act_almox": {
+  "en": "Take saline and gauze",
+  "pt_BR": "Pegar soro e gaze"
+ },
+ "story_c1_obj_ficha": {
+  "en": "Look at the triage forms",
+  "pt_BR": "Veja as fichas de triagem"
+ },
+ "story_c1_act_ficha": {
+  "en": "Read the forms",
+  "pt_BR": "Ler fichas"
+ },
+ "story_c1_ficha_1": {
+  "en": "\"Gilmar R., 41, Ribeirão Velho Chemicals. Fever 40.2. Greyish fingertips.\"",
+  "pt_BR": "\"Gilmar R., 41 anos, Química Ribeirão Velho. Febre 40,2. Pontas dos dedos acinzentadas.\""
+ },
+ "story_c1_ficha_2": {
+  "en": "Gilmar. From the gatehouse. He was first on the list.",
+  "pt_BR": "O Gilmar. Da portaria. Foi o primeiro da lista."
+ },
+ "story_c1_obj_entregar": {
+  "en": "Bring the saline and gauze to Marta",
+  "pt_BR": "Leve o soro e a gaze à Marta"
+ },
+ "story_c1_missing_sup": {
+  "en": "You haven't got the saline and gauze yet.",
+  "pt_BR": "Você ainda não pegou o soro e a gaze."
+ },
+ "story_c1_marta_4": {
+  "en": "This gets us through the night. Go home. Lock your door.",
+  "pt_BR": "Isso segura a noite. Vai pra casa. Tranca a porta."
+ },
+ "story_c1_card_noite": {
+  "en": "Sunday, March 1",
+  "pt_BR": "Domingo, 1º de março"
+ },
+ "story_c1_card_noite_sub": {
+  "en": "9 p.m. It has been raining for three days.",
+  "pt_BR": "21h. Chove há três dias."
+ },
+ "story_c1_marta_5": {
+  "en": "They got in through the ER. We can't hold it. It's over.",
+  "pt_BR": "Eles entraram pela emergência. Não dá mais. Acabou."
+ },
+ "story_c1_marta_6": {
+  "en": "The school opened the gym. I'm taking everyone who can still walk. The van is outside.",
+  "pt_BR": "A escola abriu o ginásio. Vou levar quem ainda anda. A Kombi tá lá fora."
+ },
+ "story_c1_radio_celia_1": {
+  "en": "…can you hear me? They're forcing the pharmacy door. There are lots of them. I'm alone here!",
+  "pt_BR": "…tá me ouvindo? Estão forçando a porta da farmácia. São muitos. Eu tô sozinha aqui!"
+ },
+ "story_c1_ask_quem": {
+  "en": "Célia is alone. Marta can't drive and look after the patients.",
+  "pt_BR": "A Célia está sozinha. A Marta não consegue dirigir e cuidar dos pacientes."
+ },
+ "story_c1_opt_celia": {
+  "en": "\"I'm going to help Célia.\"",
+  "pt_BR": "\"Vou ajudar a Célia.\""
+ },
+ "story_c1_opt_marta": {
+  "en": "\"I'm staying with you, Marta.\"",
+  "pt_BR": "\"Fico com você, Marta.\""
+ },
+ "story_c1_marta_celia": {
+  "en": "Go. We'll manage. I'll wait for you at the gym.",
+  "pt_BR": "Vai. A gente se vira. Te espero no ginásio."
+ },
+ "story_c1_marta_marta": {
+  "en": "Then drive. I'll ride in the back with them.",
+  "pt_BR": "Então dirige. Eu vou atrás com eles."
+ },
+ "story_c1_radio_celia_2": {
+  "en": "…got it. It's fine. I'll manage. Look after them.",
+  "pt_BR": "…entendi. Tudo bem. Eu me viro. Cuida delas."
+ },
+ "story_c1_obj_farmacia": {
+  "en": "Get to the pharmacy",
+  "pt_BR": "Chegue à farmácia"
+ },
+ "story_c1_obj_defesa": {
+  "en": "Defend the pharmacy until the street clears",
+  "pt_BR": "Defenda a farmácia até a rua esvaziar"
+ },
+ "story_c1_count_defesa": {
+  "en": "Hold on",
+  "pt_BR": "Aguente"
+ },
+ "story_c1_celia_5": {
+  "en": "You came. I thought… never mind. Stay by the door!",
+  "pt_BR": "Você veio. Achei que… deixa. Fica perto da porta!"
+ },
+ "story_c1_celia_6": {
+  "en": "It stopped. I think it stopped. Let's go to the gym before they come back.",
+  "pt_BR": "Parou. Acho que parou. Vamos pro ginásio antes que voltem."
+ },
+ "story_c1_player_celia": {
+  "en": "Célia! No!",
+  "pt_BR": "Célia! Não!"
+ },
+ "story_c1_obj_kombi": {
+  "en": "Drive the van with the patients to the gym",
+  "pt_BR": "Leve a Kombi com os pacientes até o ginásio"
+ },
+ "story_c1_tip_kombi": {
+  "en": "Easy on the turns: there are hurt people in the back.",
+  "pt_BR": "Devagar nas curvas: tem gente machucada atrás."
+ },
+ "story_c1_obj_ginasio": {
+  "en": "Get to the school gym",
+  "pt_BR": "Chegue ao ginásio da escola"
+ },
+ "story_c1_helena_1": {
+  "en": "Quick, inside! How many of you?",
+  "pt_BR": "Rápido, pra dentro! Quantos vocês são?"
+ },
+ "story_c1_helena_2": {
+  "en": "I'm Helena. I teach science here. We have mats, water and a door that locks.",
+  "pt_BR": "Sou a Helena. Dou aula de ciências aqui. Tem colchonete, água e uma porta que tranca."
+ },
+ "story_c1_marta_7": {
+  "en": "Luana, stay with the teacher. I'll check on the wounded.",
+  "pt_BR": "Luana, fica com a professora. Eu vou ver os feridos."
+ },
+ "story_c1_celia_7": {
+  "en": "I brought what I could from the pharmacy. It's not much.",
+  "pt_BR": "Trouxe o que deu da farmácia. Não é muito."
+ },
+ "story_c1_helena_3": {
+  "en": "We'll think tomorrow. Tonight, nobody opens that door.",
+  "pt_BR": "Amanhã a gente pensa. Hoje, ninguém abre essa porta."
+ },
+ "story_clue_ficha_gilmar": {
+  "en": "Gilmar's triage form",
+  "pt_BR": "Ficha de triagem do Gilmar"
+ },
+ "story_clue_ficha_gilmar_text": {
+  "en": "Gilmar R., 41, from the chemical plant, was the first Grey Fever patient. He worked near LP-7.",
+  "pt_BR": "Gilmar R., 41, da Química, foi o primeiro paciente com a Febre Cinza. Ele trabalhava perto do LP-7."
+ }
+}

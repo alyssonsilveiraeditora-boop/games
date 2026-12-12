@@ -1,0 +1,820 @@
+{
+ "_doc": "Capítulo 7 — A Última Entrega. Good branch: spread the cure by the trio elétrico (Tonho alive + a drum) or the water plant's vapour (plant and substation saved + a drum) before the deadline (05:00 with the broadcast, 01:00 without). Bad branch: no dose, no way to spread, or the deadline passes. Texts: assets/i18n/strings_story_c7.json.",
+ "id": "ch7",
+ "title": "story_c7_title",
+ "subtitle": "story_c7_sub",
+ "done_text": "story_c7_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   17
+  ],
+  "at": "22:30",
+  "place": "ginasio_frente",
+  "weather": "clear",
+  "zombies": 0.45,
+  "power": false,
+  "water": true,
+  "saturation": 0.45
+ },
+ "init": [
+  {
+   "music": "explore_night"
+  },
+  {
+   "cast": {
+    "id": "luana",
+    "at": "ginasio_porta+-1,1"
+   }
+  },
+  {
+   "cast": {
+    "id": "helena",
+    "at": "ginasio_porta+-2,0"
+   }
+  },
+  {
+   "if": {
+    "alive": "celia"
+   },
+   "then": [
+    {
+     "cast": {
+      "id": "celia",
+      "at": "ginasio_lab"
+     }
+    }
+   ],
+   "else": [
+    {
+     "if": {
+      "alive": "marta"
+     },
+     "then": [
+      {
+       "cast": {
+        "id": "marta",
+        "at": "ginasio_lab"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "vehicle": {
+    "id": "moto",
+    "at": "ginasio_frente+3,1",
+    "model": "moto_entrega",
+    "heading": 90,
+    "fuel": 0.9
+   }
+  }
+ ],
+ "steps": [
+  {
+   "id": "briefing",
+   "obj": "story_c7_obj_briefing",
+   "marker": "cast:helena",
+   "do": [
+    {
+     "hotspot": {
+      "id": "plano",
+      "at": "cast:helena",
+      "do": [
+       {
+        "say": [
+         [
+          "helena",
+          "story_c7_helena_1"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:plano"
+   },
+   "then": [
+    {
+     "if": {
+      "plan": "possible"
+     },
+     "then": [
+      {
+       "countdown": {
+        "to": "deadline",
+        "date": [
+         2004,
+         3,
+         18
+        ],
+        "label": "story_c7_count_prazo"
+       }
+      },
+      {
+       "if": {
+        "all": [
+         {
+          "plan_method": "street"
+         },
+         {
+          "plan_method": "vapor"
+         }
+        ]
+       },
+       "then": [
+        {
+         "choice": {
+          "id": "jeito",
+          "who": "helena",
+          "text": "story_c7_ask_jeito",
+          "options": [
+           {
+            "text": "story_c7_opt_trio",
+            "do": [
+             {
+              "goto": "trio"
+             }
+            ]
+           },
+           {
+            "text": "story_c7_opt_eta",
+            "do": [
+             {
+              "goto": "religar"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ],
+       "else": [
+        {
+         "if": {
+          "plan_method": "street"
+         },
+         "then": [
+          {
+           "goto": "trio"
+          }
+         ],
+         "else": [
+          {
+           "goto": "religar"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "else": [
+      {
+       "goto": "ruim"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trio",
+   "obj": "story_c7_obj_tonho",
+   "marker": "cast:tonho",
+   "do": [
+    {
+     "cast": {
+      "id": "tonho",
+      "at": "avenida_trio+-3,1"
+     }
+    },
+    {
+     "vehicle": {
+      "id": "trio",
+      "at": "avenida_trio",
+      "model": "trio_eletrico",
+      "heading": 180,
+      "fuel": 0.8
+     }
+    },
+    {
+     "hotspot": {
+      "id": "fumace",
+      "at": "cast:tonho",
+      "do": [
+       {
+        "say": [
+         [
+          "tonho",
+          "story_c7_tonho_1"
+         ],
+         [
+          "tonho",
+          "story_c7_tonho_2"
+         ]
+        ]
+       },
+       {
+        "add": {
+         "drums": -1
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:fumace"
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "note": "story_c7_tip_dirigir"
+    }
+   ]
+  },
+  {
+   "id": "dirigir",
+   "obj": "story_c7_obj_dirigir",
+   "marker": "vehicle:trio",
+   "until": {
+    "driving": "trio"
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "trio_1",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:1",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:1"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:1",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:1",
+      "r": 26,
+      "kind": "music"
+     }
+    }
+   ],
+   "do": [
+    {
+     "music": "br_axe"
+    },
+    {
+     "note": "story_c7_tip_trio"
+    }
+   ]
+  },
+  {
+   "id": "trio_2",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:2",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:2"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:2",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:2",
+      "r": 26,
+      "kind": "music"
+     }
+    }
+   ]
+  },
+  {
+   "id": "trio_3",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:3",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:3"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:3",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:3",
+      "r": 26,
+      "kind": "music"
+     }
+    }
+   ]
+  },
+  {
+   "id": "trio_4",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:4",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:4"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:4",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:4",
+      "r": 26,
+      "kind": "music"
+     }
+    }
+   ]
+  },
+  {
+   "id": "trio_5",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:5",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:5"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:5",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:5",
+      "r": 26,
+      "kind": "music"
+     }
+    }
+   ]
+  },
+  {
+   "id": "trio_6",
+   "obj": "story_c7_obj_trio",
+   "marker": "route:trio:6",
+   "until": {
+    "near": [
+     "vehicle:trio",
+     "route:trio:6"
+    ],
+    "r": 9
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "cure": {
+      "at": "route:trio:6",
+      "r": 16
+     }
+    },
+    {
+     "noise": {
+      "at": "route:trio:6",
+      "r": 26,
+      "kind": "music"
+     }
+    },
+    {
+     "flag": {
+      "cure_spread": true
+     }
+    },
+    {
+     "goto": "fim_bom"
+    }
+   ]
+  },
+  {
+   "id": "religar",
+   "obj": "story_c7_obj_religar",
+   "marker": "place:subestacao_patio",
+   "do": [
+    {
+     "cast": {
+      "id": "rosa",
+      "at": "subestacao_patio+-3,1"
+     }
+    },
+    {
+     "hotspot": {
+      "id": "religar",
+      "at": "place:subestacao_patio",
+      "do": [
+       {
+        "say": [
+         [
+          "rosa",
+          "story_c7_rosa_1"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c7_act_religar"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:religar"
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "power": true
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "despejar",
+   "obj": "story_c7_obj_despejar",
+   "marker": "place:eta_torre",
+   "do": [
+    {
+     "cast": {
+      "id": "quim",
+      "at": "eta_bombas+2,0"
+     }
+    },
+    {
+     "hotspot": {
+      "id": "despejar",
+      "at": "place:eta_torre",
+      "do": [
+       {
+        "add": {
+         "drums": -1
+        }
+       },
+       {
+        "say": [
+         [
+          "quim",
+          "story_c7_quim_1"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c7_act_despejar"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:despejar"
+   },
+   "fail": {
+    "countdown_over": true
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "protect": "quim"
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "bombas",
+   "obj": "story_c7_obj_bombas",
+   "marker": "cast:quim",
+   "do": [
+    {
+     "note": "story_c7_tip_bombas"
+    },
+    {
+     "horde": {
+      "from": "beira_rio_horda",
+      "to": "eta_bombas",
+      "n": 10,
+      "r": 5
+     }
+    }
+   ],
+   "every": 12,
+   "tick": [
+    {
+     "zombies": {
+      "at": "eta_bombas",
+      "n": 3,
+      "r": 14,
+      "min_r": 10,
+      "chase": true
+     }
+    }
+   ],
+   "until": {
+    "time": 90
+   },
+   "fail": {
+    "any": [
+     {
+      "overrun": "quim",
+      "t": 3
+     },
+     {
+      "countdown_over": true
+     }
+    ]
+   },
+   "fail_goto": "fim_ruim",
+   "then": [
+    {
+     "unprotect": "quim"
+    },
+    {
+     "cure": {
+      "at": "eta_torre",
+      "r": 40
+     }
+    },
+    {
+     "say": [
+      [
+       "quim",
+       "story_c7_quim_2"
+      ]
+     ]
+    },
+    {
+     "flag": {
+      "cure_spread": true
+     }
+    },
+    {
+     "goto": "fim_bom"
+    }
+   ]
+  },
+  {
+   "id": "ruim",
+   "obj": "story_c7_obj_ponte",
+   "marker": "place:ponte_oeste",
+   "do": [
+    {
+     "if": {
+      "not": {
+       "plan": "dose"
+      }
+     },
+     "then": [
+      {
+       "say": [
+        [
+         "helena",
+         "story_c7_falta_dose"
+        ]
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        [
+         "helena",
+         "story_c7_falta_jeito"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": [
+      [
+       "helena",
+       "story_c7_helena_ponte"
+      ]
+     ]
+    },
+    {
+     "follow": "luana"
+    },
+    {
+     "zombies": {
+      "at": "ponte_oeste",
+      "n": 5,
+      "r": 14,
+      "min_r": 8
+     }
+    }
+   ],
+   "until": {
+    "all": [
+     {
+      "at": "place:ponte_oeste",
+      "r": 7
+     },
+     {
+      "near": [
+       "cast:luana",
+       "place:ponte_oeste"
+      ],
+      "r": 10
+     }
+    ]
+   },
+   "then": [
+    {
+     "say": [
+      [
+       "luana",
+       "story_c7_luana_ponte"
+      ]
+     ]
+    },
+    {
+     "goto": "fim_ruim"
+    }
+   ]
+  },
+  {
+   "id": "fim_ruim",
+   "obj": "story_c7_obj_fim",
+   "do": [
+    {
+     "countdown_off": true
+    },
+    {
+     "card": {
+      "title": "story_c7_card_amanhecer",
+      "s": 3
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       18
+      ],
+      "at": "05:00"
+     }
+    },
+    {
+     "sfx": "helicopter_far"
+    },
+    {
+     "sfx": "botijao_explosao",
+     "db": -2
+    },
+    {
+     "fire": {
+      "at": "player+0,-10",
+      "r": 14,
+      "n": 12
+     }
+    },
+    {
+     "saturation": 0.25
+    },
+    {
+     "say": [
+      [
+       "player",
+       "story_c7_fim_ruim_1"
+      ]
+     ]
+    },
+    {
+     "ending": "bad"
+    }
+   ],
+   "until": {
+    "time": 9999
+   }
+  },
+  {
+   "id": "fim_bom",
+   "obj": "story_c7_obj_fim",
+   "do": [
+    {
+     "countdown_off": true
+    },
+    {
+     "music": "br_bossa"
+    },
+    {
+     "card": {
+      "title": "story_c7_card_bomdia",
+      "s": 3
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       18
+      ],
+      "at": "06:00"
+     }
+    },
+    {
+     "cure": {
+      "at": "player",
+      "r": 60
+     }
+    },
+    {
+     "saturation": 1.0
+    },
+    {
+     "say": [
+      [
+       "player",
+       "story_c7_fim_bom_1"
+      ]
+     ]
+    },
+    {
+     "ending": "good"
+    }
+   ],
+   "until": {
+    "time": 9999
+   }
+  }
+ ]
+}

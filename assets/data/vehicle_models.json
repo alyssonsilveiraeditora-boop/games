@@ -1,0 +1,89 @@
+{
+  "_doc": [
+    "v0.9 Brazilian vehicles: per-model data read by src/systems/vehicle_models.gd (VehicleModels).",
+    "A model missing from 'models' is an ordinary car and behaves exactly as before (all multipliers 1).",
+    "Lookup order for a key: models[id][key], then kinds[models[id].kind][key], then the code default.",
+    "speed_mult/accel_mult scale balance vehicle.max_speed/accel; steer_mult scales grip, steer_rate and the",
+    "tangent of max_steer; fuel_l is the tank (litres), fuel_mult the fuel used per tile; noise_mult scales",
+    "the engine noise radius; trunk_kg is the trunk/bau capacity (0 = none); glovebox false = no glovebox.",
+    "Moto rules (kinds.moto): a zombie hit at |speed| >= knock_speed tiles/s throws the rider off",
+    "(knock_stagger_s stagger, knock_damage health scaled by speed/knock_speed up to 3x, x helmet_mult with a",
+    "motorcycle helmet; laceration from laceration_speed, else a scratch); slower hits shove the zombie",
+    "(push_knock_chance to knock it down) and keep push_speed_mult of the speed. Riding at |speed| <=",
+    "grab_speed with a chasing zombie within grab_radius tiles: after grab_time s it bites (a normal zombie",
+    "attack roll), then again every grab_interval s.",
+    "trio: the sound system runs on the battery (min_battery to start, battery_per_hour drain), plays for",
+    "som_minutes game minutes, sends a noise of lure_radius tiles every lure_interval_s real seconds and is",
+    "heard from the truck itself (a positional loop) up to hear_radius tiles from the player; spawn_battery is",
+    "the least charge of the trio parked on the carnival avenue, so its sound system works.",
+    "spawn: weights per context for VehicleModels.pick_br_model; alley_models fit 1-2 tile wide alleys."
+  ],
+  "kinds": {
+    "car": {},
+    "moto": {
+      "seats": 2,
+      "trunk_kg": 0,
+      "glovebox": false,
+      "lockable": false,
+      "alarm": false,
+      "windows": false,
+      "rider_visible": true,
+      "rider_back": 0.25,
+      "tires": 2,
+      "hit_radius": 0.8,
+      "knock_speed": 4.5,
+      "knock_stagger_s": 1.2,
+      "knock_damage": 8.0,
+      "laceration_speed": 7.0,
+      "helmet_mult": 0.4,
+      "fall_body_damage": 0.04,
+      "push_speed_mult": 0.55,
+      "push_knock_chance": 0.5,
+      "grab_speed": 1.6,
+      "grab_radius": 1.1,
+      "grab_time": 1.0,
+      "grab_interval": 1.4,
+      "engine_sounds": ["moto_engine_loop", "moto_engine"],
+      "start_sounds": ["moto_start"],
+      "helmet_items": ["motorcycle_helmet", "riot_helmet", "military_helmet", "firefighter_helmet"],
+      "key_in_chance": 0.3
+    },
+    "truck": {
+      "lockable": true,
+      "alarm": false
+    }
+  },
+  "models": {
+    "popular_branco": {"kind": "car", "seats": 5, "trunk_kg": 25, "glovebox": true, "speed_mult": 0.92, "accel_mult": 0.9, "steer_mult": 1.1, "fuel_l": 45, "fuel_mult": 0.8, "noise_mult": 0.95},
+    "popular_vermelho": {"kind": "car", "seats": 5, "trunk_kg": 25, "glovebox": true, "speed_mult": 0.92, "accel_mult": 0.9, "steer_mult": 1.1, "fuel_l": 45, "fuel_mult": 0.8, "noise_mult": 0.95},
+    "popular_azul": {"kind": "car", "seats": 5, "trunk_kg": 25, "glovebox": true, "speed_mult": 0.92, "accel_mult": 0.9, "steer_mult": 1.1, "fuel_l": 45, "fuel_mult": 0.8, "noise_mult": 0.95},
+    "perua_azul": {"kind": "car", "seats": 9, "trunk_kg": 60, "glovebox": true, "speed_mult": 0.8, "accel_mult": 0.7, "steer_mult": 0.85, "fuel_l": 45, "fuel_mult": 1.1, "noise_mult": 1.15},
+    "perua_laranja": {"kind": "car", "seats": 9, "trunk_kg": 60, "glovebox": true, "speed_mult": 0.8, "accel_mult": 0.7, "steer_mult": 0.85, "fuel_l": 45, "fuel_mult": 1.1, "noise_mult": 1.15},
+    "perua_creme": {"kind": "car", "seats": 9, "trunk_kg": 60, "glovebox": true, "speed_mult": 0.8, "accel_mult": 0.7, "steer_mult": 0.85, "fuel_l": 45, "fuel_mult": 1.1, "noise_mult": 1.15},
+    "moto_vermelha": {"kind": "moto", "seats": 2, "trunk_kg": 0, "glovebox": false, "speed_mult": 1.15, "accel_mult": 1.6, "steer_mult": 1.35, "fuel_l": 14, "fuel_mult": 0.35, "noise_mult": 0.85},
+    "moto_preta": {"kind": "moto", "seats": 2, "trunk_kg": 0, "glovebox": false, "speed_mult": 1.15, "accel_mult": 1.6, "steer_mult": 1.35, "fuel_l": 14, "fuel_mult": 0.35, "noise_mult": 0.85},
+    "moto_azul": {"kind": "moto", "seats": 2, "trunk_kg": 0, "glovebox": false, "speed_mult": 1.15, "accel_mult": 1.6, "steer_mult": 1.35, "fuel_l": 14, "fuel_mult": 0.35, "noise_mult": 0.85},
+    "moto_entrega": {"kind": "moto", "seats": 1, "trunk_kg": 20, "trunk_loot": "moto_bau", "glovebox": false, "speed_mult": 1.08, "accel_mult": 1.45, "steer_mult": 1.25, "fuel_l": 14, "fuel_mult": 0.38, "noise_mult": 0.85},
+    "trio_eletrico": {"kind": "truck", "seats": 3, "trunk_kg": 0, "glovebox": true, "speed_mult": 0.5, "accel_mult": 0.3, "steer_mult": 0.6, "fuel_l": 300, "fuel_mult": 3.0, "noise_mult": 1.8, "sound_system": true}
+  },
+  "trio": {
+    "som_minutes": 40,
+    "lure_radius": 60,
+    "lure_interval_s": 4.0,
+    "min_battery": 0.15,
+    "battery_per_hour": 0.24,
+    "off_battery": 0.03,
+    "volume": 1.0,
+    "hear_radius": 50,
+    "sounds": ["trio_som"],
+    "fallback_sound": "car_alarm",
+    "spawn_battery": 0.6
+  },
+  "spawn": {
+    "rua": {"popular_branco": 4, "popular_vermelho": 3, "popular_azul": 3, "perua_azul": 2, "perua_laranja": 1.5, "perua_creme": 1.5, "moto_vermelha": 2, "moto_preta": 2, "moto_azul": 1.5, "moto_entrega": 1.5},
+    "favela": {"moto_vermelha": 4, "moto_preta": 4, "moto_azul": 3, "moto_entrega": 3, "popular_branco": 2, "popular_vermelho": 1.5, "popular_azul": 1.5, "perua_azul": 0.3, "perua_laranja": 0.3, "perua_creme": 0.3},
+    "orla": {"popular_branco": 3, "popular_vermelho": 2.5, "popular_azul": 2.5, "perua_azul": 2.5, "perua_laranja": 2, "perua_creme": 2},
+    "carnaval": {"trio_eletrico": 0.6, "popular_branco": 3, "popular_vermelho": 2.5, "popular_azul": 2.5, "perua_azul": 2, "perua_laranja": 2, "perua_creme": 2, "moto_vermelha": 1.5, "moto_preta": 1.5, "moto_azul": 1, "moto_entrega": 1}
+  },
+  "alley_models": ["moto_vermelha", "moto_preta", "moto_azul", "moto_entrega"]
+}

@@ -47,7 +47,8 @@ func update_overlay(delta: float) -> void:
 	var dark := (1.0 - day) * float(Data.bal("light.night_darkness", 0.86))
 	dark += day * (w.cloud * 0.12 + w.rain * 0.08)
 	var pt := game.player.tile()
-	var inside := game.world.building_at(pt.x, pt.y) != 0
+	# Under a roof (an open laje or a base without its roof is outdoors).
+	var inside := game.world.building_at(pt.x, pt.y) != 0 and game.world.roof_at(pt.x, pt.y) != 0
 	if inside:
 		dark = maxf(dark, 0.18 if game.power_on else 0.3)
 		if game.power_on and day < 0.5:

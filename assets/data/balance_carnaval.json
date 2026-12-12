@@ -1,0 +1,33 @@
+{
+ "_doc": "Carnaval costumes (v0.9.0).",
+ "carnaval_fantasias": {
+  "_doc": "outfit_weights: relative chance of each costume (Appearance.OUTFITS key) for a zombie in a carnival zone (Appearance.carnival_outfit): the abadá of the street blocos is the most common, Rei Momo rare. dirt: [min, max] share of grime mixed into a carnival zombie's clothes (other zombies 0.15-0.45), so the costumes stay bright. gore: [min, max] blood on a carnival zombie (Appearance.carnival_gore), lower than on other zombies so the costumes still read.",
+  "outfit_weights": {
+   "carnaval_abada": 22,
+   "carnaval_abada_regata": 14,
+   "carnaval_abada_colar": 10,
+   "carnaval_abada_mascara": 8,
+   "carnaval_passista_roxo": 4,
+   "carnaval_passista_laranja": 4,
+   "carnaval_passista_rosa": 4,
+   "carnaval_passista_amarelo": 4,
+   "carnaval_passista_arco_iris": 3,
+   "carnaval_passista_vermelho": 2,
+   "carnaval_malandro": 5,
+   "carnaval_palhaco": 4,
+   "carnaval_palhaco_retalhos": 3,
+   "carnaval_pirata": 3,
+   "carnaval_pirata_listrado": 3,
+   "carnaval_pena_vermelha": 3,
+   "carnaval_rei_momo": 1
+  },
+  "dirt": [
+   0.05,
+   0.25
+  ],
+  "gore": [
+   0.1,
+   0.36
+  ]
+ }
+}

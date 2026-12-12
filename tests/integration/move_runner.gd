@@ -45,6 +45,7 @@ func _run() -> void:
 	_spot = Vector2(t) + Vector2(0.5, 0.5)
 	await _eases_in()
 	await _slides_to_a_stop()
+	await _keys_follow_the_streets()
 	await _turns_through_the_directions()
 	await _breathes_standing_still()
 	await _gaits_keep_pace_with_the_ground()
@@ -66,6 +67,8 @@ func _boot() -> void:
 	await _frames(6)
 	game = get_tree().current_scene as GameSession
 	game.zombies.despawn_within(game.player.world_pos, 80.0)
+	# The checks below press directions on screen; the street keys have their own.
+	Settings.values["game"]["move_keys"] = "screen"
 
 
 ## Puts the player at [param p], standing still, with nobody around.
@@ -192,6 +195,28 @@ func _slides_to_a_stop() -> void:
 	var slide := game.player.world_pos.distance_to(from)
 	_check("stop: a short slide instead of a dead stop", slide > 0.03 and slide < 0.3, "%.3f tiles" % slide)
 	_check("stop: standing still within 0.4 s", stopped_at > 0.0 and stopped_at < 0.4, "%.2f s" % stopped_at)
+
+
+# --- keys that follow the streets -------------------------------------------------
+
+## With the default setting each key walks along a street (D along +x, W
+## along -y) and two keys go straight across the screen (W + D to the right).
+func _keys_follow_the_streets() -> void:
+	Settings.values["game"]["move_keys"] = "grid"
+	for case: Array in [[Vector2.RIGHT, Vector2(1, 0), "D walks along the street (+x)"],
+			[Vector2.UP, Vector2(0, -1), "W walks along the street (-y)"],
+			[Vector2(0.7071, -0.7071), Vector2(1, -1).normalized(), "W+D walks straight right on screen"]]:
+		_place(_spot)
+		await _frames(5)
+		_press(case[0])
+		await _frames(20)
+		var p0 := game.player.world_pos
+		await _frames(30)
+		var d := game.player.world_pos - p0
+		_release()
+		_check("keys: " + str(case[2]), d.length() > 0.5 and d.normalized().dot(case[1]) > 0.995,
+			"moved (%.2f, %.2f)" % [d.x, d.y])
+	Settings.values["game"]["move_keys"] = "screen"
 
 
 # --- turning ------------------------------------------------------------------

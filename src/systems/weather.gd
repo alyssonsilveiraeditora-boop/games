@@ -34,6 +34,9 @@ var front_hours := 0.0
 ## Multiplier from game mode / sandbox (0 = always clear, 2 = harsh).
 var intensity := 1.0
 
+## Weather fixed by the story mode: no changes and no fronts until released.
+var held := false
+
 var _target_rain := 0.0
 var _target_fog := 0.0
 var _target_cloud := 0.0
@@ -49,9 +52,11 @@ func _init(r: RandomNumberGenerator = null) -> void:
 ## Advances the weather by [param dh] game hours.
 func update(dh: float, clock: GameClock) -> void:
 	_next_change -= dh
-	if _next_change <= 0.0:
+	if _next_change <= 0.0 and not held:
 		_pick_next(clock.season())
-	if front_hours > 0.0:
+	if held:
+		pass
+	elif front_hours > 0.0:
 		front_hours -= dh
 		if front_hours <= 0.0:
 			front = ""
@@ -109,6 +114,24 @@ func set_kind(k: String) -> void:
 			_target_rain = 0.0; _target_fog = rng.randf_range(0.55, 0.9); _target_cloud = 0.5; wind = 0.05
 
 
+## Holds weather [param k] (one of [constant KINDS]) at full strength until
+## [method release] (the story mode sets each scene's weather).
+func hold(k: String) -> void:
+	set_kind(k if k in KINDS else "clear")
+	held = true
+	front = ""
+	front_hours = 0.0
+	rain = _target_rain
+	fog = _target_fog
+	cloud = _target_cloud
+
+
+## Lets the weather change on its own again.
+func release() -> void:
+	held = false
+	_next_change = rng.randf_range(3.0, 14.0)
+
+
 ## Outdoor air temperature in °C.
 func temperature(clock: GameClock) -> float:
 	var base: float = SEASON_TEMP.get(clock.season(), 20.0)
@@ -139,7 +162,7 @@ func icon() -> String:
 
 func to_dict() -> Dictionary:
 	return {"kind": kind, "rain": rain, "fog": fog, "cloud": cloud, "wind": wind, "front": front,
-		"front_hours": front_hours, "next": _next_change, "intensity": intensity}
+		"front_hours": front_hours, "next": _next_change, "intensity": intensity, "held": held}
 
 
 func from_dict(d: Dictionary) -> void:
@@ -152,3 +175,4 @@ func from_dict(d: Dictionary) -> void:
 	front_hours = float(d.get("front_hours", 0.0))
 	_next_change = float(d.get("next", 4.0))
 	intensity = float(d.get("intensity", 1.0))
+	held = bool(d.get("held", false))

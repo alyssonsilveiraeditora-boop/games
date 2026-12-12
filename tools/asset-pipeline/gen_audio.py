@@ -3164,6 +3164,17 @@ def verify(man) -> bool:
     return ok
 
 
+def extension_ids(man: dict) -> dict:
+    """Keeps the ids of the companion generator gen_audio_br.py (v0.9 Brazilian regions) in
+    audio.json when this script rewrites it; that script renders its own files."""
+    sys.modules.setdefault("gen_audio", sys.modules[__name__])
+    try:
+        import gen_audio_br
+    except ImportError:
+        return man
+    return gen_audio_br.add_ids(man)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*", help="render only names containing any of these substrings")
@@ -3176,7 +3187,7 @@ def main():
             t0 = time.time()
             render(rel, kind, sr, fn)
             print(f"rendered {rel} ({time.time() - t0:.1f}s)", flush=True)
-    man = build_manifest()
+    man = extension_ids(build_manifest())
     if not args.only:
         (OUT / "audio.json").write_text(json.dumps(man, indent=2) + "\n", encoding="utf-8")
         ok = verify(man)

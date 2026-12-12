@@ -1,0 +1,187 @@
+{
+ "_doc": "Prólogo — Entrega nº 004417 (design/narrative/modo-historia.md, section 6). Format: see StoryDirector. Decision: the envelope (flag envelope_kept). Texts: assets/i18n/strings_story_pro.json.",
+ "id": "prologue",
+ "title": "story_pro_title",
+ "subtitle": "story_pro_sub",
+ "done_text": "story_pro_done",
+ "start": {"date": [2004, 2, 21], "at": "09:00", "place": "farmacia_frente", "weather": "clear",
+           "zombies": 0.0, "power": true, "water": true, "saturation": 1.0},
+ "init": [
+  {"music": "br_bossa"},
+  {"cast": {"id": "celia", "at": "farmacia_balcao", "face": "farmacia_frente"}},
+  {"vehicle": {"id": "moto", "at": "moto_farmacia", "model": "moto_entrega", "heading": 90, "fuel": 0.9}}
+ ],
+ "steps": [
+  {"id": "celia", "obj": "story_pro_obj_celia", "marker": "cast:celia",
+   "do": [
+    {"hotspot": {"id": "talk_celia", "at": "cast:celia", "do": [
+     {"say": [["celia", "story_pro_celia_1"], ["celia", "story_pro_celia_2"], ["celia", "story_pro_celia_3"],
+              ["player", "story_pro_player_1"], ["celia", "story_pro_celia_4"], ["celia", "story_pro_celia_5"]]},
+     {"give": "story_encomenda"}
+    ]}}
+   ],
+   "until": {"event": "used:talk_celia"}},
+
+  {"id": "moto", "obj": "story_pro_obj_moto", "marker": "vehicle:moto",
+   "do": [{"note": "story_pro_tip_moto"}],
+   "until": {"driving": "moto"}},
+
+  {"id": "quimica", "obj": "story_pro_obj_quimica", "marker": "place:quimica_portao",
+   "do": [{"cast": {"id": "gilmar", "at": "portaria_gilmar"}}],
+   "until": {"at": "place:quimica_portao", "r": 8},
+   "then": [{"bark": ["gilmar", "story_pro_gilmar_bark"]}]},
+
+  {"id": "gilmar", "obj": "story_pro_obj_gilmar", "marker": "cast:gilmar",
+   "do": [
+    {"hotspot": {"id": "talk_gilmar", "at": "cast:gilmar", "do": [
+     {"say": [["gilmar", "story_pro_gilmar_1"], ["gilmar", "story_pro_gilmar_2"], ["player", "story_pro_player_2"],
+              ["gilmar", "story_pro_gilmar_3"]]},
+     {"cast": {"id": "rubens", "at": "ambulatorio_rubens"}},
+     {"go": {"id": "gilmar", "to": "ambulatorio_quadro"}}
+    ]}}
+   ],
+   "until": {"event": "used:talk_gilmar"}},
+
+  {"id": "ambulatorio",
+   "all": [
+    {"id": "entregar", "obj": "story_pro_obj_rubens", "marker": "cast:rubens",
+     "do": [
+      {"hotspot": {"id": "talk_rubens", "at": "cast:rubens", "needs": "story_encomenda",
+       "missing": "story_pro_missing_encomenda", "do": [
+       {"take": "story_encomenda"},
+       {"say": [["rubens", "story_pro_rubens_1"], ["rubens", "story_pro_rubens_2"], ["player", "story_pro_player_3"],
+                ["rubens", "story_pro_rubens_3"], ["rubens", "story_pro_rubens_4"]]}
+      ]}}
+     ],
+     "until": {"event": "used:talk_rubens"}},
+    {"id": "quadro", "obj": "story_pro_obj_quadro", "marker": "place:ambulatorio_quadro",
+     "do": [
+      {"hotspot": {"id": "quadro", "at": "place:ambulatorio_quadro", "label": "story_pro_act_quadro", "do": [
+       {"say": [["player", "story_pro_quadro_1"], ["player", "story_pro_quadro_2"]]},
+       {"clue": "quadro_lp7"}
+      ]}}
+     ],
+     "until": {"event": "used:quadro"}}
+   ],
+   "then": [
+    {"say": [["gilmar", "story_pro_gilmar_4"], ["gilmar", "story_pro_gilmar_5"], ["gilmar", "story_pro_gilmar_6"],
+             ["player", "story_pro_player_4"], ["gilmar", "story_pro_gilmar_7"]]},
+    {"give": "story_envelope"},
+    {"cast": {"id": "arnaldo", "at": "quimica_portao", "face": "quimica_dentro"}},
+    {"go": {"id": "gilmar", "to": "portaria_gilmar"}},
+    {"checkpoint": true}
+   ]},
+
+  {"id": "arnaldo", "obj": "story_pro_obj_sair", "marker": "cast:arnaldo",
+   "until": {"at": "cast:arnaldo", "r": 3.5},
+   "then": [
+    {"say": [["arnaldo", "story_pro_arnaldo_1"], ["arnaldo", "story_pro_arnaldo_2"]]},
+    {"choice": {"id": "envelope", "who": "arnaldo", "text": "story_pro_arnaldo_ask", "options": [
+     {"text": "story_pro_opt_keep", "do": [
+      {"flag": {"envelope_kept": true}},
+      {"say": [["arnaldo", "story_pro_arnaldo_keep"]]}
+     ]},
+     {"text": "story_pro_opt_give", "do": [
+      {"take": "story_envelope"},
+      {"flag": {"envelope_kept": false, "envelope_given": true}},
+      {"say": [["arnaldo", "story_pro_arnaldo_give_1"], ["arnaldo", "story_pro_arnaldo_give_2"]]}
+     ]}
+    ]}}
+   ]},
+
+  {"id": "jornal", "obj": "story_pro_obj_jornal", "marker": "cast:ligia",
+   "do": [
+    {"if": {"not": {"flag": "envelope_kept"}}, "then": [{"goto": "entregas"}]},
+    {"cast": {"id": "ligia", "at": "aurorense_ligia", "face": "aurorense_frente"}},
+    {"hotspot": {"id": "talk_ligia", "at": "cast:ligia", "needs": "story_envelope",
+     "missing": "story_pro_missing_envelope", "do": [
+     {"say": [["ligia", "story_pro_ligia_1"], ["player", "story_pro_player_5"], ["ligia", "story_pro_ligia_2"],
+              ["ligia", "story_pro_ligia_3"], ["ligia", "story_pro_ligia_4"]]},
+     {"take": "story_envelope"},
+     {"flag": {"envelope_jornal": true}}
+    ]}}
+   ],
+   "until": {"event": "used:talk_ligia"}},
+
+  {"id": "entregas",
+   "do": [
+    {"time": {"at": "14:00"}},
+    {"note": "story_pro_tip_tarde"},
+    {"cast": {"id": "valdir", "at": "radio_valdir"}},
+    {"cast": {"id": "tonho", "at": "oficina_tonho"}},
+    {"cast": {"id": "marta", "at": "hospital_marta"}}
+   ],
+   "all": [
+    {"id": "radio", "obj": "story_pro_obj_valdir", "marker": "cast:valdir",
+     "do": [{"hotspot": {"id": "talk_valdir", "at": "cast:valdir", "do": [
+      {"say": [["valdir", "story_pro_valdir_1"], ["valdir", "story_pro_valdir_2"], ["valdir", "story_pro_valdir_3"]]}
+     ]}}],
+     "until": {"event": "used:talk_valdir"}},
+    {"id": "oficina", "obj": "story_pro_obj_tonho", "marker": "cast:tonho",
+     "do": [{"hotspot": {"id": "talk_tonho", "at": "cast:tonho", "do": [
+      {"say": [["tonho", "story_pro_tonho_1"], ["tonho", "story_pro_tonho_2"], ["tonho", "story_pro_tonho_3"]]}
+     ]}}],
+     "until": {"event": "used:talk_tonho"}},
+    {"id": "hospital", "obj": "story_pro_obj_marta", "marker": "cast:marta",
+     "do": [{"hotspot": {"id": "talk_marta", "at": "cast:marta", "do": [
+      {"say": [["marta", "story_pro_marta_1"], ["marta", "story_pro_marta_2"], ["marta", "story_pro_marta_3"]]}
+     ]}}],
+     "until": {"event": "used:talk_marta"}}
+   ],
+   "then": [
+    {"card": {"title": "story_pro_card_terca", "sub": "story_pro_card_terca_sub", "s": 3.5}},
+    {"time": {"date": [2004, 2, 24], "at": "21:00"}},
+    {"cast_off": "valdir"}, {"cast_off": "tonho"}, {"cast_off": "gilmar"}, {"cast_off": "rubens"}, {"cast_off": "arnaldo"},
+    {"cast_off": "ligia"},
+    {"teleport": "avenida_bloco"},
+    {"crowd": {"id": "bloco", "at": "avenida_bloco", "n": 28, "r": 9, "look": "carnaval"}},
+    {"vehicle": {"id": "trio", "at": "avenida_trio", "model": "trio_eletrico", "heading": 180, "fuel": 0.5, "key": false}},
+    {"cast": {"id": "marta", "at": "avenida_marta"}},
+    {"cast": {"id": "luana", "at": "avenida_marta+1.2,0.4"}},
+    {"cast": {"id": "foliao", "at": "avenida_marta+3,2", "mode": "cheer"}},
+    {"music": "br_axe"},
+    {"checkpoint": true}
+   ]},
+
+  {"id": "bloco", "obj": "story_pro_obj_bloco", "marker": "cast:marta",
+   "do": [{"hotspot": {"id": "talk_bloco", "at": "cast:marta", "do": [
+    {"say": [["luana", "story_pro_luana_1"], ["marta", "story_pro_marta_4"], ["luana", "story_pro_luana_2"],
+             ["marta", "story_pro_marta_5"], ["luana", "story_pro_luana_3"]]}
+   ]}}],
+   "until": {"event": "used:talk_bloco"},
+   "then": [
+    {"bark": ["luana", "story_pro_luana_bark_cinza"]},
+    {"wait": 2.0},
+    {"kill": {"id": "foliao", "rise": true}},
+    {"sfx": "distant_scream", "db": -2.0},
+    {"wait": 1.5},
+    {"crowd_turn": {"id": "bloco", "share": 0.14}},
+    {"crowd_flee": {"id": "bloco", "from": "avenida_bloco"}},
+    {"music": "none"},
+    {"sfx": "zombie_alert", "db": -2.0},
+    {"say": [["marta", "story_pro_marta_6"], ["marta", "story_pro_marta_7"], ["luana", "story_pro_luana_4"],
+             ["marta", "story_pro_marta_8"]]}
+   ]},
+
+  {"id": "fuga", "obj": "story_pro_obj_fuga", "marker": "place:farmacia_frente",
+   "do": [
+    {"go": {"id": "marta", "to": "hospital_frente", "run": true}},
+    {"follow": "luana"},
+    {"protect": "luana"},
+    {"music": "br_tensao"},
+    {"zombies": {"at": "avenida_bloco", "n": 3, "r": 8, "min_r": 4, "outfit": "carnaval_abada"}}
+   ],
+   "until": {"all": [{"at": "place:farmacia_frente", "r": 4}, {"near": ["cast:luana", "place:farmacia_frente"], "r": 6}]},
+   "fail": {"dead": "luana"},
+   "on_fail": [{"note": "story_pro_fail_luana", "kind": "danger"}],
+   "retry": true,
+   "then": [
+    {"unprotect": "luana"},
+    {"stay": "luana"},
+    {"cast_off": "marta"},
+    {"music": "none"},
+    {"say": [["celia", "story_pro_celia_6"], ["luana", "story_pro_luana_5"], ["celia", "story_pro_celia_7"],
+             ["luana", "story_pro_luana_6"], ["celia", "story_pro_celia_8"]]}
+   ]}
+ ]
+}

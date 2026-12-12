@@ -24,11 +24,16 @@ var loot: LootSystem
 var interactions: Interactions
 ## Taking the stairs between the levels of a building.
 var stairs: Stairs
+var payphones: Payphones
 var director: EventDirector
 var vehicles: VehicleSystem
 ## Survivors in the safe zones (trade and missions).
 var npcs: NpcSystem
 var fires: FireSystem
+## The story mode's chapter script (null in the open world).
+var story: StoryDirector
+## The story mode's screens: dialogue, objectives, chapter cards, endings.
+var story_ui: StoryUI
 ## Build placement state (see [BuildSystem]); empty when not placing.
 var placing: Dictionary = {}
 ## How restful the current sleep is (1 bed, less for a sofa or a bedroll).
@@ -82,7 +87,8 @@ var _start_cd := 0.0
 var _trap_t := 0.0
 ## Building the player last walked into (its name is shown once per visit).
 var _last_bid := 0
-## Special region the player was last in: "", "safezone" or "military".
+## Special region the player was last in: "", "safezone", "military" or
+## "br:<role>@<bairro or beach>" inside a Brazilian region.
 var _last_region := ""
 var _music_t := 0.0
 
@@ -98,7 +104,10 @@ func _ready() -> void:
 		_new_game(Router.pending_world, Router.pending_character)
 	_build_scene()
 	started_real_time = Time.get_ticks_msec() / 1000.0
-	if Router.pending_load_slot == "":
+	if Router.pending_load_slot == "" and story != null:
+		save()
+		story_checkpoint()
+	elif Router.pending_load_slot == "":
 		save()
 		message(Data.t("msg_welcome", [str(survivor.profile.get("name", ""))]), "info")
 		if bool(Settings.get_value("game", "tutorial")):
@@ -117,6 +126,9 @@ func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
 	var over: Dictionary = world_opts.get("options", {})
 	for k in over.keys():
 		options[k] = over[k]
+	if mode_id == "story":
+		_new_story_game(world_opts, char_opts)
+		return
 	world_seed = int(world_opts.get("seed", 0))
 	if world_seed == 0:
 		world_seed = rng.randi_range(1, 2147483646)
@@ -146,6 +158,61 @@ func _new_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
 	streamer.create_town()
 	player.setup(self, survivor, world.spawn_point)
 	streamer.ensure_around(world.spawn_point)
+
+
+## The story mode: one chapter on the Vale do Turvo map ([StoryData]).
+## [param world_opts] holds "chapter" and, for every chapter after the
+## first, the "carry" of the one before: {flags, clues, survivor, slot}.
+## Each chapter is a fresh world on the same map (the same seed), so
+## doors, loot and bodies start over while the story goes on.
+func _new_story_game(world_opts: Dictionary, char_opts: Dictionary) -> void:
+	var chapter_id := str(world_opts.get("chapter", "prologue"))
+	var carry: Dictionary = world_opts.get("carry", {})
+	var ch := StoryData.chapter(chapter_id)
+	var st: Dictionary = ch.get("start", {})
+	options["zombie_density"] = float(st.get("zombies", options.get("zombie_density", 0.0)))
+	world_seed = int(StoryData.map_plan().get("seed", 20040221))
+	rng.seed = world_seed
+	world = WorldData.new()
+	clock = GameClock.new(float(options.get("day_length_minutes", 60.0)))
+	weather = Weather.new(rng)
+	weather.intensity = float(options.get("weather_extremes", 1.0))
+	survivor = Survivor.new(rng)
+	if carry.has("survivor"):
+		survivor.from_dict(carry["survivor"])
+	else:
+		var copts := char_opts.duplicate(true)
+		if str(copts.get("name", "")) == "":
+			copts["name"] = "Sobrevivente"
+		survivor.create(copts)
+		survivor.main.items.clear()
+	survivor.survival.needs_mult = float(options.get("needs_mult", 1.0))
+	power_off_day = 1 << 30
+	water_off_day = 1 << 30
+	loot = LootSystem.new(world_seed, float(options.get("loot_mult", 1.0)))
+	slot = str(carry.get("slot", "")) if str(carry.get("slot", "")) != "" else "story_%d" % int(Time.get_unix_time_from_system())
+	_make_systems()
+	streamer = SectorStreamer.new(self, world, world_seed)
+	streamer.story_map = true
+	var spawn := StoryData.place_pos(str(st.get("place", "")))
+	if not is_finite(spawn.x):
+		spawn = Vector2(StoryData.sector_rect().get_center() * WorldData.SECTOR)
+	world.spawn_point = spawn
+	player.setup(self, survivor, spawn)
+	streamer.ensure_around(spawn)
+	player.world_pos = physics.resolve(spawn, Player.RADIUS)
+	_make_story()
+	StoryProfile.chapter_started(chapter_id, carry)
+	story.start_chapter(chapter_id, carry)
+
+
+func _make_story() -> void:
+	story = StoryDirector.new()
+	story.name = "Story"
+	add_child(story)
+	story.setup(self)
+	story.chapter_finished.connect(_on_story_chapter_finished)
+	story.ending_reached.connect(_on_story_ending)
 
 
 func _start_kit(kit: String) -> void:
@@ -181,6 +248,7 @@ func _make_systems() -> void:
 	renderer.setup(world)
 	interactions = Interactions.new(self)
 	stairs = Stairs.new(self)
+	payphones = Payphones.new(self)
 	director = EventDirector.new(self)
 	zombies = ZombieManager.new()
 	zombies.name = "Zombies"
@@ -238,6 +306,13 @@ func _build_scene() -> void:
 	pl.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(pl)
 	_ui_layer = pl
+	if story != null:
+		var sl := CanvasLayer.new()
+		sl.layer = 12
+		add_child(sl)
+		story_ui = StoryUI.new()
+		sl.add_child(story_ui)
+		story_ui.setup(self)
 	pause_menu = PauseMenu.new()
 	pl.add_child(pause_menu)
 	pause_menu.visible = false
@@ -269,6 +344,13 @@ func _process(delta: float) -> void:
 	if _ended:
 		return
 	delta = minf(delta, 0.1)
+	if story != null:
+		story.update(delta)
+		if _ended:
+			return
+		if story.is_frozen():
+			_frozen_frame(delta)
+			return
 	# Timed jobs (crafting, building, gathering, fishing, reading) run game
 	# time faster while they last; their scale is stored on the action.
 	if player.state != "sleep":
@@ -297,6 +379,8 @@ func _process(delta: float) -> void:
 	_queued.clear()
 	zombies.update(delta)
 	npcs.update(delta)
+	if story != null:
+		story.cast.update(delta)
 	fires.update_world(dh)
 	fires.update_view(delta)
 	vehicles.update_view(delta)
@@ -306,8 +390,11 @@ func _process(delta: float) -> void:
 		var et := player.tile()
 		if not Levels.is_pocket_tile(et.x, et.y):
 			world.mark_explored(et.x, et.y, int(Data.bal("map.explore_radius", 14)))
-		_announce_region()
+		if story == null:
+			_announce_region()
 		BuildSystem.tick_traps(self)
+		BrItems.tick(self)  # v0.9: gas cylinders lying near a fire blow up
+		payphones.tick(0.5)
 	_check_death_spot()
 	_update_survival(delta, dh)
 	weather.update(dh, clock)
@@ -337,10 +424,43 @@ func _process(delta: float) -> void:
 		message(Data.t("msg_autosaved"), "dim")
 
 
+## One frame while the story holds the world (dialogue, a choice, a title
+## card): the clock, zombies and people stop; the player stands; the view,
+## the HUD and the windows go on.
+func _frozen_frame(delta: float) -> void:
+	player.update(delta, {"move": Vector2.ZERO, "mouse_world": player.world_pos + player.facing})
+	vehicles.update_driving(delta, {})
+	story.cast.update_view(delta)
+	renderer.set_player(player.world_pos)
+	renderer.update_view(player.world_pos, delta)
+	_update_camera(delta)
+	_update_listener()
+	corpse_view.update_view(delta)
+	fx.update_fx(delta)
+	lighting.update_overlay(delta)
+	weather_fx.update_fx(delta)
+	hud.update_hud(delta)
+	windows.update_windows(delta)
+	_attack_click = false
+	_queued.clear()
+
+
 func _without_move(inp: Dictionary) -> Dictionary:
 	var out := inp.duplicate()
 	out["move"] = Vector2.ZERO
 	return out
+
+
+## True when the movement keys walk along the streets (setting
+## game.move_keys "grid", the default; see [method Iso.street_keys_to_screen])
+## rather than across the screen. The controller's stick always points on
+## screen, and the classic steering reads the keys as throttle and wheel.
+func keys_follow_streets() -> bool:
+	if Pad.using_pad:
+		return false
+	if not vehicles.driving.is_empty() and str(Settings.get_value("game", "drive_mode", "screen")) == "classic":
+		return false
+	return str(Settings.get_value("game", "move_keys", "grid")) == "grid"
 
 
 func _gather_input() -> Dictionary:
@@ -349,6 +469,8 @@ func _gather_input() -> Dictionary:
 	# With a controller in a menu the left stick moves the cursor instead.
 	if (not ui_block or windows.allows_movement()) and not Pad.cursor_active:
 		mv = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		if keys_follow_streets():
+			mv = Iso.street_keys_to_screen(mv)
 	var mouse := pointer_world("aim")
 	_aim_world = mouse
 	var run := Input.is_action_pressed("run")
@@ -521,13 +643,34 @@ func _announce_region() -> void:
 		region = "safezone"
 	elif SectorGen.is_military(k, world_seed):
 		region = "military"
+	else:
+		var role := BrRegions.role_at(k, world_seed)
+		if role != "":
+			region = "br:%s@%s" % [role, _br_region_name(k, role)]
 	if region == _last_region:
 		return
-	if region != "":
+	if region.begins_with("br:"):
+		var parts := region.substr(3).split("@")
+		message(Data.t("msg_enter_bairro", [parts[1], Data.t("rg_" + parts[0])]), "info")
+	elif region != "":
 		message(Data.t("msg_enter_" + region), "good" if region == "safezone" else "warn")
 	elif _last_region == "safezone":
 		message(Data.t("msg_leave_safezone"), "warn")
 	_last_region = region
+
+
+## Brazilian region role (see [BrRegions]) where the player is, or "".
+func player_br_role() -> String:
+	if not _last_region.begins_with("br:"):
+		return ""
+	return _last_region.substr(3).get_slice("@", 0)
+
+
+## Name of the bairro or beach of sector [param k] with region [param role].
+func _br_region_name(k: Vector2i, role: String) -> String:
+	if role == BrRegions.ORLA:
+		return BrRegions.ORLA_NAMES[BrRegions.orla_index(k)]
+	return BrRegions.bairro_name(BrRegions.bairro_origin(k, world_seed), world_seed)
 
 
 ## Logs the name of the building the player has just walked into.
@@ -680,7 +823,8 @@ func _on_hour(hour: int) -> void:
 				player.flashlight_on = false
 				message(Data.t("msg_flashlight_dead"), "warn")
 	interactions.on_hour()
-	director.hourly()
+	if story == null:
+		director.hourly()
 	Events.hour_passed.emit(hour)
 	_update_ambient()
 
@@ -691,10 +835,16 @@ func _on_day(day: int) -> void:
 	Platform.set_stat_max("days_survived_max", day)
 	if day >= 1:
 		Platform.add_stat("days_total", 1)
-	director.daily(day)
+	if story == null:
+		director.daily(day)
 
 
 func _check_utilities(initial: bool) -> void:
+	# In the story the chapters switch the power and the water (set_utilities).
+	if story != null:
+		if initial:
+			Events.utilities_changed.emit(power_on, water_on)
+		return
 	var day := clock.days_survived_int()
 	var p := day < power_off_day
 	var w := day < water_off_day
@@ -725,13 +875,15 @@ func cold_hours_since(ts: float) -> float:
 func _update_ambient() -> void:
 	var night := clock.is_night()
 	var pt := player.tile() if player else Vector2i.ZERO
-	var indoors := world.building_at(pt.x, pt.y) != 0
+	var indoors := world.building_at(pt.x, pt.y) != 0 and world.roof_at(pt.x, pt.y) != 0
 	if weather.rain > 0.1:
 		var rid := "rain" if weather.rain < 0.7 else "heavy_rain"
 		Audio.set_ambient("weather", rid, lerpf(0.25, 0.85, weather.rain) * (0.45 if indoors else 1.0))
 	else:
 		Audio.set_ambient("weather", "", 0.0)
 	var base := "indoor" if indoors else ("night" if night else ("wind" if weather.wind > 0.55 else "day"))
+	if not indoors:
+		base = RegionMusic.ambient(player_br_role(), Data.audio_meta.get("ambient", {}), base)
 	Audio.set_ambient("base", base, 0.35 if indoors else 0.55)
 	if not power_on and clock.days_survived_int() >= power_off_day:
 		Audio.set_ambient("hum", "", 0.0)
@@ -739,18 +891,23 @@ func _update_ambient() -> void:
 
 ## Picks background music from the situation (called every few seconds).
 func _update_music() -> void:
+	# The story picks its own music for a scene.
+	if story != null and story.state.music != "":
+		return
 	var threats := 0
 	for z in zombies.query(player.world_pos, 14.0):
 		if z.state in ["chase", "attack"]:
 			threats += 1
+	var have: Dictionary = Data.audio_meta.get("music", {})
 	if threats >= 3:
-		Audio.play_music("tension_loop", 1.5)
+		Audio.play_music(RegionMusic.tension(player_br_role(), have, "tension_loop"), 1.5)
 		_music_calm_t = 0.0
 		return
 	_music_calm_t += 3.0
 	if _music_calm_t > 45.0:
 		if rng.randf() < 0.08:
-			Audio.play_music("explore_night" if clock.is_night() else "explore_day", 4.0)
+			var calm := "explore_night" if clock.is_night() else "explore_day"
+			Audio.play_music(RegionMusic.pick(player_br_role(), clock.is_night(), rng.randf(), have, calm), 4.0)
 			_music_calm_t = -240.0
 		elif _music_calm_t > 0.0 and _music_calm_t < 60.0:
 			Audio.play_music("", 6.0)
@@ -1073,6 +1230,9 @@ func _die(cause: String) -> void:
 		c = "unknown"
 	Audio.play_ui("death", -2.0)
 	Events.player_died.emit(c)
+	if story != null:
+		_story_died(c)
+		return
 	if Respawn.enabled(options):
 		_die_and_wait(c)
 		return
@@ -1177,6 +1337,109 @@ func _check_death_spot() -> void:
 		survivor.death_spot = {}
 
 
+# --- Story mode ------------------------------------------------------------
+
+## Switches the town's power and water (story chapters: the city goes dark
+## on the 11th of March, the water stays on until the end).
+func set_utilities(p: bool, w: bool) -> void:
+	if power_on and not p:
+		power_off_hours = clock.hours
+	elif p:
+		power_off_hours = -1.0
+	var changed := p != power_on or w != water_on
+	power_on = p
+	water_on = w
+	if changed:
+		Events.utilities_changed.emit(power_on, water_on)
+
+
+## Moves the player to [param p] (a story cut), with any followers.
+func story_teleport(p: Vector2) -> void:
+	if not vehicles.driving.is_empty():
+		vehicles.driving["speed"] = 0.0
+		vehicles.exit_vehicle()
+	streamer.ensure_around(p)
+	player.world_pos = physics.resolve(p, Player.RADIUS)
+	player.sync()
+	snap_camera()
+	if story != null:
+		story.cast.on_teleport(player.world_pos)
+
+
+## After the story changed the date and hour: the light, sounds and music follow.
+func on_story_time_jump() -> void:
+	_update_ambient()
+	_music_calm_t = 0.0
+
+
+## [param n] fires within [param r] tiles of [param p] (the hospital falls, the city burns).
+func story_fires(p: Vector2, r: float, n: int) -> void:
+	for i in n:
+		var q := p + Vector2.from_angle(rng.randf() * TAU) * r * sqrt(rng.randf())
+		fires.ignite(Vector2i(int(floor(q.x)), int(floor(q.y))), -1.0, true)
+
+
+## Stores the current state as the chapter's checkpoint (dying goes back here).
+func story_checkpoint() -> void:
+	if story == null or _dead:
+		return
+	if streamer != null:
+		streamer.flush_staged()
+	save()
+	SaveManager.save_checkpoint(slot, SaveManager.load_game(slot))
+
+
+## Goes back to the last checkpoint (after dying, or when the chapter
+## script says so: seen by the soldiers, a protected person died...).
+func story_retry() -> void:
+	var cp := SaveManager.load_checkpoint(slot)
+	if cp.is_empty():
+		push_warning("GameSession: no story checkpoint in %s" % slot)
+		return
+	SaveManager.save_game(slot, cp, _save_meta())
+	_ended = true
+	Router.pending_load_slot = slot
+	Router.go("game")
+
+
+func _story_died(cause: String) -> void:
+	message(Data.t("msg_you_died"), "danger")
+	var t := get_tree().create_timer(float(Data.bal("story.death_screen_delay_s", 2.0)))
+	t.timeout.connect(func() -> void:
+		if is_instance_valid(story_ui):
+			story_ui.show_death(cause))
+
+
+func _on_story_chapter_finished(id: String) -> void:
+	var next := StoryData.next_chapter(id)
+	StoryProfile.chapter_done(id)
+	var carry := story.carry()
+	carry["survivor"] = survivor.to_dict()
+	carry["slot"] = slot
+	if next == "":
+		# The last chapter always ends with an ending; this is only a safety net.
+		_on_story_ending(StoryLogic.ending(story.state.flags))
+		return
+	story_ui.show_chapter_done(id, func() -> void: start_story_chapter(next, carry))
+
+
+## Leaves this chapter's world and starts chapter [param id] with [param carry].
+func start_story_chapter(id: String, carry: Dictionary) -> void:
+	Router.pending_world = {"mode": "story", "chapter": id, "carry": carry}
+	Router.pending_load_slot = ""
+	_ended = true
+	Router.go("game")
+
+
+func _on_story_ending(kind: String) -> void:
+	StoryProfile.ending_seen(kind)
+	# The story is over: its save no longer continues anywhere, and the
+	# world stops (the ending screens run on their own).
+	SaveManager.delete_slot(slot)
+	_ended = true
+	story_ui.show_ending(kind, story.state.flags)
+
+
 # --- Save / load -----------------------------------------------------------
 
 func save() -> bool:
@@ -1195,12 +1458,23 @@ func save() -> bool:
 		"interactions": interactions.to_save(),
 		"npcs": npcs.to_save(),
 	}
-	var meta := {"name": str(survivor.profile.get("name", "")), "profession": str(survivor.profile.get("profession", "")),
-		"days": snappedf(clock.days_survived(), 0.1), "mode": mode_id, "kills": int(survivor.stats.get("kills", 0))}
-	var ok := SaveManager.save_game(slot, state, meta)
+	if story != null:
+		state["story"] = story.to_save()
+		state["util"]["power_on"] = power_on
+		state["util"]["water_on"] = water_on
+	var ok := SaveManager.save_game(slot, state, _save_meta())
 	if not ok:
 		message(Data.t("msg_save_failed"), "danger")
 	return ok
+
+
+func _save_meta() -> Dictionary:
+	var meta := {"name": str(survivor.profile.get("name", "")), "profession": str(survivor.profile.get("profession", "")),
+		"days": snappedf(clock.days_survived(), 0.1), "mode": mode_id, "kills": int(survivor.stats.get("kills", 0))}
+	if story != null:
+		meta["chapter"] = story.state.chapter
+		meta["chapter_title"] = str(story.chapter.get("title", ""))
+	return meta
 
 
 func _load(slot_name: String) -> bool:
@@ -1233,6 +1507,7 @@ func _load(slot_name: String) -> bool:
 	_make_systems()
 	npcs.from_save(st.get("npcs", {}), world_seed)
 	streamer = SectorStreamer.new(self, world, world_seed)
+	streamer.story_map = mode_id == "story"
 	zombies.from_save(st.get("zombies", {}))
 	var pd: Dictionary = st.get("player", {})
 	player.setup(self, survivor, Vector2(float(pd.get("x", world.spawn_point.x)), float(pd.get("y", world.spawn_point.y))))
@@ -1243,17 +1518,29 @@ func _load(slot_name: String) -> bool:
 	interactions.from_save(st.get("interactions", {}))
 	power_on = clock.days_survived_int() < power_off_day
 	water_on = clock.days_survived_int() < water_off_day
+	if mode_id == "story":
+		power_on = bool(u.get("power_on", true))
+		water_on = bool(u.get("water_on", true))
+		_make_story()
+		story.from_save(st.get("story", {}))
 	return true
 
 
 func _exit_tree() -> void:
 	if streamer != null:
 		streamer.shutdown()
+	# Positional loops (trio, motorbike, orelhao) belong to this world.
+	Audio.stop_all_loops()
 
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _dead and not _ended and world != null:
 		save()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST and _dead and not _ended and world != null and story != null:
+		# Closing the window while dead in the story: continue from the checkpoint.
+		var cp := SaveManager.load_checkpoint(slot)
+		if not cp.is_empty():
+			SaveManager.save_game(slot, cp, _save_meta())
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST and _dead and not _ended and world != null and Respawn.enabled(options):
 		# Closing the window while dead must not undo the death: respawn
 		# (which saves) first.

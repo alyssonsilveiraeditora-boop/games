@@ -1,0 +1,1585 @@
+{
+  "_doc": "v0.9 Brazilian items: new loot tables for the Brazilian regions (feira, beach, padaria, boteco, street carts, newsstand, metro, carnival, favela rooftops) and a few staples appended to ordinary kitchens and supermarkets. Cold tables (fridges/freezers): quiosque_geladeira, boteco_geladeira.",
+  "tables": {
+    "feira_frutas": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "manga",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "abacaxi",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coco",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "limao",
+          "w": 5,
+          "min": 2,
+          "max": 6
+        },
+        {
+          "id": "banana",
+          "w": 5,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "orange",
+          "w": 4,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "apple",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "feira_verduras": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "mandioca",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "potato",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "onion",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "tomato",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cabbage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "carrot",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "corn",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "limao",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "milho_pipoca",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "feira_pastel": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "pastel",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "caldo_de_cana",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "guarana",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "soda",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "feira_bebidas": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "caldo_de_cana",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coconut_water",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "guarana",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "suco_maracuja",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "beer",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "quiosque_balcao": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "coco",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "coconut_water",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "torresmo",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "pacoca",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cachaca",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "limao",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "sugar",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "rag",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "botijao_gas",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "quiosque_geladeira": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "beer",
+          "w": 6,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cerveja_garrafa",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "guarana",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coconut_water",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "acai",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "suco_maracuja",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "isopor_praia": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "beer",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "guarana",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "coconut_water",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "farofa",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "manga",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "banana",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cachaca",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "crackers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "salva_vidas_caixa": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "apito",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bandage",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "disinfectant",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rope",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "flashlight",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "first_aid_kit",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rag",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "padaria_estufa": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "coxinha",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "pao_de_queijo",
+          "w": 7,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "esfiha",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "pastel",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "pao_frances",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    "padaria_vitrine": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "brigadeiro",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pao_de_queijo",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "guava_paste",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pacoca",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "requeijao",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "mortadela",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cheese",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "milk",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "padaria_cesto": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "pao_frances",
+          "w": 12,
+          "min": 2,
+          "max": 8
+        },
+        {
+          "id": "bread",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "padaria_balcao": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "cafe_coado",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "pacoca",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "cigarettes",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "achocolatado",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "condensed_milk",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guarana",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "newspaper",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "boteco_balcao": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "torresmo",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cachaca",
+          "w": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cerveja_garrafa",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "caipirinha",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "limao",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "pacoca",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "peanuts",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "rag",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pandeiro",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "boteco_prateleira": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "cachaca",
+          "w": 8,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 4,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "sugar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "limao",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "salt",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pacoca",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "matches",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "candle",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "boteco_geladeira": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "cerveja_garrafa",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "beer",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "guarana",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "mortadela",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sausage",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cheese",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "requeijao",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "boteco_engradado": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "cerveja_garrafa",
+          "w": 8,
+          "min": 1,
+          "max": 6
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 10,
+          "min": 2,
+          "max": 5
+        }
+      ]
+    },
+    "carrinho_lanche": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "sausage",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "bread",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pao_frances",
+          "w": 3,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "guarana",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "soda",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "mortadela",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "carrinho_salgados": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "coxinha",
+          "w": 8,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "pastel",
+          "w": 5,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "esfiha",
+          "w": 5,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "pao_de_queijo",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "guarana",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "soda",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "carrinho_pipoca": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "pipoca",
+          "w": 8,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "milho_pipoca",
+          "w": 6,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "salt",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "sugar",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guarana",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "matches",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "botijao_gas",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "banca_jornal": {
+      "rolls": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "id": "newspaper",
+          "w": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_crosswords",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "comic_book",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pacoca",
+          "w": 3,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "chocolate",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guarana",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "apito",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "bilheteria_metro": {
+      "rolls": [
+        0,
+        3
+      ],
+      "entries": [
+        {
+          "id": "newspaper",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pen",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "flashlight",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cafe_coado",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "town_map",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "walkie_talkie",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pacoca",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "bandage",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    "metro_achados": {
+      "rolls": [
+        1,
+        4
+      ],
+      "entries": [
+        {
+          "id": "water_bottle",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "magazine_gossip",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "newspaper",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pao_de_queijo",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "guarana",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cigarettes",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lighter",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "painkillers",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tshirt",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hoodie",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "baseball_cap",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "backpack_school",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "cassette_blank",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "radio_portable",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "battery",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "bandage",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "apito",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pandeiro",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "pacoca",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "carnaval_isopor": {
+      "rolls": [
+        0,
+        5
+      ],
+      "entries": [
+        {
+          "id": "beer",
+          "w": 10,
+          "min": 1,
+          "max": 4
+        },
+        {
+          "id": "cerveja_garrafa",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "guarana",
+          "w": 4,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "caipirinha",
+          "w": 3,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cachaca",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "water_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "soda",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "pacoca",
+          "w": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "apito",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rojao",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    "favela_laje": {
+      "rolls": [
+        0,
+        4
+      ],
+      "entries": [
+        {
+          "id": "botijao_gas",
+          "w": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rede_dormir",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "hammer",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "screwdriver",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "saw",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "nails",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "plank",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "rope",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "twine",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "tarp",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bucket",
+          "w": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bed_sheet",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "tshirt",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cerveja_garrafa",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "empty_glass_bottle",
+          "w": 2,
+          "min": 1,
+          "max": 3
+        },
+        {
+          "id": "estilingue",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "rojao",
+          "w": 2,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "water_bottle_tainted",
+          "w": 1,
+          "min": 1,
+          "max": 1
+        }
+      ]
+    }
+  },
+  "extend": {
+    "res_kitchen_cabinet": [
+      {
+        "id": "achocolatado",
+        "w": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "farofa",
+        "w": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "pacoca",
+        "w": 1,
+        "min": 1,
+        "max": 3
+      }
+    ],
+    "res_pantry": [
+      {
+        "id": "achocolatado",
+        "w": 1,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "farofa",
+        "w": 1,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "milho_pipoca",
+        "w": 1,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "res_fridge": [
+      {
+        "id": "requeijao",
+        "w": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "limao",
+        "w": 2,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "id": "guarana",
+        "w": 2,
+        "min": 1,
+        "max": 2
+      }
+    ],
+    "res_counter": [
+      {
+        "id": "filtro_barro",
+        "w": 1,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "market_shelf_food": [
+      {
+        "id": "farofa",
+        "w": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "achocolatado",
+        "w": 2,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "id": "pacoca",
+        "w": 2,
+        "min": 1,
+        "max": 4
+      },
+      {
+        "id": "milho_pipoca",
+        "w": 1,
+        "min": 1,
+        "max": 1
+      }
+    ],
+    "market_shelf_drinks": [
+      {
+        "id": "guarana",
+        "w": 4,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "id": "suco_maracuja",
+        "w": 2,
+        "min": 1,
+        "max": 2
+      }
+    ]
+  }
+}

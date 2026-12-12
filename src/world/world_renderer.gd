@@ -18,9 +18,13 @@ const TALL_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "street
 	"bookshelf", "fridge", "cupboard", "metal_locker", "shelf_store", "shelf_metal", "fridge_display",
 	"clothes_rack", "shoe_shelf",
 	"gun_rack", "toolbox_cabinet", "gas_pump", "bus_stop", "car_lift", "watchtower", "flag_pole", "radio_mast",
-	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall", "stairs_up"]
+	"water_tank", "scaffold", "portable_toilet", "newsstand", "market_stall", "stairs_up",
+	# Brazilian regions.
+	"tree_coqueiro", "poste_eletrico", "poste_curvo", "caixa_dagua_suporte", "escada_laje", "orelhao",
+	"placa_metro", "placa_estacao", "cobertura_estacao", "bilheteria", "mascara_gigante", "faixa_carnaval",
+	"lona", "varal", "caixa_som"]
 const SWAY_PROPS := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "bush", "hedge",
-	"grass_tuft_0", "grass_tuft_1", "grass_tuft_2", "flowers"]
+	"grass_tuft_0", "grass_tuft_1", "grass_tuft_2", "flowers", "tree_coqueiro", "tree_coqueiro_jovem"]
 
 var world: WorldData
 ## y-sorted parent shared with dynamic actors (player, zombies, vehicles).
@@ -50,6 +54,14 @@ var _center := Vector2i(-999, -999)
 var _fade_timer := 0.0
 var _faded: Array = []
 var _cut_reach := Vector2(640.0, 400.0)  # balance render.wall_cut_reach
+## Graffiti frames per orientation in the walls atlas (pichacao_n_0..11).
+const GRAFFITI_FRAMES := 12
+## Decal variants of the Carnaval streets (assets/sprites/fx/confete_N.png,
+## latinhas_N.png).
+const CONFETTI_VARIANTS := 4
+const CANS_VARIANTS := 2
+## Share of graffiti per wall material (balance render.graffiti).
+var _graffiti: Dictionary = {}
 var _hole_lift := 30.0                   # balance render.see_through.chest
 var _hole_radius := Vector2(32.0, 46.0)  # balance render.see_through.radius
 var _hole_softness := 0.6                # balance render.see_through.softness
@@ -80,17 +92,11 @@ func setup(w: WorldData) -> void:
 		prop_pages.append(Data.tex(ENV + "props_%d.png" % i))
 		i += 1
 	_resolve_floor_rects()
-	for k in 6:
-		var t := Data.tex("res://assets/sprites/fx/blood_%d.png" % k)
+	var dp := decal_paths()
+	for key: String in dp:
+		var t := Data.tex(str(dp[key]))
 		if t:
-			decal_textures["blood_%d" % k] = t
-	for k in 2:
-		var t2 := Data.tex("res://assets/sprites/fx/blood_trail_%d.png" % k)
-		if t2:
-			decal_textures["trail_%d" % k] = t2
-	var gl := Data.tex("res://assets/sprites/fx/glass_shards.png")
-	if gl:
-		decal_textures["glass_0"] = gl
+			decal_textures[key] = t
 	var sh := load("res://src/shaders/canvas_env_sway.gdshader") as Shader
 	if sh:
 		sway_material = ShaderMaterial.new()
@@ -112,6 +118,7 @@ func setup(w: WorldData) -> void:
 		cutaway_material.set_shader_parameter("anchor", Vector2(an[0], an[1]))
 		cutaway_material.set_shader_parameter("hd_scale", float(Data.hd_scale(ENV + "walls.png")))
 		cutaway_material.set_shader_parameter("stub_height", float(Data.bal("render.wall_cut_height", 10.0)))
+	_graffiti = Data.bal("render.graffiti", {})
 	var reach: Variant = Data.bal("render.wall_cut_reach", [640.0, 400.0])
 	if reach is Array and (reach as Array).size() == 2:
 		_cut_reach = Vector2(float(reach[0]), float(reach[1]))
@@ -133,6 +140,24 @@ func setup(w: WorldData) -> void:
 			m.set_shader_parameter("hole_radius", _hole_radius)
 			m.set_shader_parameter("softness", _hole_softness)
 			m.set_shader_parameter("min_alpha", float(d.get("min_alpha", 0.25)))
+
+
+## Ground decal textures by the key [method MapCanvas.add_decal] stores
+## ("<kind>_<variant>"): blood pools and trails, glass shards, and the
+## confetti and crushed cans left in the Carnaval streets.
+static func decal_paths() -> Dictionary:
+	var fx := "res://assets/sprites/fx/"
+	var out := {}
+	for k in 6:
+		out["blood_%d" % k] = fx + "blood_%d.png" % k
+	for k in 2:
+		out["trail_%d" % k] = fx + "blood_trail_%d.png" % k
+	out["glass_0"] = fx + "glass_shards.png"
+	for k in CONFETTI_VARIANTS:
+		out["confete_%d" % k] = fx + "confete_%d.png" % k
+	for k in CANS_VARIANTS:
+		out["latinhas_%d" % k] = fx + "latinhas_%d.png" % k
+	return out
 
 
 func _resolve_floor_rects() -> void:
@@ -303,10 +328,28 @@ func _sprite(tex: Texture2D, region: Rect2, anchor_px: Vector2, at: Vector2, sor
 	return s
 
 
+## Wall frames drawn under another name. A metro car is three tiles wide, so
+## its cab front is three wall pieces: the two halves of the cab with their
+## headlights ("trem_frente_a" and "trem_frente_c") and a windscreen panel
+## between them ("trem_frente_b").
+const WALL_ALIASES := {
+	"trem_frente_a_n_plain": "trem_frente_n_a", "trem_frente_a_w_plain": "trem_frente_w_a",
+	"trem_frente_b_n_plain": "trem_n_window", "trem_frente_b_w_plain": "trem_w_window",
+	"trem_frente_c_n_plain": "trem_frente_n_b", "trem_frente_c_w_plain": "trem_frente_w_b",
+	"trem_frente_n_plain": "trem_frente_n", "trem_frente_w_plain": "trem_frente_w",
+}
+
+
+## The walls atlas frame a wall piece named [param name] is drawn with.
+static func wall_frame_name(name: String) -> String:
+	return str(WALL_ALIASES.get(name, name))
+
+
 func _wall_frame(name: String) -> Variant:
 	var frames: Dictionary = Data.walls_meta.get("frames", {})
-	if frames.has(name):
-		return Data.grid_rect(int(frames[name]), Data.walls_meta)
+	var real := wall_frame_name(name)
+	if frames.has(real):
+		return Data.grid_rect(int(frames[real]), Data.walls_meta)
 	return null
 
 
@@ -337,6 +380,9 @@ func edge_frames(side: int, x: int, y: int) -> Array:
 	match kind:
 		WorldData.Kind.WALL:
 			out.append("%s_%s_plain" % [mat, o])
+			var tag := graffiti_frame(mat, side, x, y)
+			if tag != "":
+				out.append(tag)
 		WorldData.Kind.WINDOW:
 			var wi: Dictionary = world.windows.get(k, {})
 			var st := str(wi.get("state", "closed"))
@@ -363,6 +409,22 @@ func edge_frames(side: int, x: int, y: int) -> Array:
 			else:
 				out.append("fence_wood_%s_gate_%s" % [o, state])
 	return out
+
+
+## Graffiti overlay for the plain wall edge (side, x, y) of material
+## [param mat], or "". Only the materials of the Brazilian regions listed in
+## balance render.graffiti carry one, on a share of the faces the camera sees
+## from outdoors (the south face of an N edge, the east face of a W edge),
+## picked by position so it never changes.
+func graffiti_frame(mat: String, side: int, x: int, y: int) -> String:
+	var share := float(_graffiti.get(mat, 0.0))
+	if share <= 0.0 or world.building_at(x, y) != 0:
+		return ""
+	var h := hash(Vector3i(x, y, side * 7919 + 17)) & 0x7FFFFFFF
+	if float(h % 1000) / 1000.0 >= share:
+		return ""
+	var name := "pichacao_%s_%d" % ["n" if side == WorldData.Side.N else "w", (h / 1000) % GRAFFITI_FRAMES]
+	return name if _wall_frame(name) != null else ""
 
 
 func _build_edge(ch: Dictionary, side: int, x: int, y: int) -> void:
@@ -392,6 +454,14 @@ func _build_edge(ch: Dictionary, side: int, x: int, y: int) -> void:
 	(ch["edges"] as Dictionary)[world.edge_key(side, x, y)] = sprites
 
 
+## Storeys drawn above the ground floor of the street building [param info]
+## (its floors above, capped by levels.json "visual_max_storeys"); a rooftop
+## terrace (laje) on top is not a storey.
+static func visual_storeys(info: Dictionary) -> int:
+	var n := int(info.get("floors", 0)) - (1 if bool(info.get("laje", false)) else 0)
+	return clampi(n, 0, int(Data.levels.get("visual_max_storeys", 4)))
+
+
 ## Building on the street with floors above whose outer wall is the edge
 ## (side, x, y), or {}.
 func _tall_building_of(side: int, x: int, y: int) -> Dictionary:
@@ -414,7 +484,9 @@ func _build_upper_storeys(ch: Dictionary, side: int, x: int, y: int, at: Vector2
 	var info := _tall_building_of(side, x, y)
 	if info.is_empty():
 		return
-	var storeys := mini(int(info["floors"]), int(Data.levels.get("visual_max_storeys", 4)))
+	var storeys := visual_storeys(info)
+	if storeys <= 0:
+		return
 	var o := "n" if side == WorldData.Side.N else "w"
 	var mat := str(info.get("ext", world.edge_material(side, x, y))).trim_suffix("_built")
 	var bid := int(info["id"])
@@ -448,8 +520,8 @@ func _build_roof(ch: Dictionary, x: int, y: int) -> void:
 	var r := Data.grid_rect(int(frames[name]), Data.roofs_meta)
 	var lift := 1
 	var tall := world.building_info(world.building_at(x, y))
-	if int(tall.get("floors", 0)) > 0 and not tall.has("level"):
-		lift += mini(int(tall["floors"]), int(Data.levels.get("visual_max_storeys", 4)))
+	if not tall.has("level"):
+		lift += visual_storeys(tall)
 	var at := Iso.to_screen(Vector2(x, y)) + Vector2(0, -Iso.WALL_HEIGHT_PX * lift)
 	var key := Iso.sort_key_cell(x, y, 15.0)
 	var dm: Array = Data.roofs_meta.get("diamond", [0, 0, 64, 32])

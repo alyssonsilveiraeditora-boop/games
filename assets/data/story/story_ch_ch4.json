@@ -1,0 +1,300 @@
+{
+ "_doc": "Capítulo 4 — Prédio 7. Dr. Rubens explains the cure (TR-7 + the POP-LP7 dilution table). Optional decision: the POP copy in the flooded basement safe is a second source of the formula (the only one if the envelope was given to Arnaldo). Texts: assets/i18n/strings_story_c4.json.",
+ "id": "ch4",
+ "title": "story_c4_title",
+ "subtitle": "story_c4_sub",
+ "done_text": "story_c4_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   11
+  ],
+  "at": "23:30",
+  "place": "quimica_bueiro",
+  "weather": "rain",
+  "zombies": 0.35,
+  "power": false,
+  "water": true,
+  "saturation": 0.6
+ },
+ "init": [
+  {
+   "music": "explore_night"
+  },
+  {
+   "give": "flashlight"
+  },
+  {
+   "note": "story_c4_tip_lanterna"
+  }
+ ],
+ "steps": [
+  {
+   "id": "entrar",
+   "obj": "story_c4_obj_entrar",
+   "marker": "place:quimica_dentro",
+   "do": [
+    {
+     "say": [
+      [
+       "player",
+       "story_c4_player_1"
+      ]
+     ]
+    },
+    {
+     "zombies": {
+      "at": "quimica_dentro",
+      "n": 4,
+      "r": 12,
+      "min_r": 6
+     }
+    }
+   ],
+   "until": {
+    "at": "place:quimica_dentro",
+    "r": 5
+   },
+   "then": [
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "rubens",
+   "obj": "story_c4_obj_rubens",
+   "marker": "place:predio7_lab",
+   "do": [
+    {
+     "cast": {
+      "id": "rubens",
+      "at": "predio7_lab"
+     }
+    },
+    {
+     "zombies": {
+      "at": "predio7_lab",
+      "n": 3,
+      "r": 9,
+      "min_r": 5
+     }
+    },
+    {
+     "hotspot": {
+      "id": "talk_rubens",
+      "at": "cast:rubens",
+      "do": [
+       {
+        "say": [
+         [
+          "rubens",
+          "story_c4_rubens_1"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_2"
+         ],
+         [
+          "player",
+          "story_c4_player_2"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_3"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_4"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_5"
+         ],
+         [
+          "player",
+          "story_c4_player_3"
+         ],
+         [
+          "rubens",
+          "story_c4_rubens_6"
+         ]
+        ]
+       },
+       {
+        "clue": "fitas_rubens"
+       },
+       {
+        "flag": {
+         "knows_tr7": true
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:talk_rubens"
+   },
+   "then": [
+    {
+     "if": {
+      "flag": "envelope_kept"
+     },
+     "then": [
+      {
+       "say": [
+        [
+         "rubens",
+         "story_c4_rubens_jornal"
+        ]
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        [
+         "rubens",
+         "story_c4_rubens_sem"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "choice": {
+      "id": "cofre",
+      "who": "rubens",
+      "text": "story_c4_ask_cofre",
+      "options": [
+       {
+        "text": "story_c4_opt_cofre",
+        "do": [
+         {
+          "goto": "cofre"
+         }
+        ]
+       },
+       {
+        "text": "story_c4_opt_sair",
+        "do": [
+         {
+          "goto": "fuga"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cofre",
+   "obj": "story_c4_obj_cofre",
+   "marker": "place:predio7_controle",
+   "do": [
+    {
+     "zombies": {
+      "at": "predio7_controle",
+      "n": 4,
+      "r": 7,
+      "min_r": 3
+     }
+    },
+    {
+     "hotspot": {
+      "id": "cofre",
+      "at": "place:predio7_controle",
+      "do": [
+       {
+        "give": "story_pop_copia"
+       },
+       {
+        "flag": {
+         "pop_copia": true
+        }
+       },
+       {
+        "say": [
+         [
+          "player",
+          "story_c4_cofre_1"
+         ]
+        ]
+       }
+      ],
+      "label": "story_c4_act_cofre"
+     }
+    }
+   ],
+   "until": {
+    "event": "used:cofre"
+   },
+   "then": [
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "fuga",
+   "obj": "story_c4_obj_fuga",
+   "marker": "place:quimica_bueiro",
+   "do": [
+    {
+     "say": [
+      [
+       "rubens",
+       "story_c4_rubens_7"
+      ]
+     ]
+    },
+    {
+     "cast_off": "rubens"
+    },
+    {
+     "sfx": "distant_scream",
+     "db": -2
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "horde": {
+      "from": "quimica_dentro+0,-10",
+      "to": "predio7_saida",
+      "n": 10,
+      "r": 5
+     }
+    }
+   ],
+   "until": {
+    "at": "place:quimica_bueiro",
+    "r": 5
+   },
+   "then": [
+    {
+     "card": {
+      "title": "story_c4_card_fim",
+      "s": 3
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       12
+      ],
+      "at": "05:30"
+     }
+    },
+    {
+     "end_chapter": true
+    }
+   ]
+  }
+ ]
+}

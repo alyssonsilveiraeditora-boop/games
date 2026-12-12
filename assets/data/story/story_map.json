@@ -1,0 +1,1353 @@
+{
+ "_doc": "Map of the story mode (design/narrative/modo-historia.md, section 4). 12 x 12 sectors of 64 tiles placed at origin_sector of the world. Schema: 'grid' rows are y 0..11, one character per sector x 0..11 (see 'codes'). Roads run on sector borders: 'h' lines are horizontal at y (corner row) from x0 to x1, 'v' lines vertical at x from y0 to y1; 'w' is the half-width drawn on each side (3 or 6). Building rects are [x, y, w, h] in tiles inside their sector; 'face' is the side with the street door. Places are what the chapter scripts point at: a building (its rect), or a point [x, y] inside a sector. Landmark sectors ('L') are built by the StoryMapGen builder named in 'landmarks'.",
+ "origin_sector": [
+  122,
+  122
+ ],
+ "size": [
+  12,
+  12
+ ],
+ "codes": {
+  "F": "border",
+  "f": "forest",
+  "C": "country",
+  "S": "suburb",
+  "U": "urban",
+  "D": "downtown",
+  "W": "farm",
+  "R": "river",
+  "L": "landmark"
+ },
+ "grid": [
+  "FFFFFFFFFRFF",
+  "FLLCCLCCfRFF",
+  "FLLCCCCCfRFF",
+  "FCCCLULCfRFF",
+  "FCSULLUCLRLF",
+  "FCSLLLUUCRLF",
+  "FCSSULUCCRFF",
+  "FCCSSCCCLRFF",
+  "FLLCCLCCCRFF",
+  "FSSSCCWWCRFF",
+  "FSLSCCLLCRFF",
+  "FFFFFFFFFRFF"
+ ],
+ "roads": [
+  {
+   "id": "avenida",
+   "h": 5,
+   "x0": 1,
+   "x1": 12,
+   "w": 6
+  },
+  {
+   "id": "rua_hospital",
+   "h": 3,
+   "x0": 3,
+   "x1": 7,
+   "w": 3
+  },
+  {
+   "id": "rua_subestacao",
+   "h": 2,
+   "x0": 3,
+   "x1": 7,
+   "w": 3
+  },
+  {
+   "id": "rua_eta",
+   "h": 7,
+   "x0": 3,
+   "x1": 9,
+   "w": 3
+  },
+  {
+   "id": "estrada_vila_nova",
+   "h": 10,
+   "x0": 1,
+   "x1": 6,
+   "w": 3
+  },
+  {
+   "id": "rua_quimica",
+   "v": 3,
+   "y0": 1,
+   "y1": 10,
+   "w": 3
+  },
+  {
+   "id": "rua_central",
+   "v": 6,
+   "y0": 2,
+   "y1": 11,
+   "w": 6
+  },
+  {
+   "id": "beira_rio",
+   "v": 9,
+   "y0": 5,
+   "y1": 8,
+   "w": 3
+  }
+ ],
+ "river": {
+  "column": 9,
+  "x0": 18,
+  "x1": 42,
+  "meander": 4
+ },
+ "stream": {
+  "id": "ribeirao",
+  "row": 2,
+  "x0": 2,
+  "x1": 9,
+  "y": 40,
+  "width": 3,
+  "source": [
+   2,
+   2,
+   46,
+   40
+  ]
+ },
+ "landmarks": [
+  {
+   "sector": [
+    1,
+    1
+   ],
+   "builder": "quimica"
+  },
+  {
+   "sector": [
+    2,
+    1
+   ],
+   "builder": "quimica"
+  },
+  {
+   "sector": [
+    1,
+    2
+   ],
+   "builder": "quimica"
+  },
+  {
+   "sector": [
+    2,
+    2
+   ],
+   "builder": "quimica"
+  },
+  {
+   "sector": [
+    5,
+    1
+   ],
+   "builder": "subestacao"
+  },
+  {
+   "sector": [
+    4,
+    3
+   ],
+   "builder": "radio"
+  },
+  {
+   "sector": [
+    6,
+    3
+   ],
+   "builder": "hospital"
+  },
+  {
+   "sector": [
+    4,
+    4
+   ],
+   "builder": "centro_girassol"
+  },
+  {
+   "sector": [
+    5,
+    4
+   ],
+   "builder": "centro_farmacia"
+  },
+  {
+   "sector": [
+    8,
+    4
+   ],
+   "builder": "recanto"
+  },
+  {
+   "sector": [
+    10,
+    4
+   ],
+   "builder": "cordao_n"
+  },
+  {
+   "sector": [
+    10,
+    5
+   ],
+   "builder": "cordao_s"
+  },
+  {
+   "sector": [
+    3,
+    5
+   ],
+   "builder": "escola"
+  },
+  {
+   "sector": [
+    4,
+    5
+   ],
+   "builder": "clube"
+  },
+  {
+   "sector": [
+    5,
+    5
+   ],
+   "builder": "posto_policial"
+  },
+  {
+   "sector": [
+    5,
+    6
+   ],
+   "builder": "oficina"
+  },
+  {
+   "sector": [
+    8,
+    7
+   ],
+   "builder": "eta"
+  },
+  {
+   "sector": [
+    1,
+    8
+   ],
+   "builder": "pedreira"
+  },
+  {
+   "sector": [
+    2,
+    8
+   ],
+   "builder": "pedreira"
+  },
+  {
+   "sector": [
+    5,
+    8
+   ],
+   "builder": "cemiterio"
+  },
+  {
+   "sector": [
+    2,
+    10
+   ],
+   "builder": "frigorifico"
+  },
+  {
+   "sector": [
+    6,
+    10
+   ],
+   "builder": "sitio_casa"
+  },
+  {
+   "sector": [
+    7,
+    10
+   ],
+   "builder": "sitio_galpao"
+  }
+ ],
+ "buildings": {
+  "quimica_portaria": {
+   "sector": [
+    2,
+    1
+   ],
+   "type": "office",
+   "rect": [
+    42,
+    38,
+    12,
+    9
+   ],
+   "face": "e"
+  },
+  "quimica_ambulatorio": {
+   "sector": [
+    2,
+    1
+   ],
+   "type": "clinic",
+   "rect": [
+    16,
+    30,
+    20,
+    14
+   ],
+   "face": "s"
+  },
+  "quimica_galpao": {
+   "sector": [
+    1,
+    1
+   ],
+   "type": "warehouse",
+   "rect": [
+    12,
+    24,
+    26,
+    16
+   ],
+   "face": "s"
+  },
+  "predio7": {
+   "sector": [
+    1,
+    2
+   ],
+   "type": "clinic",
+   "rect": [
+    12,
+    10,
+    24,
+    15
+   ],
+   "face": "e"
+  },
+  "quimica_deposito": {
+   "sector": [
+    2,
+    2
+   ],
+   "type": "warehouse",
+   "rect": [
+    12,
+    10,
+    24,
+    15
+   ],
+   "face": "e"
+  },
+  "subestacao_casa": {
+   "sector": [
+    5,
+    1
+   ],
+   "type": "office",
+   "rect": [
+    26,
+    40,
+    14,
+    9
+   ],
+   "face": "s"
+  },
+  "radio": {
+   "sector": [
+    4,
+    3
+   ],
+   "type": "office",
+   "rect": [
+    22,
+    16,
+    16,
+    13
+   ],
+   "face": "n"
+  },
+  "hospital": {
+   "sector": [
+    6,
+    3
+   ],
+   "type": "hospital",
+   "rect": [
+    12,
+    12,
+    42,
+    28
+   ],
+   "face": "n"
+  },
+  "girassol": {
+   "sector": [
+    4,
+    4
+   ],
+   "type": "supermarket",
+   "rect": [
+    8,
+    30,
+    26,
+    18
+   ],
+   "face": "s"
+  },
+  "farmacia": {
+   "sector": [
+    5,
+    4
+   ],
+   "type": "pharmacy",
+   "rect": [
+    8,
+    38,
+    12,
+    10
+   ],
+   "face": "s"
+  },
+  "aurorense": {
+   "sector": [
+    5,
+    4
+   ],
+   "type": "office",
+   "rect": [
+    26,
+    34,
+    18,
+    14
+   ],
+   "face": "s"
+  },
+  "padaria_centro": {
+   "sector": [
+    5,
+    4
+   ],
+   "type": "padaria",
+   "rect": [
+    48,
+    38,
+    10,
+    10
+   ],
+   "face": "s"
+  },
+  "recanto": {
+   "sector": [
+    8,
+    4
+   ],
+   "type": "restaurant",
+   "rect": [
+    8,
+    34,
+    15,
+    11
+   ],
+   "face": "s"
+  },
+  "posto_gasolina": {
+   "sector": [
+    8,
+    4
+   ],
+   "type": "gas_station",
+   "rect": [
+    34,
+    38,
+    12,
+    9
+   ],
+   "face": "s"
+  },
+  "escola": {
+   "sector": [
+    3,
+    5
+   ],
+   "type": "school",
+   "rect": [
+    12,
+    10,
+    26,
+    18
+   ],
+   "face": "n"
+  },
+  "ginasio": {
+   "sector": [
+    3,
+    5
+   ],
+   "type": "warehouse",
+   "rect": [
+    12,
+    36,
+    28,
+    17
+   ],
+   "face": "e"
+  },
+  "clube": {
+   "sector": [
+    4,
+    5
+   ],
+   "type": "restaurant",
+   "rect": [
+    10,
+    12,
+    15,
+    11
+   ],
+   "face": "n"
+  },
+  "posto_policial": {
+   "sector": [
+    5,
+    5
+   ],
+   "type": "police",
+   "rect": [
+    22,
+    12,
+    22,
+    14
+   ],
+   "face": "n"
+  },
+  "oficina": {
+   "sector": [
+    5,
+    6
+   ],
+   "type": "mechanic",
+   "rect": [
+    34,
+    20,
+    18,
+    13
+   ],
+   "face": "e"
+  },
+  "eta": {
+   "sector": [
+    8,
+    7
+   ],
+   "type": "warehouse",
+   "rect": [
+    14,
+    14,
+    22,
+    14
+   ],
+   "face": "n"
+  },
+  "eta_captacao": {
+   "sector": [
+    8,
+    7
+   ],
+   "type": "office",
+   "rect": [
+    44,
+    34,
+    10,
+    8
+   ],
+   "face": "e"
+  },
+  "capela": {
+   "sector": [
+    5,
+    8
+   ],
+   "type": "church",
+   "rect": [
+    40,
+    24,
+    12,
+    16
+   ],
+   "face": "e"
+  },
+  "frigorifico": {
+   "sector": [
+    2,
+    10
+   ],
+   "type": "warehouse",
+   "rect": [
+    14,
+    12,
+    28,
+    16
+   ],
+   "face": "n"
+  },
+  "sitio_casa": {
+   "sector": [
+    6,
+    10
+   ],
+   "type": "house",
+   "rect": [
+    16,
+    18,
+    12,
+    10
+   ],
+   "face": "w"
+  },
+  "sitio_galpao": {
+   "sector": [
+    7,
+    10
+   ],
+   "type": "barn",
+   "rect": [
+    12,
+    16,
+    14,
+    11
+   ],
+   "face": "w"
+  }
+ },
+ "places": {
+  "farmacia_frente": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    14,
+    52
+   ]
+  },
+  "moto_farmacia": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    18,
+    53
+   ]
+  },
+  "aurorense_frente": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    35,
+    51
+   ]
+  },
+  "quimica_portao": {
+   "sector": [
+    2,
+    1
+   ],
+   "at": [
+    58,
+    42
+   ]
+  },
+  "quimica_dentro": {
+   "sector": [
+    2,
+    1
+   ],
+   "at": [
+    38,
+    50
+   ]
+  },
+  "quimica_bueiro": {
+   "sector": [
+    3,
+    2
+   ],
+   "at": [
+    6,
+    40
+   ]
+  },
+  "quimica_cano": {
+   "sector": [
+    2,
+    2
+   ],
+   "at": [
+    50,
+    40
+   ]
+  },
+  "predio7_controle": {
+   "sector": [
+    1,
+    2
+   ],
+   "at": [
+    14,
+    23
+   ]
+  },
+  "ribeirao_amostra": {
+   "sector": [
+    4,
+    2
+   ],
+   "at": [
+    20,
+    38
+   ]
+  },
+  "marcas_pneu": {
+   "sector": [
+    2,
+    3
+   ],
+   "at": [
+    58,
+    30
+   ]
+  },
+  "subestacao_patio": {
+   "sector": [
+    5,
+    1
+   ],
+   "at": [
+    32,
+    24
+   ]
+  },
+  "radio_gerador": {
+   "sector": [
+    4,
+    3
+   ],
+   "at": [
+    41,
+    22
+   ]
+  },
+  "hospital_frente": {
+   "sector": [
+    6,
+    3
+   ],
+   "at": [
+    32,
+    6
+   ]
+  },
+  "hospital_almoxarifado": {
+   "sector": [
+    6,
+    3
+   ],
+   "at": [
+    48,
+    30
+   ]
+  },
+  "avenida_bloco": {
+   "sector": [
+    5,
+    5
+   ],
+   "at": [
+    30,
+    2
+   ]
+  },
+  "avenida_trio": {
+   "sector": [
+    4,
+    5
+   ],
+   "at": [
+    40,
+    2
+   ]
+  },
+  "praca": {
+   "sector": [
+    4,
+    4
+   ],
+   "at": [
+    46,
+    34
+   ]
+  },
+  "ginasio_frente": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    44,
+    44
+   ]
+  },
+  "ginasio_fileira_c": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    24,
+    44
+   ]
+  },
+  "escola_frente": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    24,
+    6
+   ]
+  },
+  "oficina_frente": {
+   "sector": [
+    5,
+    6
+   ],
+   "at": [
+    56,
+    26
+   ]
+  },
+  "monte_areia": {
+   "sector": [
+    5,
+    6
+   ],
+   "at": [
+    30,
+    40
+   ]
+  },
+  "ponte": {
+   "sector": [
+    9,
+    4
+   ],
+   "at": [
+    30,
+    61
+   ]
+  },
+  "ponte_oeste": {
+   "sector": [
+    8,
+    4
+   ],
+   "at": [
+    56,
+    61
+   ]
+  },
+  "cordao": {
+   "sector": [
+    10,
+    4
+   ],
+   "at": [
+    22,
+    61
+   ]
+  },
+  "recanto_frente": {
+   "sector": [
+    8,
+    4
+   ],
+   "at": [
+    16,
+    50
+   ]
+  },
+  "eta_frente": {
+   "sector": [
+    8,
+    7
+   ],
+   "at": [
+    24,
+    8
+   ]
+  },
+  "eta_comporta": {
+   "sector": [
+    9,
+    7
+   ],
+   "at": [
+    16,
+    40
+   ]
+  },
+  "eta_bombas": {
+   "sector": [
+    8,
+    7
+   ],
+   "at": [
+    44,
+    46
+   ]
+  },
+  "eta_torre": {
+   "sector": [
+    8,
+    7
+   ],
+   "at": [
+    26,
+    34
+   ]
+  },
+  "pedreira_posto": {
+   "sector": [
+    2,
+    8
+   ],
+   "at": [
+    30,
+    30
+   ]
+  },
+  "cemiterio": {
+   "sector": [
+    5,
+    8
+   ],
+   "at": [
+    24,
+    32
+   ]
+  },
+  "estrada_cemiterio": {
+   "sector": [
+    6,
+    9
+   ],
+   "at": [
+    3,
+    32
+   ]
+  },
+  "frigorifico_patio": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    28,
+    36
+   ]
+  },
+  "frigorifico_escuta": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    46,
+    22
+   ]
+  },
+  "vila_nova": {
+   "sector": [
+    1,
+    9
+   ],
+   "at": [
+    40,
+    40
+   ]
+  },
+  "sitio_frente": {
+   "sector": [
+    6,
+    10
+   ],
+   "at": [
+    8,
+    22
+   ]
+  },
+  "sitio_galpao_porta": {
+   "sector": [
+    7,
+    10
+   ],
+   "at": [
+    10,
+    22
+   ]
+  },
+  "sitio_poco": {
+   "sector": [
+    6,
+    10
+   ],
+   "at": [
+    40,
+    40
+   ]
+  },
+  "farmacia_balcao": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    14,
+    42
+   ]
+  },
+  "portaria_gilmar": {
+   "sector": [
+    2,
+    1
+   ],
+   "at": [
+    50,
+    42
+   ]
+  },
+  "ambulatorio_rubens": {
+   "sector": [
+    2,
+    1
+   ],
+   "at": [
+    24,
+    38
+   ]
+  },
+  "ambulatorio_quadro": {
+   "sector": [
+    2,
+    1
+   ],
+   "at": [
+    30,
+    34
+   ]
+  },
+  "aurorense_ligia": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    35,
+    42
+   ]
+  },
+  "aurorense_cofre": {
+   "sector": [
+    5,
+    4
+   ],
+   "at": [
+    30,
+    37
+   ]
+  },
+  "radio_valdir": {
+   "sector": [
+    4,
+    3
+   ],
+   "at": [
+    30,
+    22
+   ]
+  },
+  "oficina_tonho": {
+   "sector": [
+    5,
+    6
+   ],
+   "at": [
+    44,
+    26
+   ]
+  },
+  "oficina_kombi": {
+   "sector": [
+    5,
+    6
+   ],
+   "at": [
+    56,
+    30
+   ]
+  },
+  "hospital_marta": {
+   "sector": [
+    6,
+    3
+   ],
+   "at": [
+    32,
+    16
+   ]
+  },
+  "hospital_ficha": {
+   "sector": [
+    6,
+    3
+   ],
+   "at": [
+    44,
+    24
+   ]
+  },
+  "hospital_corredor": {
+   "sector": [
+    6,
+    3
+   ],
+   "at": [
+    32,
+    22
+   ]
+  },
+  "ginasio_porta": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    42,
+    44
+   ]
+  },
+  "ginasio_dentro": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    30,
+    44
+   ]
+  },
+  "ginasio_lab": {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    16,
+    40
+   ]
+  },
+  "avenida_marta": {
+   "sector": [
+    5,
+    5
+   ],
+   "at": [
+    26,
+    3
+   ]
+  },
+  "ponte_kombi": {
+   "sector": [
+    8,
+    4
+   ],
+   "at": [
+    44,
+    61
+   ]
+  },
+  "beira_rio_horda": {
+   "sector": [
+    9,
+    6
+   ],
+   "at": [
+    1,
+    30
+   ]
+  },
+  "eta_quim": {
+   "sector": [
+    8,
+    7
+   ],
+   "at": [
+    24,
+    20
+   ]
+  },
+  "frigorifico_paulo": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    26,
+    18
+   ]
+  },
+  "frigorifico_capitao": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    34,
+    36
+   ]
+  },
+  "frigorifico_tambores": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    36,
+    22
+   ]
+  },
+  "frigorifico_caminhonete": {
+   "sector": [
+    2,
+    10
+   ],
+   "at": [
+    28,
+    42
+   ]
+  },
+  "predio7_lab": {
+   "sector": [
+    1,
+    2
+   ],
+   "at": [
+    20,
+    16
+   ]
+  },
+  "predio7_saida": {
+   "sector": [
+    1,
+    2
+   ],
+   "at": [
+    38,
+    18
+   ]
+  },
+  "sitio_galpao_dentro": {
+   "sector": [
+    7,
+    10
+   ],
+   "at": [
+    18,
+    21
+   ]
+  }
+ },
+ "trio_route": [
+  {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    40,
+    2
+   ]
+  },
+  {
+   "sector": [
+    5,
+    5
+   ],
+   "at": [
+    30,
+    2
+   ]
+  },
+  {
+   "sector": [
+    6,
+    5
+   ],
+   "at": [
+    2,
+    30
+   ]
+  },
+  {
+   "sector": [
+    6,
+    7
+   ],
+   "at": [
+    2,
+    10
+   ]
+  },
+  {
+   "sector": [
+    4,
+    7
+   ],
+   "at": [
+    30,
+    2
+   ]
+  },
+  {
+   "sector": [
+    3,
+    6
+   ],
+   "at": [
+    2,
+    20
+   ]
+  },
+  {
+   "sector": [
+    3,
+    5
+   ],
+   "at": [
+    40,
+    2
+   ]
+  }
+ ]
+}

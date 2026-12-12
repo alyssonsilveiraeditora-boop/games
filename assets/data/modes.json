@@ -1,6 +1,6 @@
 {
   "_doc": "Game modes. 'options' are the world rules; sandbox exposes every option to the player. Option keys are documented in docs/game/data-schema.md#modes.",
-  "order": ["survivor", "apocalypse", "builder", "sandbox"],
+  "order": ["survivor", "apocalypse", "builder", "sandbox", "story"],
   "modes": {
     "survivor": {
       "name": {"en": "Survivor", "pt_BR": "Sobrevivente"},
@@ -100,6 +100,31 @@
         "weather_extremes": 1.0,
         "start_kit": "basic",
         "start_month": 3,
+        "death_mode": "permadeath"
+      }
+    },
+    "story": {
+      "name": {"en": "Story", "pt_BR": "História"},
+      "desc": {"en": "Quatorze Dias: the outbreak of Santa Aurora told in chapters, on its own map, with two endings.", "pt_BR": "Quatorze Dias: o surto de Santa Aurora contado em capítulos, num mapa próprio, com dois finais."},
+      "options": {
+        "zombie_density": 0.0,
+        "zombie_speed": "mixed",
+        "zombie_strength": 1.0,
+        "zombie_respawn_hours": 0,
+        "bite_infection": 0.0,
+        "scratch_infection": 0.0,
+        "laceration_infection": 0.0,
+        "loot_mult": 1.0,
+        "power_off_days": [9999, 9999],
+        "water_off_days": [9999, 9999],
+        "day_length_minutes": 48,
+        "needs_mult": 0.5,
+        "xp_mult": 1.0,
+        "build_cost_mult": 1.0,
+        "horde_events": 0.0,
+        "weather_extremes": 1.0,
+        "start_kit": "none",
+        "start_month": 2,
         "death_mode": "permadeath"
       }
     }

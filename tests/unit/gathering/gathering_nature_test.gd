@@ -59,6 +59,22 @@ func test_tree_yields_stay_inside_the_balance_ranges() -> void:
 			assert_true(int(got["branch"]) >= int(br[0]) and int(got["branch"]) <= int(br[1]), "%s branches" % t)
 
 
+func test_a_coconut_palm_gives_logs_and_coconuts() -> void:
+	assert_eq(Gathering.kind_of("tree_coqueiro"), "tree", "palms can be felled")
+	var extra: Array = ((Data.bal("gather.tree_extra", {}) as Dictionary).get("tree_coqueiro", {}) as Dictionary).get("coco", [])
+	assert_eq(extra.size(), 2, "coconuts per palm in balance")
+	if extra.size() < 2:
+		return
+	for s in 12:
+		var w := _world()
+		var got := Gathering.harvest_tree(w, w.add_object({"type": "tree_coqueiro", "x": O.x + 4, "y": O.y + 4}), _rng(s))
+		assert_true(int(got.get("coco", -1)) >= int(extra[0]) and int(got.get("coco", -1)) <= int(extra[1]), "coconuts %s" % [got])
+		assert_gt(float(got.get("log", 0)), 0.0, "and logs")
+	var w2 := _world()
+	var oak := Gathering.harvest_tree(w2, w2.add_object({"type": "tree_oak", "x": O.x + 4, "y": O.y + 4}), _rng(1))
+	assert_false(oak.has("coco"), "an oak drops no coconuts")
+
+
 func test_only_trees_can_be_felled() -> void:
 	var w := _world()
 	var oid := w.add_object({"type": "fridge", "x": O.x + 2, "y": O.y + 2})

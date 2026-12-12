@@ -17,7 +17,9 @@ extends RefCounted
 ## own; the GameSession glue below runs them as timed actions with tool wear,
 ## stamina, noise and XP. Every number comes from balance.json "gather.*".
 
-const TREES := ["tree_pine", "tree_oak", "tree_birch", "tree_dead"]
+## Trees that can be felled; tree_coqueiro (the coconut palm of the Brazilian
+## regions) also drops coconuts ("gather.tree_extra").
+const TREES := ["tree_pine", "tree_oak", "tree_birch", "tree_dead", "tree_coqueiro"]
 const BUSHES := ["bush"]
 const ROCK := "rock"
 const BOULDER := "boulder"
@@ -55,7 +57,9 @@ static func kind_of(prop: String) -> String:
 
 
 ## Fells tree [param oid]: removes it, leaves a walkable stump on its tile and
-## returns the yield {"log": n, "branch": m}. Returns {} if it is not a tree.
+## returns the yield {"log": n, "branch": m}, plus the tree's own extra items
+## from "gather.tree_extra" (a coconut palm: {"coco": n}). Returns {} if it is
+## not a tree.
 static func harvest_tree(w: WorldData, oid: int, rng: RandomNumberGenerator) -> Dictionary:
 	var o: Dictionary = w.objects.get(oid, {})
 	var prop := str(o.get("type", ""))
@@ -65,6 +69,12 @@ static func harvest_tree(w: WorldData, oid: int, rng: RandomNumberGenerator) -> 
 	var lr: Array = logs_def.get(prop, [2, 3])
 	var out := {"log": rng.randi_range(int(lr[0]), int(lr[1])),
 		"branch": _range("tree_branches", [2, 4], rng)}
+	var extra: Dictionary = (_bal("tree_extra", {}) as Dictionary).get(prop, {})
+	var ids := extra.keys()
+	ids.sort()
+	for id: String in ids:
+		var r: Array = extra[id]
+		out[id] = rng.randi_range(int(r[0]), int(r[1]))
 	var x := int(o["x"])
 	var y := int(o["y"])
 	w.remove_object(oid)
@@ -307,7 +317,9 @@ static func chop(game: GameSession, oid: int) -> void:
 		_give(game, got)
 		_xp(game, "xp_chop")
 		s.stats["trees"] = int(s.stats.get("trees", 0)) + 1
-		game.message(Data.t("msg_tree_felled", [int(got["log"]), int(got["branch"])]), "good"))
+		game.message(Data.t("msg_tree_felled", [int(got["log"]), int(got["branch"])]), "good")
+		if int(got.get("coco", 0)) > 0:
+			game.message(Data.t("msg_cocos_fell", [int(got["coco"])]), "good"))
 
 
 ## Cuts a stump away for firewood (clears the tile for building).

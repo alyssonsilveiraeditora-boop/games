@@ -1,0 +1,186 @@
+{
+ "story_c2_title": {
+  "en": "Chapter 2 — Fourteen Days",
+  "pt_BR": "Capítulo 2 — Quatorze Dias"
+ },
+ "story_c2_sub": {
+  "en": "March 4 to 6, 2004",
+  "pt_BR": "4 a 6 de março de 2004"
+ },
+ "story_c2_done": {
+  "en": "The bridge is closed. Nobody leaves the valley.",
+  "pt_BR": "A ponte está fechada. Ninguém sai do vale."
+ },
+ "story_c2_radio_1": {
+  "en": "Rádio Aurora: ...fourteen days left. The Army has closed the bridge. Stay at home.",
+  "pt_BR": "Rádio Aurora: ...faltam quatorze dias. O Exército fechou a ponte. Fiquem em casa."
+ },
+ "story_c2_obj_helena": {
+  "en": "Talk to Helena, the teacher",
+  "pt_BR": "Falar com a professora Helena"
+ },
+ "story_c2_helena_1": {
+  "en": "They closed the bridge. They call it quarantine. Fourteen days.",
+  "pt_BR": "Eles fecharam a ponte. Dizem que é quarentena. Quatorze dias."
+ },
+ "story_c2_helena_2": {
+  "en": "Tonho wants to cross with the Silva family in the van. That won't work.",
+  "pt_BR": "O Tonho vai tentar passar com a família Silva na Kombi. Isso não vai dar certo."
+ },
+ "story_c2_player_1": {
+  "en": "I'll go with him.",
+  "pt_BR": "Eu vou com ele."
+ },
+ "story_c2_helena_3": {
+  "en": "Then come back. We need someone who knows the streets.",
+  "pt_BR": "Então volta. A gente precisa de quem conhece as ruas."
+ },
+ "story_c2_obj_oficina": {
+  "en": "Go to Ferraz Garage",
+  "pt_BR": "Ir até a Oficina Ferraz"
+ },
+ "story_c2_obj_tonho": {
+  "en": "Talk to Tonho",
+  "pt_BR": "Falar com o Tonho"
+ },
+ "story_c2_tonho_1": {
+  "en": "The Silvas have a three-month-old. I won't leave him here.",
+  "pt_BR": "Os Silva têm um bebê de três meses. Não vou deixar ele aqui."
+ },
+ "story_c2_tonho_2": {
+  "en": "The van is full of people. You drive, I'll ride with you.",
+  "pt_BR": "A Kombi tá cheia de gente. Você dirige, eu vou do lado."
+ },
+ "story_c2_player_2": {
+  "en": "And if the Army won't let us through?",
+  "pt_BR": "E se o Exército não deixar?"
+ },
+ "story_c2_tonho_3": {
+  "en": "Then we talk. They have mothers too.",
+  "pt_BR": "Aí a gente conversa. Eles também têm mãe."
+ },
+ "story_c2_obj_ponte": {
+  "en": "Drive the van to the bridge",
+  "pt_BR": "Levar a Kombi até a ponte"
+ },
+ "story_c2_tip_kombi": {
+  "en": "Get in the van with E. Tonho comes along.",
+  "pt_BR": "Entre na Kombi com E. O Tonho vai junto."
+ },
+ "story_c2_tenente_1": {
+  "en": "Nobody crosses. Command's orders. Go home.",
+  "pt_BR": "Ninguém passa. Ordem do Comando. Volta pra casa."
+ },
+ "story_c2_tonho_4": {
+  "en": "There's a child in here, lieutenant! Nobody's sick!",
+  "pt_BR": "Tem criança aqui, tenente! Ninguém tá doente!"
+ },
+ "story_c2_tenente_2": {
+  "en": "Last warning!",
+  "pt_BR": "Último aviso!"
+ },
+ "story_c2_tonho_5": {
+  "en": "They fired in the air... The van stalled. And the noise... look at the riverbank!",
+  "pt_BR": "Atiraram pro alto... A Kombi afogou. E o barulho... olha a beira do rio!"
+ },
+ "story_c2_obj_partida": {
+  "en": "Protect Tonho while he restarts the van",
+  "pt_BR": "Proteger o Tonho enquanto ele dá partida"
+ },
+ "story_c2_count_partida": {
+  "en": "Restart",
+  "pt_BR": "Partida"
+ },
+ "story_c2_player_tonho": {
+  "en": "Tonho! ...I couldn't. I couldn't.",
+  "pt_BR": "Tonho! ...Não deu. Não deu."
+ },
+ "story_c2_tonho_6": {
+  "en": "It started! Everybody in!",
+  "pt_BR": "Pegou! Todo mundo pra dentro!"
+ },
+ "story_c2_tonho_7": {
+  "en": "I owe you one. If you need an engine, I'm your man.",
+  "pt_BR": "Fico te devendo essa. Se precisar de motor, é comigo."
+ },
+ "story_c2_card_noite": {
+  "en": "March 6, before dawn",
+  "pt_BR": "6 de março, madrugada"
+ },
+ "story_c2_card_noite_sub": {
+  "en": "School gym, row C",
+  "pt_BR": "Ginásio da escola, fileira C"
+ },
+ "story_c2_obj_fileira": {
+  "en": "Go to Marta, in row C",
+  "pt_BR": "Ir até a Marta, na fileira C"
+ },
+ "story_c2_marta_1": {
+  "en": "Mr. Valter won't last the night. Nothing brings the fever down.",
+  "pt_BR": "O seu Valter não passa de hoje. A febre não baixa com nada."
+ },
+ "story_c2_marta_2": {
+  "en": "Stay with me? I can't watch this alone anymore.",
+  "pt_BR": "Fica comigo? Eu não aguento mais ver isso sozinha."
+ },
+ "story_c2_player_3": {
+  "en": "I'll stay.",
+  "pt_BR": "Fico."
+ },
+ "story_c2_card_310": {
+  "en": "3:10 a.m.",
+  "pt_BR": "3h10"
+ },
+ "story_c2_marta_3": {
+  "en": "He's gone. I'll cover his face.",
+  "pt_BR": "Ele se foi. Vou cobrir o rosto dele."
+ },
+ "story_c2_card_340": {
+  "en": "3:40 a.m.",
+  "pt_BR": "3h40"
+ },
+ "story_c2_marta_4": {
+  "en": "He... sat up. My God, he sat up! Keep them away from me!",
+  "pt_BR": "Ele... sentou. Meu Deus, ele sentou! Segura eles longe de mim!"
+ },
+ "story_c2_obj_defesa": {
+  "en": "Defend the infirmary until dawn",
+  "pt_BR": "Defender a enfermaria até o amanhecer"
+ },
+ "story_c2_count_defesa": {
+  "en": "Dawn",
+  "pt_BR": "Amanhecer"
+ },
+ "story_c2_luana_marta": {
+  "en": "Mom! MOM!",
+  "pt_BR": "Mãe! MÃE!"
+ },
+ "story_c2_player_marta": {
+  "en": "Lu, come with me. Now. Don't look.",
+  "pt_BR": "Lu, vem comigo. Agora. Não olha."
+ },
+ "story_c2_marta_5": {
+  "en": "It's morning. We're still here.",
+  "pt_BR": "Amanheceu. A gente ainda tá aqui."
+ },
+ "story_c2_marta_6": {
+  "en": "The dead don't stay dead. This is no illness I know of.",
+  "pt_BR": "Os mortos não ficam mortos. Isso não é doença nenhuma que eu conheça."
+ },
+ "story_c2_obj_amanhecer": {
+  "en": "Listen to the radio",
+  "pt_BR": "Ouvir o rádio"
+ },
+ "story_c2_radio_2": {
+  "en": "Rádio Aurora: ...twelve days left. Command asks for calm. I repeat: twelve days left.",
+  "pt_BR": "Rádio Aurora: ...faltam doze dias. O Comando pede calma. Repito: faltam doze dias."
+ },
+ "story_c2_tonho_8": {
+  "en": "Twelve days until what? Nobody says what happens at the end.",
+  "pt_BR": "Doze dias pra quê, hein? Ninguém fala o que acontece no fim."
+ },
+ "story_c2_helena_tonho": {
+  "en": "Tonho didn't come back. The van is still at the bridge.",
+  "pt_BR": "O Tonho não voltou. A Kombi ficou na ponte."
+ }
+}

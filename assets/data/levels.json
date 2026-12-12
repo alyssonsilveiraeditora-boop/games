@@ -309,6 +309,25 @@
         "min_room": 4,
         "max_area": 36
       }
+    },
+    "casa_favela": {
+      "up": [
+        1,
+        2
+      ],
+      "up_chance": 0.6,
+      "basement_chance": 0.0,
+      "min_area": 30,
+      "top_layout": "laje",
+      "upper": {
+        "rooms": [
+          "quarto_favela",
+          "banheiro_favela",
+          "quarto_favela"
+        ],
+        "min_room": 3,
+        "max_area": 14
+      }
     }
   }
 }

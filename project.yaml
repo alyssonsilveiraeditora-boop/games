@@ -29,7 +29,7 @@ framework:
 # --- DEAD CITY – ÚLTIMO SOBREVIVENTE ---------------------------------------
 game:
   title: "DEAD CITY – ÚLTIMO SOBREVIVENTE"
-  version: "0.8.0"
+  version: "0.9.0"
 
 platform:
   multiplayer: false

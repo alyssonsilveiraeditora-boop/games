@@ -5,6 +5,10 @@ extends Node
 ## wear, crash damage and running over zombies, engine noise, headlights,
 ## horn, alarms, trunk/glovebox storage and basic repairs.
 ## Vehicle state is the plain dictionary stored in [member WorldData.vehicles].
+## v0.9: per-model data ([VehicleModels], vehicle_models.json) - handling,
+## tank and storage of the Brazilian models, motorbikes (rider shown, thrown
+## off or grabbed by zombies), the trio eletrico's sound system (a zombie
+## lure) and long vehicles drawn in screen strips.
 
 const VEH_PATH := "res://assets/sprites/env/"
 
@@ -22,6 +26,14 @@ var _crash_cd := 0.0     # seconds before another crash can hurt
 ## True while the key is being turned (or the car hot-wired): the movement
 ## keys held to start it must not cancel that.
 var starting := false
+var _strips: Dictionary = {}     # vid -> Array of Sprite2D (long vehicles)
+var _grab_t := 0.0               # seconds a zombie has been on the slow rider
+var _grab_told := false
+var _som: Array = []             # trios whose sound system is playing
+var _som_scan_t := 0.0
+var _som_keys: Dictionary = {}   # Audio loop keys of the trios playing now
+## Screen width (px) of the strips a long vehicle is drawn in.
+const STRIP_W := 32.0
 
 
 func setup(g: GameSession, p: Node2D) -> void:
@@ -62,6 +74,11 @@ func vehicle_options(vid: int) -> Array:
 	var s := game.survivor
 	var wreck := bool(v.get("wreck", false))
 	var name := Data.t("vehicle_" + str(v.get("model", "")))
+	var model := str(v.get("model", ""))
+	VehicleModels.init_record(v)
+	var moto := VehicleModels.is_moto(model)
+	if moto:
+		v["locked"] = false
 	if not wreck:
 		if bool(v.get("locked", false)):
 			if _has_key(v):
@@ -72,10 +89,19 @@ func vehicle_options(vid: int) -> Array:
 				out.append({"label": Data.t("act_try_vehicle_door"), "fn": func() -> void: game.message(Data.t("msg_vehicle_locked"), "info")})
 				out.append({"label": Data.t("act_smash_car_window"), "fn": func() -> void: _smash(v)})
 		else:
-			out.append({"label": Data.t("act_enter_vehicle", [name]), "fn": func() -> void: enter(v)})
-			out.append({"label": Data.t("act_glovebox"), "fn": func() -> void: _open_cont(v, "glove", Data.t("label_glovebox"))})
-	if not bool(v.get("locked", false)) or wreck:
-		out.append({"label": Data.t("act_trunk"), "fn": func() -> void: _open_cont(v, "trunk", Data.t("label_trunk"))})
+			out.append({"label": Data.t("brv_act_mount" if moto else "act_enter_vehicle", [name]), "fn": func() -> void: enter(v)})
+			if VehicleModels.has_glovebox(model):
+				out.append({"label": Data.t("act_glovebox"), "fn": func() -> void: _open_cont(v, "glove", Data.t("label_glovebox"))})
+	if (not bool(v.get("locked", false)) or wreck) and VehicleModels.has_trunk(model):
+		if moto:
+			out.append({"label": Data.t("brv_act_bau"), "fn": func() -> void: _open_cont(v, "trunk", Data.t("brv_label_bau"))})
+		else:
+			out.append({"label": Data.t("act_trunk"), "fn": func() -> void: _open_cont(v, "trunk", Data.t("label_trunk"))})
+	if not wreck and VehicleModels.has_sound_system(model):
+		if bool(v.get("som_on", false)):
+			out.append({"label": Data.t("brv_act_som_off"), "fn": func() -> void: toggle_som(v)})
+		else:
+			out.append({"label": Data.t("brv_act_som_on"), "fn": func() -> void: toggle_som(v)})
 	if not wreck:
 		var can := _fuel_can()
 		if not can.is_empty():
@@ -173,13 +199,19 @@ func _change_tire(v: Dictionary) -> void:
 # --- Driving ---------------------------------------------------------------
 
 func enter(v: Dictionary) -> void:
+	VehicleModels.init_record(v)
+	var moto := VehicleModels.is_moto(str(v.get("model", "")))
 	driving = v
 	_yaw = 0.0
+	_grab_t = 0.0
+	_grab_told = false
 	game.player.state = "drive"
-	game.player.visible = false
+	# On a motorbike the rider stays in view (and within the zombies' reach).
+	game.player.visible = moto and bool(VehicleModels.param(str(v["model"]), "rider_visible", true))
 	game.player.flashlight_on = false
-	Audio.play_at("car_door", game.player.world_pos, -4.0)
-	game.message(Data.t("msg_in_vehicle"), "dim")
+	if not moto:
+		Audio.play_at("car_door", game.player.world_pos, -4.0)
+	game.message(Data.t("brv_msg_on_moto" if moto else "msg_in_vehicle"), "dim")
 	var brake_key := Settings.pad_label("run") if Pad.using_pad else Settings.binding_label("run")
 	var classic := str(Settings.get_value("game", "drive_mode", "screen")) == "classic"
 	game.message(Data.t("msg_drive_how_classic" if classic else "msg_drive_how", [brake_key]), "dim")
@@ -235,7 +267,7 @@ func try_start() -> void:
 		v["battery"] = maxf(float(v["battery"]) - 0.02, 0.0)
 		if hotwire:
 			s.skills.add_xp("electrical", 4.0)
-		Audio.play_at("car_start", Vector2(float(v["x"]), float(v["y"])))
+		Audio.play_at(start_sound(str(v.get("model", ""))), Vector2(float(v["x"]), float(v["y"])))
 		game.emit_noise(Vector2(float(v["x"]), float(v["y"])), 18.0, "engine"), "idle")
 	game.player.action_finished.connect(func(_l: String, _ok: bool) -> void:
 		starting = false
@@ -255,10 +287,13 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 	elif _alarm_t <= 0.0:
 		Audio.set_ambient("car_alarm", "", 0.0)
 	_crash_cd = maxf(_crash_cd - delta, 0.0)
+	_update_som(delta)
 	if driving.is_empty():
 		return
 	var v := driving
-	var p := drive_params()
+	var model := str(v.get("model", ""))
+	var moto := VehicleModels.is_moto(model)
+	var p := VehicleModels.tune(drive_params(), model)
 	var running := bool(v.get("running", false))
 	var engine_on := running and float(v.get("fuel", 0.0)) > 0.0
 	var mv: Vector2 = inp.get("move", Vector2.ZERO)
@@ -266,6 +301,8 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 	var hd := float(v["heading"])
 	var half := _half(v)
 	var max_v := float(Data.bal("vehicle.max_speed", 9.0)) * (0.5 + 0.5 * float(v.get("engine", 0.5))) * _tire_factor(v)
+	if VehicleModels.has_model(model):
+		max_v *= VehicleModels.num(model, "speed_mult", 1.0)
 	var classic := str(Settings.get_value("game", "drive_mode", "screen")) == "classic"
 	var ctl := control_step(speed, _yaw, hd, mv, classic, bool(inp.get("run", false)), max_v, engine_on, half.x * 2.0, p, delta)
 	speed = float(ctl["speed"])
@@ -294,6 +331,7 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 					var along := (dirv - n * dirv.dot(n)).angle()
 					hd += clampf(wrapf(along - hd, -PI, PI), -float(p["align_rate"]) * dt, float(p["align_rate"]) * dt)
 		c = nc
+	var crash_throw := 0.0
 	if impact > float(p["crash_speed"]) and _crash_cd <= 0.0:
 		_crash_cd = 0.6
 		var dmg := impact * 0.025
@@ -302,20 +340,35 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 		Audio.play_at("car_crash", c)
 		game.emit_noise(c, 18.0, "crash")
 		if impact > float(p["hurt_speed"]):
-			game.survivor.body.inflict(["head", "torso", "neck"][game.rng.randi() % 3], "laceration", 0.3, impact * 1.5)
-			game.message(Data.t("msg_crash_hurt"), "danger")
+			if moto:
+				# No dash on a bike: the rider goes over the bars (below).
+				crash_throw = impact
+			else:
+				game.survivor.body.inflict(["head", "torso", "neck"][game.rng.randi() % 3], "laceration", 0.3, impact * 1.5)
+				game.message(Data.t("msg_crash_hurt"), "danger")
 	v["x"] = c.x
 	v["y"] = c.y
 	v["heading"] = wrapf(hd, -PI, PI)
 	if running:
-		v["fuel"] = maxf(float(v["fuel"]) - c.distance_to(start) * float(Data.bal("vehicle.fuel_per_tile", 0.01)) - delta * 0.0008, 0.0)
+		var fuel_tile := float(Data.bal("vehicle.fuel_per_tile", 0.01))
+		if VehicleModels.has_model(model):
+			fuel_tile *= VehicleModels.num(model, "fuel_mult", 1.0)
+		v["fuel"] = maxf(float(v["fuel"]) - c.distance_to(start) * fuel_tile - delta * 0.0008, 0.0)
 		if float(v["fuel"]) <= 0.0:
 			v["running"] = false
 			game.message(Data.t("msg_out_of_fuel"), "warn")
 	v["speed"] = speed
 	var dirf := Vector2.from_angle(hd)
+	# A motorbike's rider is exposed: thrown off by fast hits, grabbed when slow.
+	if moto:
+		if crash_throw > 0.0:
+			_throw_rider(v, null, crash_throw, dirf)
+			return
+		if _moto_hits(v, c, dirf, half):
+			return
+		speed = float(v["speed"])
 	# Run over zombies.
-	if absf(speed) > 1.5:
+	if absf(speed) > 1.5 and not moto:
 		for z in game.zombies.query(c + dirf * half.x * 0.6 * signf(speed), 1.4):
 			var dmg2 := absf(speed) * 0.35
 			game.zombies.damage(z, dmg2, c - dirf * 3.0 * signf(speed), 1.0, "vehicle")
@@ -323,16 +376,24 @@ func update_driving(delta: float, inp: Dictionary) -> void:
 			speed *= 0.85
 			v["speed"] = speed
 			Audio.play_at("hit_blunt", z.pos, 0.0)
-	# Player rides along.
+	# Player rides along (a rider sits a little behind a motorbike's centre).
 	game.player.world_pos = c
+	if moto:
+		game.player.world_pos = c - dirf * VehicleModels.num(model, "rider_back", 0.25)
+		_update_grab(v, c, speed, delta)
+		if driving.is_empty():
+			return
 	game.player.facing = dirf
 	# Noise & sound.
 	if running:
-		Audio.set_ambient("engine", "car_engine", 0.45 + clampf(absf(speed) / 9.0, 0.0, 0.5))
+		Audio.set_ambient("engine", engine_sound(model), 0.45 + clampf(absf(speed) / 9.0, 0.0, 0.5))
 		_noise_t -= delta
 		if _noise_t <= 0.0:
 			_noise_t = 1.0
-			game.emit_noise(c, float(Data.bal("noise.engine", 16.0)) + absf(speed) * 1.2, "engine")
+			var nr := float(Data.bal("noise.engine", 16.0)) + absf(speed) * 1.2
+			if VehicleModels.has_model(model):
+				nr *= VehicleModels.num(model, "noise_mult", 1.0)
+			game.emit_noise(c, nr, "engine")
 	else:
 		Audio.set_ambient("engine", "", 0.0)
 	if bool(v.get("headlights_on", false)):
@@ -504,9 +565,10 @@ func push_out(p: Vector2, r: float) -> Vector2:
 	var q := p
 	for v in _near:
 		var c := Vector2(float(v["x"]), float(v["y"]))
-		if c.distance_to(q) > 4.0:
+		var h := _half(v)
+		if c.distance_to(q) > maxf(4.0, h.x + r + 0.5):
 			continue
-		q = GridPhysics.push_obb(q, r, c, _half(v), float(v["heading"]))
+		q = GridPhysics.push_obb(q, r, c, h, float(v["heading"]))
 	return q
 
 
@@ -519,7 +581,8 @@ func update_view(delta: float) -> void:
 		_near_t = 0.5
 		_near.clear()
 		for v in game.world.vehicles:
-			if Vector2(float(v["x"]), float(v["y"])).distance_to(pp) < game.zombies.view_radius + 6.0:
+			if Vector2(float(v["x"]), float(v["y"])).distance_to(pp) < game.zombies.view_radius + 6.0 + maxf(_half(v).x - 2.5, 0.0):
+				VehicleModels.init_record(v)
 				_near.append(v)
 		var alive := {}
 		for v in _near:
@@ -528,8 +591,16 @@ func update_view(delta: float) -> void:
 			if not alive.has(vid):
 				(_nodes[vid] as Node).queue_free()
 				_nodes.erase(vid)
+		for vid in _strips.keys():
+			if not alive.has(vid):
+				for n: Node in _strips[vid]:
+					n.queue_free()
+				_strips.erase(vid)
 	for v in _near:
 		var vid := int(v["vid"])
+		if _half(v).x * 2.0 > VehicleModels.LONG_VEHICLE:
+			_draw_strips(v)
+			continue
 		var s: Sprite2D = _nodes.get(vid)
 		if s == null:
 			s = Sprite2D.new()
@@ -553,3 +624,305 @@ func update_view(delta: float) -> void:
 		var key := Iso.sort_key_actor(c) + 6.0
 		s.position = Vector2(sp.x, key)
 		s.offset = Vector2(-float(an[0]), sp.y - key - float(an[1]))
+
+
+# --- v0.9: motorbikes, the trio's sound system, long vehicles -----------------
+
+## First of [param ids] that audio.json has as an ambient loop, else
+## [param fallback] (sounds made by other workers may not exist yet).
+static func ambient_or(ids: Array, fallback: String) -> String:
+	var amb: Dictionary = Data.audio_meta.get("ambient", {})
+	for id in ids:
+		if amb.has(str(id)):
+			return str(id)
+	return fallback
+
+
+## First of [param ids] that audio.json has as a sound effect or an ambient
+## loop (what [method Audio.loop_at] and [method Audio.play_at] accept), else
+## [param fallback].
+static func sound_or(ids: Array, fallback: String) -> String:
+	var sfx: Dictionary = Data.audio_meta.get("sfx", {})
+	var amb: Dictionary = Data.audio_meta.get("ambient", {})
+	for id in ids:
+		if sfx.has(str(id)) or amb.has(str(id)):
+			return str(id)
+	return fallback
+
+
+## Engine loop of [param model]: its engine_sounds (motorbikes:
+## "moto_engine_loop") when audio.json has one, else the car engine.
+static func engine_sound(model: String) -> String:
+	return ambient_or(VehicleModels.param(model, "engine_sounds", []), "car_engine")
+
+
+## Loop the trio's sound system plays ("trio_som", else the car alarm).
+static func som_sound() -> String:
+	return sound_or(VehicleModels.trio("sounds", ["trio_som"]), str(VehicleModels.trio("fallback_sound", "car_alarm")))
+
+
+## Sound of [param model]'s engine starting: its start_sounds (motorbikes:
+## "moto_start") when audio.json has one, else the car's.
+static func start_sound(model: String) -> String:
+	return sound_or(VehicleModels.param(model, "start_sounds", []), "car_start")
+
+
+## Zombies in the way of a moving motorbike: a hit at the knock speed throws
+## the rider off (returns true, the ride is over); slower hits shove the
+## zombie (it may fall) and cost the bike speed. A zombie already down is
+## only bumped over.
+func _moto_hits(v: Dictionary, c: Vector2, dirf: Vector2, half: Vector2) -> bool:
+	var model := str(v["model"])
+	var speed := float(v.get("speed", 0.0))
+	if absf(speed) <= 1.5:
+		return false
+	for z in game.zombies.query(c + dirf * half.x * 0.6 * signf(speed), VehicleModels.num(model, "hit_radius", 0.8)):
+		if z.state == "dead":
+			continue
+		var res := VehicleModels.moto_hit(model, speed)
+		if res == "throw" and z.state != "down":
+			_throw_rider(v, z, speed, dirf)
+			return true
+		if res == "":
+			break
+		game.zombies.damage(z, absf(speed) * 0.3, c - dirf * 2.0 * signf(speed), VehicleModels.num(model, "push_knock_chance", 0.5), "vehicle")
+		speed *= VehicleModels.num(model, "push_speed_mult", 0.55)
+		v["speed"] = speed
+		v["body"] = maxf(float(v.get("body", 1.0)) - 0.005, 0.0)
+		Audio.play_at("hit_blunt", z.pos, -2.0)
+		if absf(speed) <= 1.5:
+			break
+	return false
+
+
+## The rider of motorbike [param v] hits zombie [param z] at [param speed]:
+## the zombie goes down, the bike stalls where it is, the rider lands ahead
+## of it staggering (state "hit") with a scratch or laceration somewhere
+## (less with a helmet). With no zombie ([param z] null) the bike hit a wall
+## or a car harder than vehicle.hurt_speed: same fall, landing on this side.
+func _throw_rider(v: Dictionary, z: Zombie, speed: float, dirf: Vector2) -> void:
+	var model := str(v["model"])
+	var c := Vector2(float(v["x"]), float(v["y"]))
+	if z != null:
+		game.zombies.damage(z, absf(speed) * 0.35, c, 0.0, "vehicle")
+		if z.state != "dead":
+			game.zombies.knock_down(z, c)
+	v["speed"] = 0.0
+	v["running"] = false
+	v["body"] = maxf(float(v.get("body", 1.0)) - VehicleModels.num(model, "fall_body_damage", 0.04), 0.0)
+	_yaw = 0.0
+	_grab_t = 0.0
+	driving = {}
+	Audio.set_ambient("engine", "", 0.0)
+	Audio.play_at("car_crash", c, -4.0)
+	game.emit_noise(c, 18.0, "crash")
+	var pl := game.player
+	var ahead := dirf * signf(speed)
+	# Over the zombie; off a wall or car the rider lands back on this side.
+	var fly := ahead * (1.2 if z != null else -0.5)
+	var land := c + fly
+	if game.physics != null and not game.physics.reach_clear(c, land):
+		land = c
+	pl.world_pos = game.physics.resolve(land, Player.RADIUS) if game.physics != null else land
+	pl.visible = true
+	pl.state = "hit"
+	pl.state_t = 0.0
+	pl.state_dur = VehicleModels.num(model, "knock_stagger_s", 1.2)
+	pl.velocity = fly.normalized() * minf(absf(speed) * (0.5 if z != null else 0.2), 4.0)
+	pl.sprite.frame_f = 0.0
+	pl.sprite.finished = false
+	var helmet := _wears_any(VehicleModels.param(model, "helmet_items", ["motorcycle_helmet"]))
+	var parts := ["arm_l", "arm_r", "leg_l", "leg_r", "torso", "head"]
+	var part: String = parts[game.rng.randi() % parts.size()]
+	var wound := VehicleModels.throw_wound(model, speed, helmet)
+	var sev := clampf(absf(speed) / 12.0, 0.15, 0.8)
+	game.survivor.body.inflict(part, wound, sev, VehicleModels.throw_damage(model, speed, helmet))
+	pl.sprite.flash(Color(1.0, 0.3, 0.25), 0.7)
+	game.message(Data.t("brv_msg_moto_thrown" if z != null else "brv_msg_moto_crash"), "danger")
+
+
+## True when the survivor wears one of the item ids [param ids].
+func _wears_any(ids: Array) -> bool:
+	for it in game.survivor.equip.values():
+		if it is Dictionary and str((it as Dictionary).get("id", "")) in ids:
+			return true
+	return false
+
+
+## Zombies grabbing the rider of a motorbike that is stopped or crawling:
+## a chasing zombie next to the rider bites (a normal zombie attack) after
+## grab_time, then every grab_interval, until the bike gets going again.
+func _update_grab(v: Dictionary, c: Vector2, speed: float, delta: float) -> void:
+	var model := str(v["model"])
+	var rider := game.player.world_pos
+	var best: Zombie = null
+	var bd := INF
+	for z in game.zombies.query(rider, VehicleModels.num(model, "grab_radius", 1.1)):
+		if z.state != "chase" and z.state != "attack":
+			continue
+		var d := z.pos.distance_to(rider)
+		if VehicleModels.can_grab(model, speed, d) and d < bd:
+			bd = d
+			best = z
+	if best == null:
+		_grab_t = 0.0
+		_grab_told = false
+		return
+	var st := VehicleModels.grab_step(model, _grab_t, delta)
+	_grab_t = float(st["t"])
+	if bool(st["bite"]):
+		if not _grab_told:
+			_grab_told = true
+			game.message(Data.t("brv_msg_moto_grabbed"), "danger")
+		best.facing = (rider - best.pos).normalized()
+		Combat.zombie_hit_player(game, best)
+
+
+## "Ligar o som" / "Desligar o som" on the trio eletrico [param v]. Needs a
+## working battery; the system then plays for a while on its own.
+func toggle_som(v: Dictionary) -> void:
+	if bool(v.get("som_on", false)):
+		VehicleModels.som_stop(v)
+		_som.erase(v)
+		game.message(Data.t("brv_msg_trio_som_off"), "info")
+		return
+	var err := VehicleModels.som_start(v, game.clock.hours)
+	if err != "":
+		game.message(Data.t(err), "warn")
+		return
+	if not _som.has(v):
+		_som.append(v)
+	game.message(Data.t("brv_msg_trio_som_on"), "warn")
+
+
+## Trios whose sound system plays (any loaded one, also far from the
+## player): each sends a big noise every few seconds so zombies converge on
+## it, plays its loop as loud as the nearest one is close, and switches
+## itself off after a while or with a flat battery (see [VehicleModels]).
+func _update_som(delta: float) -> void:
+	_som_scan_t -= delta
+	if _som_scan_t <= 0.0:
+		_som_scan_t = 1.0
+		_som.clear()
+		for v in game.world.vehicles:
+			if bool(v.get("som_on", false)):
+				_som.append(v)
+	if _som.is_empty() and _som_keys.is_empty():
+		return
+	var pp := game.player.world_pos
+	var playing := {}
+	for v in _som.duplicate():
+		var pos := Vector2(float(v["x"]), float(v["y"]))
+		var why := VehicleModels.som_tick(v, game.clock.hours)
+		if why != "":
+			_som.erase(v)
+			if why != "off" and pos.distance_to(pp) < float(VehicleModels.trio("hear_radius", 50.0)):
+				game.message(Data.t("brv_msg_trio_timeout" if why == "timeout" else "brv_msg_trio_battery"), "info")
+			continue
+		if VehicleModels.som_lure_due(v, delta):
+			game.emit_noise(pos, float(VehicleModels.trio("lure_radius", 60.0)), "trio")
+		# The music comes from the truck itself (left/right, louder up close);
+		# past the hearing radius it is not played at all.
+		if VehicleModels.som_volume(pos.distance_to(pp)) > 0.0:
+			var key := som_loop_key(v)
+			Audio.loop_at(key, som_sound(), pos, linear_to_db(clampf(float(VehicleModels.trio("volume", 1.0)), 0.0001, 1.0)))
+			playing[key] = true
+	for key: String in _som_keys:
+		if not playing.has(key):
+			Audio.stop_loop(key)
+	_som_keys = playing
+
+
+## Audio loop key of the sound system of the trio [param v].
+static func som_loop_key(v: Dictionary) -> String:
+	return "trio_%d" % int(v.get("vid", 0))
+
+
+## Draws a long vehicle (the 12 m trio) as vertical screen strips, each
+## sorted by the front-most point of the footprint under it, so whatever
+## stands in front of one end is not drawn behind the other end.
+func _draw_strips(v: Dictionary) -> void:
+	var vid := int(v["vid"])
+	var frames: Array = _model(v).get("frames", [])
+	if frames.is_empty():
+		return
+	var nf := frames.size()
+	var f: Dictionary = frames[posmod(int(round(float(v["heading"]) / (TAU / nf))), nf)]
+	var page := int(f.get("page", 0))
+	var rr: Array = f["rect"]
+	var an: Array = f["anchor"]
+	var c := Vector2(float(v["x"]), float(v["y"]))
+	var sp := Iso.to_screen(c)
+	var w := float(rr[2])
+	var n := maxi(1, int(ceil(w / STRIP_W)))
+	var arr: Array = _strips.get(vid, [])
+	while arr.size() < n:
+		var ns := Sprite2D.new()
+		ns.centered = false
+		ns.region_enabled = true
+		parent.add_child(ns)
+		arr.append(ns)
+	while arr.size() > n:
+		(arr.pop_back() as Node).queue_free()
+	_strips[vid] = arr
+	var corners := obb_corners(c, _half(v), float(v["heading"]))
+	var left := sp.x - float(an[0])
+	for i in n:
+		var l := float(i) * STRIP_W
+		var r := minf(l + STRIP_W, w)
+		var s: Sprite2D = arr[i]
+		s.texture = _pages[page] if page < _pages.size() else null
+		s.region_rect = Rect2(float(rr[0]) + l, float(rr[1]), r - l, float(rr[3]))
+		var key := Iso.sort_key_actor(strip_front(corners, (left + l) / Iso.HALF_W, (left + r) / Iso.HALF_W)) + 1.0
+		s.position = Vector2(sp.x, key)
+		s.offset = Vector2(-float(an[0]) + l, sp.y - key - float(an[1]))
+
+
+## Corners of the footprint of a vehicle at [param c] with half size
+## [param half] (length, width) facing [param heading].
+static func obb_corners(c: Vector2, half: Vector2, heading: float) -> PackedVector2Array:
+	var f := Vector2.from_angle(heading) * half.x
+	var sd := Vector2.from_angle(heading + PI * 0.5) * half.y
+	return PackedVector2Array([c + f + sd, c + f - sd, c - f - sd, c - f + sd])
+
+
+## Front-most (largest x + y) point of the footprint [param poly] whose
+## screen column u = x - y lies in [u0, u1]. A column beside the footprint
+## (only an overhang shows there) gets the corner nearest to it.
+static func strip_front(poly: PackedVector2Array, u0: float, u1: float) -> Vector2:
+	var pts := _clip_u(_clip_u(poly, u0, true), u1, false)
+	if pts.is_empty():
+		var best := poly[0]
+		var bd := INF
+		var um := (u0 + u1) * 0.5
+		for p in poly:
+			var d := absf((p.x - p.y) - um)
+			if d < bd - 0.0001 or absf(d - bd) <= 0.0001 and p.x + p.y > best.x + best.y:
+				bd = d
+				best = p
+		return best
+	var out := pts[0]
+	for p in pts:
+		if p.x + p.y > out.x + out.y:
+			out = p
+	return out
+
+
+## [param poly] clipped to u = x - y >= [param u] (or <= with
+## [param keep_above] false).
+static func _clip_u(poly: PackedVector2Array, u: float, keep_above: bool) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	var n := poly.size()
+	for i in n:
+		var a := poly[i]
+		var b := poly[(i + 1) % n]
+		var da := (a.x - a.y) - u
+		var db := (b.x - b.y) - u
+		if not keep_above:
+			da = -da
+			db = -db
+		if da >= 0.0:
+			out.append(a)
+		if (da >= 0.0) != (db >= 0.0):
+			out.append(a + (b - a) * (da / (da - db)))
+	return out

@@ -35,6 +35,18 @@ static func screen_dir_to_world(dir: Vector2) -> Vector2:
 	return w.normalized()
 
 
+## Movement keys that follow the streets: each key walks along a world axis
+## (D = +x, screen down-right; W = -y, screen up-right; A and S the opposite
+## ways), so two keys go straight across the screen (W + D = screen right,
+## W + A = screen up). [param keys] is the key vector (x right, y down, as
+## from the move actions); returns the screen direction with the same
+## strength, since the rest of the game reads movement as a screen direction.
+static func street_keys_to_screen(keys: Vector2) -> Vector2:
+	if keys == Vector2.ZERO:
+		return Vector2.ZERO
+	return world_dir_to_screen(keys) * keys.length()
+
+
 ## Converts a world-space direction to its on-screen direction (normalised).
 static func world_dir_to_screen(dir: Vector2) -> Vector2:
 	return Vector2(HALF_W * (dir.x - dir.y), HALF_H * (dir.x + dir.y)).normalized()

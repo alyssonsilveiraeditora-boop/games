@@ -1,0 +1,760 @@
+{
+ "_doc": "Capítulo 2 — Quatorze Dias (design/narrative/modo-historia.md, section 6). Decisions: Tonho lives if the player guards the stalled Kombi at the bridge for the whole countdown (street spreading); Marta lives if the infirmary holds until dawn (who prepares). Texts: assets/i18n/strings_story_c2.json.",
+ "id": "ch2",
+ "title": "story_c2_title",
+ "subtitle": "story_c2_sub",
+ "done_text": "story_c2_done",
+ "start": {
+  "date": [
+   2004,
+   3,
+   4
+  ],
+  "at": "08:40",
+  "place": "ginasio_frente",
+  "weather": "cloudy",
+  "zombies": 0.25,
+  "power": true,
+  "water": true,
+  "saturation": 0.75
+ },
+ "init": [
+  {
+   "music": "explore_day"
+  },
+  {
+   "cast": {
+    "id": "helena",
+    "at": "ginasio_porta+-1,0",
+    "face": "ginasio_frente"
+   }
+  },
+  {
+   "cast": {
+    "id": "marta",
+    "at": "ginasio_dentro"
+   }
+  },
+  {
+   "cast": {
+    "id": "luana",
+    "at": "ginasio_dentro+1.2,0.4"
+   }
+  },
+  {
+   "if": {
+    "alive": "celia"
+   },
+   "then": [
+    {
+     "cast": {
+      "id": "celia",
+      "at": "ginasio_lab"
+     }
+    }
+   ]
+  },
+  {
+   "radio": "story_c2_radio_1"
+  }
+ ],
+ "steps": [
+  {
+   "id": "helena",
+   "obj": "story_c2_obj_helena",
+   "marker": "cast:helena",
+   "do": [
+    {
+     "hotspot": {
+      "id": "talk_helena",
+      "at": "cast:helena",
+      "do": [
+       {
+        "say": [
+         [
+          "helena",
+          "story_c2_helena_1"
+         ],
+         [
+          "helena",
+          "story_c2_helena_2"
+         ],
+         [
+          "player",
+          "story_c2_player_1"
+         ],
+         [
+          "helena",
+          "story_c2_helena_3"
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:talk_helena"
+   }
+  },
+  {
+   "id": "oficina",
+   "obj": "story_c2_obj_oficina",
+   "marker": "place:oficina_tonho",
+   "do": [
+    {
+     "cast": {
+      "id": "tonho",
+      "at": "oficina_tonho"
+     }
+    },
+    {
+     "crowd": {
+      "id": "silva",
+      "at": "oficina_kombi+-2,1",
+      "n": 4,
+      "r": 1.5
+     }
+    },
+    {
+     "vehicle": {
+      "id": "kombi",
+      "at": "oficina_kombi",
+      "model": "perua_azul",
+      "heading": 90,
+      "fuel": 0.5
+     }
+    },
+    {
+     "zombies": {
+      "at": "oficina_frente",
+      "n": 3,
+      "r": 14,
+      "min_r": 9
+     }
+    }
+   ],
+   "until": {
+    "at": "cast:tonho",
+    "r": 3
+   }
+  },
+  {
+   "id": "tonho",
+   "obj": "story_c2_obj_tonho",
+   "marker": "cast:tonho",
+   "do": [
+    {
+     "hotspot": {
+      "id": "talk_tonho",
+      "at": "cast:tonho",
+      "do": [
+       {
+        "say": [
+         [
+          "tonho",
+          "story_c2_tonho_1"
+         ],
+         [
+          "tonho",
+          "story_c2_tonho_2"
+         ],
+         [
+          "player",
+          "story_c2_player_2"
+         ],
+         [
+          "tonho",
+          "story_c2_tonho_3"
+         ]
+        ]
+       },
+       {
+        "crowd_off": "silva"
+       },
+       {
+        "follow": "tonho"
+       },
+       {
+        "checkpoint": true
+       }
+      ]
+     }
+    }
+   ],
+   "until": {
+    "event": "used:talk_tonho"
+   }
+  },
+  {
+   "id": "ponte",
+   "obj": "story_c2_obj_ponte",
+   "marker": "place:ponte_kombi",
+   "do": [
+    {
+     "note": "story_c2_tip_kombi"
+    },
+    {
+     "cast": {
+      "id": "tenente",
+      "at": "ponte+0,-3",
+      "face": "ponte_kombi"
+     }
+    },
+    {
+     "crowd": {
+      "id": "soldados",
+      "at": "ponte+0,-6",
+      "n": 6,
+      "r": 2.5,
+      "look": "soldier"
+     }
+    }
+   ],
+   "until": {
+    "any": [
+     {
+      "near": [
+       "vehicle:kombi",
+       "place:ponte_kombi"
+      ],
+      "r": 10
+     },
+     {
+      "all": [
+       {
+        "at": "place:ponte_kombi",
+        "r": 8
+       },
+       {
+        "near": [
+         "cast:tonho",
+         "place:ponte_kombi"
+        ],
+        "r": 10
+       }
+      ]
+     }
+    ]
+   },
+   "then": [
+    {
+     "vehicle_set": {
+      "id": "kombi",
+      "running": false,
+      "engine": 0.25
+     }
+    },
+    {
+     "say": [
+      [
+       "tenente",
+       "story_c2_tenente_1"
+      ],
+      [
+       "tonho",
+       "story_c2_tonho_4"
+      ],
+      [
+       "tenente",
+       "story_c2_tenente_2"
+      ]
+     ]
+    },
+    {
+     "sfx": "gun_rifle",
+     "db": -2
+    },
+    {
+     "sfx": "distant_gunshots",
+     "db": -4
+    },
+    {
+     "say": [
+      [
+       "tonho",
+       "story_c2_tonho_5"
+      ]
+     ]
+    },
+    {
+     "stay": "tonho"
+    },
+    {
+     "go": {
+      "id": "tonho",
+      "to": "ponte_kombi+1,0"
+     }
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "horde": {
+      "from": "beira_rio_horda",
+      "to": "ponte_kombi",
+      "n": 12,
+      "r": 5
+     }
+    },
+    {
+     "protect": "tonho"
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "partida",
+   "obj": "story_c2_obj_partida",
+   "marker": "cast:tonho",
+   "do": [
+    {
+     "countdown": {
+      "s": 60,
+      "label": "story_c2_count_partida"
+     }
+    },
+    {
+     "zombies": {
+      "at": "ponte_kombi",
+      "n": 3,
+      "r": 13,
+      "min_r": 9,
+      "chase": true
+     }
+    }
+   ],
+   "every": 9,
+   "tick": [
+    {
+     "zombies": {
+      "at": "ponte_kombi",
+      "n": 3,
+      "r": 14,
+      "min_r": 10,
+      "chase": true
+     }
+    }
+   ],
+   "until": {
+    "countdown_over": true
+   },
+   "fail": {
+    "any": [
+     {
+      "overrun": "tonho",
+      "t": 3
+     },
+     {
+      "not": {
+       "at": "place:ponte_kombi",
+       "r": 30
+      }
+     }
+    ]
+   },
+   "on_fail": [
+    {
+     "countdown_off": true
+    },
+    {
+     "kill": "tonho"
+    },
+    {
+     "vehicle_off": "kombi"
+    },
+    {
+     "say": [
+      [
+       "player",
+       "story_c2_player_tonho"
+      ]
+     ]
+    },
+    {
+     "clear_zombies": {
+      "at": "ponte_kombi",
+      "r": 22
+     }
+    }
+   ],
+   "fail_goto": "noite",
+   "then": [
+    {
+     "countdown_off": true
+    },
+    {
+     "unprotect": "tonho"
+    },
+    {
+     "clear_zombies": {
+      "at": "ponte_kombi",
+      "r": 22
+     }
+    },
+    {
+     "vehicle_set": {
+      "id": "kombi",
+      "engine": 1.0
+     }
+    },
+    {
+     "sfx": "car_start"
+    },
+    {
+     "say": [
+      [
+       "tonho",
+       "story_c2_tonho_6"
+      ],
+      [
+       "tonho",
+       "story_c2_tonho_7"
+      ]
+     ]
+    },
+    {
+     "flag": {
+      "tonho_ponte": true
+     }
+    },
+    {
+     "goto": "noite"
+    }
+   ]
+  },
+  {
+   "id": "noite",
+   "obj": "story_c2_obj_fileira",
+   "marker": "place:ginasio_fileira_c",
+   "do": [
+    {
+     "card": {
+      "title": "story_c2_card_noite",
+      "sub": "story_c2_card_noite_sub",
+      "s": 3.5
+     }
+    },
+    {
+     "vehicle_off": "kombi"
+    },
+    {
+     "crowd_off": "soldados"
+    },
+    {
+     "cast_off": "tenente"
+    },
+    {
+     "if": {
+      "alive": "tonho"
+     },
+     "then": [
+      {
+       "cast": {
+        "id": "tonho",
+        "at": "ginasio_porta+-2,0"
+       }
+      }
+     ]
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       6
+      ],
+      "at": "02:50"
+     }
+    },
+    {
+     "weather": "clear"
+    },
+    {
+     "saturation": 0.7
+    },
+    {
+     "teleport": "ginasio_fileira_c+0,2.5"
+    },
+    {
+     "music": "explore_night"
+    },
+    {
+     "cast": {
+      "id": "marta",
+      "at": "ginasio_fileira_c+0,1"
+     }
+    },
+    {
+     "cast": {
+      "id": "valter",
+      "at": "ginasio_fileira_c+1.5,0",
+      "mode": "down"
+     }
+    },
+    {
+     "crowd": {
+      "id": "pacientes",
+      "at": "ginasio_dentro",
+      "n": 6,
+      "r": 5,
+      "look": "civil"
+     }
+    }
+   ],
+   "until": {
+    "at": "cast:marta",
+    "r": 3
+   },
+   "then": [
+    {
+     "say": [
+      [
+       "marta",
+       "story_c2_marta_1"
+      ],
+      [
+       "marta",
+       "story_c2_marta_2"
+      ],
+      [
+       "player",
+       "story_c2_player_3"
+      ]
+     ]
+    },
+    {
+     "card": {
+      "title": "story_c2_card_310",
+      "s": 2.5
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       6
+      ],
+      "at": "03:10"
+     }
+    },
+    {
+     "say": [
+      [
+       "marta",
+       "story_c2_marta_3"
+      ]
+     ]
+    },
+    {
+     "card": {
+      "title": "story_c2_card_340",
+      "s": 2.5
+     }
+    },
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       6
+      ],
+      "at": "03:40"
+     }
+    },
+    {
+     "kill": {
+      "id": "valter",
+      "rise": true
+     }
+    },
+    {
+     "crowd_turn": {
+      "id": "pacientes",
+      "share": 0.34
+     }
+    },
+    {
+     "crowd_flee": {
+      "id": "pacientes",
+      "from": "ginasio_fileira_c"
+     }
+    },
+    {
+     "say": [
+      [
+       "marta",
+       "story_c2_marta_4"
+      ]
+     ]
+    },
+    {
+     "protect": "marta"
+    },
+    {
+     "music": "br_tensao"
+    },
+    {
+     "checkpoint": true
+    }
+   ]
+  },
+  {
+   "id": "defesa",
+   "obj": "story_c2_obj_defesa",
+   "marker": "cast:marta",
+   "do": [
+    {
+     "countdown": {
+      "s": 90,
+      "label": "story_c2_count_defesa"
+     }
+    },
+    {
+     "zombies": {
+      "at": "ginasio_porta",
+      "n": 3,
+      "r": 6,
+      "chase": true
+     }
+    }
+   ],
+   "every": 11,
+   "tick": [
+    {
+     "zombies": {
+      "at": "ginasio_porta",
+      "n": 3,
+      "r": 7,
+      "min_r": 3,
+      "chase": true
+     }
+    }
+   ],
+   "until": {
+    "countdown_over": true
+   },
+   "fail": {
+    "overrun": "marta",
+    "t": 3
+   },
+   "on_fail": [
+    {
+     "countdown_off": true
+    },
+    {
+     "kill": "marta"
+    },
+    {
+     "say": [
+      [
+       "luana",
+       "story_c2_luana_marta"
+      ],
+      [
+       "player",
+       "story_c2_player_marta"
+      ]
+     ]
+    },
+    {
+     "clear_zombies": {
+      "at": "ginasio_dentro",
+      "r": 24
+     }
+    }
+   ],
+   "fail_goto": "amanhecer",
+   "then": [
+    {
+     "countdown_off": true
+    },
+    {
+     "unprotect": "marta"
+    },
+    {
+     "clear_zombies": {
+      "at": "ginasio_dentro",
+      "r": 24
+     }
+    },
+    {
+     "say": [
+      [
+       "marta",
+       "story_c2_marta_5"
+      ],
+      [
+       "marta",
+       "story_c2_marta_6"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amanhecer",
+   "obj": "story_c2_obj_amanhecer",
+   "do": [
+    {
+     "time": {
+      "date": [
+       2004,
+       3,
+       6
+      ],
+      "at": "06:10"
+     }
+    },
+    {
+     "music": "explore_day"
+    },
+    {
+     "crowd_off": "pacientes"
+    },
+    {
+     "radio": "story_c2_radio_2"
+    },
+    {
+     "if": {
+      "alive": "tonho"
+     },
+     "then": [
+      {
+       "say": [
+        [
+         "tonho",
+         "story_c2_tonho_8"
+        ]
+       ]
+      }
+     ],
+     "else": [
+      {
+       "say": [
+        [
+         "helena",
+         "story_c2_helena_tonho"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "wait": 2
+    }
+   ],
+   "until": {
+    "time": 2
+   },
+   "then": [
+    {
+     "end_chapter": true
+    }
+   ]
+  }
+ ]
+}

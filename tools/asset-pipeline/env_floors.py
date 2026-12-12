@@ -922,6 +922,483 @@ ROOFS = [
 ]
 
 
+# --------------------------------------------------------------------------
+# v0.9 Brazilian regions: calçadão, metro track and platform, favela floors
+# and roofs. Registered after every older frame with seeds 70+ (floors) and
+# 47+ (roofs), so the look and the index of every existing frame stay as
+# they were.
+# --------------------------------------------------------------------------
+CAL_PERIOD = 4        # tiles: calçadão frames repeat every 4 x 4 tiles
+CAL_STONES = 12       # Portuguese setts per tile side (~8 cm stones)
+CAL_WAVE = 4.0        # tiles per wave along the promenade
+CAL_BAND = 1.0        # tiles: width of one black or one white band
+CAL_AMP = 0.62        # tiles: wave amplitude (crest to centre line)
+CAL_SQUARE = 1.6      # >0 rounds the crests and steepens the flanks
+CAL_LIGHT = (208, 192, 162)   # warm limestone (pedra portuguesa branca), cream as drawn
+CAL_DARK = (44, 42, 44)       # basalt (pedra portuguesa preta)
+
+
+def _world_voronoi(t, n, ox, oy, period, jitter=0.72, s=0):
+    """Jittered Voronoi in WORLD coordinates (tile offset ox, oy), periodic
+    over `period` tiles. Returns the wrapped cell id, the cell centre in
+    world coordinates and the nearest/second distances (cell units)."""
+    X = t.x + ox
+    Y = t.y + oy
+    N = n * period
+    gx = np.floor(X * n).astype(np.int64)
+    gy = np.floor(Y * n).astype(np.int64)
+    best = np.full(t.N, 9.0)
+    second = np.full(t.N, 9.0)
+    cid = np.zeros(t.N, np.int64)
+    cxw = np.zeros(t.N)
+    cyw = np.zeros(t.N)
+    for dj in (-1, 0, 1):
+        for di in (-1, 0, 1):
+            i = gx + di
+            j = gy + dj
+            wi = np.mod(i, N)
+            wj = np.mod(j, N)
+            jx = ihash(wi, wj, seed=t.seed + 1 + s) - 0.5
+            jy = ihash(wi, wj, seed=t.seed + 2 + s) - 0.5
+            px_ = (i + 0.5 + jitter * jx) / n
+            py_ = (j + 0.5 + jitter * jy) / n
+            d = np.sqrt(((X - px_) * n) ** 2 + ((Y - py_) * n) ** 2)
+            sec = d < best
+            second = np.where(sec, best, np.minimum(second, d))
+            cid = np.where(sec, wi * N + wj, cid)
+            cxw = np.where(sec, px_, cxw)
+            cyw = np.where(sec, py_, cyw)
+            best = np.where(sec, d, best)
+    return cid, cxw, cyw, best, second
+
+
+def _wave(a):
+    """Copacabana crest profile over phase a (radians): a sine flattened by
+    tanh, so crests are round and broad and the flanks steep."""
+    if CAL_SQUARE <= 0:
+        return np.sin(a)
+    return np.tanh(CAL_SQUARE * np.sin(a)) / np.tanh(CAL_SQUARE)
+
+
+def calcadao_band(X, Y, axis):
+    """True where the world point (X, Y) is on a black band. `axis` "x":
+    the waves run along world x (bands stacked along y), "y": along y."""
+    along, across = (X, Y) if axis == "x" else (Y, X)
+    b = across - CAL_AMP * _wave(2 * np.pi * along / CAL_WAVE)
+    return np.mod(b / (2 * CAL_BAND), 1.0) < 0.5
+
+
+def calcadao(t, axis, ox, oy):
+    """Copacabana wave mosaic (pedra portuguesa): small irregular black
+    basalt and white limestone setts. Tile (ox, oy) of the 4 x 4 period, so
+    the frames meet seamlessly in world space."""
+    cid, cxw, cyw, best, second = _world_voronoi(t, CAL_STONES, ox, oy, CAL_PERIOD)
+    dark = calcadao_band(cxw, cyw, axis)
+    tone = 0.86 + 0.22 * ihash(cid, seed=t.seed + 5)
+    col = np.where(dark[:, None], C(*CAL_DARK), C(*CAL_LIGHT)) * tone[:, None]
+    # a few warm, rust-stained and greyish stones like the drawing's specks
+    odd = ihash(cid, seed=t.seed + 6)
+    col = np.where(((odd > 0.94) & ~dark)[:, None], col * C(1.02, 0.9, 0.76), col)
+    col = np.where(((odd > 0.95) & dark)[:, None], col * C(1.5, 1.25, 1.0), col)
+    col = np.where(((odd < 0.04) & ~dark)[:, None], col * 0.84, col)
+    # rounded setts: darker towards each stone's rim, lit on the upper-left
+    col *= (0.82 + 0.2 * smooth(second - best, 0.0, 0.45))[:, None]
+    X = t.x + ox
+    Y = t.y + oy
+    rel = (X - cxw) + (Y - cyw)
+    col = np.where((rel < -0.02)[:, None] & ((second - best) > 0.25)[:, None], col * 1.05, col)
+    # mortar joints: sandy grey between the setts
+    gap = (second - best) < 0.15
+    gcol = mix(C(*CAL_LIGHT), C(*CAL_DARK), 0.5) * 0.85
+    col = np.where(gap[:, None], gcol * (0.9 + 0.2 * t.h(2))[:, None], col)
+    # grime in broad world-periodic blotches and fine texel grit
+    g = fbm2(X / CAL_PERIOD, Y / CAL_PERIOD, 6, 3, t.seed + 9)
+    col = mix(col, col * 0.8 + C(10, 7, 2), 0.55 * smooth(g, 0.55, 0.8))
+    col *= (0.95 + 0.08 * t.h(3))[:, None]
+    return col
+
+
+def ballast(t):
+    """Railway ballast (brita): angular grey crushed stone, rust-tinted dust.
+    The lattice is periodic per tile and shared by every track frame, so
+    track, crossings and plain ballast meet without seams."""
+    n = 16
+    gx = np.floor(t.x * n).astype(int)
+    gy = np.floor(t.y * n).astype(int)
+    best = np.full(t.N, 9.0)
+    second = np.full(t.N, 9.0)
+    bid = np.zeros(t.N, np.int64)
+    rx = np.zeros(t.N)
+    ry = np.zeros(t.N)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            cx, cy = gx + dx, gy + dy
+            wx, wy = np.mod(cx, n), np.mod(cy, n)
+            # stones away from the tile edge move per variant (edge ones are
+            # shared, so every variant meets every other one seamlessly)
+            vs = np.where((wx > 0) & (wx < n - 1) & (wy > 0) & (wy < n - 1), 100 * (t.var + 1), 0)
+            px_ = (cx + 0.12 + 0.76 * ihash(wx, wy, seed=t.seed + 1 + vs)) / n
+            py_ = (cy + 0.12 + 0.76 * ihash(wx, wy, seed=t.seed + 2 + vs)) / n
+            ddx = (t.x - px_) * n
+            ddy = (t.y - py_) * n
+            # rotated Chebyshev metric: faceted, angular stones
+            a = ihash(wx, wy, seed=t.seed + 3 + vs) * np.pi
+            u = ddx * np.cos(a) + ddy * np.sin(a)
+            v = -ddx * np.sin(a) + ddy * np.cos(a)
+            d = np.maximum(np.abs(u) * 1.15, np.abs(v)) + 0.25 * np.sqrt(u * u + v * v)
+            sec = d < best
+            second = np.where(sec, best, np.minimum(second, d))
+            bid = np.where(sec, wx * n + wy + 1000 * vs, bid)
+            rx = np.where(sec, ddx, rx)
+            ry = np.where(sec, ddy, ry)
+            best = np.where(sec, d, best)
+    pal = np.array([[118, 118, 116], [96, 96, 98], [138, 136, 130], [80, 80, 82], [110, 104, 96], [126, 124, 120]], float)
+    k = (ihash(bid, seed=t.seed + 4) * len(pal)).astype(int) % len(pal)
+    col = pal[k] * (0.86 + 0.2 * ihash(bid, seed=t.seed + 5))[:, None]
+    # facets: lit towards the upper-left of each stone, shaded opposite
+    col *= (1.0 - 0.16 * np.clip(rx + ry, -1, 1))[:, None]
+    gap = (second - best) < 0.1
+    col = np.where(gap[:, None], col * 0.42, col)
+    col *= (0.93 + 0.1 * t.h(1))[:, None]
+    rust = smooth(t.n(3, 2, 7, shared=True), 0.5, 0.75)
+    col = mix(col, col * C(1.0, 0.86, 0.72), 0.5 * rust)
+    return col
+
+
+SLEEPER = (142, 138, 128)
+RAIL_GAUGE = 0.29     # tiles from the track centre to each rail
+RAIL_W = 0.034        # tiles: half width of a rail head
+SLEEPERS = ((0.25, 0.11), (0.75, 0.11))   # (centre along the track, half width)
+
+
+def track(t, axis, var=0, crossing=False):
+    """One track centred in the tile, along world `axis`: two steel rails on
+    concrete sleepers in ballast, or (crossing) embedded in asphalt."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    along, across = (t.x, t.y) if axis == "x" else (t.y, t.x)
+    if crossing:
+        col = asphalt(t)
+        # flangeway grooves on the inside of each rail and a worn band
+        for side in (-1, 1):
+            g = np.abs(across - (0.5 + side * (RAIL_GAUGE - RAIL_W - 0.022))) < 0.016
+            col = np.where(g[:, None], C(26, 26, 28), col)
+        wear = (np.abs(across - 0.5) < RAIL_GAUGE + 0.06)
+        col = np.where(wear[:, None], col * 1.06, col)
+    else:
+        col = ballast(t)
+        cross = np.abs(across - 0.5) < 0.43
+        for c, hw in SLEEPERS:
+            d = np.abs(((along - c + 0.5) % 1.0) - 0.5)
+            m = (d < hw) & cross
+            sl = C(*SLEEPER) * (0.9 + 0.12 * t.h(4))[:, None]
+            # bevelled edges: light on the upper-left edge, shadow below
+            edge_lo = (d > hw - 0.022) & (((along - c + 0.5) % 1.0) - 0.5 > 0)
+            edge_hi = (d > hw - 0.018) & (((along - c + 0.5) % 1.0) - 0.5 < 0)
+            sl = np.where(edge_lo[:, None], sl * 0.72, sl)
+            sl = np.where(edge_hi[:, None], sl * 1.1, sl)
+            col = np.where(m[:, None], sl, col)
+            # shadow the sleeper casts on the ballast (down-right)
+            sh = (((along - c + 0.5) % 1.0) - 0.5 > hw) & (((along - c + 0.5) % 1.0) - 0.5 < hw + 0.03) & cross
+            col = np.where(sh[:, None], col * 0.7, col)
+            ends = cross & (d < hw) & (np.abs(across - 0.5) > 0.405)
+            col = np.where(ends[:, None], col * 0.84, col)
+        # rust dust along the rails
+        dust = np.abs(np.abs(across - 0.5) - RAIL_GAUGE) < 0.09
+        col = np.where(dust[:, None], col * C(0.96, 0.86, 0.76), col)
+    for side in (-1, 1):
+        r0 = 0.5 + side * RAIL_GAUGE
+        off = across - r0
+        base = np.abs(off) < RAIL_W + 0.012                  # rail foot
+        head = np.abs(off) < RAIL_W
+        top = np.abs(off + 0.006) < 0.012                     # polished running band
+        col = np.where(base[:, None], C(70, 64, 58), col)
+        col = np.where(head[:, None], C(104, 100, 96), col)
+        col = np.where(top[:, None], C(176, 176, 172) * (0.94 + 0.08 * t.h(6))[:, None], col)
+        if not crossing:
+            # shadow of the rail on the down-right side, clips on the sleepers
+            sh = (off > RAIL_W + 0.012) & (off < RAIL_W + 0.045)
+            col = np.where(sh[:, None], col * 0.68, col)
+            for c, hw in SLEEPERS:
+                d = np.abs(((along - c + 0.5) % 1.0) - 0.5)
+                clip = (d < 0.035) & (np.abs(np.abs(off) - RAIL_W - 0.03) < 0.02)
+                col = np.where(clip[:, None], C(40, 38, 36), col)
+    if var == 1 and not crossing:
+        # weeds in the ballast and an oil drip between the rails
+        w = t.blobs(rng, 2, 0.05, 0.08, 0.15, 0.85)
+        weeds = (w > 0.3) & (t.h(9) > 0.45) & (np.abs(across - 0.5) > RAIL_GAUGE + 0.06)
+        col = np.where(weeds[:, None], C(70, 88, 44) * (0.75 + 0.45 * t.h(8))[:, None], col)
+        oil = t.blobs(rng, 1, 0.06, 0.1, 0.35, 0.65)
+        col = mix(col, col * 0.55, 0.8 * oil * (np.abs(across - 0.5) < 0.2))
+    return col
+
+
+def platform(t, edge=None):
+    """Metro platform: light concrete slabs on a half-metre grid; `edge`
+    (n/e/s/w) adds the yellow tactile safety strip and the coping along
+    that side of the tile."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    n = 2
+    ix = np.floor(t.x * n).astype(int)
+    iy = np.floor(t.y * n).astype(int)
+    pal = [(170, 164, 154), (162, 156, 148), (176, 170, 158), (158, 154, 146)]
+    col = _stone_tone(t, (np.mod(ix, n), np.mod(iy, n)), np.zeros(t.N, bool), pal)
+    col *= (0.96 + 0.06 * t.h(1))[:, None]
+    col = np.where((t.h(5) > 0.985)[:, None], col * 0.84, col)
+    fu = t.x * n - ix
+    fv = t.y * n - iy
+    col = _bevel(col, fu, fv, PX * n, PX * n, 0.9, 1.04)
+    gap = (fu < PX * n) | (fv < PX * n)
+    col = np.where(gap[:, None], C(118, 114, 108), col)
+    if t.var == 1:
+        w = t.blobs(rng, 2, 0.06, 0.12)
+        col = mix(col, col * 0.8 + C(6, 4, 2), w * 0.6)
+    if t.var == 2:
+        segs = t.crack(rng, (0.3, 0.35), 0.5, 0.45, 1)
+        col = np.where(t.lines(segs)[:, None], col * 0.7, col)
+        gum = (t.h(11) > 0.993) & t.interior(0.08)
+        col = np.where(gum[:, None], C(90, 88, 84), col)
+    if edge:
+        # distance into the tile from the chosen side
+        e = {"n": t.y, "s": 1 - t.y, "w": t.x, "e": 1 - t.x}[edge]
+        along = t.x if edge in ("n", "s") else t.y
+        coping = e < 0.07
+        strip = (e >= 0.1) & (e < 0.29)
+        yel = C(196, 160, 46) * (0.92 + 0.1 * t.h(7))[:, None]
+        # tactile dots in a square grid, lit on their upper-left
+        dg = 16
+        du = (along * dg) % 1.0
+        dv = ((e - 0.1) * dg) % 1.0
+        dot = (np.abs(du - 0.5) < 0.24) & (np.abs(dv - 0.5) < 0.24)
+        dot_sh = (np.abs(du - 0.62) < 0.2) & (np.abs(dv - 0.62) < 0.2) & ~dot
+        ycol = np.where(dot[:, None], yel * 1.12, yel)
+        ycol = np.where(dot_sh[:, None], yel * 0.78, ycol)
+        wear = smooth(t.n(7, 2, 3, shared=True), 0.55, 0.8)
+        ycol = mix(ycol, ycol * 0.82 + C(14, 12, 8), 0.6 * wear)
+        col = np.where(strip[:, None], ycol, col)
+        col = np.where(((e >= 0.29) & (e < 0.3))[:, None] | ((e >= 0.095) & (e < 0.1))[:, None], col * 0.82, col)
+        cop = C(188, 184, 174) * (0.94 + 0.08 * t.h(8))[:, None]
+        cop = np.where((e < 0.015)[:, None], cop * 0.7, cop)
+        col = np.where(coping[:, None], cop, col)
+        col = np.where(((e >= 0.07) & (e < 0.08))[:, None], col * 0.76, col)
+    return col
+
+
+def vermelhao(t):
+    """Cimento queimado vermelho: smooth, polished red cement floor of the
+    favela houses with a waxed sheen and soft worn areas. No distinct marks:
+    with only two variants any stroke would repeat like a stamp."""
+    base = C(124, 50, 38)
+    col = mix(base * 0.92, base * 1.05, smooth(t.n(3, 3, 1), 0.25, 0.75))
+    col = mix(col, base * 1.12 + C(6, 6, 4), 0.3 * smooth(t.n(6, 2, 2), 0.62, 0.85))   # waxed sheen
+    col *= (0.975 + 0.04 * t.h(1))[:, None]
+    # fine trowel swirls, barely there
+    sw = np.sin(2 * np.pi * (5 * t.x + 3 * t.y + 0.6 * t.n(2, 2, 4, shared=True)))
+    col *= (1.0 + 0.015 * sw)[:, None]
+    # worn, paler areas where feet pass (soft, noise driven)
+    worn = smooth(t.n(2, 3, 11), 0.6, 0.8)
+    col = mix(col, C(140, 80, 62) * (0.95 + 0.06 * t.h(4))[:, None], 0.22 * worn)
+    # tiny pits in the burnt cement
+    col = np.where(((t.h(5) > 0.996) & t.interior(0.04))[:, None], col * 0.84, col)
+    return col
+
+
+def contrapiso(t):
+    """Rough cement screed (contrapiso): coarse sand grain, faint trowel
+    arcs, damp patches and a few dried mortar specks."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    col = mix(C(106, 104, 98), C(120, 118, 110), smooth(t.n(4, 3, 1), 0.25, 0.75))
+    col *= (0.9 + 0.16 * t.h(1))[:, None]
+    col = np.where((t.h(2) > 0.975)[:, None], col * 1.15, col)
+    col = np.where((t.h(2) < 0.02)[:, None], col * 0.78, col)
+    # trowel arcs: faint concentric swirls
+    for k in range(3):
+        cx, cy = rng.uniform(0.2, 0.8, 2)
+        r = np.sqrt((t.x - cx) ** 2 + (t.y - cy) ** 2)
+        arc = (np.abs((r * 14) % 1.0 - 0.5) < 0.07) & (r < 0.24) & t.interior(0.06)
+        col = np.where(arc[:, None], col * 1.02, col)
+    damp = smooth(t.n(3, 2, 5), 0.62, 0.8)
+    col = mix(col, col * 0.86, 0.5 * damp)
+    speck = (t.h(6) > 0.9975) & t.interior(0.05)
+    col = np.where(speck[:, None], C(138, 134, 124), col)
+    return col
+
+
+def beco(t, gutter="x"):
+    """Favela alley (beco): worn concrete with dirt and moss patches, a
+    faint hairline crack and a shallow concrete drainage channel along the
+    alley's centre (`gutter` x or y, None for none)."""
+    rng = np.random.default_rng(t.seed * 10 + t.var)
+    col = mix(C(96, 94, 88), C(112, 109, 100), smooth(t.n(4, 3, 1), 0.25, 0.75))
+    col *= (0.92 + 0.12 * t.h(1))[:, None]
+    col = np.where((t.h(2) > 0.975)[:, None], col * 0.84, col)
+    dirt = smooth(t.n(3, 3, 2), 0.58, 0.8)
+    col = mix(col, C(96, 78, 56) * (0.92 + 0.14 * t.h(3))[:, None], 0.55 * dirt)
+    # one faint hairline crack (kept low-contrast so repeats do not show)
+    segs = t.crack(rng, tuple(rng.uniform(0.3, 0.7, 2)), rng.uniform(0, 6.28), 0.22, 0)
+    col = np.where(t.lines(segs)[:, None], col * 0.84, col)
+    mossy = smooth(t.n(5, 2, 6), 0.66, 0.8)
+    col = mix(col, col * 0.78 + C(12, 20, 4), 0.55 * mossy)
+    if gutter:
+        across = t.y if gutter == "x" else t.x
+        d = np.abs(across - 0.5)
+        hw = 0.1
+        ch = d < hw
+        prof = np.clip(d / hw, 0, 1)
+        wet = smooth(t.n(6, 2, 8, shared=True), 0.35, 0.7)
+        gc = mix(C(62, 62, 58), C(92, 90, 84), prof ** 1.5) * (0.92 + 0.12 * t.h(7))[:, None]
+        gc = np.where((d < 0.035)[:, None], mix(gc, C(40, 46, 44), 0.75 * wet[:, None]), gc)
+        col = np.where(ch[:, None], gc, col)
+        # the channel's lit and shaded lips (light from the upper-left)
+        side = across - 0.5
+        col = np.where(((d >= hw) & (d < hw + 0.02) & (side > 0))[:, None], col * 1.14, col)
+        col = np.where(((d >= hw) & (d < hw + 0.02) & (side < 0))[:, None], col * 0.8, col)
+        slime = (d < hw + 0.03) & (d > hw - 0.03) & (t.h(9) > 0.7) & (wet > 0.45)
+        col = np.where(slime[:, None], C(64, 80, 44), col)
+    litter = (t.h(10) > 0.997) & t.interior(0.05)
+    col = np.where(litter[:, None], C(150, 140, 120), col)
+    return col
+
+
+for _i in range(CAL_PERIOD):
+    for _j in range(CAL_PERIOD):
+        _f("calcadao_x_p%d%d" % (_i, _j), 70, lambda t, i=_i, j=_j: calcadao(t, "x", i, j), _i * 4 + _j)
+for _i in range(CAL_PERIOD):
+    for _j in range(CAL_PERIOD):
+        _f("calcadao_y_p%d%d" % (_i, _j), 70, lambda t, i=_i, j=_j: calcadao(t, "y", i, j), 16 + _i * 4 + _j)
+for _v in range(2):
+    _f("trilho_x_%d" % _v, 71, lambda t, v=_v: track(t, "x", v), _v)
+for _v in range(2):
+    _f("trilho_y_%d" % _v, 71, lambda t, v=_v: track(t, "y", v), _v)
+_f("trilho_cruz_x", 19, lambda t: track(t, "x", crossing=True), 7)
+_f("trilho_cruz_y", 19, lambda t: track(t, "y", crossing=True), 8)
+for _v in range(2):
+    _f("brita_%d" % _v, 71, ballast, _v + 2)
+for _v in range(3):
+    _f("plataforma_%d" % _v, 72, platform, _v)
+for _e in ("n", "e", "s", "w"):
+    _f("plataforma_borda_%s" % _e, 72, lambda t, e=_e: platform(t, e), 0)
+for _v in range(2):
+    _f("piso_vermelhao_%d" % _v, 73, vermelhao, _v)
+for _v in range(2):
+    _f("contrapiso_%d" % _v, 74, contrapiso, _v)
+for _v in range(3):
+    _f("beco_%d" % _v, 75, lambda t: beco(t, "x"), _v)
+# extras beyond the brief: the alley with its channel along world y, and
+# the same alley concrete without a channel (wide alleys, junctions)
+for _v in range(3):
+    _f("beco_y_%d" % _v, 75, lambda t: beco(t, "y"), _v)
+for _v in range(2):
+    _f("beco_liso_%d" % _v, 75, lambda t: beco(t, None), _v + 3)
+
+
+# ---- roofs: laje, fibre-cement, zinc, train roof -------------------------
+def laje(t):
+    """Laje: the raw cast-concrete roof slab of a favela house, used as a
+    terrace: pale weathered concrete, formwork board prints, soft rain and
+    mould stains and a little rust bleeding from the rebar. A roof frame is
+    the same on every cell, so it carries no distinct marks (a crack would
+    repeat like a stamp). The rebar stubs stand at the house corners:
+    wall overlay frames pilar_*."""
+    col = mix(C(146, 140, 128), C(164, 157, 143), smooth(t.n(4, 3, 1), 0.25, 0.75))
+    col *= (0.93 + 0.1 * t.h(1))[:, None]
+    col = np.where((t.h(2) > 0.982)[:, None], col * 0.82, col)          # pores
+    board = (t.y * 3) % 1.0                                             # formwork boards
+    col = np.where((board < 0.03)[:, None], col * 0.93, col)
+    col *= (0.985 + 0.03 * ihash(np.floor(t.y * 3).astype(int) % 3, 0, seed=t.seed))[:, None]
+    stain = smooth(t.n(3, 3, 4), 0.58, 0.8)
+    col = mix(col, C(92, 92, 84), 0.42 * stain)                       # rain / mould
+    rust = smooth(t.n(7, 2, 5), 0.74, 0.86) * (t.h(3) > 0.3)
+    col = mix(col, C(140, 96, 62), 0.35 * rust)
+    return col
+
+
+def corrugated(t, k, depth):
+    """Shading of corrugated sheets with `k` waves per tile running down the
+    slope (constant x), lit from the upper-left; returns (shade, phase)."""
+    ph = (t.x * k) % 1.0
+    return 1.0 + depth * np.sin(2 * np.pi * ph), ph
+
+
+def fibrocimento(t):
+    """Grey corrugated fibre-cement sheets: chalky grey, black mould
+    streaks, lichen, overlapping sheet rows and fixing screws."""
+    sh, ph = corrugated(t, 6, 0.16)
+    col = mix(C(142, 142, 136), C(156, 155, 148), smooth(t.n(4, 2, 1), 0.3, 0.7))
+    col = col * sh[:, None]
+    lap = (t.y % 0.5) < 0.03                       # lower edge of each sheet row
+    col = np.where(lap[:, None], col * 0.74, col)
+    col = np.where((((t.y % 0.5) >= 0.03) & ((t.y % 0.5) < 0.05))[:, None], col * 1.06, col)
+    screw = (np.abs(ph - 0.25) < 0.06) & (np.abs((t.y % 0.5) - 0.09) < 0.025) & \
+        ((np.floor(t.x * 6).astype(int) % 2) == 0)
+    col = np.where(screw[:, None], C(96, 96, 92), col)
+    mould = smooth(t.n(5, 3, 3), 0.55, 0.8) * (0.6 + 0.4 * vnoise2a(t.x, t.y * 0.25, 24, 1, t.seed + 3))
+    col = mix(col, C(62, 64, 60), 0.6 * mould)
+    lichen = smooth(t.n(6, 2, 6), 0.7, 0.82) * (t.h(4) > 0.35)
+    col = mix(col, C(150, 146, 104), 0.5 * lichen)
+    col *= (0.95 + 0.08 * t.h(1))[:, None]
+    return col
+
+
+def zinco(t):
+    """Rusty corrugated metal (zinco): tight waves, grey galvanised sheets
+    of different age eaten by brown rust running down the slope, nail rows
+    and a few pin holes."""
+    sh, ph = corrugated(t, 10, 0.22)
+    metal = mix(C(118, 120, 118), C(132, 134, 130), smooth(t.n(5, 2, 7), 0.3, 0.7))
+    rust = smooth(t.n(3, 3, 1), 0.32, 0.62)
+    streak = vnoise2a(t.x * 4, t.y * 0.5, 8, 2, t.seed + 5)
+    rc = mix(C(112, 66, 40), C(138, 88, 54), t.h(2)[:, None])
+    rc = mix(rc, C(84, 56, 40), smooth(t.n(6, 2, 8), 0.6, 0.8)[:, None])
+    col = mix(metal, rc, np.clip(rust * (0.6 + 0.5 * streak), 0, 1))
+    col = col * sh[:, None]
+    seam = (t.x % 0.5) < 0.02
+    col = np.where(seam[:, None], col * 0.72, col)
+    nails = (np.abs(ph - 0.25) < 0.08) & (np.abs((t.y % 0.5) - 0.08) < 0.022)
+    col = np.where(nails[:, None], C(70, 60, 54), col)
+    hole = (t.h(6) > 0.9985) & t.interior(0.08)
+    col = np.where(hole[:, None], C(30, 24, 22), col)
+    col *= (0.94 + 0.1 * t.h(1))[:, None]
+    return col
+
+
+def trem_teto(t, vent=True):
+    """Roof of a metro car: white painted metal with faint transverse ribs
+    (world x), grime along the panel seams and, with `vent`, a round
+    louvred ventilation fan in a grey housing in the middle of the cell."""
+    col = mix(C(206, 208, 204), C(220, 222, 218), smooth(t.n(4, 2, 1), 0.3, 0.7))
+    rib = (t.x * 4) % 1.0
+    col = np.where((rib < 0.04)[:, None], col * 0.9, col)
+    col = np.where(((rib >= 0.04) & (rib < 0.07))[:, None], col * 1.04, col)
+    grime = smooth(t.n(5, 3, 2), 0.52, 0.8)
+    col = mix(col, C(132, 132, 126), 0.45 * grime)
+    soot = smooth(t.n(3, 2, 3, shared=True), 0.6, 0.8)
+    col = mix(col, C(150, 148, 140), 0.3 * soot)
+    if vent:
+        d = np.maximum(np.abs(t.x - 0.5), np.abs(t.y - 0.5))
+        box = d < 0.27
+        col = np.where(box[:, None], C(150, 152, 150), col)
+        col = np.where(((d >= 0.27) & (d < 0.3) & ((t.x + t.y) > 1.0))[:, None], col * 0.7, col)
+        col = np.where(((d >= 0.25) & (d < 0.27))[:, None], C(178, 180, 178), col)
+        r = np.sqrt((t.x - 0.5) ** 2 + (t.y - 0.5) ** 2)
+        fan = r < 0.2
+        louv = ((t.x - t.y) * 18) % 1.0 < 0.5
+        col = np.where(fan[:, None], np.where(louv[:, None], C(58, 60, 62), C(96, 98, 100)), col)
+        col = np.where((fan & (r > 0.18))[:, None], C(70, 72, 74), col)
+        col = np.where((r < 0.04)[:, None], C(120, 122, 124), col)
+    col *= (0.97 + 0.05 * t.h(1))[:, None]
+    return col
+
+
+ROOFS += [
+    ("laje", 47, laje),
+    ("fibrocimento", 48, fibrocimento),
+    ("zinco", 49, zinco),
+    ("trem_teto", 50, trem_teto),
+    # extra: the same train roof without the fan, for cells off the centre line
+    ("trem_teto_liso", 50, lambda t: trem_teto(t, vent=False)),
+]
+
+
 def _downsample(a):
     """(FH*HD*SS, FW*HD*SS, ...) samples -> (FH*HD, FW*HD, ...) texel means."""
     h, w = FH * HD, FW * HD
